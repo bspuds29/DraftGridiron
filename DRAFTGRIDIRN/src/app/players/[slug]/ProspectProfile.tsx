@@ -66,7 +66,6 @@ export default function ProspectProfile({ prospect }: Props) {
     }
   }
 
-  // ── NOTES STATE ─────────────────────────────────────────────────
   const [noteText, setNoteText] = useState("");
   const [savedAt, setSavedAt] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
@@ -106,10 +105,9 @@ export default function ProspectProfile({ prospect }: Props) {
 
   const { color: posColor } = getPositionColor(prospect.position);
 
-  // ── NOTES CARD (shared across tabs) ─────────────────────────────
   const notesCard = (
     <div
-      className="rounded-lg p-6"
+      className="rounded-lg p-4 md:p-6"
       style={{ background: "rgba(255,215,0,0.04)", border: "1px solid rgba(255,215,0,0.18)" }}
     >
       <div className="flex items-center justify-between mb-4">
@@ -221,20 +219,11 @@ export default function ProspectProfile({ prospect }: Props) {
   ];
 
   return (
-    <div
-      className="min-h-screen"
-      style={{ fontFamily: "var(--font-barlow, sans-serif)" }}
-    >
-      {/* Back link + share (top bar) */}
+    <div className="min-h-screen" style={{ fontFamily: "var(--font-barlow, sans-serif)" }}>
       <div className="px-4 md:px-8 pt-4 flex items-center justify-between">
-        <Link
-          href="/"
-          className="text-xs uppercase tracking-widest hover:opacity-80 transition-opacity flex items-center gap-1.5"
-          style={{ color: "var(--text3)", letterSpacing: "0.1em" }}
-        >
+        <Link href="/" className="text-xs uppercase tracking-widest hover:opacity-80 transition-opacity flex items-center gap-1.5" style={{ color: "var(--text3)", letterSpacing: "0.1em" }}>
           ← Big Board
         </Link>
-        {/* Share button — always visible */}
         <button
           onClick={shareProspect}
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all hover:opacity-90 active:scale-95"
@@ -246,506 +235,161 @@ export default function ProspectProfile({ prospect }: Props) {
             fontFamily: "var(--font-barlow, sans-serif)",
           }}
         >
-          {copied ? (
-            <>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="20 6 9 17 4 12"/>
-              </svg>
-              Copied!
-            </>
-          ) : (
-            <>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
-                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-              </svg>
-              Share
-            </>
-          )}
+          {copied ? (<><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Copied!</>) : (<><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</>)}
         </button>
       </div>
 
-      {/* Header */}
-      <div
-        className="px-4 md:px-8 py-5 md:py-6 border-b"
-        style={{
-          borderColor: "var(--border)",
-          background: `linear-gradient(135deg, ${posColor}08 0%, transparent 60%)`,
-        }}
-      >
-        {/* Top: headshot + name + badges (stacks on mobile) */}
+      <div className="px-4 md:px-8 py-5 md:py-6 border-b" style={{ borderColor: "var(--border)", background: `linear-gradient(135deg, ${posColor}08 0%, transparent 60%)` }}>
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 max-w-6xl">
           <div className="flex items-center gap-4">
-            {/* Headshot */}
             {(headshotMap as Record<string, string>)[prospect.id] && (
-              <div
-                className="flex-shrink-0 rounded-xl overflow-hidden"
-                style={{
-                  width: 90,
-                  height: 90,
-                  background: `linear-gradient(135deg, ${posColor}18 0%, var(--bg2) 100%)`,
-                  border: `2px solid ${posColor}30`,
-                  boxShadow: `0 0 24px ${posColor}20`,
-                }}
-              >
-                <img
-                  src={(headshotMap as Record<string, string>)[prospect.id]}
-                  alt={prospect.name}
-                  width={90}
-                  height={90}
-                  style={{ objectFit: "cover", objectPosition: "top center", width: "100%", height: "100%" }}
-                  onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
-                />
+              <div className="flex-shrink-0 rounded-xl overflow-hidden" style={{ width: 90, height: 90, background: `linear-gradient(135deg, ${posColor}18 0%, var(--bg2) 100%)`, border: `2px solid ${posColor}30`, boxShadow: `0 0 24px ${posColor}20` }}>
+                <img src={(headshotMap as Record<string, string>)[prospect.id]} alt={prospect.name} width={90} height={90} style={{ objectFit: "cover", objectPosition: "top center", width: "100%", height: "100%" }} onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
               </div>
             )}
-
             <div>
               <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                 <PositionBadge position={prospect.position} size="lg" />
                 {prospect.round_projection && (
-                  <span
-                    className="text-xs px-2 py-1 rounded"
-                    style={{
-                      background: "rgba(127,255,0,0.1)",
-                      border: "1px solid rgba(127,255,0,0.2)",
-                      color: "var(--accent3)",
-                      fontFamily: "var(--font-space-mono, monospace)",
-                    }}
-                  >
+                  <span className="text-xs px-2 py-1 rounded" style={{ background: "rgba(127,255,0,0.1)", border: "1px solid rgba(127,255,0,0.2)", color: "var(--accent3)", fontFamily: "var(--font-space-mono, monospace)" }}>
                     {prospect.round_projection} Projection
                   </span>
                 )}
               </div>
-              <h1
-                className="text-2xl md:text-4xl font-black tracking-tight"
-                style={{
-                  fontFamily: "var(--font-orbitron, monospace)",
-                  color: "var(--text)",
-                  letterSpacing: "-0.02em",
-                }}
-              >
+              <h1 className="text-2xl md:text-4xl font-black tracking-tight" style={{ fontFamily: "var(--font-orbitron, monospace)", color: "var(--text)", letterSpacing: "-0.02em" }}>
                 {prospect.name}
               </h1>
               <div className="flex items-center gap-2 mt-1 text-sm md:text-base" style={{ color: "var(--text2)" }}>
-                {getCollegeLogo(prospect.school) && (
-                  <img src={getCollegeLogo(prospect.school)!} alt={prospect.school} width={16} height={16} className="college-logo" style={{ objectFit: "contain", flexShrink: 0 }} />
-                )}
+                {getCollegeLogo(prospect.school) && (<img src={getCollegeLogo(prospect.school)!} alt={prospect.school} width={16} height={16} className="college-logo" style={{ objectFit: "contain", flexShrink: 0 }} />)}
                 <span className="truncate">{prospect.school} · {prospect.conference} · {prospect.class_year}</span>
               </div>
             </div>
           </div>
 
-          {/* Grade badges — 2x2 grid on mobile, row on desktop */}
-          <div className="grid grid-cols-4 md:flex gap-2 md:gap-4 flex-shrink-0">
+          <div className="grid grid-cols-2 md:flex gap-2 md:gap-4 flex-shrink-0">
             {[
               { label: "Overall Rank", value: `#${prospect.overall_rank}`, color: "var(--accent)" },
               { label: "Pos Rank", value: `#${prospect.positional_rank || "—"}`, color: "var(--gold)" },
               { label: "Composite", value: String(prospect.composite_grade), color: getGradeColor(prospect.composite_grade) },
               { label: "RAS", value: formatRAS(prospect.ras_score), color: "var(--accent3)" },
             ].map(({ label, value, color }) => (
-              <div
-                key={label}
-                className="text-center p-2 md:p-3 rounded-lg"
-                style={{
-                  background: `${color}08`,
-                  border: `1px solid ${color}25`,
-                  minWidth: 0,
-                }}
-              >
-                <div
-                  className="text-lg md:text-2xl font-bold"
-                  style={{ color, fontFamily: "var(--font-orbitron, monospace)" }}
-                >
-                  {value}
-                </div>
-                <div
-                  className="text-[8px] md:text-[9px] uppercase tracking-widest mt-1"
-                  style={{ color: "var(--text3)" }}
-                >
-                  {label}
-                </div>
+              <div key={label} className="text-center p-2 md:p-3 rounded-lg" style={{ background: `${color}08`, border: `1px solid ${color}25`, minWidth: 0 }}>
+                <div className="text-lg md:text-2xl font-bold" style={{ color, fontFamily: "var(--font-orbitron, monospace)" }}>{value}</div>
+                <div className="text-[8px] md:text-[9px] uppercase tracking-widest mt-1" style={{ color: "var(--text3)" }}>{label}</div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Measurables bar */}
-        <div
-          className="flex gap-4 md:gap-6 mt-4 pt-4 border-t overflow-x-auto"
-          style={{ borderColor: "var(--border)", scrollbarWidth: "none" }}
-        >
+        <div className="flex gap-4 md:gap-6 mt-4 pt-4 border-t overflow-x-auto" style={{ borderColor: "var(--border)", scrollbarWidth: "none" }}>
           {measurables.slice(0, 6).map(({ label, value }) => (
             <div key={label} className="flex-shrink-0">
-              <div
-                className="text-[9px] uppercase tracking-widest mb-0.5"
-                style={{ color: "var(--text3)" }}
-              >
-                {label}
-              </div>
-              <div
-                className="text-sm font-semibold"
-                style={{
-                  color: "var(--text2)",
-                  fontFamily: "var(--font-space-mono, monospace)",
-                }}
-              >
-                {value}
-              </div>
+              <div className="text-[9px] uppercase tracking-widest mb-0.5" style={{ color: "var(--text3)" }}>{label}</div>
+              <div className="text-sm font-semibold" style={{ color: "var(--text2)", fontFamily: "var(--font-space-mono, monospace)" }}>{value}</div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Profile tabs */}
-      <div
-        className="flex gap-1 px-8 border-b"
-        style={{ borderColor: "var(--border)", background: "var(--bg2)" }}
-      >
+      <div className="flex gap-0 border-b overflow-x-auto" style={{ borderColor: "var(--border)", background: "var(--bg2)", scrollbarWidth: "none" }}>
         {PROFILE_TABS.map((tab) =>
           tab === "Compare" ? (
-            <Link
-              key={tab}
-              href={`/compare?ids=${prospect.id}`}
-              className="px-4 py-3 text-xs uppercase tracking-wider font-medium transition-all duration-150"
-              style={{
-                color: "var(--text3)",
-                borderBottom: "2px solid transparent",
-                fontFamily: "var(--font-barlow, sans-serif)",
-                letterSpacing: "0.08em",
-              }}
-            >
+            <Link key={tab} href={`/compare?ids=${prospect.id}`} className="flex-shrink-0 px-3 md:px-4 py-3 text-[10px] md:text-xs uppercase tracking-wider font-medium transition-all duration-150 whitespace-nowrap" style={{ color: "var(--text3)", borderBottom: "2px solid transparent", fontFamily: "var(--font-barlow, sans-serif)", letterSpacing: "0.08em" }}>
               {tab}
             </Link>
           ) : (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab as ProfileTab)}
-              className="px-4 py-3 text-xs uppercase tracking-wider font-medium transition-all duration-150"
-              style={{
-                color: activeTab === tab ? "var(--accent)" : "var(--text3)",
-                borderBottom: activeTab === tab ? "2px solid var(--accent)" : "2px solid transparent",
-                fontFamily: "var(--font-barlow, sans-serif)",
-                letterSpacing: "0.08em",
-              }}
-            >
+            <button key={tab} onClick={() => setActiveTab(tab as ProfileTab)} className="flex-shrink-0 px-3 md:px-4 py-3 text-[10px] md:text-xs uppercase tracking-wider font-medium transition-all duration-150 whitespace-nowrap" style={{ color: activeTab === tab ? "var(--accent)" : "var(--text3)", borderBottom: activeTab === tab ? "2px solid var(--accent)" : "2px solid transparent", fontFamily: "var(--font-barlow, sans-serif)", letterSpacing: "0.08em" }}>
               {tab}
             </button>
           )
         )}
       </div>
 
-      {/* Tab content */}
-      <div className="px-8 py-6 max-w-6xl">
+      <div className="px-4 md:px-8 py-4 md:py-6 max-w-6xl">
         {activeTab === "Overview" && (
-          <div className="grid grid-cols-2 gap-8">
-            {/* Left: radar + percentiles */}
-            <div className="space-y-6">
-              <div
-                className="rounded-lg p-6"
-                style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
-              >
-                <div
-                  className="text-[10px] uppercase tracking-widest mb-4"
-                  style={{ color: "var(--text3)", letterSpacing: "0.12em" }}
-                >
-                  Athletic Profile
-                </div>
-                <div className="flex justify-center">
-                  <RadarChart metrics={radarData} size={280} color={posColor} />
-                </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
+            <div className="space-y-4 md:space-y-6">
+              <div className="rounded-lg p-4 md:p-6" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
+                <div className="text-[10px] uppercase tracking-widest mb-4" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>Athletic Profile</div>
+                <div className="flex justify-center"><RadarChart metrics={radarData} size={240} color={posColor} /></div>
               </div>
-
-              <div
-                className="rounded-lg p-6 space-y-4"
-                style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
-              >
-                <div
-                  className="text-[10px] uppercase tracking-widest"
-                  style={{ color: "var(--text3)", letterSpacing: "0.12em" }}
-                >
-                  Percentile Rankings
-                </div>
-                {percentiles.map((p) => (
-                  <PercentileBar key={p.metric_name} label={p.metric_name} value={p.percentile_value} />
-                ))}
+              <div className="rounded-lg p-4 md:p-6 space-y-4" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
+                <div className="text-[10px] uppercase tracking-widest" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>Percentile Rankings</div>
+                {percentiles.map((p) => (<PercentileBar key={p.metric_name} label={p.metric_name} value={p.percentile_value} />))}
               </div>
             </div>
-
-            {/* Right: grades + summary */}
-            <div className="space-y-6">
-              {/* Grade breakdown */}
-              <div
-                className="rounded-lg p-6"
-                style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
-              >
-                <div
-                  className="text-[10px] uppercase tracking-widest mb-4"
-                  style={{ color: "var(--text3)", letterSpacing: "0.12em" }}
-                >
-                  Grade Breakdown
-                </div>
+            <div className="space-y-4 md:space-y-6">
+              <div className="rounded-lg p-4 md:p-6" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
+                <div className="text-[10px] uppercase tracking-widest mb-4" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>Grade Breakdown</div>
                 <div className="space-y-4">
-                  {[
-                    { label: "Composite Grade", value: prospect.composite_grade },
-                    { label: "Floor Grade", value: prospect.floor_grade || 0 },
-                  ].map(({ label, value }) => (
-                    <div key={label}>
-                      <div
-                        className="text-xs mb-1.5"
-                        style={{ color: "var(--text2)" }}
-                      >
-                        {label}
-                      </div>
-                      <GradeBar grade={value} height={6} />
-                    </div>
+                  {[{ label: "Composite Grade", value: prospect.composite_grade }, { label: "Floor Grade", value: prospect.floor_grade || 0 }].map(({ label, value }) => (
+                    <div key={label}><div className="text-xs mb-1.5" style={{ color: "var(--text2)" }}>{label}</div><GradeBar grade={value} height={6} /></div>
                   ))}
                 </div>
               </div>
-
-              {/* Player comp */}
               {prospect.player_comp && (
-                <div
-                  className="rounded-lg p-6"
-                  style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
-                >
-                  <div
-                    className="text-[10px] uppercase tracking-widest mb-2"
-                    style={{ color: "var(--text3)", letterSpacing: "0.12em" }}
-                  >
-                    Player Comparison
-                  </div>
-                  <div
-                    className="text-xl font-bold"
-                    style={{ color: "var(--gold)", fontFamily: "var(--font-barlow, sans-serif)" }}
-                  >
-                    {prospect.player_comp}
-                  </div>
-                  <div
-                    className="text-xs mt-1"
-                    style={{ color: "var(--text3)" }}
-                  >
-                    Historical comp based on athletic profile and production
-                  </div>
+                <div className="rounded-lg p-4 md:p-6" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
+                  <div className="text-[10px] uppercase tracking-widest mb-2" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>Player Comparison</div>
+                  <div className="text-xl font-bold" style={{ color: "var(--gold)", fontFamily: "var(--font-barlow, sans-serif)" }}>{prospect.player_comp}</div>
+                  <div className="text-xs mt-1" style={{ color: "var(--text3)" }}>Historical comp based on athletic profile and production</div>
                 </div>
               )}
-
-              {/* Summary */}
               {prospect.summary && (
-                <div
-                  className="rounded-lg p-6"
-                  style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
-                >
-                  <div
-                    className="text-[10px] uppercase tracking-widest mb-3"
-                    style={{ color: "var(--text3)", letterSpacing: "0.12em" }}
-                  >
-                    Executive Summary
-                  </div>
-                  <p
-                    className="text-sm leading-relaxed"
-                    style={{ color: "var(--text2)", lineHeight: "1.7" }}
-                  >
-                    {prospect.summary}
-                  </p>
+                <div className="rounded-lg p-4 md:p-6" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
+                  <div className="text-[10px] uppercase tracking-widest mb-3" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>Executive Summary</div>
+                  <p className="text-sm leading-relaxed" style={{ color: "var(--text2)", lineHeight: "1.7" }}>{prospect.summary}</p>
                 </div>
               )}
-
-              {/* Risk factors */}
               {prospect.risk_factors && (
-                <div
-                  className="rounded-lg p-6"
-                  style={{
-                    background: "rgba(255,61,87,0.05)",
-                    border: "1px solid rgba(255,61,87,0.2)",
-                  }}
-                >
-                  <div
-                    className="text-[10px] uppercase tracking-widest mb-3"
-                    style={{ color: "var(--accent2)", letterSpacing: "0.12em" }}
-                  >
-                    ⚠ Risk Factors
-                  </div>
-                  <p
-                    className="text-sm leading-relaxed"
-                    style={{ color: "rgba(255,61,87,0.8)", lineHeight: "1.7" }}
-                  >
-                    {prospect.risk_factors}
-                  </p>
+                <div className="rounded-lg p-4 md:p-6" style={{ background: "rgba(255,61,87,0.05)", border: "1px solid rgba(255,61,87,0.2)" }}>
+                  <div className="text-[10px] uppercase tracking-widest mb-3" style={{ color: "var(--accent2)", letterSpacing: "0.12em" }}>⚠ Risk Factors</div>
+                  <p className="text-sm leading-relaxed" style={{ color: "rgba(255,61,87,0.8)", lineHeight: "1.7" }}>{prospect.risk_factors}</p>
                 </div>
               )}
-
-              {/* My Notes */}
               {notesCard}
             </div>
           </div>
         )}
 
         {activeTab === "Measurables" && (
-          <div className="grid grid-cols-2 gap-8">
-            <div
-              className="rounded-lg p-6"
-              style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
-            >
-              <div
-                className="text-[10px] uppercase tracking-widest mb-4"
-                style={{ color: "var(--text3)", letterSpacing: "0.12em" }}
-              >
-                Combine Measurables
-              </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
+            <div className="rounded-lg p-4 md:p-6" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
+              <div className="text-[10px] uppercase tracking-widest mb-4" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>Combine Measurables</div>
               <div className="space-y-3">
                 {measurables.map(({ label, value }) => (
-                  <div
-                    key={label}
-                    className="flex justify-between items-center py-2 border-b"
-                    style={{ borderColor: "var(--border)" }}
-                  >
-                    <span className="text-sm" style={{ color: "var(--text2)" }}>
-                      {label}
-                    </span>
-                    <span
-                      className="text-sm font-bold"
-                      style={{
-                        color: "var(--text)",
-                        fontFamily: "var(--font-space-mono, monospace)",
-                      }}
-                    >
-                      {value}
-                    </span>
+                  <div key={label} className="flex justify-between items-center py-2 border-b" style={{ borderColor: "var(--border)" }}>
+                    <span className="text-sm" style={{ color: "var(--text2)" }}>{label}</span>
+                    <span className="text-sm font-bold" style={{ color: "var(--text)", fontFamily: "var(--font-space-mono, monospace)" }}>{value}</span>
                   </div>
                 ))}
               </div>
             </div>
-
-            <div
-              className="rounded-lg p-6"
-              style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
-            >
-              <div
-                className="text-[10px] uppercase tracking-widest mb-4"
-                style={{ color: "var(--text3)", letterSpacing: "0.12em" }}
-              >
-                RAS Breakdown
-              </div>
+            <div className="rounded-lg p-4 md:p-6" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
+              <div className="text-[10px] uppercase tracking-widest mb-4" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>RAS Breakdown</div>
               <div className="flex flex-col items-center justify-center h-40">
-                <div
-                  className="text-6xl font-black"
-                  style={{
-                    color:
-                      (prospect.ras_score || 0) >= 9
-                        ? "var(--accent3)"
-                        : (prospect.ras_score || 0) >= 7.5
-                        ? "var(--accent)"
-                        : "var(--text2)",
-                    fontFamily: "var(--font-orbitron, monospace)",
-                    textShadow: "0 0 30px currentColor",
-                  }}
-                >
-                  {formatRAS(prospect.ras_score)}
-                </div>
-                <div
-                  className="text-xs uppercase tracking-widest mt-2"
-                  style={{ color: "var(--text3)" }}
-                >
-                  Relative Athletic Score
-                </div>
-                <div
-                  className="text-xs mt-1"
-                  style={{ color: "var(--text3)" }}
-                >
-                  Scale: 0.00 – 10.00
-                </div>
+                <div className="text-6xl font-black" style={{ color: (prospect.ras_score || 0) >= 9 ? "var(--accent3)" : (prospect.ras_score || 0) >= 7.5 ? "var(--accent)" : "var(--text2)", fontFamily: "var(--font-orbitron, monospace)", textShadow: "0 0 30px currentColor" }}>{formatRAS(prospect.ras_score)}</div>
+                <div className="text-xs uppercase tracking-widest mt-2" style={{ color: "var(--text3)" }}>Relative Athletic Score</div>
+                <div className="text-xs mt-1" style={{ color: "var(--text3)" }}>Scale: 0.00 – 10.00</div>
               </div>
             </div>
           </div>
         )}
 
         {activeTab === "Scouting" && (
-          <div className="space-y-6 max-w-3xl">
-            {prospect.offensive_summary && (
-              <div
-                className="rounded-lg p-6"
-                style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
-              >
-                <div
-                  className="text-[10px] uppercase tracking-widest mb-3"
-                  style={{ color: "var(--accent)", letterSpacing: "0.12em" }}
-                >
-                  Offensive Evaluation
-                </div>
-                <p className="text-sm leading-relaxed" style={{ color: "var(--text2)", lineHeight: "1.7" }}>
-                  {prospect.offensive_summary}
-                </p>
-              </div>
-            )}
-
-            {prospect.defensive_summary && (
-              <div
-                className="rounded-lg p-6"
-                style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
-              >
-                <div
-                  className="text-[10px] uppercase tracking-widest mb-3"
-                  style={{ color: "var(--accent2)", letterSpacing: "0.12em" }}
-                >
-                  Defensive Evaluation
-                </div>
-                <p className="text-sm leading-relaxed" style={{ color: "var(--text2)", lineHeight: "1.7" }}>
-                  {prospect.defensive_summary}
-                </p>
-              </div>
-            )}
-
-            <div
-              className="rounded-lg p-6"
-              style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
-            >
-              <div
-                className="text-[10px] uppercase tracking-widest mb-3"
-                style={{ color: "var(--gold)", letterSpacing: "0.12em" }}
-              >
-                Executive Summary
-              </div>
-              <p className="text-sm leading-relaxed" style={{ color: "var(--text2)", lineHeight: "1.7" }}>
-                {prospect.summary || "Full scouting evaluation pending."}
-              </p>
+          <div className="space-y-4 md:space-y-6 max-w-3xl">
+            {prospect.offensive_summary && (<div className="rounded-lg p-4 md:p-6" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}><div className="text-[10px] uppercase tracking-widest mb-3" style={{ color: "var(--accent)", letterSpacing: "0.12em" }}>Offensive Evaluation</div><p className="text-sm leading-relaxed" style={{ color: "var(--text2)", lineHeight: "1.7" }}>{prospect.offensive_summary}</p></div>)}
+            {prospect.defensive_summary && (<div className="rounded-lg p-4 md:p-6" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}><div className="text-[10px] uppercase tracking-widest mb-3" style={{ color: "var(--accent2)", letterSpacing: "0.12em" }}>Defensive Evaluation</div><p className="text-sm leading-relaxed" style={{ color: "var(--text2)", lineHeight: "1.7" }}>{prospect.defensive_summary}</p></div>)}
+            <div className="rounded-lg p-4 md:p-6" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
+              <div className="text-[10px] uppercase tracking-widest mb-3" style={{ color: "var(--gold)", letterSpacing: "0.12em" }}>Executive Summary</div>
+              <p className="text-sm leading-relaxed" style={{ color: "var(--text2)", lineHeight: "1.7" }}>{prospect.summary || "Full scouting evaluation pending."}</p>
             </div>
-
-            {prospect.risk_factors && (
-              <div
-                className="rounded-lg p-6"
-                style={{
-                  background: "rgba(255,61,87,0.05)",
-                  border: "1px solid rgba(255,61,87,0.2)",
-                }}
-              >
-                <div
-                  className="text-[10px] uppercase tracking-widest mb-3"
-                  style={{ color: "var(--accent2)", letterSpacing: "0.12em" }}
-                >
-                  ⚠ Risk Factors
-                </div>
-                <p className="text-sm leading-relaxed" style={{ color: "rgba(255,61,87,0.8)", lineHeight: "1.7" }}>
-                  {prospect.risk_factors}
-                </p>
-              </div>
-            )}
-
-            {/* My Notes */}
+            {prospect.risk_factors && (<div className="rounded-lg p-4 md:p-6" style={{ background: "rgba(255,61,87,0.05)", border: "1px solid rgba(255,61,87,0.2)" }}><div className="text-[10px] uppercase tracking-widest mb-3" style={{ color: "var(--accent2)", letterSpacing: "0.12em" }}>⚠ Risk Factors</div><p className="text-sm leading-relaxed" style={{ color: "rgba(255,61,87,0.8)", lineHeight: "1.7" }}>{prospect.risk_factors}</p></div>)}
             {notesCard}
           </div>
         )}
 
-        {activeTab === "Stats" && (
-          <StatsTab
-            prospectId={prospect.id}
-            position={prospect.position}
-            name={prospect.name}
-          />
-        )}
-
-        {activeTab === "Past Draft Comparisons" && (
-          <PastDraftComparisons prospect={prospect} posColor={posColor} />
-        )}
+        {activeTab === "Stats" && (<StatsTab prospectId={prospect.id} position={prospect.position} name={prospect.name} />)}
+        {activeTab === "Past Draft Comparisons" && (<PastDraftComparisons prospect={prospect} posColor={posColor} />)}
       </div>
     </div>
   );
