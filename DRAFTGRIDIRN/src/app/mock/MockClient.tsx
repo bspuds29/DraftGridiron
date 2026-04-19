@@ -28,7 +28,7 @@ const DRAFT_ORDER_BY_ROUND: RawPick[][] = [
   [
     { abbr: "LV" }, { abbr: "NYJ" }, { abbr: "ARI" }, { abbr: "TEN" },
     { abbr: "NYG" }, { abbr: "CLE" }, { abbr: "WAS" }, { abbr: "NO" },
-    { abbr: "KC" }, { abbr: "CIN" }, { abbr: "MIA" }, { abbr: "DAL" },
+    { abbr: "KC" }, { abbr: "NYG", via: "CIN" }, { abbr: "MIA" }, { abbr: "DAL" },
     { abbr: "LAR", via: "ATL" }, { abbr: "BAL" }, { abbr: "TB" },
     { abbr: "NYJ", via: "IND" }, { abbr: "DET" }, { abbr: "MIN" },
     { abbr: "CAR" }, { abbr: "DAL", via: "GB" }, { abbr: "PIT" },
