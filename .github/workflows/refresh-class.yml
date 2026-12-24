@@ -1,4 +1,5 @@
-# Daily refresh of the consensus board, draft decisions, combine results and pick order.
+# Refreshes the consensus board, draft decisions, combine results and pick order:
+# weekly for most of the year, daily from just before the combine through the draft.
 # Stats and photos need the CFBD_API_KEY repository secret; without it that step is skipped.
 # Commits only when the data changed and the site still builds; Vercel deploys the push.
 # On GitHub this file must sit at the repository root, not inside DRAFTGRIDIRN/.
@@ -6,7 +7,10 @@ name: Refresh draft class
 
 on:
   schedule:
-    - cron: "0 10 * * *" # 10:00 UTC every day
+    # All at 10:00 UTC, early morning in New York.
+    - cron: "0 10 * 1,2,5-12 2" # Tuesdays, once the weekend's games have moved the pick order
+    - cron: "0 10 20-29 2 *" # daily from February 20
+    - cron: "0 10 * 3,4 *" # daily in March and April
   workflow_dispatch:
 
 permissions:
