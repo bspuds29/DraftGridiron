@@ -22,7 +22,8 @@ const SEASON = YEAR - 1;
 const PAST_SEASONS = [1, 2, 3, 4, 5].map((n) => SEASON - n);
 const CLASS_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), `../src/lib/classes/${YEAR}`);
 
-const API_KEY = process.env.CFBD_API_KEY;
+// Forgiving about how the key was pasted: spaces, quotes or a leading "Bearer".
+const API_KEY = process.env.CFBD_API_KEY?.replace(/["'\s]/g, "").replace(/^(Authorization:)?Bearer/i, "");
 if (!API_KEY) {
   console.error("CFBD_API_KEY is not set. Add it to .env.local (see README).");
   process.exit(1);
@@ -38,6 +39,7 @@ async function api(endpoint) {
       signal: AbortSignal.timeout(60_000),
     });
     if (res.ok) return res.json();
+    if (res.status === 401) throw new Error("CollegeFootballData rejected CFBD_API_KEY (HTTP 401)");
     if (res.status !== 429 || attempt === 6) throw new Error(`HTTP ${res.status} for ${endpoint}`);
     await sleep(attempt * 5_000);
   }
