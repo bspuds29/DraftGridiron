@@ -262,7 +262,7 @@ export default function AnalyticsPage({
           <>
             <p>{deepest.count} of the top {top} players, when a usual class has {Math.round(deepest.usual)}.{extreme(deepest)}</p>
             <p>The thinnest spot is {thinnest.name.toLowerCase()}: {thinnest.count}, when {Math.round(thinnest.usual)} is usual.{extreme(thinnest)}</p>
-            {undecided && <p className={styles.note}>Some of these players could still go back to school, so the counts will move until everyone has decided.</p>}
+            {undecided && <p className={styles.note}>Some of these players could still go back to school, so the counts will move until everyone has decided. <Link href="/declarations">See who&apos;s in</Link></p>}
           </>
         )}
       >

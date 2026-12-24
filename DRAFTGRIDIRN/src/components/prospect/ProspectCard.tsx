@@ -33,10 +33,12 @@ interface Props {
   /** The big card. */
   lead?: boolean;
   showPosition?: boolean;
+  /** Shown in place of the stats. */
+  note?: string;
 }
 
 /** A player on their school's color, linking to their page. */
-export default function ProspectCard({ prospect: p, photo, info, school, rank, lead, showPosition }: Props) {
+export default function ProspectCard({ prospect: p, photo, info, school, rank, lead, showPosition, note }: Props) {
   const [photoFailed, setPhotoFailed] = useState(false);
   const logo = getLogoMark(p.school, lead ? 500 : 240);
   const size = [p.height_in && formatHeight(p.height_in), p.weight_lbs && `${p.weight_lbs} lbs`].filter(Boolean);
@@ -86,7 +88,7 @@ export default function ProspectCard({ prospect: p, photo, info, school, rank, l
             ))}
           </div>
         ) : (
-          <div className={styles.line}>{info.figures.slice(0, 2).map(shortFigure).join(", ")}</div>
+          <div className={styles.line}>{note ?? info.figures.slice(0, 2).map(shortFigure).join(", ")}</div>
         )}
       </div>
     </Link>

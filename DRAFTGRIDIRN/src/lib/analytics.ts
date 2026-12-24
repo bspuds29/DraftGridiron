@@ -5,7 +5,6 @@
  */
 import type { PlayerStats } from "@/app/players/[slug]/SeasonStats";
 import type { Position, Prospect } from "@/types";
-import consensus from "./classes/2027/consensus.json";
 import { PROFILES, STATS } from "./college-stats";
 import { HEADSHOTS } from "./headshots";
 import { GROUP_NAMES, type ProfileData } from "./percentiles";
@@ -30,7 +29,7 @@ const groupName = (position: Position) => {
 const at = (position: Position) => TOP_PLAYERS.filter((p) => p.position === position);
 
 /** Some of the top players have not said yet whether they will enter the draft. */
-export const UNDECIDED = consensus.prospects.slice(0, TOP).some((p) => !p.declared);
+export const UNDECIDED = TOP_PLAYERS.some((p) => p.entry?.status === "open");
 
 export interface Depth {
   position: Position;

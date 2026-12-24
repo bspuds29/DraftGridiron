@@ -11,6 +11,7 @@ import { DRAFT_YEAR } from "@/lib/site";
 const NAV_ITEMS = [
   { href: "/", label: "Big Board" },
   { href: "/players", label: "Prospects" },
+  { href: "/declarations", label: "Who's In" },
   { href: "/trends", label: "Trends" },
   { href: "/compare", label: "Compare" },
   { href: "/mock", label: "Mock Draft" },
@@ -50,7 +51,7 @@ export default function Header() {
           </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden lg:flex items-center gap-1">
+        <nav aria-label="Main" className="hidden lg:flex items-center xl:gap-1">
           {NAV_ITEMS.map(({ href, label }) => (
             <Link key={href} href={href} aria-current={isActive(href) ? "page" : undefined} className="nav-link">
               {label}
@@ -60,7 +61,7 @@ export default function Header() {
 
         <div className="flex items-center gap-2">
           <span
-            className="hidden xl:inline text-[15px] px-2 py-1 rounded"
+            className="hidden min-[1400px]:inline text-[15px] px-2 py-1 rounded"
             style={{
               background: "rgba(255,215,0,0.1)",
               color: "var(--gold)",

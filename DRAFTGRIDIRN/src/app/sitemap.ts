@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [
     { url: SITE_URL, changeFrequency: "daily", priority: 1.0 },
     { url: `${SITE_URL}/players`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${SITE_URL}/declarations`, changeFrequency: "daily", priority: 0.9 },
     { url: `${SITE_URL}/trends`, changeFrequency: "daily", priority: 0.8 },
     { url: `${SITE_URL}/mock`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/teams`, changeFrequency: "weekly", priority: 0.8 },

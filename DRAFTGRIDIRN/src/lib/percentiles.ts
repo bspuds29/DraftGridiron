@@ -31,7 +31,7 @@ export interface ProfileData {
   efficiency?: number;
   /** Average SP+ rating of the teams on the schedule. */
   opponents?: number;
-  recruit?: { rating: number; stars: number };
+  recruit?: { rating: number; stars: number; year?: number };
 }
 
 type Line = Record<string, number | string | null | undefined>;

@@ -2,7 +2,7 @@
  * What the player graph shows beyond the box score, from the College Football Data API:
  *   efficiency  average predicted points added per play, for ball carriers, passers and receivers
  *   opponents   average SP+ rating of the teams on his team's schedule
- *   recruit     high school recruiting rating (0 to 1) and stars
+ *   recruit     high school recruiting rating (0 to 1), stars and class year
  */
 const MIN_PLAYS = 30;
 const PLAYS_COUNTED = ["QB", "RB", "WR", "TE"];
@@ -21,12 +21,12 @@ async function readSchedules(api, season) {
   return new Map([...opponents].filter(([, list]) => list.length).map(([team, list]) => [team, list.reduce((a, b) => a + b, 0) / list.length]));
 }
 
-/** Player id → recruiting rating, for everyone old enough to be in the draft after this season. */
+/** Player id → recruiting rating and class year, for everyone old enough to be in the draft after this season. */
 async function readRecruits(api, season) {
   const recruits = new Map();
   for (const year of [7, 6, 5, 4, 3, 2].map((n) => season - n)) {
     for (const { athleteId, rating, stars } of await api(`/recruiting/players?year=${year}&classification=HighSchool`)) {
-      if (athleteId && rating) recruits.set(athleteId, { rating: round(rating, 4), stars });
+      if (athleteId && rating) recruits.set(athleteId, { rating: round(rating, 4), stars, year });
     }
   }
   return recruits;

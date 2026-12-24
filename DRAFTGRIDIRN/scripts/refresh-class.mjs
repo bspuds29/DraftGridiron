@@ -2,7 +2,8 @@
 /**
  * Refreshes the current draft class from public sources:
  *   1. A consensus big board, averaged from the latest version of each public board.
- *   2. Who has declared and who is going back to school. Returning players come off the board.
+ *   2. Who has declared and who is going back to school. Returning players come off the board
+ *      and go to decisions.json, for the tracker page.
  *   3. Combine results, from nflverse (CC BY 4.0), as soon as they are published.
  *
  *   node scripts/refresh-class.mjs [--year 2027] [--dry-run] [--review file.csv]
@@ -400,16 +401,29 @@ function possibleDuplicates(prospects) {
 
 const DECISIONS_URL = "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations";
 
-/** Every player with an announced decision, newest first. */
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "Sept. 21, 2026" → "2026-09-21". */
+export function isoDate(text) {
+  const [, month, day, year] = text.match(/^([A-Z][a-z]{2})[a-z]*\.? (\d{1,2}), (\d{4})$/);
+  return `${year}-${String(MONTHS.indexOf(month) + 1).padStart(2, "0")}-${day.padStart(2, "0")}`;
+}
+
+/** Every player with an announced decision, newest first. "invited" is a senior in an all-star game, who has no need to declare. */
 async function readDecisions() {
   const text = toText(await politeGet(DECISIONS_URL));
   if (!text.includes(`${YEAR} NFL Draft`)) throw new Error(`page is not about ${YEAR}`);
-  const list = rows(text, /\| ([^|]+) \| (Declared|Returning) \| · \| [A-Z][a-z]+\.? \d{1,2}, \d{4} \| Reason: \| [^|]+ \| \2 \| ([A-Z]+) \| ([^|]+) \|/g,
-    ([, name, status, , school]) => ({ name, school, status: status.toLowerCase() }));
-  const total = text.match(/(\d+) declared · (\d+) returning/);
-  const expected = total ? Number(total[1]) + Number(total[2]) : Infinity;
+  const list = parseDecisions(text);
+  const total = text.match(/(\d+) declared · (\d+) returning(?: · (\d+) all-star)?/);
+  const expected = total ? Number(total[1]) + Number(total[2]) + Number(total[3] ?? 0) : Infinity;
   if (list.length < expected * 0.95) throw new Error(`only ${list.length} of ${expected} decisions could be read`);
   return list;
+}
+
+const STATUSES = { Declared: "declared", Returning: "returning", "All-Star Invite": "invited" };
+/** The table's rows. A reason can come in a short and a long version, so one or two cells follow "Reason:". */
+export function parseDecisions(text) {
+  return rows(text, /\| ([^|]+) \| (Declared|Returning|All-Star Invite) \| · \| ([A-Z][a-z]+\.? \d{1,2}, \d{4}) \| Reason: \| [^|]+ \| (?:[^|]+ \| )?\2 \| [A-Z]+ \| ([^|]+) \|/g,
+    ([, name, status, date, school]) => ({ name, school, status: STATUSES[status], date: isoDate(date) }));
 }
 
 /**
@@ -468,6 +482,18 @@ function load(file) {
   return fs.existsSync(target) ? JSON.parse(fs.readFileSync(target, "utf8")) : null;
 }
 
+/**
+ * Players from our boards who are going back to school, biggest names first. `high` is their best
+ * rank on any board; an average would mislead, because boards drop these players one by one.
+ * For the same reason whoever was here before stays, unless the decision changed.
+ */
+export function goingBack(leaving, decisionOf, before, prospects) {
+  const now = leaving.map((p) => ({ name: p.name, position: p.position, school: p.school, high: p.high, date: decisionOf(p).date }));
+  const known = new Set([...now, ...prospects].map((p) => nameKey(p.name)));
+  const earlier = before.filter((p) => !known.has(nameKey(p.name)) && decisionOf(p)?.status === "returning");
+  return [...now, ...earlier].sort((a, b) => a.high - b.high);
+}
+
 /** Writes only when something other than the timestamp changed, so quiet days make no commit. */
 function save(file, data) {
   const target = path.join(CLASS_DIR, file);
@@ -513,20 +539,27 @@ async function main() {
   for (const b of all) console.log(b.skipped ? `  skip  ${b.name}: ${b.skipped}` : `  use   ${b.name}: ${b.depth} deep, updated ${b.updated}, weight ${b.weight.toFixed(2)}`);
 
   // If the tracker is down, the last known decisions still apply.
-  const decisions = freshDecisions ?? load(consensusFile)?.decisions ?? [];
+  const decisions = freshDecisions ?? load("decisions.json")?.decisions ?? [];
   const joined = joinNameVariants(boards);
   if (joined.length) console.log(`Joined name variants: ${joined.join(", ")}`);
   const ranked = buildConsensus(boards);
   const find = matcher(ranked);
-  const status = new Map();
+  const made = new Map();
   for (const d of decisions) {
     const prospect = find(d, decisions);
-    if (prospect && !status.has(prospect)) status.set(prospect, d.status);
+    if (prospect && !made.has(prospect)) made.set(prospect, d);
   }
-  const returning = ranked.filter((p) => status.get(p) === "returning");
+  const returning = ranked.filter((p) => made.get(p)?.status === "returning");
   if (returning.length) console.log(`Returning to school, removed: ${returning.map((p) => `${p.name} (#${p.rank})`).join(", ")}`);
-  const prospects = ranked.filter((p) => status.get(p) !== "returning")
-    .map((p, i) => ({ ...p, rank: i + 1, declared: status.get(p) === "declared" }));
+  const prospects = ranked.filter((p) => made.get(p)?.status !== "returning").map((p, i) => {
+    const decision = made.get(p);
+    return {
+      ...p,
+      rank: i + 1,
+      declared: decision?.status === "declared" ? decision.date : undefined,
+      invited: decision?.status === "invited" || undefined,
+    };
+  });
   console.log(`${prospects.length} prospects, ${prospects.filter((p) => p.declared).length} officially declared`);
 
   if (boards.length < MIN_BOARDS || prospects.length < MIN_PROSPECTS) {
@@ -539,8 +572,14 @@ async function main() {
       year: YEAR,
       refreshed: today,
       sources: boards.map(({ name, url, updated }) => ({ name, url, updated })),
-      prospects: prospects.map(({ rank, slug, name, position, school, declared, boards: count, high, low }) =>
-        ({ rank, slug, name, position, school, declared, boards: count, high, low })),
+      prospects: prospects.map(({ rank, slug, name, position, school, declared, invited, boards: count, high, low }) =>
+        ({ rank, slug, name, position, school, declared, invited, boards: count, high, low })),
+    });
+    const byName = matcher(decisions);
+    save("decisions.json", {
+      refreshed: today,
+      source: DECISIONS_URL,
+      returning: goingBack(returning, (p) => made.get(p) ?? byName(p), load("decisions.json")?.returning ?? [], prospects),
       decisions,
     });
     // Which boards have each player highest and lowest.
@@ -552,7 +591,7 @@ async function main() {
       const names = boards.map((b) => b.name);
       const quote = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
       const lines = [["Rank", "Player", "Pos", "School", "Declared", "Boards", "High", "Low", ...names],
-        ...prospects.map((p) => [p.rank, p.name, p.position, p.school, p.declared ? "yes" : "", p.boards, p.high, p.low, ...names.map((n) => p.ranks[n])])];
+        ...prospects.map((p) => [p.rank, p.name, p.position, p.school, p.declared ?? "", p.boards, p.high, p.low, ...names.map((n) => p.ranks[n])])];
       fs.writeFileSync(REVIEW_FILE, `${lines.map((l) => l.map(quote).join(",")).join("\n")}\n`);
     }
   }

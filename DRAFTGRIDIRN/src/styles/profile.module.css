@@ -14,6 +14,8 @@
 .hero h1 { font: 900 68px/1 var(--font-orbitron), sans-serif; letter-spacing: -0.03em; overflow-wrap: break-word; }
 .hero h1 span { display: block; font-size: 36px; margin-bottom: 6px; }
 .intro > p { margin-top: 16px; font-size: 22px; font-weight: 700; }
+.intro > .entry { margin-top: 4px; font-size: 19px; }
+.entry a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* The label comes first in the page, but the number is shown above it. */
 .facts, .figures, .combine { display: flex; flex-wrap: wrap; }
@@ -104,6 +106,7 @@
   .hero h1 { font-size: 36px; }
   .hero h1 span { font-size: 24px; margin-bottom: 2px; }
   .intro > p { margin-top: 10px; font-size: 20px; }
+  .intro > .entry { margin-top: 2px; font-size: 18px; }
   .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; margin-top: 22px; }
   .facts dd { font-size: 32px; }
   .body h2 { font-size: 22px; }

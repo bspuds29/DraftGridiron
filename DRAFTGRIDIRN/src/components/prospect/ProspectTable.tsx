@@ -4,6 +4,7 @@ import { Prospect, SortField } from "@/types";
 import PositionBadge from "@/components/ui/PositionBadge";
 import GradeBar from "@/components/ui/GradeBar";
 import Headshot from "@/components/ui/Headshot";
+import DeclaredMark from "./DeclaredMark";
 import { formatHeight, formatForty, formatRAS, ROUND_NAMES } from "@/lib/utils";
 import Link from "next/link";
 import { CollegeLogo, TeamLogo } from "@/components/ui/Logos";
@@ -117,15 +118,15 @@ export default function ProspectTable({
                     </Link>
                     <div className="md:hidden text-base leading-tight" style={{ color: "var(--text2)" }}>
                       <b style={{ color: "var(--text)" }}>{p.position}</b> {p.school}
+                      {p.entry?.status === "declared" && <DeclaredMark />}
                     </div>
-                    {p.conference && (
-                      <div
-                        className="hidden md:block text-[15px] leading-tight"
-                        style={{ color: "var(--text3)" }}
-                      >
-                        {p.conference}
-                      </div>
-                    )}
+                    <div
+                      className="hidden md:block text-[15px] leading-tight"
+                      style={{ color: "var(--text3)" }}
+                    >
+                      {p.conference}
+                      {p.entry?.status === "declared" && <DeclaredMark />}
+                    </div>
                   </div>
                 </div>
               </td>

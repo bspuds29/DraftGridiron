@@ -18,6 +18,11 @@
    "updated": "2026-12-23"
   },
   {
+   "name": "Anthony Russo",
+   "url": "https://anthonyrusso97.substack.com/p/2027-nfl-draft-top-100-big-board",
+   "updated": "2026-11-19"
+  },
+  {
    "name": "Football Scout 365",
    "url": "https://www.footballscout365.com/post/2027-nfl-draft-big-board-updated-top-50-prospect-rankings",
    "updated": "2026-11-20"
@@ -30,7 +35,7 @@
   {
    "name": "Mock Draft Hero",
    "url": "https://mockdrafthero.com/2027-nfl-draft-consensus-board/",
-   "updated": "2026-12-23"
+   "updated": "2026-12-24"
   },
   {
    "name": "The Big Board",
@@ -45,8 +50,7 @@
    "name": "Jeremiah Smith",
    "position": "WR",
    "school": "Ohio State",
-   "declared": false,
-   "boards": 7,
+   "boards": 8,
    "high": 1,
    "low": 1
   },
@@ -56,8 +60,7 @@
    "name": "Colin Simmons",
    "position": "EDGE",
    "school": "Texas",
-   "declared": false,
-   "boards": 7,
+   "boards": 8,
    "high": 2,
    "low": 3
   },
@@ -67,10 +70,9 @@
    "name": "Leonard Moore",
    "position": "CB",
    "school": "Notre Dame",
-   "declared": false,
-   "boards": 7,
+   "boards": 8,
    "high": 2,
-   "low": 4
+   "low": 6
   },
   {
    "rank": 4,
@@ -78,10 +80,10 @@
    "name": "Charlie Becker",
    "position": "WR",
    "school": "Indiana",
-   "declared": true,
-   "boards": 7,
+   "declared": "2026-12-23",
+   "boards": 8,
    "high": 5,
-   "low": 5
+   "low": 7
   },
   {
    "rank": 5,
@@ -89,8 +91,8 @@
    "name": "Dylan Stewart",
    "position": "EDGE",
    "school": "South Carolina",
-   "declared": true,
-   "boards": 7,
+   "declared": "2026-12-10",
+   "boards": 8,
    "high": 3,
    "low": 8
   },
@@ -100,10 +102,10 @@
    "name": "Drew Mestemaker",
    "position": "QB",
    "school": "Oklahoma State",
-   "declared": true,
-   "boards": 7,
+   "declared": "2026-12-12",
+   "boards": 8,
    "high": 4,
-   "low": 28
+   "low": 34
   },
   {
    "rank": 7,
@@ -111,8 +113,7 @@
    "name": "Xavier Gilliam",
    "position": "DL",
    "school": "Tennessee",
-   "declared": false,
-   "boards": 7,
+   "boards": 8,
    "high": 4,
    "low": 12
   },
@@ -122,9 +123,8 @@
    "name": "Chris Cole",
    "position": "LB",
    "school": "Georgia",
-   "declared": false,
-   "boards": 6,
-   "high": 6,
+   "boards": 7,
+   "high": 4,
    "low": 13
   },
   {
@@ -133,43 +133,40 @@
    "name": "Jordan Seaton",
    "position": "OT",
    "school": "LSU",
-   "declared": false,
-   "boards": 7,
+   "boards": 8,
    "high": 7,
-   "low": 14
+   "low": 20
   },
   {
    "rank": 10,
-   "slug": "cj-carr",
-   "name": "CJ Carr",
-   "position": "QB",
-   "school": "Notre Dame",
-   "declared": false,
-   "boards": 7,
-   "high": 9,
-   "low": 16
-  },
-  {
-   "rank": 11,
    "slug": "ellis-robinson-iv",
    "name": "Ellis Robinson IV",
    "position": "CB",
    "school": "Georgia",
-   "declared": false,
-   "boards": 7,
-   "high": 6,
+   "boards": 8,
+   "high": 5,
    "low": 16
   },
   {
-   "rank": 12,
+   "rank": 11,
    "slug": "ashton-hampton",
    "name": "Ashton Hampton",
    "position": "CB",
    "school": "Clemson",
-   "declared": true,
-   "boards": 7,
+   "declared": "2026-12-15",
+   "boards": 8,
    "high": 7,
    "low": 24
+  },
+  {
+   "rank": 12,
+   "slug": "cj-carr",
+   "name": "CJ Carr",
+   "position": "QB",
+   "school": "Notre Dame",
+   "boards": 8,
+   "high": 9,
+   "low": 38
   },
   {
    "rank": 13,
@@ -177,8 +174,7 @@
    "name": "Darian Mensah",
    "position": "QB",
    "school": "Miami (FL)",
-   "declared": false,
-   "boards": 7,
+   "boards": 8,
    "high": 6,
    "low": 44
   },
@@ -188,8 +184,7 @@
    "name": "Will Echoles",
    "position": "DL",
    "school": "Mississippi",
-   "declared": false,
-   "boards": 7,
+   "boards": 8,
    "high": 9,
    "low": 38
   },
@@ -199,8 +194,7 @@
    "name": "Jadan Baugh",
    "position": "RB",
    "school": "Florida",
-   "declared": false,
-   "boards": 7,
+   "boards": 8,
    "high": 12,
    "low": 38
   },
@@ -210,10 +204,10 @@
    "name": "Kelley Jones",
    "position": "CB",
    "school": "Mississippi State",
-   "declared": true,
-   "boards": 7,
+   "declared": "2026-12-18",
+   "boards": 8,
    "high": 11,
-   "low": 26
+   "low": 45
   },
   {
    "rank": 17,
@@ -221,32 +215,30 @@
    "name": "Austin Simmons",
    "position": "QB",
    "school": "Missouri",
-   "declared": true,
+   "declared": "2026-12-07",
    "boards": 7,
    "high": 11,
    "low": 38
   },
   {
    "rank": 18,
-   "slug": "kj-bolden",
-   "name": "KJ Bolden",
-   "position": "S",
-   "school": "Georgia",
-   "declared": false,
-   "boards": 7,
-   "high": 15,
-   "low": 27
-  },
-  {
-   "rank": 19,
    "slug": "trevor-lauck",
    "name": "Trevor Lauck",
    "position": "OT",
    "school": "Iowa",
-   "declared": false,
-   "boards": 7,
+   "boards": 8,
    "high": 13,
    "low": 51
+  },
+  {
+   "rank": 19,
+   "slug": "kj-bolden",
+   "name": "KJ Bolden",
+   "position": "S",
+   "school": "Georgia",
+   "boards": 8,
+   "high": 15,
+   "low": 31
   },
   {
    "rank": 20,
@@ -254,32 +246,31 @@
    "name": "Greg Johnson",
    "position": "IOL",
    "school": "Minnesota",
-   "declared": true,
-   "boards": 7,
+   "declared": "2026-12-12",
+   "boards": 8,
    "high": 18,
    "low": 29
   },
   {
    "rank": 21,
-   "slug": "treydez-green",
-   "name": "Trey'Dez Green",
-   "position": "TE",
-   "school": "LSU",
-   "declared": true,
-   "boards": 7,
-   "high": 14,
-   "low": 39
-  },
-  {
-   "rank": 22,
    "slug": "nick-marsh",
    "name": "Nick Marsh",
    "position": "WR",
    "school": "Indiana",
-   "declared": false,
-   "boards": 7,
-   "high": 14,
+   "boards": 8,
+   "high": 12,
    "low": 33
+  },
+  {
+   "rank": 22,
+   "slug": "treydez-green",
+   "name": "Trey'Dez Green",
+   "position": "TE",
+   "school": "LSU",
+   "declared": "2026-12-11",
+   "boards": 8,
+   "high": 14,
+   "low": 39
   },
   {
    "rank": 23,
@@ -287,54 +278,50 @@
    "name": "Zereoue Williams",
    "position": "OT",
    "school": "Utah",
-   "declared": false,
-   "boards": 7,
+   "boards": 8,
    "high": 17,
    "low": 33
   },
   {
    "rank": 24,
+   "slug": "reed-harris",
+   "name": "Reed Harris",
+   "position": "WR",
+   "school": "Arizona State",
+   "declared": "2026-12-18",
+   "boards": 8,
+   "high": 14,
+   "low": 35
+  },
+  {
+   "rank": 25,
    "slug": "boubacar-traore",
    "name": "Boubacar Traore",
    "position": "EDGE",
    "school": "Notre Dame",
-   "declared": false,
    "boards": 7,
    "high": 16,
    "low": 37
   },
   {
-   "rank": 25,
-   "slug": "reed-harris",
-   "name": "Reed Harris",
-   "position": "WR",
-   "school": "Arizona State",
-   "declared": true,
-   "boards": 7,
-   "high": 17,
-   "low": 35
-  },
-  {
    "rank": 26,
-   "slug": "trevor-goosby",
-   "name": "Trevor Goosby",
-   "position": "OT",
-   "school": "Texas",
-   "declared": false,
-   "boards": 7,
-   "high": 15,
-   "low": 40
-  },
-  {
-   "rank": 27,
    "slug": "jackson-harris",
    "name": "Jackson Harris",
    "position": "WR",
    "school": "LSU",
-   "declared": false,
-   "boards": 7,
+   "boards": 8,
    "high": 16,
    "low": 48
+  },
+  {
+   "rank": 27,
+   "slug": "trevor-goosby",
+   "name": "Trevor Goosby",
+   "position": "OT",
+   "school": "Texas",
+   "boards": 8,
+   "high": 15,
+   "low": 40
   },
   {
    "rank": 28,
@@ -342,8 +329,7 @@
    "name": "Kade Pieper",
    "position": "IOL",
    "school": "Iowa",
-   "declared": false,
-   "boards": 7,
+   "boards": 8,
    "high": 19,
    "low": 74
   },
@@ -353,76 +339,70 @@
    "name": "Jamari Johnson",
    "position": "TE",
    "school": "Oregon",
-   "declared": false,
-   "boards": 7,
-   "high": 24,
+   "boards": 8,
+   "high": 17,
    "low": 35
   },
   {
    "rank": 30,
-   "slug": "kj-duff",
-   "name": "K.J. Duff",
-   "position": "WR",
-   "school": "Rutgers",
-   "declared": false,
-   "boards": 6,
-   "high": 13,
-   "low": 51
-  },
-  {
-   "rank": 31,
    "slug": "aj-holmes-jr",
    "name": "A.J. Holmes Jr.",
    "position": "DL",
    "school": "Texas Tech",
-   "declared": false,
-   "boards": 7,
+   "boards": 8,
    "high": 18,
    "low": 73
   },
   {
-   "rank": 32,
-   "slug": "yhonzae-pierre",
-   "name": "Yhonzae Pierre",
-   "position": "EDGE",
-   "school": "Alabama",
-   "declared": true,
-   "boards": 7,
-   "high": 22,
-   "low": 48
-  },
-  {
-   "rank": 33,
-   "slug": "trinidad-chambliss",
-   "name": "Trinidad Chambliss",
-   "position": "QB",
-   "school": "Mississippi",
-   "declared": false,
-   "boards": 7,
-   "high": 20,
-   "low": 207
-  },
-  {
-   "rank": 34,
+   "rank": 31,
    "slug": "kyngstonn-viliamu-asa",
    "name": "Kyngstonn Viliamu-Asa",
    "position": "LB",
    "school": "Notre Dame",
-   "declared": false,
-   "boards": 7,
-   "high": 24,
+   "boards": 8,
+   "high": 9,
    "low": 63
   },
   {
-   "rank": 35,
-   "slug": "tae-johnson",
-   "name": "Tae Johnson",
-   "position": "S",
-   "school": "Notre Dame",
-   "declared": false,
+   "rank": 32,
+   "slug": "kj-duff",
+   "name": "K.J. Duff",
+   "position": "WR",
+   "school": "Rutgers",
    "boards": 7,
-   "high": 16,
-   "low": 55
+   "high": 13,
+   "low": 62
+  },
+  {
+   "rank": 33,
+   "slug": "yhonzae-pierre",
+   "name": "Yhonzae Pierre",
+   "position": "EDGE",
+   "school": "Alabama",
+   "declared": "2026-12-16",
+   "boards": 8,
+   "high": 22,
+   "low": 48
+  },
+  {
+   "rank": 34,
+   "slug": "jelani-mcdonald",
+   "name": "Jelani McDonald",
+   "position": "S",
+   "school": "Texas",
+   "boards": 8,
+   "high": 13,
+   "low": 42
+  },
+  {
+   "rank": 35,
+   "slug": "trinidad-chambliss",
+   "name": "Trinidad Chambliss",
+   "position": "QB",
+   "school": "Mississippi",
+   "boards": 8,
+   "high": 20,
+   "low": 207
   },
   {
    "rank": 36,
@@ -430,21 +410,20 @@
    "name": "Ty Benefield",
    "position": "S",
    "school": "LSU",
-   "declared": true,
-   "boards": 7,
+   "declared": "2026-12-21",
+   "boards": 8,
    "high": 20,
-   "low": 49
+   "low": 58
   },
   {
    "rank": 37,
-   "slug": "jelani-mcdonald",
-   "name": "Jelani McDonald",
+   "slug": "tae-johnson",
+   "name": "Tae Johnson",
    "position": "S",
-   "school": "Texas",
-   "declared": false,
+   "school": "Notre Dame",
    "boards": 7,
-   "high": 30,
-   "low": 42
+   "high": 16,
+   "low": 55
   },
   {
    "rank": 38,
@@ -452,32 +431,30 @@
    "name": "David Stone",
    "position": "DL",
    "school": "Oklahoma",
-   "declared": true,
-   "boards": 7,
+   "declared": "2026-12-17",
+   "boards": 8,
    "high": 16,
-   "low": 55
+   "low": 65
   },
   {
    "rank": 39,
-   "slug": "cam-coleman",
-   "name": "Cam Coleman",
-   "position": "WR",
-   "school": "Texas",
-   "declared": false,
-   "boards": 7,
-   "high": 25,
-   "low": 48
-  },
-  {
-   "rank": 40,
    "slug": "lance-heard",
    "name": "Lance Heard",
    "position": "OT",
    "school": "Kentucky",
-   "declared": false,
-   "boards": 6,
+   "boards": 7,
    "high": 23,
    "low": 49
+  },
+  {
+   "rank": 40,
+   "slug": "cam-coleman",
+   "name": "Cam Coleman",
+   "position": "WR",
+   "school": "Texas",
+   "boards": 8,
+   "high": 25,
+   "low": 48
   },
   {
    "rank": 41,
@@ -485,8 +462,7 @@
    "name": "A'Mauri Washington",
    "position": "DL",
    "school": "Oregon",
-   "declared": false,
-   "boards": 7,
+   "boards": 8,
    "high": 31,
    "low": 53
   },
@@ -496,9 +472,9 @@
    "name": "Devan Thompkins",
    "position": "DL",
    "school": "Alabama",
-   "declared": true,
-   "boards": 6,
-   "high": 37,
+   "declared": "2026-12-22",
+   "boards": 7,
+   "high": 24,
    "low": 52
   },
   {
@@ -507,8 +483,8 @@
    "name": "Will Heldt",
    "position": "EDGE",
    "school": "Clemson",
-   "declared": true,
-   "boards": 5,
+   "declared": "2026-12-14",
+   "boards": 6,
    "high": 34,
    "low": 64
   },
@@ -518,8 +494,8 @@
    "name": "Matayo Uiagalelei",
    "position": "EDGE",
    "school": "Oregon",
-   "declared": true,
-   "boards": 5,
+   "declared": "2026-12-16",
+   "boards": 6,
    "high": 26,
    "low": 63
   },
@@ -529,21 +505,21 @@
    "name": "Carter Smith",
    "position": "OT",
    "school": "Indiana",
-   "declared": true,
+   "declared": "2026-12-21",
    "boards": 7,
    "high": 41,
    "low": 48
   },
   {
    "rank": 46,
-   "slug": "ahmad-moten-sr",
-   "name": "Ahmad Moten Sr.",
-   "position": "DL",
-   "school": "Miami (FL)",
-   "declared": false,
+   "slug": "cayden-green",
+   "name": "Cayden Green",
+   "position": "OT",
+   "school": "Missouri",
+   "declared": "2026-12-15",
    "boards": 6,
-   "high": 30,
-   "low": 64
+   "high": 16,
+   "low": 50
   },
   {
    "rank": 47,
@@ -551,32 +527,29 @@
    "name": "Kewan Lacy",
    "position": "RB",
    "school": "Mississippi",
-   "declared": false,
-   "boards": 5,
+   "boards": 6,
    "high": 37,
-   "low": 60
+   "low": 66
   },
   {
    "rank": 48,
+   "slug": "ahmad-moten-sr",
+   "name": "Ahmad Moten Sr.",
+   "position": "DL",
+   "school": "Miami (FL)",
+   "boards": 7,
+   "high": 30,
+   "low": 82
+  },
+  {
+   "rank": 49,
    "slug": "luke-reynolds",
    "name": "Luke Reynolds",
    "position": "TE",
    "school": "Virginia Tech",
-   "declared": false,
-   "boards": 6,
-   "high": 39,
-   "low": 154
-  },
-  {
-   "rank": 49,
-   "slug": "cayden-green",
-   "name": "Cayden Green",
-   "position": "OT",
-   "school": "Missouri",
-   "declared": true,
-   "boards": 5,
+   "boards": 7,
    "high": 35,
-   "low": 50
+   "low": 154
   },
   {
    "rank": 50,
@@ -584,10 +557,10 @@
    "name": "Audavion Collins",
    "position": "CB",
    "school": "Penn State",
-   "declared": true,
-   "boards": 5,
+   "declared": "2026-12-16",
+   "boards": 6,
    "high": 32,
-   "low": 57
+   "low": 63
   },
   {
    "rank": 51,
@@ -595,10 +568,10 @@
    "name": "Elijah Paige",
    "position": "OT",
    "school": "USC",
-   "declared": true,
-   "boards": 5,
+   "declared": "2026-12-14",
+   "boards": 6,
    "high": 43,
-   "low": 50
+   "low": 64
   },
   {
    "rank": 52,
@@ -606,8 +579,7 @@
    "name": "Kingston Lopa",
    "position": "S",
    "school": "California",
-   "declared": false,
-   "boards": 6,
+   "boards": 7,
    "high": 37,
    "low": 58
   },
@@ -617,43 +589,40 @@
    "name": "Ryan Coleman-Williams",
    "position": "WR",
    "school": "Alabama",
-   "declared": true,
+   "declared": "2026-12-07",
    "boards": 4,
    "high": 30,
    "low": 73
   },
   {
    "rank": 54,
-   "slug": "arch-manning",
-   "name": "Arch Manning",
-   "position": "QB",
-   "school": "Texas",
-   "declared": false,
-   "boards": 4,
-   "high": 17,
-   "low": 104
-  },
-  {
-   "rank": 55,
    "slug": "jordan-ross",
    "name": "Jordan Ross",
    "position": "EDGE",
    "school": "LSU",
-   "declared": false,
-   "boards": 4,
+   "boards": 5,
    "high": 42,
    "low": 65
   },
   {
-   "rank": 56,
+   "rank": 55,
    "slug": "clev-lubin",
    "name": "Clev Lubin",
    "position": "EDGE",
    "school": "Louisville",
-   "declared": false,
-   "boards": 4,
-   "high": 47,
+   "boards": 5,
+   "high": 37,
    "low": 88
+  },
+  {
+   "rank": 56,
+   "slug": "deuce-alexander",
+   "name": "Deuce Alexander",
+   "position": "WR",
+   "school": "Mississippi",
+   "boards": 5,
+   "high": 43,
+   "low": 68
   },
   {
    "rank": 57,
@@ -661,7 +630,6 @@
    "name": "Princewill Umanmielen",
    "position": "EDGE",
    "school": "LSU",
-   "declared": false,
    "boards": 6,
    "high": 47,
    "low": 146
@@ -672,8 +640,8 @@
    "name": "Vicari Swain",
    "position": "CB",
    "school": "South Carolina",
-   "declared": true,
-   "boards": 5,
+   "declared": "2026-12-15",
+   "boards": 6,
    "high": 43,
    "low": 93
   },
@@ -683,7 +651,6 @@
    "name": "Austin Siereveld",
    "position": "IOL",
    "school": "Ohio State",
-   "declared": false,
    "boards": 5,
    "high": 52,
    "low": 91
@@ -694,21 +661,20 @@
    "name": "Tony Rojas",
    "position": "LB",
    "school": "Penn State",
-   "declared": true,
+   "declared": "2026-12-14",
    "boards": 5,
    "high": 53,
    "low": 86
   },
   {
    "rank": 61,
-   "slug": "deuce-alexander",
-   "name": "Deuce Alexander",
-   "position": "WR",
-   "school": "Mississippi",
-   "declared": false,
-   "boards": 4,
-   "high": 54,
-   "low": 68
+   "slug": "kenyatta-jackson-jr",
+   "name": "Kenyatta Jackson Jr.",
+   "position": "EDGE",
+   "school": "Ohio State",
+   "boards": 6,
+   "high": 50,
+   "low": 114
   },
   {
    "rank": 62,
@@ -716,32 +682,31 @@
    "name": "Fred Johnson",
    "position": "LB",
    "school": "South Carolina",
-   "declared": true,
+   "declared": "2026-12-15",
    "boards": 5,
    "high": 53,
    "low": 85
   },
   {
    "rank": 63,
-   "slug": "kenyatta-jackson-jr",
-   "name": "Kenyatta Jackson Jr.",
-   "position": "EDGE",
-   "school": "Ohio State",
-   "declared": false,
-   "boards": 5,
-   "high": 50,
-   "low": 114
-  },
-  {
-   "rank": 64,
    "slug": "zabien-brown",
    "name": "Zabien Brown",
    "position": "CB",
    "school": "Alabama",
-   "declared": true,
+   "declared": "2026-12-09",
    "boards": 5,
    "high": 61,
    "low": 76
+  },
+  {
+   "rank": 64,
+   "slug": "anthonie-knapp",
+   "name": "Anthonie Knapp",
+   "position": "IOL",
+   "school": "Notre Dame",
+   "boards": 6,
+   "high": 43,
+   "low": 179
   },
   {
    "rank": 65,
@@ -749,76 +714,69 @@
    "name": "Justin Scott",
    "position": "DL",
    "school": "Miami (FL)",
-   "declared": false,
-   "boards": 5,
+   "boards": 6,
    "high": 44,
    "low": 85
   },
   {
    "rank": 66,
+   "slug": "sammy-omosigho",
+   "name": "Sammy Omosigho",
+   "position": "LB",
+   "school": "UCLA",
+   "boards": 6,
+   "high": 30,
+   "low": 153
+  },
+  {
+   "rank": 67,
+   "slug": "arch-manning",
+   "name": "Arch Manning",
+   "position": "QB",
+   "school": "Texas",
+   "boards": 5,
+   "high": 17,
+   "low": 104
+  },
+  {
+   "rank": 68,
    "slug": "sebastian-cheeks",
    "name": "Sebastian Cheeks",
    "position": "EDGE",
    "school": "Wisconsin",
-   "declared": false,
-   "boards": 4,
-   "high": 56,
-   "low": 85
-  },
-  {
-   "rank": 67,
-   "slug": "anthonie-knapp",
-   "name": "Anthonie Knapp",
-   "position": "IOL",
-   "school": "Notre Dame",
-   "declared": false,
    "boards": 5,
-   "high": 43,
-   "low": 179
+   "high": 56,
+   "low": 93
   },
   {
-   "rank": 68,
+   "rank": 69,
    "slug": "sammy-brown",
    "name": "Sammy Brown",
    "position": "LB",
    "school": "Clemson",
-   "declared": false,
    "boards": 5,
    "high": 64,
    "low": 90
   },
   {
-   "rank": 69,
+   "rank": 70,
    "slug": "bear-alexander",
    "name": "Bear Alexander",
    "position": "DL",
    "school": "Oregon",
-   "declared": false,
    "boards": 5,
    "high": 59,
    "low": 138
   },
   {
-   "rank": 70,
+   "rank": 71,
    "slug": "damon-wilson-ii",
    "name": "Damon Wilson II",
    "position": "EDGE",
    "school": "Miami (FL)",
-   "declared": false,
    "boards": 5,
    "high": 46,
    "low": 110
-  },
-  {
-   "rank": 71,
-   "slug": "john-henry-daley",
-   "name": "John Henry Daley",
-   "position": "EDGE",
-   "school": "Michigan",
-   "declared": false,
-   "boards": 5,
-   "high": 58,
-   "low": 91
   },
   {
    "rank": 72,
@@ -826,54 +784,49 @@
    "name": "Ryan Wingo",
    "position": "WR",
    "school": "Texas",
-   "declared": false,
-   "boards": 4,
+   "boards": 5,
    "high": 54,
    "low": 95
   },
   {
    "rank": 73,
-   "slug": "sammy-omosigho",
-   "name": "Sammy Omosigho",
-   "position": "LB",
-   "school": "UCLA",
-   "declared": false,
+   "slug": "john-henry-daley",
+   "name": "John Henry Daley",
+   "position": "EDGE",
+   "school": "Michigan",
    "boards": 5,
-   "high": 33,
-   "low": 153
+   "high": 58,
+   "low": 91
   },
   {
    "rank": 74,
-   "slug": "wyatt-young",
-   "name": "Wyatt Young",
-   "position": "WR",
-   "school": "Oklahoma State",
-   "declared": false,
-   "boards": 4,
-   "high": 49,
-   "low": 71
-  },
-  {
-   "rank": 75,
    "slug": "rasheem-biles",
    "name": "Rasheem Biles",
    "position": "LB",
    "school": "Texas",
-   "declared": false,
-   "boards": 5,
+   "boards": 6,
    "high": 62,
    "low": 109
   },
   {
-   "rank": 76,
+   "rank": 75,
    "slug": "jyaire-hill",
    "name": "Jyaire Hill",
    "position": "CB",
    "school": "Michigan",
-   "declared": false,
    "boards": 5,
    "high": 67,
    "low": 118
+  },
+  {
+   "rank": 76,
+   "slug": "wyatt-young",
+   "name": "Wyatt Young",
+   "position": "WR",
+   "school": "Oklahoma State",
+   "boards": 4,
+   "high": 49,
+   "low": 71
   },
   {
    "rank": 77,
@@ -881,7 +834,6 @@
    "name": "Luke Montgomery",
    "position": "IOL",
    "school": "Ohio State",
-   "declared": false,
    "boards": 5,
    "high": 66,
    "low": 89
@@ -892,7 +844,6 @@
    "name": "Bray Hubbard",
    "position": "S",
    "school": "Alabama",
-   "declared": false,
    "boards": 5,
    "high": 71,
    "low": 91
@@ -903,7 +854,6 @@
    "name": "Teitum Tuioti",
    "position": "EDGE",
    "school": "Oregon",
-   "declared": false,
    "boards": 5,
    "high": 73,
    "low": 102
@@ -914,7 +864,6 @@
    "name": "Jayden Maiava",
    "position": "QB",
    "school": "USC",
-   "declared": false,
    "boards": 5,
    "high": 67,
    "low": 128
@@ -925,7 +874,6 @@
    "name": "Ahmad Hardy",
    "position": "RB",
    "school": "Missouri",
-   "declared": false,
    "boards": 4,
    "high": 59,
    "low": 101
@@ -936,7 +884,6 @@
    "name": "Zach Lutmer",
    "position": "S",
    "school": "Iowa",
-   "declared": false,
    "boards": 4,
    "high": 73,
    "low": 103
@@ -947,7 +894,7 @@
    "name": "Tavion Gadson",
    "position": "DL",
    "school": "Kentucky",
-   "declared": true,
+   "declared": "2026-12-22",
    "boards": 4,
    "high": 70,
    "low": 128
@@ -958,131 +905,122 @@
    "name": "Isaac Brown",
    "position": "RB",
    "school": "Louisville",
-   "declared": false,
    "boards": 5,
    "high": 83,
    "low": 100
   },
   {
    "rank": 85,
+   "slug": "jaylen-mcclain",
+   "name": "Jaylen McClain",
+   "position": "S",
+   "school": "Ohio State",
+   "declared": "2026-12-15",
+   "boards": 5,
+   "high": 39,
+   "low": 141
+  },
+  {
+   "rank": 86,
+   "slug": "amare-thomas",
+   "name": "Amare Thomas",
+   "position": "WR",
+   "school": "Houston",
+   "boards": 4,
+   "high": 60,
+   "low": 104
+  },
+  {
+   "rank": 87,
+   "slug": "luke-talich",
+   "name": "Luke Talich",
+   "position": "S",
+   "school": "Notre Dame",
+   "boards": 6,
+   "high": 46,
+   "low": 151
+  },
+  {
+   "rank": 88,
    "slug": "melvin-siani",
    "name": "Melvin Siani",
    "position": "OT",
    "school": "Texas",
-   "declared": false,
    "boards": 3,
    "high": 69,
    "low": 86
   },
   {
-   "rank": 86,
-   "slug": "emmanuel-oyebadejo",
-   "name": "Emmanuel Oyebadejo",
-   "position": "DL",
-   "school": "Florida",
-   "declared": false,
-   "boards": 4,
-   "high": 18,
-   "low": 125
-  },
-  {
-   "rank": 87,
+   "rank": 89,
    "slug": "brice-pollock",
    "name": "Brice Pollock",
    "position": "CB",
    "school": "Texas Tech",
-   "declared": false,
    "boards": 4,
    "high": 76,
    "low": 110
   },
   {
-   "rank": 88,
+   "rank": 90,
    "slug": "nate-frazier",
    "name": "Nate Frazier",
    "position": "RB",
    "school": "Georgia",
-   "declared": false,
    "boards": 5,
    "high": 62,
    "low": 122
   },
   {
-   "rank": 89,
-   "slug": "amare-thomas",
-   "name": "Amare Thomas",
-   "position": "WR",
-   "school": "Houston",
-   "declared": false,
-   "boards": 3,
-   "high": 60,
-   "low": 104
-  },
-  {
-   "rank": 90,
-   "slug": "luke-talich",
-   "name": "Luke Talich",
-   "position": "S",
-   "school": "Notre Dame",
-   "declared": false,
-   "boards": 5,
-   "high": 46,
-   "low": 151
-  },
-  {
    "rank": 91,
-   "slug": "jaylen-mcclain",
-   "name": "Jaylen McClain",
-   "position": "S",
-   "school": "Ohio State",
-   "declared": true,
+   "slug": "emmanuel-oyebadejo",
+   "name": "Emmanuel Oyebadejo",
+   "position": "DL",
+   "school": "Florida",
    "boards": 4,
-   "high": 66,
-   "low": 141
+   "high": 18,
+   "low": 125
   },
   {
    "rank": 92,
-   "slug": "quincy-rhodes-jr",
-   "name": "Quincy Rhodes Jr.",
-   "position": "EDGE",
-   "school": "Arkansas",
-   "declared": true,
-   "boards": 3,
-   "high": 72,
-   "low": 89
+   "slug": "jamari-sharpe",
+   "name": "Jamari Sharpe",
+   "position": "CB",
+   "school": "Indiana",
+   "boards": 5,
+   "high": 40,
+   "low": 139
   },
   {
    "rank": 93,
-   "slug": "wayshawn-parker",
-   "name": "Wayshawn Parker",
-   "position": "RB",
-   "school": "Utah",
-   "declared": false,
-   "boards": 3,
-   "high": 76,
-   "low": 92
-  },
-  {
-   "rank": 94,
    "slug": "jacarrius-peak",
    "name": "Jacarrius Peak",
    "position": "OT",
    "school": "South Carolina",
-   "declared": true,
+   "declared": "2026-12-15",
    "boards": 4,
    "high": 84,
    "low": 137
   },
   {
+   "rank": 94,
+   "slug": "quincy-rhodes-jr",
+   "name": "Quincy Rhodes Jr.",
+   "position": "EDGE",
+   "school": "Arkansas",
+   "declared": "2026-12-10",
+   "boards": 3,
+   "high": 72,
+   "low": 89
+  },
+  {
    "rank": 95,
-   "slug": "jamari-sharpe",
-   "name": "Jamari Sharpe",
-   "position": "CB",
-   "school": "Indiana",
-   "declared": false,
-   "boards": 4,
-   "high": 40,
-   "low": 139
+   "slug": "wayshawn-parker",
+   "name": "Wayshawn Parker",
+   "position": "RB",
+   "school": "Utah",
+   "boards": 3,
+   "high": 76,
+   "low": 92
   },
   {
    "rank": 96,
@@ -1090,32 +1028,30 @@
    "name": "Niki Prongos",
    "position": "OT",
    "school": "Stanford",
-   "declared": false,
-   "boards": 4,
+   "boards": 5,
    "high": 74,
    "low": 127
   },
   {
    "rank": 97,
+   "slug": "jordan-hall",
+   "name": "Jordan Hall",
+   "position": "DL",
+   "school": "Georgia",
+   "boards": 4,
+   "high": 36,
+   "low": 95
+  },
+  {
+   "rank": 98,
    "slug": "ben-roberts",
    "name": "Ben Roberts",
    "position": "LB",
    "school": "Texas Tech",
-   "declared": true,
-   "boards": 4,
+   "declared": "2026-12-03",
+   "boards": 5,
    "high": 55,
    "low": 140
-  },
-  {
-   "rank": 98,
-   "slug": "terrance-carter-jr",
-   "name": "Terrance Carter Jr.",
-   "position": "TE",
-   "school": "Texas Tech",
-   "declared": false,
-   "boards": 4,
-   "high": 83,
-   "low": 122
   },
   {
    "rank": 99,
@@ -1123,120 +1059,112 @@
    "name": "Jalen Mayo",
    "position": "CB",
    "school": "Houston",
-   "declared": false,
-   "boards": 3,
+   "boards": 4,
    "high": 72,
    "low": 94
   },
   {
    "rank": 100,
+   "slug": "zeke-berry",
+   "name": "Zeke Berry",
+   "position": "CB",
+   "school": "Michigan",
+   "invited": true,
+   "boards": 6,
+   "high": 44,
+   "low": 310
+  },
+  {
+   "rank": 101,
    "slug": "bryant-wesco-jr",
    "name": "Bryant Wesco Jr.",
    "position": "WR",
    "school": "Clemson",
-   "declared": false,
-   "boards": 4,
-   "high": 81,
+   "boards": 5,
+   "high": 73,
    "low": 133
   },
   {
-   "rank": 101,
+   "rank": 102,
+   "slug": "terrance-carter-jr",
+   "name": "Terrance Carter Jr.",
+   "position": "TE",
+   "school": "Texas Tech",
+   "boards": 4,
+   "high": 83,
+   "low": 122
+  },
+  {
+   "rank": 103,
+   "slug": "andrew-marshall",
+   "name": "Andrew Marshall",
+   "position": "CB",
+   "school": "Nebraska",
+   "boards": 5,
+   "high": 33,
+   "low": 162
+  },
+  {
+   "rank": 104,
    "slug": "samson-okunlola",
    "name": "Samson Okunlola",
    "position": "OT",
    "school": "Miami (FL)",
-   "declared": false,
    "boards": 3,
    "high": 83,
    "low": 102
   },
   {
-   "rank": 102,
+   "rank": 105,
    "slug": "junior-sherrill",
    "name": "Junior Sherrill",
    "position": "WR",
    "school": "Vanderbilt",
-   "declared": true,
+   "declared": "2026-12-01",
    "boards": 3,
    "high": 78,
    "low": 101
   },
   {
-   "rank": 103,
-   "slug": "jordan-hall",
-   "name": "Jordan Hall",
-   "position": "DL",
-   "school": "Georgia",
-   "declared": false,
-   "boards": 3,
-   "high": 82,
-   "low": 95
-  },
-  {
-   "rank": 104,
-   "slug": "zeke-berry",
-   "name": "Zeke Berry",
-   "position": "CB",
-   "school": "Michigan",
-   "declared": false,
-   "boards": 5,
-   "high": 44,
-   "low": 310
-  },
-  {
-   "rank": 105,
+   "rank": 106,
    "slug": "koi-perich",
    "name": "Koi Perich",
    "position": "S",
    "school": "Oregon",
-   "declared": false,
    "boards": 4,
    "high": 70,
    "low": 155
   },
   {
-   "rank": 106,
+   "rank": 107,
    "slug": "evan-tengesdahl",
    "name": "Evan Tengesdahl",
    "position": "IOL",
    "school": "Cincinnati",
-   "declared": true,
+   "declared": "2026-12-19",
    "boards": 4,
    "high": 96,
    "low": 124
   },
   {
-   "rank": 107,
+   "rank": 108,
    "slug": "desean-bishop",
    "name": "DeSean Bishop",
    "position": "RB",
    "school": "Tennessee",
-   "declared": false,
    "boards": 4,
    "high": 97,
    "low": 131
   },
   {
-   "rank": 108,
+   "rank": 109,
    "slug": "dj-mckinney",
    "name": "DJ McKinney",
    "position": "CB",
    "school": "Notre Dame",
-   "declared": false,
    "boards": 5,
    "high": 66,
    "low": 144
-  },
-  {
-   "rank": 109,
-   "slug": "andrew-marshall",
-   "name": "Andrew Marshall",
-   "position": "CB",
-   "school": "Nebraska",
-   "declared": false,
-   "boards": 4,
-   "high": 49,
-   "low": 162
   },
   {
    "rank": 110,
@@ -1244,7 +1172,6 @@
    "name": "Mark Fletcher Jr.",
    "position": "RB",
    "school": "Miami (FL)",
-   "declared": false,
    "boards": 4,
    "high": 82,
    "low": 148
@@ -1255,54 +1182,50 @@
    "name": "Jett Jefferson",
    "position": "CB",
    "school": "Mississippi State",
-   "declared": false,
    "boards": 4,
    "high": 56,
    "low": 149
   },
   {
    "rank": 112,
-   "slug": "sam-leavitt",
-   "name": "Sam Leavitt",
-   "position": "QB",
-   "school": "LSU",
-   "declared": false,
-   "boards": 4,
-   "high": 79,
-   "low": 120
-  },
-  {
-   "rank": 113,
-   "slug": "duce-robinson",
-   "name": "Duce Robinson",
-   "position": "WR",
-   "school": "Florida State",
-   "declared": false,
-   "boards": 5,
-   "high": 60,
-   "low": 165
-  },
-  {
-   "rank": 114,
    "slug": "lj-martin",
    "name": "LJ Martin",
    "position": "RB",
    "school": "BYU",
-   "declared": false,
    "boards": 4,
    "high": 97,
    "low": 152
   },
   {
-   "rank": 115,
+   "rank": 113,
    "slug": "brendan-sorsby",
    "name": "Brendan Sorsby",
    "position": "QB",
    "school": "Cincinnati",
-   "declared": false,
+   "invited": true,
    "boards": 4,
    "high": 102,
    "low": 129
+  },
+  {
+   "rank": 114,
+   "slug": "duce-robinson",
+   "name": "Duce Robinson",
+   "position": "WR",
+   "school": "Florida State",
+   "boards": 5,
+   "high": 60,
+   "low": 165
+  },
+  {
+   "rank": 115,
+   "slug": "sam-leavitt",
+   "name": "Sam Leavitt",
+   "position": "QB",
+   "school": "LSU",
+   "boards": 4,
+   "high": 79,
+   "low": 120
   },
   {
    "rank": 116,
@@ -1310,208 +1233,191 @@
    "name": "John Nestor",
    "position": "CB",
    "school": "Minnesota",
-   "declared": true,
+   "declared": "2026-12-10",
    "boards": 3,
    "high": 80,
    "low": 153
   },
   {
    "rank": 117,
-   "slug": "earnest-greene-iii",
-   "name": "Earnest Greene III",
-   "position": "OT",
-   "school": "Georgia",
-   "declared": false,
-   "boards": 4,
-   "high": 88,
-   "low": 276
-  },
-  {
-   "rank": 118,
    "slug": "jide-abasiri",
    "name": "Jide Abasiri",
    "position": "DL",
    "school": "USC",
-   "declared": true,
+   "declared": "2026-12-10",
    "boards": 3,
    "high": 96,
    "low": 127
   },
   {
-   "rank": 119,
+   "rank": 118,
    "slug": "jordan-faison",
    "name": "Jordan Faison",
    "position": "WR",
    "school": "Notre Dame",
-   "declared": false,
    "boards": 4,
    "high": 81,
    "low": 132
   },
   {
-   "rank": 120,
-   "slug": "iapani-laloulu",
-   "name": "Iapani Laloulu",
-   "position": "IOL",
-   "school": "Oregon",
-   "declared": false,
-   "boards": 4,
-   "high": 111,
-   "low": 139
-  },
-  {
-   "rank": 121,
-   "slug": "arion-carter",
-   "name": "Arion Carter",
-   "position": "LB",
-   "school": "Tennessee",
-   "declared": false,
-   "boards": 5,
-   "high": 58,
-   "low": 199
-  },
-  {
-   "rank": 122,
-   "slug": "sahir-west",
-   "name": "Sahir West",
-   "position": "EDGE",
-   "school": "UCLA",
-   "declared": false,
-   "boards": 3,
-   "high": 101,
-   "low": 120
-  },
-  {
-   "rank": 123,
+   "rank": 119,
    "slug": "bo-mascoe",
    "name": "Bo Mascoe",
    "position": "CB",
    "school": "Texas",
-   "declared": false,
    "boards": 5,
    "high": 59,
    "low": 211
   },
   {
-   "rank": 124,
-   "slug": "rocky-beers",
-   "name": "Rocky Beers",
-   "position": "TE",
-   "school": "Oklahoma",
-   "declared": false,
+   "rank": 120,
+   "slug": "earnest-greene-iii",
+   "name": "Earnest Greene III",
+   "position": "OT",
+   "school": "Georgia",
+   "boards": 4,
+   "high": 88,
+   "low": 276
+  },
+  {
+   "rank": 121,
+   "slug": "iapani-laloulu",
+   "name": "Iapani Laloulu",
+   "position": "IOL",
+   "school": "Oregon",
+   "boards": 4,
+   "high": 111,
+   "low": 139
+  },
+  {
+   "rank": 122,
+   "slug": "koron-hayward",
+   "name": "Koron Hayward",
+   "position": "EDGE",
+   "school": "TCU",
+   "boards": 4,
+   "high": 55,
+   "low": 136
+  },
+  {
+   "rank": 123,
+   "slug": "arion-carter",
+   "name": "Arion Carter",
+   "position": "LB",
+   "school": "Tennessee",
    "boards": 5,
-   "high": 71,
-   "low": 217
+   "high": 58,
+   "low": 199
+  },
+  {
+   "rank": 124,
+   "slug": "sahir-west",
+   "name": "Sahir West",
+   "position": "EDGE",
+   "school": "UCLA",
+   "boards": 3,
+   "high": 101,
+   "low": 120
   },
   {
    "rank": 125,
-   "slug": "pj-williams",
-   "name": "PJ Williams",
-   "position": "OT",
-   "school": "SMU",
-   "declared": false,
-   "boards": 3,
-   "high": 111,
-   "low": 126
-  },
-  {
-   "rank": 126,
-   "slug": "dylan-riley",
-   "name": "Dylan Riley",
-   "position": "RB",
-   "school": "Boise State",
-   "declared": false,
-   "boards": 4,
-   "high": 92,
-   "low": 138
-  },
-  {
-   "rank": 127,
    "slug": "chris-peal",
    "name": "Chris Peal",
    "position": "CB",
    "school": "Syracuse",
-   "declared": false,
    "boards": 4,
    "high": 34,
    "low": 184
   },
   {
+   "rank": 126,
+   "slug": "cj-heard",
+   "name": "CJ Heard",
+   "position": "S",
+   "school": "Vanderbilt",
+   "boards": 4,
+   "high": 61,
+   "low": 150
+  },
+  {
+   "rank": 127,
+   "slug": "rocky-beers",
+   "name": "Rocky Beers",
+   "position": "TE",
+   "school": "Oklahoma",
+   "boards": 5,
+   "high": 71,
+   "low": 217
+  },
+  {
    "rank": 128,
-   "slug": "koron-hayward",
-   "name": "Koron Hayward",
-   "position": "EDGE",
-   "school": "TCU",
-   "declared": false,
-   "boards": 3,
-   "high": 105,
-   "low": 136
+   "slug": "ify-obidegwu",
+   "name": "Ify Obidegwu",
+   "position": "CB",
+   "school": "Oregon",
+   "boards": 4,
+   "high": 42,
+   "low": 199
   },
   {
    "rank": 129,
+   "slug": "pj-williams",
+   "name": "PJ Williams",
+   "position": "OT",
+   "school": "SMU",
+   "boards": 3,
+   "high": 111,
+   "low": 126
+  },
+  {
+   "rank": 130,
+   "slug": "dylan-riley",
+   "name": "Dylan Riley",
+   "position": "RB",
+   "school": "Boise State",
+   "boards": 4,
+   "high": 92,
+   "low": 138
+  },
+  {
+   "rank": 131,
    "slug": "justice-haynes",
    "name": "Justice Haynes",
    "position": "RB",
    "school": "Georgia Tech",
-   "declared": false,
    "boards": 4,
    "high": 104,
    "low": 179
   },
   {
-   "rank": 130,
-   "slug": "raylen-wilson",
-   "name": "Raylen Wilson",
-   "position": "LB",
-   "school": "Georgia",
-   "declared": false,
-   "boards": 5,
-   "high": 99,
-   "low": 178
-  },
-  {
-   "rank": 131,
+   "rank": 132,
    "slug": "anthony-smith",
    "name": "Anthony Smith",
    "position": "EDGE",
    "school": "Minnesota",
-   "declared": false,
    "boards": 3,
    "high": 95,
    "low": 146
   },
   {
-   "rank": 132,
-   "slug": "ify-obidegwu",
-   "name": "Ify Obidegwu",
-   "position": "CB",
-   "school": "Oregon",
-   "declared": false,
-   "boards": 3,
-   "high": 42,
-   "low": 200
-  },
-  {
    "rank": 133,
-   "slug": "cj-heard",
-   "name": "CJ Heard",
-   "position": "S",
-   "school": "Vanderbilt",
-   "declared": false,
-   "boards": 3,
-   "high": 105,
-   "low": 150
+   "slug": "howard-sampson",
+   "name": "Howard Sampson",
+   "position": "OT",
+   "school": "Texas Tech",
+   "boards": 4,
+   "high": 15,
+   "low": 142
   },
   {
    "rank": 134,
-   "slug": "nyck-harbor",
-   "name": "Nyck Harbor",
-   "position": "WR",
-   "school": "South Carolina",
-   "declared": false,
+   "slug": "raylen-wilson",
+   "name": "Raylen Wilson",
+   "position": "LB",
+   "school": "Georgia",
    "boards": 5,
-   "high": 67,
-   "low": 233
+   "high": 99,
+   "low": 178
   },
   {
    "rank": 135,
@@ -1519,571 +1425,524 @@
    "name": "Mateen Ibirogba",
    "position": "DL",
    "school": "Texas Tech",
-   "declared": false,
    "boards": 3,
    "high": 106,
    "low": 132
   },
   {
    "rank": 136,
-   "slug": "elliot-washington-ii",
-   "name": "Elliot Washington II",
-   "position": "CB",
-   "school": "Clemson",
-   "declared": false,
-   "boards": 5,
-   "high": 62,
-   "low": 249
-  },
-  {
-   "rank": 137,
-   "slug": "marquise-lightfoot",
-   "name": "Marquise Lightfoot",
-   "position": "EDGE",
-   "school": "Miami (FL)",
-   "declared": false,
-   "boards": 3,
-   "high": 108,
-   "low": 133
-  },
-  {
-   "rank": 138,
-   "slug": "isaiah-sategna-iii",
-   "name": "Isaiah Sategna III",
-   "position": "WR",
-   "school": "Oklahoma",
-   "declared": false,
-   "boards": 4,
-   "high": 126,
-   "low": 155
-  },
-  {
-   "rank": 139,
-   "slug": "peter-clarke",
-   "name": "Peter Clarke",
-   "position": "TE",
-   "school": "Temple",
-   "declared": false,
-   "boards": 3,
-   "high": 118,
-   "low": 138
-  },
-  {
-   "rank": 140,
-   "slug": "hollywood-smothers",
-   "name": "Hollywood Smothers",
-   "position": "RB",
-   "school": "Texas",
-   "declared": false,
-   "boards": 4,
-   "high": 103,
-   "low": 186
-  },
-  {
-   "rank": 141,
    "slug": "miquise-humphrey-grace",
    "name": "Mi'Quise Humphrey-Grace",
    "position": "DL",
    "school": "Kentucky",
-   "declared": false,
    "boards": 4,
    "high": 54,
    "low": 202
   },
   {
+   "rank": 137,
+   "slug": "nyck-harbor",
+   "name": "Nyck Harbor",
+   "position": "WR",
+   "school": "South Carolina",
+   "boards": 5,
+   "high": 67,
+   "low": 233
+  },
+  {
+   "rank": 138,
+   "slug": "marquise-lightfoot",
+   "name": "Marquise Lightfoot",
+   "position": "EDGE",
+   "school": "Miami (FL)",
+   "boards": 3,
+   "high": 108,
+   "low": 133
+  },
+  {
+   "rank": 139,
+   "slug": "peyton-bowen",
+   "name": "Peyton Bowen",
+   "position": "S",
+   "school": "Oklahoma",
+   "declared": "2026-12-22",
+   "boards": 5,
+   "high": 70,
+   "low": 293
+  },
+  {
+   "rank": 140,
+   "slug": "elliot-washington-ii",
+   "name": "Elliot Washington II",
+   "position": "CB",
+   "school": "Clemson",
+   "boards": 5,
+   "high": 62,
+   "low": 249
+  },
+  {
+   "rank": 141,
+   "slug": "peter-clarke",
+   "name": "Peter Clarke",
+   "position": "TE",
+   "school": "Temple",
+   "boards": 3,
+   "high": 118,
+   "low": 138
+  },
+  {
    "rank": 142,
+   "slug": "isaiah-sategna-iii",
+   "name": "Isaiah Sategna III",
+   "position": "WR",
+   "school": "Oklahoma",
+   "boards": 4,
+   "high": 126,
+   "low": 155
+  },
+  {
+   "rank": 143,
+   "slug": "hollywood-smothers",
+   "name": "Hollywood Smothers",
+   "position": "RB",
+   "school": "Texas",
+   "boards": 4,
+   "high": 103,
+   "low": 186
+  },
+  {
+   "rank": 144,
    "slug": "romanas-frederique-jr",
    "name": "Romanas Frederique Jr.",
    "position": "CB",
    "school": "Miami (FL)",
-   "declared": false,
    "boards": 4,
    "high": 83,
    "low": 160
   },
   {
-   "rank": 143,
+   "rank": 145,
    "slug": "tj-dottery",
    "name": "T.J. Dottery",
    "position": "LB",
    "school": "LSU",
-   "declared": false,
    "boards": 3,
    "high": 109,
    "low": 137
   },
   {
-   "rank": 144,
+   "rank": 146,
    "slug": "whit-weeks",
    "name": "Whit Weeks",
    "position": "LB",
    "school": "LSU",
-   "declared": true,
+   "declared": "2026-12-06",
    "boards": 4,
    "high": 131,
    "low": 181
   },
   {
-   "rank": 145,
+   "rank": 147,
+   "slug": "cooper-barkate",
+   "name": "Cooper Barkate",
+   "position": "WR",
+   "school": "Miami (FL)",
+   "boards": 3,
+   "high": 109,
+   "low": 158
+  },
+  {
+   "rank": 148,
    "slug": "keon-sabb",
    "name": "Keon Sabb",
    "position": "S",
    "school": "Alabama",
-   "declared": false,
    "boards": 4,
    "high": 69,
    "low": 237
   },
   {
-   "rank": 146,
+   "rank": 149,
    "slug": "eli-bowen",
    "name": "Eli Bowen",
    "position": "CB",
    "school": "Oklahoma",
-   "declared": false,
    "boards": 4,
    "high": 89,
    "low": 192
   },
   {
-   "rank": 147,
+   "rank": 150,
    "slug": "jelani-thurman",
    "name": "Jelani Thurman",
    "position": "TE",
    "school": "North Carolina",
-   "declared": true,
+   "declared": "2026-12-22",
    "boards": 4,
    "high": 121,
    "low": 267
   },
   {
-   "rank": 148,
-   "slug": "cooper-barkate",
-   "name": "Cooper Barkate",
-   "position": "WR",
-   "school": "Miami (FL)",
-   "declared": false,
-   "boards": 3,
-   "high": 109,
-   "low": 158
-  },
-  {
-   "rank": 149,
+   "rank": 151,
    "slug": "drew-azzopardi",
    "name": "Drew Azzopardi",
    "position": "OT",
    "school": "Washington",
-   "declared": false,
    "boards": 3,
    "high": 121,
    "low": 143
   },
   {
-   "rank": 150,
+   "rank": 152,
    "slug": "francis-brewu",
    "name": "Francis Brewu",
    "position": "DL",
    "school": "Notre Dame",
-   "declared": false,
    "boards": 4,
    "high": 119,
    "low": 211
   },
   {
-   "rank": 151,
-   "slug": "peyton-bowen",
-   "name": "Peyton Bowen",
+   "rank": 153,
+   "slug": "dejuan-lane",
+   "name": "Dejuan Lane",
    "position": "S",
-   "school": "Oklahoma",
-   "declared": true,
-   "boards": 4,
-   "high": 109,
-   "low": 293
+   "school": "Tennessee",
+   "boards": 5,
+   "high": 72,
+   "low": 274
   },
   {
-   "rank": 152,
+   "rank": 154,
+   "slug": "carlos-hernandez",
+   "name": "Carlos Hernandez",
+   "position": "WR",
+   "school": "Wake Forest",
+   "boards": 5,
+   "high": 59,
+   "low": 170
+  },
+  {
+   "rank": 155,
    "slug": "horace-lockett",
    "name": "Horace Lockett",
    "position": "DL",
    "school": "UCF",
-   "declared": false,
    "boards": 3,
    "high": 115,
    "low": 158
   },
   {
-   "rank": 153,
+   "rank": 156,
    "slug": "mike-matthews",
    "name": "Mike Matthews",
    "position": "WR",
    "school": "Tennessee",
-   "declared": false,
    "boards": 4,
    "high": 134,
    "low": 209
   },
   {
-   "rank": 154,
+   "rank": 157,
    "slug": "tawfiq-thomas",
    "name": "Tawfiq Thomas",
    "position": "DL",
    "school": "Georgia Tech",
-   "declared": false,
    "boards": 3,
    "high": 125,
    "low": 145
   },
   {
-   "rank": 155,
-   "slug": "jkoby-williams",
-   "name": "J'Koby Williams",
-   "position": "RB",
-   "school": "Texas Tech",
-   "declared": false,
-   "boards": 4,
-   "high": 99,
-   "low": 209
-  },
-  {
-   "rank": 156,
+   "rank": 158,
    "slug": "jackson-bennee",
    "name": "Jackson Bennee",
    "position": "S",
    "school": "Utah",
-   "declared": false,
    "boards": 3,
    "high": 116,
-   "low": 181
+   "low": 180
   },
   {
-   "rank": 157,
-   "slug": "howard-sampson",
-   "name": "Howard Sampson",
-   "position": "OT",
-   "school": "Texas Tech",
-   "declared": false,
-   "boards": 3,
-   "high": 133,
-   "low": 142
+   "rank": 159,
+   "slug": "devon-jackson",
+   "name": "Devon Jackson",
+   "position": "LB",
+   "school": "Oregon",
+   "boards": 5,
+   "high": 68,
+   "low": 235
   },
   {
-   "rank": 158,
+   "rank": 160,
+   "slug": "mckale-boley",
+   "name": "McKale Boley",
+   "position": "IOL",
+   "school": "Virginia",
+   "boards": 4,
+   "high": 88,
+   "low": 157
+  },
+  {
+   "rank": 161,
    "slug": "kayin-lee",
    "name": "Kayin Lee",
    "position": "CB",
    "school": "Tennessee",
-   "declared": false,
    "boards": 4,
    "high": 116,
    "low": 277
   },
   {
-   "rank": 159,
-   "slug": "carlos-hernandez",
-   "name": "Carlos Hernandez",
-   "position": "WR",
-   "school": "Wake Forest",
-   "declared": false,
-   "boards": 4,
-   "high": 94,
-   "low": 170
-  },
-  {
-   "rank": 160,
+   "rank": 162,
    "slug": "anto-saka",
    "name": "Anto Saka",
    "position": "EDGE",
    "school": "Texas A&M",
-   "declared": false,
    "boards": 4,
    "high": 140,
    "low": 214
   },
   {
-   "rank": 161,
-   "slug": "dejuan-lane",
-   "name": "Dejuan Lane",
-   "position": "S",
-   "school": "Tennessee",
-   "declared": false,
-   "boards": 4,
-   "high": 72,
-   "low": 275
-  },
-  {
-   "rank": 162,
-   "slug": "mckale-boley",
-   "name": "McKale Boley",
-   "position": "IOL",
-   "school": "Virginia",
-   "declared": false,
-   "boards": 3,
-   "high": 127,
-   "low": 157
-  },
-  {
    "rank": 163,
-   "slug": "devon-jackson",
-   "name": "Devon Jackson",
-   "position": "LB",
-   "school": "Oregon",
-   "declared": false,
-   "boards": 4,
-   "high": 68,
-   "low": 235
+   "slug": "chris-bracy",
+   "name": "Chris Bracy",
+   "position": "S",
+   "school": "Michigan",
+   "boards": 3,
+   "high": 75,
+   "low": 243
   },
   {
    "rank": 164,
-   "slug": "anthony-boswell",
-   "name": "Anthony Boswell",
-   "position": "IOL",
-   "school": "Houston",
-   "declared": false,
-   "boards": 2,
-   "high": 98,
-   "low": 157
+   "slug": "guerby-lambert",
+   "name": "Guerby Lambert",
+   "position": "OT",
+   "school": "Notre Dame",
+   "boards": 3,
+   "high": 41,
+   "low": 200
   },
   {
    "rank": 165,
+   "slug": "tobi-osunsanmi",
+   "name": "Tobi Osunsanmi",
+   "position": "EDGE",
+   "school": "Indiana",
+   "boards": 4,
+   "high": 50,
+   "low": 173
+  },
+  {
+   "rank": 166,
    "slug": "jayvion-cole",
    "name": "Jay'Vion Cole",
    "position": "CB",
    "school": "Arizona",
-   "declared": false,
    "boards": 4,
    "high": 52,
    "low": 252
   },
   {
-   "rank": 166,
+   "rank": 167,
+   "slug": "anthony-boswell",
+   "name": "Anthony Boswell",
+   "position": "IOL",
+   "school": "Houston",
+   "boards": 2,
+   "high": 98,
+   "low": 157
+  },
+  {
+   "rank": 168,
    "slug": "amare-ferrell",
    "name": "Amare Ferrell",
    "position": "S",
    "school": "Indiana",
-   "declared": false,
    "boards": 3,
    "high": 131,
    "low": 175
   },
   {
-   "rank": 167,
+   "rank": 169,
    "slug": "earl-little-jr",
    "name": "Earl Little Jr.",
    "position": "S",
    "school": "Ohio State",
-   "declared": false,
    "boards": 4,
-   "high": 148,
+   "high": 149,
    "low": 244
   },
   {
-   "rank": 168,
+   "rank": 170,
+   "slug": "willie-rodriguez",
+   "name": "Willie Rodriguez",
+   "position": "TE",
+   "school": "Kentucky",
+   "boards": 4,
+   "high": 91,
+   "low": 178
+  },
+  {
+   "rank": 171,
+   "slug": "jkoby-williams",
+   "name": "J'Koby Williams",
+   "position": "RB",
+   "school": "Texas Tech",
+   "boards": 3,
+   "high": 99,
+   "low": 209
+  },
+  {
+   "rank": 172,
    "slug": "brandon-baker",
    "name": "Brandon Baker",
    "position": "IOL",
    "school": "Texas",
-   "declared": false,
    "boards": 4,
    "high": 143,
    "low": 244
   },
   {
-   "rank": 169,
-   "slug": "tobi-osunsanmi",
-   "name": "Tobi Osunsanmi",
-   "position": "EDGE",
-   "school": "Indiana",
-   "declared": false,
-   "boards": 3,
-   "high": 139,
-   "low": 173
-  },
-  {
-   "rank": 170,
+   "rank": 173,
    "slug": "braden-pegan",
    "name": "Braden Pegan",
    "position": "WR",
    "school": "Utah",
-   "declared": false,
    "boards": 3,
    "high": 84,
    "low": 242
   },
   {
-   "rank": 171,
+   "rank": 174,
    "slug": "jermaine-mathews-jr",
    "name": "Jermaine Mathews Jr.",
    "position": "CB",
    "school": "Ohio State",
-   "declared": true,
+   "declared": "2026-12-15",
    "boards": 4,
    "high": 137,
    "low": 273
   },
   {
-   "rank": 172,
-   "slug": "adon-shuler",
-   "name": "Adon Shuler",
-   "position": "S",
-   "school": "Notre Dame",
-   "declared": false,
-   "boards": 4,
-   "high": 130,
-   "low": 226
-  },
-  {
-   "rank": 173,
+   "rank": 175,
    "slug": "robert-fitzgerald",
    "name": "Robert Fitzgerald",
    "position": "S",
    "school": "Northwestern",
-   "declared": false,
    "boards": 3,
    "high": 134,
    "low": 201
   },
   {
-   "rank": 174,
-   "slug": "willie-rodriguez",
-   "name": "Willie Rodriguez",
-   "position": "TE",
-   "school": "Kentucky",
-   "declared": false,
-   "boards": 3,
-   "high": 152,
-   "low": 178
+   "rank": 176,
+   "slug": "adon-shuler",
+   "name": "Adon Shuler",
+   "position": "S",
+   "school": "Notre Dame",
+   "boards": 4,
+   "high": 130,
+   "low": 226
   },
   {
-   "rank": 175,
+   "rank": 177,
    "slug": "anthony-evans-iii",
    "name": "Anthony Evans III",
    "position": "WR",
    "school": "Mississippi State",
-   "declared": false,
    "boards": 4,
    "high": 158,
    "low": 205
   },
   {
-   "rank": 176,
+   "rank": 178,
    "slug": "xavier-chaplin",
    "name": "Xavier Chaplin",
    "position": "OT",
    "school": "Florida State",
-   "declared": false,
    "boards": 4,
    "high": 116,
    "low": 329
   },
   {
-   "rank": 177,
-   "slug": "raleek-brown",
-   "name": "Raleek Brown",
-   "position": "RB",
-   "school": "Texas",
-   "declared": false,
-   "boards": 4,
-   "high": 161,
-   "low": 261
-  },
-  {
-   "rank": 178,
+   "rank": 179,
    "slug": "shadre-hurst",
    "name": "Shadre Hurst",
    "position": "IOL",
    "school": "Houston",
-   "declared": false,
    "boards": 3,
    "high": 146,
    "low": 215
   },
   {
-   "rank": 179,
+   "rank": 180,
+   "slug": "raleek-brown",
+   "name": "Raleek Brown",
+   "position": "RB",
+   "school": "Texas",
+   "boards": 4,
+   "high": 161,
+   "low": 261
+  },
+  {
+   "rank": 181,
+   "slug": "jabari-mack",
+   "name": "Jabari Mack",
+   "position": "CB",
+   "school": "Louisville",
+   "boards": 3,
+   "high": 137,
+   "low": 195
+  },
+  {
+   "rank": 182,
    "slug": "cayden-lee",
    "name": "Cayden Lee",
    "position": "WR",
    "school": "Missouri",
-   "declared": false,
    "boards": 4,
    "high": 151,
    "low": 218
   },
   {
-   "rank": 180,
-   "slug": "jabari-mack",
-   "name": "Jabari Mack",
-   "position": "CB",
-   "school": "Louisville",
-   "declared": false,
-   "boards": 3,
-   "high": 137,
-   "low": 196
-  },
-  {
-   "rank": 181,
-   "slug": "guerby-lambert",
-   "name": "Guerby Lambert",
-   "position": "OT",
-   "school": "Notre Dame",
-   "declared": false,
-   "boards": 2,
-   "high": 104,
-   "low": 201
-  },
-  {
-   "rank": 182,
+   "rank": 183,
    "slug": "faletau-satuala",
    "name": "Faletau Satuala",
    "position": "S",
    "school": "BYU",
-   "declared": false,
    "boards": 4,
    "high": 135,
    "low": 232
   },
   {
-   "rank": 183,
+   "rank": 184,
    "slug": "langston-hardy",
    "name": "Langston Hardy",
    "position": "EDGE",
    "school": "Wake Forest",
-   "declared": false,
    "boards": 3,
    "high": 160,
    "low": 195
   },
   {
-   "rank": 184,
+   "rank": 185,
+   "slug": "anthony-donkoh",
+   "name": "Anthony Donkoh",
+   "position": "IOL",
+   "school": "Penn State",
+   "declared": "2026-12-16",
+   "boards": 4,
+   "high": 90,
+   "low": 214
+  },
+  {
+   "rank": 186,
    "slug": "gunner-stockton",
    "name": "Gunner Stockton",
    "position": "QB",
    "school": "Georgia",
-   "declared": false,
    "boards": 4,
    "high": 142,
    "low": 285
-  },
-  {
-   "rank": 185,
-   "slug": "austin-romaine",
-   "name": "Austin Romaine",
-   "position": "LB",
-   "school": "Texas Tech",
-   "declared": false,
-   "boards": 4,
-   "high": 142,
-   "low": 234
-  },
-  {
-   "rank": 186,
-   "slug": "sheridan-wilson",
-   "name": "Sheridan Wilson",
-   "position": "IOL",
-   "school": "Texas Tech",
-   "declared": false,
-   "boards": 4,
-   "high": 172,
-   "low": 260
   },
   {
    "rank": 187,
@@ -2091,131 +1950,121 @@
    "name": "Andrew Rappleyea",
    "position": "TE",
    "school": "Penn State",
-   "declared": true,
+   "declared": "2026-12-07",
    "boards": 3,
    "high": 159,
    "low": 197
   },
   {
    "rank": 188,
+   "slug": "sheridan-wilson",
+   "name": "Sheridan Wilson",
+   "position": "IOL",
+   "school": "Texas Tech",
+   "boards": 4,
+   "high": 172,
+   "low": 260
+  },
+  {
+   "rank": 189,
+   "slug": "austin-romaine",
+   "name": "Austin Romaine",
+   "position": "LB",
+   "school": "Texas Tech",
+   "boards": 4,
+   "high": 142,
+   "low": 233
+  },
+  {
+   "rank": 190,
    "slug": "marcus-neal-jr",
    "name": "Marcus Neal Jr.",
    "position": "S",
    "school": "Penn State",
-   "declared": false,
    "boards": 4,
    "high": 94,
    "low": 263
   },
   {
-   "rank": 189,
+   "rank": 191,
    "slug": "ryan-baer",
    "name": "Ryan Baer",
    "position": "OT",
    "school": "Pittsburgh",
-   "declared": false,
    "boards": 3,
    "high": 166,
    "low": 203
   },
   {
-   "rank": 190,
-   "slug": "tj-moore",
-   "name": "T.J. Moore",
-   "position": "WR",
-   "school": "Clemson",
-   "declared": false,
-   "boards": 4,
-   "high": 163,
-   "low": 301
+   "rank": 192,
+   "slug": "kameryn-crawford",
+   "name": "Kameryn Crawford",
+   "position": "EDGE",
+   "school": "USC",
+   "boards": 2,
+   "high": 97,
+   "low": 223
   },
   {
-   "rank": 191,
+   "rank": 193,
    "slug": "collin-dixon",
    "name": "Collin Dixon",
    "position": "WR",
    "school": "Illinois",
-   "declared": true,
+   "declared": "2026-12-10",
    "boards": 3,
    "high": 153,
    "low": 219
   },
   {
-   "rank": 192,
-   "slug": "anthony-donkoh",
-   "name": "Anthony Donkoh",
-   "position": "IOL",
-   "school": "Penn State",
-   "declared": true,
-   "boards": 3,
-   "high": 164,
-   "low": 215
+   "rank": 194,
+   "slug": "tj-moore",
+   "name": "T.J. Moore",
+   "position": "WR",
+   "school": "Clemson",
+   "boards": 4,
+   "high": 163,
+   "low": 301
   },
   {
-   "rank": 193,
+   "rank": 195,
    "slug": "taylor-wein",
    "name": "Taylor Wein",
    "position": "DL",
    "school": "Oklahoma",
-   "declared": false,
    "boards": 3,
    "high": 163,
    "low": 213
   },
   {
-   "rank": 194,
+   "rank": 196,
    "slug": "justin-evans",
    "name": "Justin Evans",
    "position": "IOL",
    "school": "Nebraska",
-   "declared": false,
    "boards": 3,
    "high": 161,
    "low": 232
   },
   {
-   "rank": 195,
+   "rank": 197,
    "slug": "carson-hinzman",
    "name": "Carson Hinzman",
    "position": "IOL",
    "school": "Ohio State",
-   "declared": false,
    "boards": 3,
    "high": 167,
    "low": 204
   },
   {
-   "rank": 196,
+   "rank": 198,
    "slug": "coleton-price",
    "name": "Coleton Price",
    "position": "IOL",
    "school": "Kentucky",
-   "declared": false,
    "boards": 3,
    "high": 142,
    "low": 269
-  },
-  {
-   "rank": 197,
-   "slug": "lawson-luckie",
-   "name": "Lawson Luckie",
-   "position": "TE",
-   "school": "Georgia",
-   "declared": false,
-   "boards": 4,
-   "high": 160,
-   "low": 282
-  },
-  {
-   "rank": 198,
-   "slug": "maraad-watson",
-   "name": "Maraad Watson",
-   "position": "DL",
-   "school": "Texas",
-   "declared": false,
-   "boards": 4,
-   "high": 98,
-   "low": 348
   },
   {
    "rank": 199,
@@ -2223,703 +2072,647 @@
    "name": "Braelin Moore",
    "position": "IOL",
    "school": "LSU",
-   "declared": false,
    "boards": 3,
    "high": 154,
    "low": 257
   },
   {
    "rank": 200,
+   "slug": "lawson-luckie",
+   "name": "Lawson Luckie",
+   "position": "TE",
+   "school": "Georgia",
+   "boards": 4,
+   "high": 160,
+   "low": 282
+  },
+  {
+   "rank": 201,
    "slug": "eli-finley",
    "name": "Eli Finley",
    "position": "TE",
    "school": "Louisiana Tech",
-   "declared": true,
+   "declared": "2026-12-10",
    "boards": 3,
    "high": 171,
-   "low": 214
+   "low": 213
   },
   {
-   "rank": 201,
+   "rank": 202,
+   "slug": "maraad-watson",
+   "name": "Maraad Watson",
+   "position": "DL",
+   "school": "Texas",
+   "boards": 4,
+   "high": 98,
+   "low": 348
+  },
+  {
+   "rank": 203,
    "slug": "chris-marshall",
    "name": "Chris Marshall",
    "position": "WR",
    "school": "Arkansas",
-   "declared": false,
    "boards": 4,
-   "high": 163,
+   "high": 162,
    "low": 271
   },
   {
-   "rank": 202,
-   "slug": "myles-graham",
-   "name": "Myles Graham",
-   "position": "LB",
-   "school": "Florida",
-   "declared": false,
-   "boards": 4,
-   "high": 119,
-   "low": 269
-  },
-  {
-   "rank": 203,
-   "slug": "cade-uluave",
-   "name": "Cade Uluave",
-   "position": "LB",
-   "school": "BYU",
-   "declared": false,
-   "boards": 3,
-   "high": 186,
-   "low": 203
-  },
-  {
    "rank": 204,
-   "slug": "chris-bracy",
-   "name": "Chris Bracy",
-   "position": "S",
-   "school": "Michigan",
-   "declared": false,
-   "boards": 3,
-   "high": 75,
-   "low": 243
-  },
-  {
-   "rank": 205,
-   "slug": "desmeal-leigh",
-   "name": "Desmeal Leigh",
-   "position": "OT",
-   "school": "Youngstown State",
-   "declared": false,
-   "boards": 3,
-   "high": 181,
-   "low": 231
-  },
-  {
-   "rank": 206,
-   "slug": "jeremiah-hasley",
-   "name": "Jeremiah Hasley",
-   "position": "TE",
-   "school": "Duke",
-   "declared": false,
-   "boards": 3,
-   "high": 157,
-   "low": 256
-  },
-  {
-   "rank": 207,
-   "slug": "jamal-roberts",
-   "name": "Jamal Roberts",
-   "position": "RB",
-   "school": "Missouri",
-   "declared": false,
-   "boards": 3,
-   "high": 180,
-   "low": 238
-  },
-  {
-   "rank": 208,
-   "slug": "evan-link",
-   "name": "Evan Link",
-   "position": "OT",
-   "school": "Michigan",
-   "declared": false,
-   "boards": 3,
-   "high": 191,
-   "low": 214
-  },
-  {
-   "rank": 209,
-   "slug": "tomiwa-durojaiye",
-   "name": "Tomiwa Durojaiye",
-   "position": "DL",
-   "school": "South Carolina",
-   "declared": false,
-   "boards": 3,
-   "high": 179,
-   "low": 227
-  },
-  {
-   "rank": 210,
-   "slug": "ian-strong",
-   "name": "Ian Strong",
-   "position": "WR",
-   "school": "California",
-   "declared": false,
-   "boards": 4,
-   "high": 112,
-   "low": 293
-  },
-  {
-   "rank": 211,
-   "slug": "elija-lofton",
-   "name": "Elija Lofton",
-   "position": "TE",
-   "school": "Miami (FL)",
-   "declared": false,
-   "boards": 4,
-   "high": 89,
-   "low": 339
-  },
-  {
-   "rank": 212,
-   "slug": "jayden-montgomery",
-   "name": "Jayden Montgomery",
-   "position": "LB",
-   "school": "Iowa",
-   "declared": false,
-   "boards": 3,
-   "high": 179,
-   "low": 234
-  },
-  {
-   "rank": 213,
-   "slug": "christian-alliegro",
-   "name": "Christian Alliegro",
-   "position": "LB",
-   "school": "Ohio State",
-   "declared": false,
-   "boards": 3,
-   "high": 182,
-   "low": 255
-  },
-  {
-   "rank": 214,
-   "slug": "jmond-tapp",
-   "name": "J'Mond Tapp",
-   "position": "EDGE",
-   "school": "Memphis",
-   "declared": false,
-   "boards": 3,
-   "high": 182,
-   "low": 225
-  },
-  {
-   "rank": 215,
-   "slug": "hero-kanu",
-   "name": "Hero Kanu",
-   "position": "DL",
-   "school": "Texas",
-   "declared": false,
-   "boards": 3,
-   "high": 159,
-   "low": 244
-  },
-  {
-   "rank": 216,
-   "slug": "umari-hatcher",
-   "name": "Umari Hatcher",
-   "position": "WR",
-   "school": "Syracuse",
-   "declared": false,
-   "boards": 4,
-   "high": 98,
-   "low": 296
-  },
-  {
-   "rank": 217,
-   "slug": "antwan-raymond",
-   "name": "Antwan Raymond",
-   "position": "RB",
-   "school": "Rutgers",
-   "declared": false,
-   "boards": 3,
-   "high": 185,
-   "low": 249
-  },
-  {
-   "rank": 218,
-   "slug": "tyler-thompson",
-   "name": "Tyler Thompson",
-   "position": "EDGE",
-   "school": "Louisville",
-   "declared": false,
-   "boards": 3,
-   "high": 190,
-   "low": 220
-  },
-  {
-   "rank": 219,
-   "slug": "dom-nichols",
-   "name": "Dom Nichols",
-   "position": "EDGE",
-   "school": "Michigan",
-   "declared": false,
-   "boards": 3,
-   "high": 197,
-   "low": 226
-  },
-  {
-   "rank": 220,
    "slug": "kenny-johnson",
    "name": "Kenny Johnson",
    "position": "WR",
    "school": "Texas Tech",
-   "declared": false,
-   "boards": 3,
-   "high": 191,
-   "low": 227
-  },
-  {
-   "rank": 221,
-   "slug": "qua-moss",
-   "name": "Qua Moss",
-   "position": "CB",
-   "school": "Tennessee",
-   "declared": true,
    "boards": 4,
-   "high": 27,
-   "low": 348
+   "high": 86,
+   "low": 226
   },
   {
-   "rank": 222,
-   "slug": "wayne-knight",
-   "name": "Wayne Knight",
-   "position": "RB",
-   "school": "UCLA",
-   "declared": false,
-   "boards": 3,
-   "high": 207,
-   "low": 217
-  },
-  {
-   "rank": 223,
-   "slug": "blake-frazier",
-   "name": "Blake Frazier",
-   "position": "OT",
-   "school": "Michigan",
-   "declared": false,
-   "boards": 3,
-   "high": 202,
-   "low": 229
-  },
-  {
-   "rank": 224,
-   "slug": "smith-snowden",
-   "name": "Smith Snowden",
-   "position": "CB",
-   "school": "Michigan",
-   "declared": false,
-   "boards": 4,
-   "high": 171,
-   "low": 377
-  },
-  {
-   "rank": 225,
-   "slug": "kameryn-crawford",
-   "name": "Kameryn Crawford",
-   "position": "EDGE",
-   "school": "USC",
-   "declared": false,
-   "boards": 2,
-   "high": 97,
-   "low": 223
-  },
-  {
-   "rank": 226,
-   "slug": "cam-cook",
-   "name": "Cam Cook",
-   "position": "RB",
-   "school": "West Virginia",
-   "declared": true,
-   "boards": 3,
-   "high": 191,
-   "low": 257
-  },
-  {
-   "rank": 227,
-   "slug": "justin-bowick",
-   "name": "Justin Bowick",
-   "position": "WR",
-   "school": "Oklahoma State",
-   "declared": false,
-   "boards": 3,
-   "high": 163,
-   "low": 285
-  },
-  {
-   "rank": 228,
-   "slug": "adam-trick",
-   "name": "Adam Trick",
-   "position": "EDGE",
-   "school": "Texas Tech",
-   "declared": false,
-   "boards": 3,
-   "high": 192,
-   "low": 249
-  },
-  {
-   "rank": 229,
-   "slug": "matt-rose",
-   "name": "Matt Rose",
-   "position": "LB",
-   "school": "Stanford",
-   "declared": false,
-   "boards": 5,
-   "high": 69,
-   "low": 377
-  },
-  {
-   "rank": 230,
-   "slug": "ben-murawski",
-   "name": "Ben Murawski",
-   "position": "OT",
-   "school": "Michigan State",
-   "declared": true,
-   "boards": 3,
-   "high": 187,
-   "low": 256
-  },
-  {
-   "rank": 231,
-   "slug": "deshaun-lee",
-   "name": "Deshaun Lee",
-   "position": "CB",
-   "school": "Iowa",
-   "declared": false,
-   "boards": 3,
-   "high": 188,
-   "low": 277
-  },
-  {
-   "rank": 232,
-   "slug": "owen-chambliss",
-   "name": "Owen Chambliss",
-   "position": "LB",
-   "school": "Nebraska",
-   "declared": true,
-   "boards": 3,
-   "high": 167,
-   "low": 314
-  },
-  {
-   "rank": 233,
-   "slug": "amare-campbell",
-   "name": "Amare Campbell",
-   "position": "LB",
-   "school": "Tennessee",
-   "declared": false,
-   "boards": 4,
-   "high": 144,
-   "low": 305
-  },
-  {
-   "rank": 234,
-   "slug": "conner-weigman",
-   "name": "Conner Weigman",
-   "position": "QB",
-   "school": "Houston",
-   "declared": false,
-   "boards": 4,
-   "high": 205,
-   "low": 286
-  },
-  {
-   "rank": 235,
-   "slug": "tyree-weathersby",
-   "name": "Tyree Weathersby",
-   "position": "EDGE",
-   "school": "Tennessee",
-   "declared": false,
-   "boards": 3,
-   "high": 199,
-   "low": 250
-  },
-  {
-   "rank": 236,
-   "slug": "john-mateer",
-   "name": "John Mateer",
-   "position": "QB",
-   "school": "Oklahoma",
-   "declared": false,
-   "boards": 4,
-   "high": 101,
-   "low": 346
-  },
-  {
-   "rank": 237,
-   "slug": "rabbit-evans",
-   "name": "Rabbit Evans",
-   "position": "S",
-   "school": "Utah",
-   "declared": false,
-   "boards": 3,
-   "high": 156,
-   "low": 278
-  },
-  {
-   "rank": 238,
-   "slug": "dashawn-spears",
-   "name": "Dashawn Spears",
-   "position": "S",
-   "school": "LSU",
-   "declared": false,
-   "boards": 4,
-   "high": 205,
-   "low": 295
-  },
-  {
-   "rank": 239,
-   "slug": "tre-richardson",
-   "name": "Tre Richardson",
-   "position": "WR",
-   "school": "Louisville",
-   "declared": true,
-   "boards": 3,
-   "high": 185,
-   "low": 289
-  },
-  {
-   "rank": 240,
-   "slug": "noah-fifita",
-   "name": "Noah Fifita",
-   "position": "QB",
-   "school": "Arizona",
-   "declared": false,
-   "boards": 4,
-   "high": 193,
-   "low": 308
-  },
-  {
-   "rank": 241,
-   "slug": "cody-sigler",
-   "name": "Cody Sigler",
-   "position": "DL",
-   "school": "Auburn",
-   "declared": false,
-   "boards": 3,
-   "high": 211,
-   "low": 254
-  },
-  {
-   "rank": 242,
-   "slug": "stephen-daley",
-   "name": "Stephen Daley",
-   "position": "DL",
-   "school": "Indiana",
-   "declared": false,
-   "boards": 3,
-   "high": 206,
-   "low": 271
-  },
-  {
-   "rank": 243,
+   "rank": 205,
    "slug": "jabril-rawls",
    "name": "Ja'Bril Rawls",
    "position": "CB",
    "school": "Florida State",
-   "declared": false,
    "boards": 5,
    "high": 54,
    "low": 479
   },
   {
-   "rank": 244,
-   "slug": "tyrique-tucker",
-   "name": "Tyrique Tucker",
-   "position": "DL",
-   "school": "Indiana",
-   "declared": false,
-   "boards": 3,
-   "high": 207,
-   "low": 264
+   "rank": 206,
+   "slug": "matt-rose",
+   "name": "Matt Rose",
+   "position": "LB",
+   "school": "Stanford",
+   "boards": 5,
+   "high": 69,
+   "low": 376
   },
   {
-   "rank": 245,
-   "slug": "evan-johnson",
-   "name": "Evan Johnson",
-   "position": "CB",
-   "school": "BYU",
-   "declared": false,
-   "boards": 3,
-   "high": 208,
-   "low": 254
-  },
-  {
-   "rank": 246,
-   "slug": "turbo-richard",
-   "name": "Turbo Richard",
-   "position": "RB",
-   "school": "Indiana",
-   "declared": false,
-   "boards": 3,
-   "high": 230,
-   "low": 240
-  },
-  {
-   "rank": 247,
-   "slug": "mario-landino",
-   "name": "Mario Landino",
-   "position": "DL",
-   "school": "Indiana",
-   "declared": false,
-   "boards": 3,
-   "high": 203,
-   "low": 286
-  },
-  {
-   "rank": 248,
-   "slug": "kemari-copeland",
-   "name": "Kemari Copeland",
-   "position": "DL",
-   "school": "Virginia Tech",
-   "declared": false,
-   "boards": 3,
-   "high": 190,
-   "low": 290
-  },
-  {
-   "rank": 249,
-   "slug": "matthew-bailey",
-   "name": "Matthew Bailey",
-   "position": "S",
-   "school": "Illinois",
-   "declared": false,
-   "boards": 3,
-   "high": 204,
+   "rank": 207,
+   "slug": "justin-bowick",
+   "name": "Justin Bowick",
+   "position": "WR",
+   "school": "Oklahoma State",
+   "boards": 4,
+   "high": 67,
    "low": 285
   },
   {
-   "rank": 250,
-   "slug": "kip-lewis",
-   "name": "Kip Lewis",
+   "rank": 208,
+   "slug": "cade-uluave",
+   "name": "Cade Uluave",
    "position": "LB",
-   "school": "Oklahoma",
-   "declared": false,
+   "school": "BYU",
    "boards": 3,
-   "high": 211,
-   "low": 287
+   "high": 186,
+   "low": 203
   },
   {
-   "rank": 251,
-   "slug": "josh-hoover",
-   "name": "Josh Hoover",
-   "position": "QB",
-   "school": "Indiana",
-   "declared": false,
+   "rank": 209,
+   "slug": "myles-graham",
+   "name": "Myles Graham",
+   "position": "LB",
+   "school": "Florida",
    "boards": 4,
-   "high": 148,
-   "low": 373
+   "high": 119,
+   "low": 269
   },
   {
-   "rank": 252,
-   "slug": "tamarcus-cooley",
-   "name": "Tamarcus Cooley",
-   "position": "S",
-   "school": "LSU",
-   "declared": false,
+   "rank": 210,
+   "slug": "desmeal-leigh",
+   "name": "Desmeal Leigh",
+   "position": "OT",
+   "school": "Youngstown State",
    "boards": 3,
-   "high": 224,
-   "low": 258
+   "high": 181,
+   "low": 231
   },
   {
-   "rank": 253,
+   "rank": 211,
+   "slug": "jeremiah-hasley",
+   "name": "Jeremiah Hasley",
+   "position": "TE",
+   "school": "Duke",
+   "boards": 3,
+   "high": 157,
+   "low": 256
+  },
+  {
+   "rank": 212,
+   "slug": "jamal-roberts",
+   "name": "Jamal Roberts",
+   "position": "RB",
+   "school": "Missouri",
+   "boards": 3,
+   "high": 179,
+   "low": 238
+  },
+  {
+   "rank": 213,
+   "slug": "evan-link",
+   "name": "Evan Link",
+   "position": "OT",
+   "school": "Michigan",
+   "boards": 3,
+   "high": 191,
+   "low": 214
+  },
+  {
+   "rank": 214,
+   "slug": "tomiwa-durojaiye",
+   "name": "Tomiwa Durojaiye",
+   "position": "DL",
+   "school": "South Carolina",
+   "invited": true,
+   "boards": 3,
+   "high": 178,
+   "low": 227
+  },
+  {
+   "rank": 215,
+   "slug": "tre-richardson",
+   "name": "Tre Richardson",
+   "position": "WR",
+   "school": "Louisville",
+   "declared": "2026-11-30",
+   "boards": 4,
+   "high": 46,
+   "low": 289
+  },
+  {
+   "rank": 216,
+   "slug": "elija-lofton",
+   "name": "Elija Lofton",
+   "position": "TE",
+   "school": "Miami (FL)",
+   "boards": 4,
+   "high": 89,
+   "low": 339
+  },
+  {
+   "rank": 217,
+   "slug": "ian-strong",
+   "name": "Ian Strong",
+   "position": "WR",
+   "school": "California",
+   "boards": 4,
+   "high": 112,
+   "low": 293
+  },
+  {
+   "rank": 218,
+   "slug": "jayden-montgomery",
+   "name": "Jayden Montgomery",
+   "position": "LB",
+   "school": "Iowa",
+   "boards": 3,
+   "high": 179,
+   "low": 234
+  },
+  {
+   "rank": 219,
+   "slug": "christian-alliegro",
+   "name": "Christian Alliegro",
+   "position": "LB",
+   "school": "Ohio State",
+   "boards": 3,
+   "high": 181,
+   "low": 255
+  },
+  {
+   "rank": 220,
+   "slug": "jmond-tapp",
+   "name": "J'Mond Tapp",
+   "position": "EDGE",
+   "school": "Memphis",
+   "boards": 3,
+   "high": 182,
+   "low": 225
+  },
+  {
+   "rank": 221,
+   "slug": "antwan-raymond",
+   "name": "Antwan Raymond",
+   "position": "RB",
+   "school": "Rutgers",
+   "boards": 3,
+   "high": 184,
+   "low": 249
+  },
+  {
+   "rank": 222,
+   "slug": "hero-kanu",
+   "name": "Hero Kanu",
+   "position": "DL",
+   "school": "Texas",
+   "boards": 3,
+   "high": 159,
+   "low": 244
+  },
+  {
+   "rank": 223,
+   "slug": "umari-hatcher",
+   "name": "Umari Hatcher",
+   "position": "WR",
+   "school": "Syracuse",
+   "boards": 4,
+   "high": 98,
+   "low": 296
+  },
+  {
+   "rank": 224,
+   "slug": "tyler-thompson",
+   "name": "Tyler Thompson",
+   "position": "EDGE",
+   "school": "Louisville",
+   "boards": 3,
+   "high": 190,
+   "low": 219
+  },
+  {
+   "rank": 225,
+   "slug": "qua-moss",
+   "name": "Qua Moss",
+   "position": "CB",
+   "school": "Tennessee",
+   "declared": "2026-12-22",
+   "boards": 4,
+   "high": 27,
+   "low": 347
+  },
+  {
+   "rank": 226,
+   "slug": "enow-etta",
+   "name": "Enow Etta",
+   "position": "DL",
+   "school": "Michigan",
+   "boards": 3,
+   "high": 100,
+   "low": 399
+  },
+  {
+   "rank": 227,
+   "slug": "dom-nichols",
+   "name": "Dom Nichols",
+   "position": "EDGE",
+   "school": "Michigan",
+   "boards": 3,
+   "high": 197,
+   "low": 225
+  },
+  {
+   "rank": 228,
+   "slug": "wayne-knight",
+   "name": "Wayne Knight",
+   "position": "RB",
+   "school": "UCLA",
+   "boards": 3,
+   "high": 207,
+   "low": 216
+  },
+  {
+   "rank": 229,
+   "slug": "blake-frazier",
+   "name": "Blake Frazier",
+   "position": "OT",
+   "school": "Michigan",
+   "boards": 3,
+   "high": 202,
+   "low": 228
+  },
+  {
+   "rank": 230,
+   "slug": "cam-cook",
+   "name": "Cam Cook",
+   "position": "RB",
+   "school": "West Virginia",
+   "declared": "2026-12-06",
+   "boards": 3,
+   "high": 189,
+   "low": 257
+  },
+  {
+   "rank": 231,
+   "slug": "smith-snowden",
+   "name": "Smith Snowden",
+   "position": "CB",
+   "school": "Michigan",
+   "boards": 4,
+   "high": 171,
+   "low": 377
+  },
+  {
+   "rank": 232,
+   "slug": "adam-trick",
+   "name": "Adam Trick",
+   "position": "EDGE",
+   "school": "Texas Tech",
+   "boards": 3,
+   "high": 192,
+   "low": 249
+  },
+  {
+   "rank": 233,
+   "slug": "ben-murawski",
+   "name": "Ben Murawski",
+   "position": "OT",
+   "school": "Michigan State",
+   "declared": "2026-12-16",
+   "boards": 3,
+   "high": 186,
+   "low": 256
+  },
+  {
+   "rank": 234,
+   "slug": "deshaun-lee",
+   "name": "Deshaun Lee",
+   "position": "CB",
+   "school": "Iowa",
+   "boards": 3,
+   "high": 188,
+   "low": 277
+  },
+  {
+   "rank": 235,
+   "slug": "owen-chambliss",
+   "name": "Owen Chambliss",
+   "position": "LB",
+   "school": "Nebraska",
+   "declared": "2026-12-22",
+   "boards": 3,
+   "high": 167,
+   "low": 314
+  },
+  {
+   "rank": 236,
+   "slug": "tyree-weathersby",
+   "name": "Tyree Weathersby",
+   "position": "EDGE",
+   "school": "Tennessee",
+   "boards": 3,
+   "high": 199,
+   "low": 250
+  },
+  {
+   "rank": 237,
+   "slug": "conner-weigman",
+   "name": "Conner Weigman",
+   "position": "QB",
+   "school": "Houston",
+   "boards": 4,
+   "high": 204,
+   "low": 286
+  },
+  {
+   "rank": 238,
+   "slug": "amare-campbell",
+   "name": "Amare Campbell",
+   "position": "LB",
+   "school": "Tennessee",
+   "boards": 4,
+   "high": 144,
+   "low": 305
+  },
+  {
+   "rank": 239,
+   "slug": "john-mateer",
+   "name": "John Mateer",
+   "position": "QB",
+   "school": "Oklahoma",
+   "boards": 4,
+   "high": 101,
+   "low": 346
+  },
+  {
+   "rank": 240,
    "slug": "keyjuan-brown",
    "name": "Keyjuan Brown",
    "position": "RB",
    "school": "Louisville",
-   "declared": false,
-   "boards": 4,
-   "high": 208,
+   "boards": 5,
+   "high": 79,
    "low": 329
   },
   {
-   "rank": 254,
-   "slug": "marques-white",
-   "name": "Marques White",
-   "position": "EDGE",
-   "school": "SMU",
-   "declared": false,
-   "boards": 3,
-   "high": 194,
-   "low": 294
-  },
-  {
-   "rank": 255,
-   "slug": "armondo-blount",
-   "name": "Armondo Blount",
-   "position": "EDGE",
-   "school": "Miami (FL)",
-   "declared": false,
-   "boards": 3,
-   "high": 188,
-   "low": 307
-  },
-  {
-   "rank": 256,
-   "slug": "traevon-mitchell",
-   "name": "Traevon Mitchell",
-   "position": "DL",
-   "school": "Baylor",
-   "declared": false,
-   "boards": 3,
-   "high": 237,
-   "low": 252
-  },
-  {
-   "rank": 257,
-   "slug": "austin-brawley",
-   "name": "Austin Brawley",
+   "rank": 241,
+   "slug": "rabbit-evans",
+   "name": "Rabbit Evans",
    "position": "S",
-   "school": "New Mexico",
-   "declared": false,
+   "school": "Utah",
    "boards": 3,
-   "high": 239,
-   "low": 253
+   "high": 156,
+   "low": 278
   },
   {
-   "rank": 258,
-   "slug": "patrick-overmyer",
-   "name": "Patrick Overmyer",
-   "position": "TE",
-   "school": "Houston",
-   "declared": false,
-   "boards": 3,
-   "high": 210,
-   "low": 271
-  },
-  {
-   "rank": 259,
-   "slug": "drew-bobo",
-   "name": "Drew Bobo",
-   "position": "IOL",
-   "school": "Georgia",
-   "declared": false,
-   "boards": 3,
-   "high": 215,
-   "low": 283
-  },
-  {
-   "rank": 260,
+   "rank": 242,
    "slug": "caleb-woodson",
    "name": "Caleb Woodson",
    "position": "LB",
    "school": "Alabama",
-   "declared": true,
+   "declared": "2026-12-17",
    "boards": 5,
    "high": 88,
    "low": 562
   },
   {
-   "rank": 261,
-   "slug": "garrett-oakley",
-   "name": "Garrett Oakley",
-   "position": "TE",
-   "school": "Kansas State",
-   "declared": false,
+   "rank": 243,
+   "slug": "dashawn-spears",
+   "name": "Dashawn Spears",
+   "position": "S",
+   "school": "LSU",
+   "boards": 4,
+   "high": 205,
+   "low": 294
+  },
+  {
+   "rank": 244,
+   "slug": "cody-sigler",
+   "name": "Cody Sigler",
+   "position": "DL",
+   "school": "Auburn",
    "boards": 3,
-   "high": 220,
-   "low": 276
+   "high": 210,
+   "low": 254
+  },
+  {
+   "rank": 245,
+   "slug": "khalil-barnes",
+   "name": "Khalil Barnes",
+   "position": "S",
+   "school": "Georgia",
+   "boards": 5,
+   "high": 92,
+   "low": 455
+  },
+  {
+   "rank": 246,
+   "slug": "stephen-daley",
+   "name": "Stephen Daley",
+   "position": "DL",
+   "school": "Indiana",
+   "boards": 3,
+   "high": 206,
+   "low": 271
+  },
+  {
+   "rank": 247,
+   "slug": "noah-fifita",
+   "name": "Noah Fifita",
+   "position": "QB",
+   "school": "Arizona",
+   "boards": 4,
+   "high": 193,
+   "low": 307
+  },
+  {
+   "rank": 248,
+   "slug": "tyrique-tucker",
+   "name": "Tyrique Tucker",
+   "position": "DL",
+   "school": "Indiana",
+   "boards": 3,
+   "high": 207,
+   "low": 264
+  },
+  {
+   "rank": 249,
+   "slug": "evan-johnson",
+   "name": "Evan Johnson",
+   "position": "CB",
+   "school": "BYU",
+   "boards": 3,
+   "high": 208,
+   "low": 254
+  },
+  {
+   "rank": 250,
+   "slug": "turbo-richard",
+   "name": "Turbo Richard",
+   "position": "RB",
+   "school": "Indiana",
+   "boards": 3,
+   "high": 230,
+   "low": 240
+  },
+  {
+   "rank": 251,
+   "slug": "mario-landino",
+   "name": "Mario Landino",
+   "position": "DL",
+   "school": "Indiana",
+   "boards": 3,
+   "high": 203,
+   "low": 286
+  },
+  {
+   "rank": 252,
+   "slug": "kemari-copeland",
+   "name": "Kemari Copeland",
+   "position": "DL",
+   "school": "Virginia Tech",
+   "boards": 3,
+   "high": 190,
+   "low": 290
+  },
+  {
+   "rank": 253,
+   "slug": "matthew-bailey",
+   "name": "Matthew Bailey",
+   "position": "S",
+   "school": "Illinois",
+   "boards": 3,
+   "high": 204,
+   "low": 285
+  },
+  {
+   "rank": 254,
+   "slug": "kip-lewis",
+   "name": "Kip Lewis",
+   "position": "LB",
+   "school": "Oklahoma",
+   "boards": 3,
+   "high": 211,
+   "low": 287
+  },
+  {
+   "rank": 255,
+   "slug": "josh-hoover",
+   "name": "Josh Hoover",
+   "position": "QB",
+   "school": "Indiana",
+   "boards": 4,
+   "high": 148,
+   "low": 373
+  },
+  {
+   "rank": 256,
+   "slug": "tamarcus-cooley",
+   "name": "Tamarcus Cooley",
+   "position": "S",
+   "school": "LSU",
+   "boards": 3,
+   "high": 224,
+   "low": 258
+  },
+  {
+   "rank": 257,
+   "slug": "marques-white",
+   "name": "Marques White",
+   "position": "EDGE",
+   "school": "SMU",
+   "boards": 3,
+   "high": 194,
+   "low": 294
+  },
+  {
+   "rank": 258,
+   "slug": "armondo-blount",
+   "name": "Armondo Blount",
+   "position": "EDGE",
+   "school": "Miami (FL)",
+   "boards": 3,
+   "high": 188,
+   "low": 306
+  },
+  {
+   "rank": 259,
+   "slug": "patrick-overmyer",
+   "name": "Patrick Overmyer",
+   "position": "TE",
+   "school": "Houston",
+   "boards": 3,
+   "high": 209,
+   "low": 271
+  },
+  {
+   "rank": 260,
+   "slug": "traevon-mitchell",
+   "name": "Traevon Mitchell",
+   "position": "DL",
+   "school": "Baylor",
+   "boards": 3,
+   "high": 236,
+   "low": 252
+  },
+  {
+   "rank": 261,
+   "slug": "austin-brawley",
+   "name": "Austin Brawley",
+   "position": "S",
+   "school": "New Mexico",
+   "boards": 3,
+   "high": 238,
+   "low": 253
   },
   {
    "rank": 262,
-   "slug": "jaleel-johnson",
-   "name": "Jaleel Johnson",
-   "position": "EDGE",
-   "school": "Oklahoma State",
-   "declared": false,
+   "slug": "drew-bobo",
+   "name": "Drew Bobo",
+   "position": "IOL",
+   "school": "Georgia",
    "boards": 3,
-   "high": 226,
-   "low": 289
+   "high": 215,
+   "low": 283
   },
   {
    "rank": 263,
@@ -2927,43 +2720,39 @@
    "name": "Jesse Perry",
    "position": "IOL",
    "school": "Tennessee",
-   "declared": false,
    "boards": 2,
    "high": 156,
-   "low": 284
+   "low": 283
   },
   {
    "rank": 264,
-   "slug": "rod-moore",
-   "name": "Rod Moore",
-   "position": "S",
-   "school": "Michigan",
-   "declared": false,
-   "boards": 4,
-   "high": 125,
-   "low": 370
+   "slug": "jaleel-johnson",
+   "name": "Jaleel Johnson",
+   "position": "EDGE",
+   "school": "Oklahoma State",
+   "boards": 3,
+   "high": 226,
+   "low": 289
   },
   {
    "rank": 265,
+   "slug": "garrett-oakley",
+   "name": "Garrett Oakley",
+   "position": "TE",
+   "school": "Kansas State",
+   "boards": 3,
+   "high": 220,
+   "low": 275
+  },
+  {
+   "rank": 266,
    "slug": "devon-jordan",
    "name": "Devon Jordan",
    "position": "CB",
    "school": "Baylor",
-   "declared": false,
    "boards": 2,
    "high": 106,
-   "low": 425
-  },
-  {
-   "rank": 266,
-   "slug": "khalil-barnes",
-   "name": "Khalil Barnes",
-   "position": "S",
-   "school": "Georgia",
-   "declared": false,
-   "boards": 4,
-   "high": 176,
-   "low": 455
+   "low": 424
   },
   {
    "rank": 267,
@@ -2971,175 +2760,159 @@
    "name": "Maverick Baranowski",
    "position": "LB",
    "school": "Minnesota",
-   "declared": false,
    "boards": 3,
    "high": 237,
    "low": 279
   },
   {
    "rank": 268,
+   "slug": "rod-moore",
+   "name": "Rod Moore",
+   "position": "S",
+   "school": "Michigan",
+   "boards": 4,
+   "high": 125,
+   "low": 370
+  },
+  {
+   "rank": 269,
    "slug": "will-whitson",
    "name": "Will Whitson",
    "position": "DL",
    "school": "Mississippi State",
-   "declared": false,
    "boards": 3,
    "high": 230,
    "low": 266
   },
   {
-   "rank": 269,
+   "rank": 270,
    "slug": "jordan-norman",
    "name": "Jordan Norman",
    "position": "EDGE",
    "school": "Tennessee",
-   "declared": false,
    "boards": 3,
    "high": 216,
    "low": 292
   },
   {
-   "rank": 270,
+   "rank": 271,
+   "slug": "donovan-jones",
+   "name": "Donovan Jones",
+   "position": "CB",
+   "school": "Nebraska",
+   "boards": 2,
+   "high": 115,
+   "low": 323
+  },
+  {
+   "rank": 272,
    "slug": "christian-gray",
    "name": "Christian Gray",
    "position": "CB",
    "school": "Notre Dame",
-   "declared": false,
    "boards": 4,
    "high": 195,
    "low": 363
   },
   {
-   "rank": 271,
+   "rank": 273,
    "slug": "dj-barksdale",
    "name": "DJ Barksdale",
    "position": "CB",
    "school": "UCLA",
-   "declared": false,
    "boards": 3,
-   "high": 224,
+   "high": 223,
    "low": 311
   },
   {
-   "rank": 272,
+   "rank": 274,
    "slug": "tegra-tshabola",
    "name": "Tegra Tshabola",
    "position": "IOL",
    "school": "Kentucky",
-   "declared": false,
    "boards": 3,
    "high": 222,
-   "low": 285
+   "low": 284
   },
   {
-   "rank": 273,
+   "rank": 275,
    "slug": "mj-cannon",
    "name": "MJ Cannon",
    "position": "S",
    "school": "Cincinnati",
-   "declared": false,
    "boards": 3,
    "high": 241,
    "low": 284
   },
   {
-   "rank": 274,
+   "rank": 276,
    "slug": "ethan-oconnor",
    "name": "Ethan O'Connor",
    "position": "CB",
    "school": "Miami (FL)",
-   "declared": false,
    "boards": 3,
    "high": 198,
    "low": 300
   },
   {
-   "rank": 275,
+   "rank": 277,
    "slug": "dominick-giudice",
    "name": "Dominick Giudice",
    "position": "IOL",
    "school": "Missouri",
-   "declared": false,
    "boards": 3,
    "high": 210,
-   "low": 296
+   "low": 295
   },
   {
-   "rank": 276,
+   "rank": 278,
    "slug": "evan-stewart",
    "name": "Evan Stewart",
    "position": "WR",
    "school": "Oregon",
-   "declared": false,
    "boards": 4,
    "high": 157,
    "low": 384
   },
   {
-   "rank": 277,
+   "rank": 279,
    "slug": "makilan-thomas",
    "name": "Makilan Thomas",
    "position": "IOL",
    "school": "Virginia",
-   "declared": false,
    "boards": 3,
    "high": 245,
    "low": 293
   },
   {
-   "rank": 278,
-   "slug": "luke-drzewiecki",
-   "name": "Luke Drzewiecki",
-   "position": "K",
-   "school": "Minnesota",
-   "declared": false,
-   "boards": 3,
-   "high": 227,
-   "low": 293
-  },
-  {
-   "rank": 279,
+   "rank": 280,
    "slug": "deuce-blades-ii",
    "name": "Deuce Blades II",
    "position": "CB",
    "school": "Wake Forest",
-   "declared": false,
    "boards": 3,
    "high": 248,
    "low": 296
   },
   {
-   "rank": 280,
+   "rank": 281,
+   "slug": "luke-drzewiecki",
+   "name": "Luke Drzewiecki",
+   "position": "K",
+   "school": "Minnesota",
+   "boards": 3,
+   "high": 227,
+   "low": 293
+  },
+  {
+   "rank": 282,
    "slug": "hunter-tipton",
    "name": "Hunter Tipton",
    "position": "TE",
    "school": "Memphis",
-   "declared": false,
    "boards": 3,
-   "high": 238,
+   "high": 237,
    "low": 306
-  },
-  {
-   "rank": 281,
-   "slug": "rolijah-hardy",
-   "name": "Rolijah Hardy",
-   "position": "LB",
-   "school": "Indiana",
-   "declared": false,
-   "boards": 3,
-   "high": 221,
-   "low": 294
-  },
-  {
-   "rank": 282,
-   "slug": "santana-banner",
-   "name": "Santana Banner",
-   "position": "CB",
-   "school": "Missouri",
-   "declared": false,
-   "boards": 3,
-   "high": 229,
-   "low": 313
   },
   {
    "rank": 283,
@@ -3147,65 +2920,59 @@
    "name": "Matthew Jung",
    "position": "S",
    "school": "Wisconsin",
-   "declared": false,
    "boards": 3,
    "high": 259,
    "low": 282
   },
   {
    "rank": 284,
+   "slug": "rolijah-hardy",
+   "name": "Rolijah Hardy",
+   "position": "LB",
+   "school": "Indiana",
+   "boards": 3,
+   "high": 221,
+   "low": 294
+  },
+  {
+   "rank": 285,
+   "slug": "santana-banner",
+   "name": "Santana Banner",
+   "position": "CB",
+   "school": "Missouri",
+   "boards": 3,
+   "high": 229,
+   "low": 312
+  },
+  {
+   "rank": 286,
+   "slug": "addison-nichols",
+   "name": "Addison Nichols",
+   "position": "IOL",
+   "school": "SMU",
+   "boards": 4,
+   "high": 79,
+   "low": 397
+  },
+  {
+   "rank": 287,
    "slug": "tao-johnson",
    "name": "Tao Johnson",
    "position": "S",
    "school": "UCLA",
-   "declared": false,
    "boards": 4,
    "high": 132,
    "low": 407
   },
   {
-   "rank": 285,
+   "rank": 288,
    "slug": "sterling-webb",
    "name": "Sterling Webb",
    "position": "DL",
    "school": "Missouri",
-   "declared": false,
    "boards": 3,
-   "high": 258,
+   "high": 257,
    "low": 291
-  },
-  {
-   "rank": 286,
-   "slug": "trey-white",
-   "name": "Trey White",
-   "position": "EDGE",
-   "school": "Texas Tech",
-   "declared": false,
-   "boards": 3,
-   "high": 233,
-   "low": 316
-  },
-  {
-   "rank": 287,
-   "slug": "matthew-mccoy",
-   "name": "Matthew McCoy",
-   "position": "IOL",
-   "school": "Miami (FL)",
-   "declared": false,
-   "boards": 3,
-   "high": 245,
-   "low": 303
-  },
-  {
-   "rank": 288,
-   "slug": "myles-bradley",
-   "name": "Myles Bradley",
-   "position": "EDGE",
-   "school": "Bowling Green",
-   "declared": false,
-   "boards": 3,
-   "high": 223,
-   "low": 309
   },
   {
    "rank": 289,
@@ -3213,98 +2980,90 @@
    "name": "Ashlynd Barker",
    "position": "S",
    "school": "Florida State",
-   "declared": false,
+   "invited": true,
    "boards": 3,
-   "high": 213,
+   "high": 212,
    "low": 335
   },
   {
    "rank": 290,
+   "slug": "matthew-mccoy",
+   "name": "Matthew McCoy",
+   "position": "IOL",
+   "school": "Miami (FL)",
+   "boards": 3,
+   "high": 244,
+   "low": 303
+  },
+  {
+   "rank": 291,
+   "slug": "trey-white",
+   "name": "Trey White",
+   "position": "EDGE",
+   "school": "Texas Tech",
+   "boards": 3,
+   "high": 233,
+   "low": 315
+  },
+  {
+   "rank": 292,
+   "slug": "myles-bradley",
+   "name": "Myles Bradley",
+   "position": "EDGE",
+   "school": "Bowling Green",
+   "boards": 3,
+   "high": 223,
+   "low": 308
+  },
+  {
+   "rank": 293,
    "slug": "jahiem-lawson",
    "name": "Jahiem Lawson",
    "position": "EDGE",
    "school": "Clemson",
-   "declared": false,
    "boards": 3,
-   "high": 242,
+   "high": 241,
    "low": 327
   },
   {
-   "rank": 291,
+   "rank": 294,
    "slug": "joey-gerlach",
    "name": "Joey Gerlach",
    "position": "LB",
    "school": "Minnesota",
-   "declared": false,
    "boards": 3,
    "high": 265,
    "low": 295
   },
   {
-   "rank": 292,
+   "rank": 295,
    "slug": "jaray-bledsoe",
    "name": "Jaray Bledsoe",
    "position": "DL",
    "school": "Mississippi State",
-   "declared": false,
    "boards": 3,
-   "high": 267,
+   "high": 266,
    "low": 288
   },
   {
-   "rank": 293,
+   "rank": 296,
    "slug": "elijah-green",
    "name": "Elijah Green",
    "position": "CB",
    "school": "Tulsa",
-   "declared": false,
    "boards": 3,
    "high": 225,
    "low": 328
   },
   {
-   "rank": 294,
+   "rank": 297,
    "slug": "boo-carter",
    "name": "Boo Carter",
    "position": "CB",
    "school": "Colorado",
-   "declared": false,
    "boards": 4,
    "high": 159,
-   "low": 363
-  },
-  {
-   "rank": 295,
-   "slug": "donovan-jones",
-   "name": "Donovan Jones",
-   "position": "CB",
-   "school": "Nebraska",
-   "declared": false,
-   "boards": 2,
-   "high": 115,
-   "low": 323
-  },
-  {
-   "rank": 296,
-   "slug": "addison-nichols",
-   "name": "Addison Nichols",
-   "position": "IOL",
-   "school": "SMU",
-   "declared": false,
-   "boards": 4,
-   "high": 79,
-   "low": 397
-  },
-  {
-   "rank": 297,
-   "slug": "james-smith",
-   "name": "James Smith",
-   "position": "DL",
-   "school": "Ohio State",
-   "declared": false,
-   "boards": 4,
-   "high": 176,
-   "low": 368
+   "low": 362
   },
   {
    "rank": 298,
@@ -3312,87 +3071,79 @@
    "name": "David Oke",
    "position": "DL",
    "school": "Arkansas",
-   "declared": false,
    "boards": 4,
-   "high": 255,
+   "high": 254,
    "low": 349
   },
   {
    "rank": 299,
+   "slug": "james-smith",
+   "name": "James Smith",
+   "position": "DL",
+   "school": "Ohio State",
+   "boards": 4,
+   "high": 176,
+   "low": 368
+  },
+  {
+   "rank": 300,
    "slug": "isaiah-jones",
    "name": "Isaiah Jones",
    "position": "LB",
    "school": "Indiana",
-   "declared": false,
    "boards": 3,
    "high": 258,
-   "low": 330
+   "low": 329
   },
   {
-   "rank": 300,
+   "rank": 301,
+   "slug": "jordan-castell",
+   "name": "Jordan Castell",
+   "position": "S",
+   "school": "Kentucky",
+   "boards": 3,
+   "high": 150,
+   "low": 381
+  },
+  {
+   "rank": 302,
    "slug": "drayk-bowen",
    "name": "Drayk Bowen",
    "position": "LB",
    "school": "Notre Dame",
-   "declared": false,
    "boards": 4,
    "high": 182,
    "low": 362
   },
   {
-   "rank": 301,
+   "rank": 303,
    "slug": "terry-moore",
    "name": "Terry Moore",
    "position": "S",
    "school": "Ohio State",
-   "declared": false,
    "boards": 4,
    "high": 149,
    "low": 412
   },
   {
-   "rank": 302,
-   "slug": "enow-etta",
-   "name": "Enow Etta",
-   "position": "DL",
-   "school": "Michigan",
-   "declared": false,
-   "boards": 3,
-   "high": 100,
-   "low": 399
-  },
-  {
-   "rank": 303,
+   "rank": 304,
    "slug": "dominick-mckinley",
    "name": "Dominick McKinley",
    "position": "DL",
    "school": "LSU",
-   "declared": false,
    "boards": 3,
    "high": 183,
    "low": 387
   },
   {
-   "rank": 304,
+   "rank": 305,
    "slug": "rahtrel-perry",
    "name": "Rahtrel Perry",
    "position": "OT",
    "school": "Maryland",
-   "declared": false,
    "boards": 3,
-   "high": 254,
+   "high": 253,
    "low": 336
-  },
-  {
-   "rank": 305,
-   "slug": "jordan-castell",
-   "name": "Jordan Castell",
-   "position": "S",
-   "school": "Kentucky",
-   "declared": false,
-   "boards": 3,
-   "high": 150,
-   "low": 382
   },
   {
    "rank": 306,
@@ -3400,65 +3151,60 @@
    "name": "Eric Singleton Jr.",
    "position": "WR",
    "school": "Florida",
-   "declared": false,
    "boards": 4,
    "high": 140,
    "low": 422
   },
   {
    "rank": 307,
+   "slug": "elijah-rushing",
+   "name": "Elijah Rushing",
+   "position": "EDGE",
+   "school": "Oregon",
+   "boards": 2,
+   "high": 105,
+   "low": 435
+  },
+  {
+   "rank": 308,
    "slug": "fatutoa-henry",
    "name": "Fatutoa Henry",
    "position": "EDGE",
    "school": "Alabama",
-   "declared": true,
+   "declared": "2026-12-21",
    "boards": 3,
-   "high": 264,
+   "high": 263,
    "low": 323
   },
   {
-   "rank": 308,
+   "rank": 309,
    "slug": "griffin-empey",
    "name": "Griffin Empey",
    "position": "IOL",
    "school": "North Dakota State",
-   "declared": false,
    "boards": 3,
    "high": 245,
-   "low": 325
+   "low": 324
   },
   {
-   "rank": 309,
+   "rank": 310,
    "slug": "drew-evans",
    "name": "Drew Evans",
    "position": "IOL",
    "school": "Indiana",
-   "declared": false,
    "boards": 3,
    "high": 251,
-   "low": 329
+   "low": 328
   },
   {
-   "rank": 310,
+   "rank": 311,
    "slug": "keanu-tanuvasa",
    "name": "Keanu Tanuvasa",
    "position": "DL",
    "school": "BYU",
-   "declared": false,
    "boards": 3,
-   "high": 274,
+   "high": 273,
    "low": 309
-  },
-  {
-   "rank": 311,
-   "slug": "monroe-mills",
-   "name": "Monroe Mills",
-   "position": "OT",
-   "school": "Virginia",
-   "declared": false,
-   "boards": 4,
-   "high": 247,
-   "low": 350
   },
   {
    "rank": 312,
@@ -3466,164 +3212,149 @@
    "name": "Daniel Sparks",
    "position": "P",
    "school": "Virginia",
-   "declared": false,
    "boards": 3,
    "high": 264,
    "low": 325
   },
   {
    "rank": 313,
+   "slug": "monroe-mills",
+   "name": "Monroe Mills",
+   "position": "OT",
+   "school": "Virginia",
+   "boards": 4,
+   "high": 247,
+   "low": 350
+  },
+  {
+   "rank": 314,
    "slug": "prophet-brown",
    "name": "Prophet Brown",
    "position": "CB",
    "school": "USC",
-   "declared": false,
    "boards": 3,
    "high": 268,
    "low": 334
   },
   {
-   "rank": 314,
+   "rank": 315,
    "slug": "trell-harris",
    "name": "Trell Harris",
    "position": "WR",
    "school": "Oklahoma",
-   "declared": false,
    "boards": 3,
-   "high": 246,
+   "high": 245,
    "low": 342
   },
   {
-   "rank": 315,
+   "rank": 316,
    "slug": "rayshawn-pleasant",
    "name": "Rayshawn Pleasant",
    "position": "CB",
    "school": "Auburn",
-   "declared": false,
    "boards": 3,
    "high": 276,
-   "low": 349
+   "low": 348
   },
   {
-   "rank": 316,
+   "rank": 317,
    "slug": "elijah-pritchett",
    "name": "Elijah Pritchett",
    "position": "OT",
    "school": "Nebraska",
-   "declared": false,
    "boards": 3,
-   "high": 283,
+   "high": 282,
    "low": 320
   },
   {
-   "rank": 317,
+   "rank": 318,
    "slug": "miguel-mitchell",
    "name": "Miguel Mitchell",
    "position": "S",
    "school": "Arkansas",
-   "declared": false,
    "boards": 3,
    "high": 280,
    "low": 341
   },
   {
-   "rank": 318,
+   "rank": 319,
    "slug": "byrum-brown",
    "name": "Byrum Brown",
    "position": "QB",
    "school": "Auburn",
-   "declared": false,
    "boards": 4,
    "high": 190,
    "low": 391
   },
   {
-   "rank": 319,
+   "rank": 320,
+   "slug": "aj-harris",
+   "name": "A.J. Harris",
+   "position": "CB",
+   "school": "Indiana",
+   "boards": 4,
+   "high": 110,
+   "low": 473
+  },
+  {
+   "rank": 321,
    "slug": "jalen-thompson",
    "name": "Jalen Thompson",
    "position": "EDGE",
    "school": "Arizona State",
-   "declared": false,
    "boards": 4,
    "high": 213,
    "low": 382
   },
   {
-   "rank": 320,
-   "slug": "john-curry",
-   "name": "John Curry",
-   "position": "LB",
-   "school": "Texas Tech",
-   "declared": false,
-   "boards": 4,
-   "high": 160,
-   "low": 395
-  },
-  {
-   "rank": 321,
+   "rank": 322,
    "slug": "jacob-ponton",
    "name": "Jacob Ponton",
    "position": "OT",
    "school": "Texas Tech",
-   "declared": false,
    "boards": 3,
    "high": 199,
-   "low": 398
+   "low": 397
   },
   {
-   "rank": 322,
+   "rank": 323,
+   "slug": "john-curry",
+   "name": "John Curry",
+   "position": "LB",
+   "school": "Texas Tech",
+   "boards": 4,
+   "high": 160,
+   "low": 394
+  },
+  {
+   "rank": 324,
    "slug": "xavier-scott",
    "name": "Xavier Scott",
    "position": "CB",
    "school": "Illinois",
-   "declared": false,
    "boards": 4,
    "high": 259,
    "low": 371
   },
   {
-   "rank": 323,
+   "rank": 325,
+   "slug": "joe-otting",
+   "name": "Joe Otting",
+   "position": "IOL",
+   "school": "Notre Dame",
+   "boards": 2,
+   "high": 100,
+   "low": 516
+  },
+  {
+   "rank": 326,
    "slug": "ryan-rodriguez",
    "name": "Ryan Rodriguez",
    "position": "IOL",
    "school": "Miami (FL)",
-   "declared": false,
    "boards": 3,
    "high": 263,
-   "low": 340
-  },
-  {
-   "rank": 324,
-   "slug": "pj-woodland",
-   "name": "PJ Woodland",
-   "position": "CB",
-   "school": "LSU",
-   "declared": false,
-   "boards": 3,
-   "high": 277,
-   "low": 346
-  },
-  {
-   "rank": 325,
-   "slug": "kam-franklin",
-   "name": "Kam Franklin",
-   "position": "DL",
-   "school": "Mississippi",
-   "declared": false,
-   "boards": 4,
-   "high": 208,
-   "low": 464
-  },
-  {
-   "rank": 326,
-   "slug": "aj-harris",
-   "name": "A.J. Harris",
-   "position": "CB",
-   "school": "Indiana",
-   "declared": false,
-   "boards": 4,
-   "high": 110,
-   "low": 473
+   "low": 339
   },
   {
    "rank": 327,
@@ -3631,219 +3362,200 @@
    "name": "Joe Cotton",
    "position": "OT",
    "school": "Cincinnati",
-   "declared": false,
    "boards": 3,
-   "high": 240,
+   "high": 239,
    "low": 354
   },
   {
    "rank": 328,
+   "slug": "pj-woodland",
+   "name": "PJ Woodland",
+   "position": "CB",
+   "school": "LSU",
+   "boards": 3,
+   "high": 277,
+   "low": 345
+  },
+  {
+   "rank": 329,
    "slug": "tayon-holloway",
    "name": "Tayon Holloway",
    "position": "CB",
    "school": "Louisville",
-   "declared": false,
    "boards": 3,
-   "high": 265,
+   "high": 264,
    "low": 363
   },
   {
-   "rank": 329,
-   "slug": "jayden-virgin-morgan",
-   "name": "Jayden Virgin-Morgan",
-   "position": "EDGE",
-   "school": "Boise State",
-   "declared": false,
-   "boards": 3,
-   "high": 292,
-   "low": 353
+   "rank": 330,
+   "slug": "kam-franklin",
+   "name": "Kam Franklin",
+   "position": "DL",
+   "school": "Mississippi",
+   "boards": 4,
+   "high": 208,
+   "low": 464
   },
   {
-   "rank": 330,
+   "rank": 331,
    "slug": "taran-tyo",
    "name": "Taran Tyo",
    "position": "IOL",
    "school": "Cincinnati",
-   "declared": true,
+   "declared": "2026-12-19",
    "boards": 3,
-   "high": 279,
+   "high": 278,
    "low": 360
   },
   {
-   "rank": 331,
+   "rank": 332,
+   "slug": "jayden-virgin-morgan",
+   "name": "Jayden Virgin-Morgan",
+   "position": "EDGE",
+   "school": "Boise State",
+   "boards": 3,
+   "high": 292,
+   "low": 352
+  },
+  {
+   "rank": 333,
+   "slug": "jontez-williams",
+   "name": "Jontez Williams",
+   "position": "CB",
+   "school": "USC",
+   "boards": 3,
+   "high": 299,
+   "low": 326
+  },
+  {
+   "rank": 334,
    "slug": "jaleel-skinner",
    "name": "Jaleel Skinner",
    "position": "TE",
    "school": "Louisville",
-   "declared": false,
    "boards": 3,
    "high": 259,
    "low": 353
   },
   {
-   "rank": 332,
-   "slug": "jontez-williams",
-   "name": "Jontez Williams",
-   "position": "CB",
-   "school": "USC",
-   "declared": false,
-   "boards": 3,
-   "high": 300,
-   "low": 326
-  },
-  {
-   "rank": 333,
+   "rank": 335,
    "slug": "terrance-green",
    "name": "Terrance Green",
    "position": "DL",
    "school": "Alabama",
-   "declared": false,
    "boards": 3,
    "high": 273,
-   "low": 341
+   "low": 340
   },
   {
-   "rank": 334,
+   "rank": 336,
    "slug": "peyton-williams",
    "name": "Peyton Williams",
    "position": "S",
    "school": "South Carolina",
-   "declared": false,
    "boards": 3,
-   "high": 298,
+   "high": 296,
    "low": 337
   },
   {
-   "rank": 335,
+   "rank": 337,
    "slug": "tj-searcy",
    "name": "T.J. Searcy",
    "position": "EDGE",
    "school": "Texas A&M",
-   "declared": false,
    "boards": 3,
-   "high": 280,
+   "high": 279,
    "low": 354
   },
   {
-   "rank": 336,
+   "rank": 338,
    "slug": "melkart-abou-jaoude",
    "name": "Melkart Abou-Jaoude",
    "position": "EDGE",
    "school": "North Carolina",
-   "declared": false,
    "boards": 3,
-   "high": 281,
+   "high": 280,
    "low": 366
   },
   {
-   "rank": 337,
+   "rank": 339,
    "slug": "sullivan-absher",
    "name": "Sullivan Absher",
    "position": "IOL",
    "school": "Notre Dame",
-   "declared": false,
    "boards": 3,
    "high": 165,
    "low": 447
   },
   {
-   "rank": 338,
-   "slug": "stephiylan-green",
-   "name": "Stephiylan Green",
-   "position": "DL",
-   "school": "LSU",
-   "declared": false,
-   "boards": 4,
-   "high": 270,
-   "low": 406
+   "rank": 340,
+   "slug": "jahiem-white",
+   "name": "Jahiem White",
+   "position": "RB",
+   "school": "North Texas",
+   "boards": 2,
+   "high": 117,
+   "low": 487
   },
   {
-   "rank": 339,
+   "rank": 341,
    "slug": "brett-norfleet",
    "name": "Brett Norfleet",
    "position": "TE",
    "school": "Missouri",
-   "declared": false,
    "boards": 3,
    "high": 304,
    "low": 344
   },
   {
-   "rank": 340,
+   "rank": 342,
+   "slug": "stephiylan-green",
+   "name": "Stephiylan Green",
+   "position": "DL",
+   "school": "LSU",
+   "boards": 4,
+   "high": 270,
+   "low": 406
+  },
+  {
+   "rank": 343,
    "slug": "phillip-daniels",
    "name": "Phillip Daniels",
    "position": "OT",
    "school": "Ohio State",
-   "declared": false,
    "boards": 3,
    "high": 299,
-   "low": 345
+   "low": 344
   },
   {
-   "rank": 341,
+   "rank": 344,
    "slug": "ashton-beers",
    "name": "Ashton Beers",
    "position": "IOL",
    "school": "Minnesota",
-   "declared": false,
    "boards": 3,
    "high": 308,
    "low": 340
   },
   {
-   "rank": 342,
+   "rank": 345,
    "slug": "nick-james",
    "name": "Nick James",
    "position": "DL",
    "school": "Pittsburgh",
-   "declared": false,
    "boards": 3,
-   "high": 291,
+   "high": 290,
    "low": 352
   },
   {
-   "rank": 343,
+   "rank": 346,
    "slug": "dallas-afalava",
    "name": "Dallas Afalava",
    "position": "DL",
    "school": "Wake Forest",
-   "declared": false,
    "boards": 3,
    "high": 306,
    "low": 347
-  },
-  {
-   "rank": 344,
-   "slug": "daniel-harris",
-   "name": "Daniel Harris",
-   "position": "CB",
-   "school": "California",
-   "declared": false,
-   "boards": 3,
-   "high": 283,
-   "low": 356
-  },
-  {
-   "rank": 345,
-   "slug": "hayden-hansen",
-   "name": "Hayden Hansen",
-   "position": "TE",
-   "school": "Oklahoma",
-   "declared": false,
-   "boards": 3,
-   "high": 290,
-   "low": 405
-  },
-  {
-   "rank": 346,
-   "slug": "alani-noa",
-   "name": "Alani Noa",
-   "position": "IOL",
-   "school": "USC",
-   "declared": false,
-   "boards": 3,
-   "high": 278,
-   "low": 360
   },
   {
    "rank": 347,
@@ -3851,285 +3563,260 @@
    "name": "CJ Bailey",
    "position": "QB",
    "school": "NC State",
-   "declared": false,
    "boards": 2,
    "high": 208,
-   "low": 374
+   "low": 373
   },
   {
    "rank": 348,
-   "slug": "mark-nabou-jr",
-   "name": "Mark Nabou Jr.",
+   "slug": "alani-noa",
+   "name": "Alani Noa",
    "position": "IOL",
-   "school": "Texas A&M",
-   "declared": false,
-   "boards": 4,
-   "high": 181,
-   "low": 433
+   "school": "USC",
+   "boards": 3,
+   "high": 277,
+   "low": 360
   },
   {
    "rank": 349,
-   "slug": "jordan-dwyer",
-   "name": "Jordan Dwyer",
-   "position": "WR",
-   "school": "TCU",
-   "declared": true,
+   "slug": "hayden-hansen",
+   "name": "Hayden Hansen",
+   "position": "TE",
+   "school": "Oklahoma",
    "boards": 3,
-   "high": 305,
-   "low": 366
+   "high": 289,
+   "low": 405
   },
   {
    "rank": 350,
-   "slug": "williams-nwaneri",
-   "name": "Williams Nwaneri",
-   "position": "EDGE",
-   "school": "Nebraska",
-   "declared": false,
+   "slug": "daniel-harris",
+   "name": "Daniel Harris",
+   "position": "CB",
+   "school": "California",
    "boards": 3,
-   "high": 236,
-   "low": 383
+   "high": 283,
+   "low": 356
   },
   {
    "rank": 351,
-   "slug": "eugene-wilson-iii",
-   "name": "Eugene Wilson III",
-   "position": "WR",
-   "school": "LSU",
-   "declared": false,
-   "boards": 4,
-   "high": 173,
-   "low": 426
-  },
-  {
-   "rank": 352,
-   "slug": "keaton-thomas",
-   "name": "Keaton Thomas",
-   "position": "LB",
-   "school": "Mississippi",
-   "declared": false,
-   "boards": 3,
-   "high": 290,
-   "low": 375
-  },
-  {
-   "rank": 353,
-   "slug": "elijah-rushing",
-   "name": "Elijah Rushing",
-   "position": "EDGE",
-   "school": "Oregon",
-   "declared": false,
-   "boards": 2,
-   "high": 105,
-   "low": 435
-  },
-  {
-   "rank": 354,
-   "slug": "theo-melin-ohrstrom",
-   "name": "Theo Melin Ohrstrom",
-   "position": "TE",
-   "school": "SMU",
-   "declared": false,
-   "boards": 3,
-   "high": 307,
-   "low": 359
-  },
-  {
-   "rank": 355,
-   "slug": "patrick-kutas",
-   "name": "Patrick Kutas",
-   "position": "IOL",
-   "school": "Mississippi",
-   "declared": false,
-   "boards": 3,
-   "high": 296,
-   "low": 358
-  },
-  {
-   "rank": 356,
-   "slug": "marlin-dean",
-   "name": "Marlin Dean",
-   "position": "EDGE",
-   "school": "UAB",
-   "declared": false,
-   "boards": 3,
-   "high": 275,
-   "low": 392
-  },
-  {
-   "rank": 357,
-   "slug": "braden-turner",
-   "name": "Braden Turner",
-   "position": "CB",
-   "school": "Northwestern",
-   "declared": false,
-   "boards": 3,
-   "high": 314,
-   "low": 347
-  },
-  {
-   "rank": 358,
    "slug": "dantre-robinson",
    "name": "D'Antre Robinson",
    "position": "DL",
    "school": "Oregon",
-   "declared": false,
    "boards": 2,
    "high": 223,
    "low": 282
   },
   {
+   "rank": 352,
+   "slug": "williams-nwaneri",
+   "name": "Williams Nwaneri",
+   "position": "EDGE",
+   "school": "Nebraska",
+   "boards": 3,
+   "high": 236,
+   "low": 382
+  },
+  {
+   "rank": 353,
+   "slug": "jordan-dwyer",
+   "name": "Jordan Dwyer",
+   "position": "WR",
+   "school": "TCU",
+   "declared": "2026-12-04",
+   "boards": 3,
+   "high": 303,
+   "low": 366
+  },
+  {
+   "rank": 354,
+   "slug": "mark-nabou-jr",
+   "name": "Mark Nabou Jr.",
+   "position": "IOL",
+   "school": "Texas A&M",
+   "boards": 4,
+   "high": 181,
+   "low": 433
+  },
+  {
+   "rank": 355,
+   "slug": "eugene-wilson-iii",
+   "name": "Eugene Wilson III",
+   "position": "WR",
+   "school": "LSU",
+   "boards": 4,
+   "high": 173,
+   "low": 426
+  },
+  {
+   "rank": 356,
+   "slug": "keaton-thomas",
+   "name": "Keaton Thomas",
+   "position": "LB",
+   "school": "Mississippi",
+   "boards": 3,
+   "high": 290,
+   "low": 374
+  },
+  {
+   "rank": 357,
+   "slug": "theo-melin-ohrstrom",
+   "name": "Theo Melin Ohrstrom",
+   "position": "TE",
+   "school": "SMU",
+   "boards": 3,
+   "high": 307,
+   "low": 359
+  },
+  {
+   "rank": 358,
+   "slug": "patrick-kutas",
+   "name": "Patrick Kutas",
+   "position": "IOL",
+   "school": "Mississippi",
+   "boards": 3,
+   "high": 296,
+   "low": 357
+  },
+  {
    "rank": 359,
+   "slug": "marlin-dean",
+   "name": "Marlin Dean",
+   "position": "EDGE",
+   "school": "UAB",
+   "boards": 3,
+   "high": 275,
+   "low": 392
+  },
+  {
+   "rank": 360,
+   "slug": "braden-turner",
+   "name": "Braden Turner",
+   "position": "CB",
+   "school": "Northwestern",
+   "boards": 3,
+   "high": 313,
+   "low": 347
+  },
+  {
+   "rank": 361,
    "slug": "jalen-buckley",
    "name": "Jalen Buckley",
    "position": "RB",
    "school": "Western Michigan",
-   "declared": false,
    "boards": 3,
-   "high": 302,
+   "high": 301,
    "low": 398
   },
   {
-   "rank": 360,
+   "rank": 362,
    "slug": "chase-sowell",
    "name": "Chase Sowell",
    "position": "WR",
    "school": "Penn State",
-   "declared": false,
    "boards": 2,
    "high": 288,
    "low": 315
   },
   {
-   "rank": 361,
+   "rank": 363,
    "slug": "chas-nimrod",
    "name": "Chas Nimrod",
    "position": "WR",
    "school": "Auburn",
-   "declared": false,
    "boards": 3,
-   "high": 328,
+   "high": 327,
    "low": 355
   },
   {
-   "rank": 362,
+   "rank": 364,
    "slug": "aiden-flora",
    "name": "Aiden Flora",
    "position": "RB",
    "school": "Iowa State",
-   "declared": false,
    "boards": 2,
    "high": 174,
-   "low": 499
+   "low": 498
   },
   {
-   "rank": 363,
-   "slug": "bryce-thornton",
-   "name": "Bryce Thornton",
-   "position": "S",
-   "school": "Florida",
-   "declared": false,
-   "boards": 3,
-   "high": 326,
-   "low": 375
-  },
-  {
-   "rank": 364,
+   "rank": 365,
    "slug": "toby-anene",
    "name": "Toby Anene",
    "position": "EDGE",
    "school": "Colorado",
-   "declared": false,
    "boards": 3,
-   "high": 311,
+   "high": 310,
    "low": 380
   },
   {
-   "rank": 365,
+   "rank": 366,
+   "slug": "bryce-thornton",
+   "name": "Bryce Thornton",
+   "position": "S",
+   "school": "Florida",
+   "boards": 3,
+   "high": 325,
+   "low": 375
+  },
+  {
+   "rank": 367,
    "slug": "lee-beebe-jr",
    "name": "Lee Beebe Jr.",
    "position": "RB",
    "school": "Indiana",
-   "declared": false,
    "boards": 3,
    "high": 284,
    "low": 399
   },
   {
-   "rank": 366,
+   "rank": 368,
    "slug": "dwight-phillips-jr",
    "name": "Dwight Phillips Jr.",
    "position": "RB",
    "school": "Georgia",
-   "declared": false,
    "boards": 3,
    "high": 321,
-   "low": 371
+   "low": 370
   },
   {
-   "rank": 367,
+   "rank": 369,
+   "slug": "nathaniel-staehling",
+   "name": "Nathaniel Staehling",
+   "position": "LB",
+   "school": "Michigan",
+   "boards": 3,
+   "high": 309,
+   "low": 419
+  },
+  {
+   "rank": 370,
    "slug": "issa-ouattara",
    "name": "Issa Ouattara",
    "position": "DL",
    "school": "Vanderbilt",
-   "declared": false,
    "boards": 3,
    "high": 326,
    "low": 387
   },
   {
-   "rank": 368,
-   "slug": "nathaniel-staehling",
-   "name": "Nathaniel Staehling",
-   "position": "LB",
-   "school": "Michigan",
-   "declared": false,
-   "boards": 3,
-   "high": 310,
-   "low": 419
-  },
-  {
-   "rank": 369,
-   "slug": "elijah-davis",
-   "name": "Elijah Davis",
-   "position": "CB",
-   "school": "Utah",
-   "declared": false,
-   "boards": 3,
-   "high": 318,
-   "low": 396
-  },
-  {
-   "rank": 370,
-   "slug": "trequon-fegans",
-   "name": "Tre'Quon Fegans",
-   "position": "CB",
-   "school": "Jacksonville State",
-   "declared": false,
-   "boards": 3,
-   "high": 305,
-   "low": 384
-  },
-  {
    "rank": 371,
-   "slug": "deandre-moore-jr",
-   "name": "DeAndre Moore Jr.",
-   "position": "WR",
-   "school": "Colorado",
-   "declared": false,
-   "boards": 4,
-   "high": 245,
-   "low": 410
-  },
-  {
-   "rank": 372,
    "slug": "wendell-gregory",
    "name": "Wendell Gregory",
    "position": "EDGE",
    "school": "Kansas State",
-   "declared": false,
    "boards": 2,
    "high": 177,
    "low": 395
+  },
+  {
+   "rank": 372,
+   "slug": "elijah-davis",
+   "name": "Elijah Davis",
+   "position": "CB",
+   "school": "Utah",
+   "boards": 3,
+   "high": 317,
+   "low": 396
   },
   {
    "rank": 373,
@@ -4137,692 +3824,632 @@
    "name": "Eddrick Houston",
    "position": "DL",
    "school": "Ohio State",
-   "declared": false,
    "boards": 2,
    "high": 240,
-   "low": 390
+   "low": 389
   },
   {
    "rank": 374,
-   "slug": "payton-pierce",
-   "name": "Payton Pierce",
-   "position": "LB",
-   "school": "Ohio State",
-   "declared": false,
-   "boards": 4,
-   "high": 197,
-   "low": 454
+   "slug": "trequon-fegans",
+   "name": "Tre'Quon Fegans",
+   "position": "CB",
+   "school": "Jacksonville State",
+   "boards": 3,
+   "high": 305,
+   "low": 383
   },
   {
    "rank": 375,
-   "slug": "cj-baxter",
-   "name": "CJ Baxter",
-   "position": "RB",
-   "school": "Kentucky",
-   "declared": false,
+   "slug": "deandre-moore-jr",
+   "name": "DeAndre Moore Jr.",
+   "position": "WR",
+   "school": "Colorado",
    "boards": 4,
-   "high": 168,
-   "low": 490
+   "high": 245,
+   "low": 410
   },
   {
    "rank": 376,
-   "slug": "jerry-mixon",
-   "name": "Jerry Mixon",
-   "position": "LB",
-   "school": "Oregon",
-   "declared": false,
-   "boards": 3,
-   "high": 337,
-   "low": 392
-  },
-  {
-   "rank": 377,
-   "slug": "nick-sharpe",
-   "name": "Nick Sharpe",
-   "position": "IOL",
-   "school": "Michigan State",
-   "declared": false,
-   "boards": 3,
-   "high": 327,
-   "low": 378
-  },
-  {
-   "rank": 378,
-   "slug": "javan-robinson",
-   "name": "Javan Robinson",
-   "position": "CB",
-   "school": "Wisconsin",
-   "declared": false,
-   "boards": 3,
-   "high": 322,
-   "low": 410
-  },
-  {
-   "rank": 379,
-   "slug": "joe-otting",
-   "name": "Joe Otting",
-   "position": "IOL",
-   "school": "Notre Dame",
-   "declared": false,
-   "boards": 2,
-   "high": 100,
-   "low": 516
-  },
-  {
-   "rank": 380,
-   "slug": "makhi-hughes",
-   "name": "Makhi Hughes",
-   "position": "RB",
-   "school": "Houston",
-   "declared": false,
-   "boards": 4,
-   "high": 266,
-   "low": 433
-  },
-  {
-   "rank": 381,
-   "slug": "antonio-kite",
-   "name": "Antonio Kite",
-   "position": "CB",
-   "school": "Mississippi",
-   "declared": false,
-   "boards": 4,
-   "high": 188,
-   "low": 485
-  },
-  {
-   "rank": 382,
-   "slug": "judea-milon",
-   "name": "Judea Milon",
-   "position": "OT",
-   "school": "Cincinnati",
-   "declared": true,
-   "boards": 3,
-   "high": 345,
-   "low": 398
-  },
-  {
-   "rank": 383,
-   "slug": "jahiem-white",
-   "name": "Jahiem White",
-   "position": "RB",
-   "school": "North Texas",
-   "declared": false,
-   "boards": 2,
-   "high": 117,
-   "low": 487
-  },
-  {
-   "rank": 384,
-   "slug": "brody-foley",
-   "name": "Brody Foley",
-   "position": "TE",
-   "school": "Louisville",
-   "declared": false,
-   "boards": 3,
-   "high": 310,
-   "low": 418
-  },
-  {
-   "rank": 385,
-   "slug": "emmett-mosley-v",
-   "name": "Emmett Mosley V",
+   "slug": "devin-mccuin",
+   "name": "Devin McCuin",
    "position": "WR",
-   "school": "Texas",
-   "declared": false,
-   "boards": 3,
-   "high": 340,
-   "low": 386
-  },
-  {
-   "rank": 386,
-   "slug": "emerson-mandell",
-   "name": "Emerson Mandell",
-   "position": "OT",
-   "school": "Wisconsin",
-   "declared": false,
-   "boards": 2,
-   "high": 156,
-   "low": 471
-  },
-  {
-   "rank": 387,
-   "slug": "dylan-flowers",
-   "name": "Dylan Flowers",
-   "position": "CB",
-   "school": "Duke",
-   "declared": false,
-   "boards": 3,
-   "high": 327,
-   "low": 436
-  },
-  {
-   "rank": 388,
-   "slug": "gabe-harris-jr",
-   "name": "Gabe Harris Jr.",
-   "position": "EDGE",
-   "school": "Georgia",
-   "declared": false,
-   "boards": 3,
-   "high": 331,
-   "low": 417
-  },
-  {
-   "rank": 389,
-   "slug": "matthew-fobbs-white",
-   "name": "Matthew Fobbs-White",
-   "position": "EDGE",
-   "school": "Virginia",
-   "declared": false,
-   "boards": 3,
-   "high": 336,
-   "low": 416
-  },
-  {
-   "rank": 390,
-   "slug": "jason-moore",
-   "name": "Jason Moore",
-   "position": "DL",
    "school": "Ohio State",
-   "declared": false,
-   "boards": 3,
-   "high": 352,
-   "low": 391
-  },
-  {
-   "rank": 391,
-   "slug": "alex-honig",
-   "name": "Alex Honig",
-   "position": "TE",
-   "school": "Northwestern",
-   "declared": false,
-   "boards": 3,
-   "high": 342,
-   "low": 400
-  },
-  {
-   "rank": 392,
-   "slug": "quintrevion-wisner",
-   "name": "Quintrevion Wisner",
-   "position": "RB",
-   "school": "Florida State",
-   "declared": false,
-   "boards": 3,
-   "high": 162,
-   "low": 496
-  },
-  {
-   "rank": 393,
-   "slug": "luke-lindenmeyer",
-   "name": "Luke Lindenmeyer",
-   "position": "TE",
-   "school": "Nebraska",
-   "declared": false,
-   "boards": 3,
-   "high": 325,
-   "low": 445
-  },
-  {
-   "rank": 394,
-   "slug": "david-olano",
-   "name": "David Olano",
-   "position": "K",
-   "school": "Texas A&M",
-   "declared": true,
-   "boards": 3,
-   "high": 358,
-   "low": 413
-  },
-  {
-   "rank": 395,
-   "slug": "jay-green",
-   "name": "Jay Green",
-   "position": "S",
-   "school": "Stanford",
-   "declared": false,
-   "boards": 3,
-   "high": 342,
-   "low": 403
-  },
-  {
-   "rank": 396,
-   "slug": "kelby-collins",
-   "name": "Kelby Collins",
-   "position": "DL",
-   "school": "South Carolina",
-   "declared": false,
-   "boards": 3,
-   "high": 247,
-   "low": 434
-  },
-  {
-   "rank": 397,
-   "slug": "trey-lathan",
-   "name": "Trey Lathan",
-   "position": "LB",
-   "school": "Kansas",
-   "declared": false,
-   "boards": 3,
-   "high": 343,
+   "boards": 4,
+   "high": 57,
    "low": 420
   },
   {
-   "rank": 398,
-   "slug": "nick-del-grande",
-   "name": "Nick Del Grande",
-   "position": "IOL",
-   "school": "Duke",
-   "declared": false,
-   "boards": 3,
-   "high": 352,
-   "low": 412
-  },
-  {
-   "rank": 399,
-   "slug": "kevin-jennings",
-   "name": "Kevin Jennings",
-   "position": "QB",
-   "school": "SMU",
-   "declared": false,
-   "boards": 4,
-   "high": 284,
-   "low": 466
-  },
-  {
-   "rank": 400,
-   "slug": "kari-ashley",
-   "name": "Kari Ashley",
-   "position": "TE",
-   "school": "TCU",
-   "declared": false,
-   "boards": 2,
-   "high": 297,
-   "low": 410
-  },
-  {
-   "rank": 401,
-   "slug": "nicholas-rodriguez",
-   "name": "Nicholas Rodriguez",
-   "position": "LB",
-   "school": "Missouri",
-   "declared": false,
-   "boards": 3,
-   "high": 124,
-   "low": 535
-  },
-  {
-   "rank": 402,
-   "slug": "jamel-johnson",
-   "name": "Jamel Johnson",
-   "position": "S",
-   "school": "TCU",
-   "declared": false,
-   "boards": 3,
-   "high": 362,
-   "low": 426
-  },
-  {
-   "rank": 403,
+   "rank": 377,
    "slug": "kendrick-raphael",
    "name": "Kendrick Raphael",
    "position": "RB",
    "school": "SMU",
-   "declared": false,
    "boards": 2,
    "high": 97,
    "low": 553
   },
   {
-   "rank": 404,
-   "slug": "alvin-ebosele",
-   "name": "Alvin Ebosele",
-   "position": "OT",
-   "school": "Houston",
-   "declared": false,
-   "boards": 3,
-   "high": 367,
-   "low": 423
-  },
-  {
-   "rank": 405,
-   "slug": "malcolm-alcorn-crowder",
-   "name": "Malcolm Alcorn-Crowder",
-   "position": "DL",
-   "school": "SMU",
-   "declared": false,
-   "boards": 3,
-   "high": 367,
-   "low": 433
-  },
-  {
-   "rank": 406,
-   "slug": "ian-geffrard",
-   "name": "Ian Geffrard",
-   "position": "DL",
-   "school": "Texas",
-   "declared": false,
-   "boards": 2,
-   "high": 327,
-   "low": 391
-  },
-  {
-   "rank": 407,
-   "slug": "owen-heinecke",
-   "name": "Owen Heinecke",
-   "position": "LB",
-   "school": "Oklahoma",
-   "declared": false,
-   "boards": 2,
-   "high": 339,
-   "low": 377
-  },
-  {
-   "rank": 408,
-   "slug": "vernon-glover-jr",
-   "name": "Vernon Glover Jr.",
-   "position": "CB",
-   "school": "TCU",
-   "declared": false,
-   "boards": 3,
-   "high": 381,
-   "low": 427
-  },
-  {
-   "rank": 409,
-   "slug": "walker-lyons",
-   "name": "Walker Lyons",
-   "position": "TE",
-   "school": "BYU",
-   "declared": false,
-   "boards": 2,
-   "high": 167,
-   "low": 528
-  },
-  {
-   "rank": 410,
+   "rank": 378,
    "slug": "trent-fraley",
    "name": "Trent Fraley",
    "position": "IOL",
    "school": "Michigan State",
-   "declared": false,
-   "boards": 3,
-   "high": 365,
+   "boards": 4,
+   "high": 95,
    "low": 422
   },
   {
-   "rank": 411,
-   "slug": "miles-capers",
-   "name": "Miles Capers",
-   "position": "EDGE",
-   "school": "Vanderbilt",
-   "declared": false,
-   "boards": 3,
-   "high": 373,
-   "low": 427
-  },
-  {
-   "rank": 412,
-   "slug": "qua-russaw",
-   "name": "Qua Russaw",
-   "position": "EDGE",
+   "rank": 379,
+   "slug": "payton-pierce",
+   "name": "Payton Pierce",
+   "position": "LB",
    "school": "Ohio State",
-   "declared": false,
-   "boards": 3,
-   "high": 361,
-   "low": 437
+   "boards": 4,
+   "high": 197,
+   "low": 454
   },
   {
-   "rank": 413,
-   "slug": "sione-laulea",
-   "name": "Sione Laulea",
-   "position": "CB",
-   "school": "Missouri",
-   "declared": false,
+   "rank": 380,
+   "slug": "cj-baxter",
+   "name": "CJ Baxter",
+   "position": "RB",
+   "school": "Kentucky",
+   "boards": 4,
+   "high": 168,
+   "low": 490
+  },
+  {
+   "rank": 381,
+   "slug": "emerson-mandell",
+   "name": "Emerson Mandell",
+   "position": "OT",
+   "school": "Wisconsin",
    "boards": 2,
-   "high": 304,
-   "low": 468
+   "high": 156,
+   "low": 471
   },
   {
-   "rank": 414,
-   "slug": "gavin-freeman",
-   "name": "Gavin Freeman",
-   "position": "WR",
-   "school": "Baylor",
-   "declared": false,
+   "rank": 382,
+   "slug": "jerry-mixon",
+   "name": "Jerry Mixon",
+   "position": "LB",
+   "school": "Oregon",
    "boards": 3,
-   "high": 301,
-   "low": 477
+   "high": 336,
+   "low": 392
   },
   {
-   "rank": 415,
+   "rank": 383,
+   "slug": "nick-sharpe",
+   "name": "Nick Sharpe",
+   "position": "IOL",
+   "school": "Michigan State",
+   "boards": 3,
+   "high": 327,
+   "low": 378
+  },
+  {
+   "rank": 384,
+   "slug": "javan-robinson",
+   "name": "Javan Robinson",
+   "position": "CB",
+   "school": "Wisconsin",
+   "boards": 3,
+   "high": 321,
+   "low": 410
+  },
+  {
+   "rank": 385,
+   "slug": "makhi-hughes",
+   "name": "Makhi Hughes",
+   "position": "RB",
+   "school": "Houston",
+   "boards": 4,
+   "high": 266,
+   "low": 433
+  },
+  {
+   "rank": 386,
+   "slug": "nicholas-rodriguez",
+   "name": "Nicholas Rodriguez",
+   "position": "LB",
+   "school": "Missouri",
+   "boards": 3,
+   "high": 124,
+   "low": 535
+  },
+  {
+   "rank": 387,
+   "slug": "antonio-kite",
+   "name": "Antonio Kite",
+   "position": "CB",
+   "school": "Mississippi",
+   "boards": 4,
+   "high": 188,
+   "low": 485
+  },
+  {
+   "rank": 388,
+   "slug": "judea-milon",
+   "name": "Judea Milon",
+   "position": "OT",
+   "school": "Cincinnati",
+   "declared": "2026-12-19",
+   "boards": 3,
+   "high": 345,
+   "low": 398
+  },
+  {
+   "rank": 389,
+   "slug": "quintrevion-wisner",
+   "name": "Quintrevion Wisner",
+   "position": "RB",
+   "school": "Florida State",
+   "boards": 3,
+   "high": 162,
+   "low": 496
+  },
+  {
+   "rank": 390,
+   "slug": "brody-foley",
+   "name": "Brody Foley",
+   "position": "TE",
+   "school": "Louisville",
+   "boards": 3,
+   "high": 310,
+   "low": 418
+  },
+  {
+   "rank": 391,
+   "slug": "dylan-flowers",
+   "name": "Dylan Flowers",
+   "position": "CB",
+   "school": "Duke",
+   "boards": 3,
+   "high": 326,
+   "low": 436
+  },
+  {
+   "rank": 392,
+   "slug": "emmett-mosley-v",
+   "name": "Emmett Mosley V",
+   "position": "WR",
+   "school": "Texas",
+   "boards": 3,
+   "high": 340,
+   "low": 385
+  },
+  {
+   "rank": 393,
    "slug": "dj-lagway",
    "name": "DJ Lagway",
    "position": "QB",
    "school": "Baylor",
-   "declared": false,
    "boards": 2,
    "high": 145,
    "low": 577
   },
   {
-   "rank": 416,
-   "slug": "aiden-gobaira",
-   "name": "Aiden Gobaira",
+   "rank": 394,
+   "slug": "gabe-harris-jr",
+   "name": "Gabe Harris Jr.",
    "position": "EDGE",
-   "school": "UCLA",
-   "declared": false,
+   "school": "Georgia",
    "boards": 3,
-   "high": 384,
-   "low": 431
+   "high": 331,
+   "low": 417
   },
   {
-   "rank": 417,
-   "slug": "braylon-staley",
-   "name": "Braylon Staley",
-   "position": "WR",
-   "school": "Tennessee",
-   "declared": false,
+   "rank": 395,
+   "slug": "matthew-fobbs-white",
+   "name": "Matthew Fobbs-White",
+   "position": "EDGE",
+   "school": "Virginia",
+   "boards": 3,
+   "high": 335,
+   "low": 416
+  },
+  {
+   "rank": 396,
+   "slug": "jason-moore",
+   "name": "Jason Moore",
+   "position": "DL",
+   "school": "Ohio State",
+   "boards": 3,
+   "high": 351,
+   "low": 391
+  },
+  {
+   "rank": 397,
+   "slug": "alex-honig",
+   "name": "Alex Honig",
+   "position": "TE",
+   "school": "Northwestern",
+   "boards": 3,
+   "high": 341,
+   "low": 400
+  },
+  {
+   "rank": 398,
+   "slug": "david-olano",
+   "name": "David Olano",
+   "position": "K",
+   "school": "Texas A&M",
+   "declared": "2026-12-08",
+   "boards": 3,
+   "high": 358,
+   "low": 413
+  },
+  {
+   "rank": 399,
+   "slug": "luke-lindenmeyer",
+   "name": "Luke Lindenmeyer",
+   "position": "TE",
+   "school": "Nebraska",
+   "boards": 3,
+   "high": 325,
+   "low": 445
+  },
+  {
+   "rank": 400,
+   "slug": "jay-green",
+   "name": "Jay Green",
+   "position": "S",
+   "school": "Stanford",
+   "boards": 3,
+   "high": 342,
+   "low": 403
+  },
+  {
+   "rank": 401,
+   "slug": "walker-lyons",
+   "name": "Walker Lyons",
+   "position": "TE",
+   "school": "BYU",
    "boards": 2,
-   "high": 219,
-   "low": 481
+   "high": 167,
+   "low": 528
   },
   {
-   "rank": 418,
+   "rank": 402,
+   "slug": "kelby-collins",
+   "name": "Kelby Collins",
+   "position": "DL",
+   "school": "South Carolina",
+   "boards": 3,
+   "high": 247,
+   "low": 434
+  },
+  {
+   "rank": 403,
+   "slug": "trey-lathan",
+   "name": "Trey Lathan",
+   "position": "LB",
+   "school": "Kansas",
+   "boards": 3,
+   "high": 342,
+   "low": 420
+  },
+  {
+   "rank": 404,
+   "slug": "nick-del-grande",
+   "name": "Nick Del Grande",
+   "position": "IOL",
+   "school": "Duke",
+   "boards": 3,
+   "high": 352,
+   "low": 412
+  },
+  {
+   "rank": 405,
+   "slug": "kari-ashley",
+   "name": "Kari Ashley",
+   "position": "TE",
+   "school": "TCU",
+   "boards": 2,
+   "high": 297,
+   "low": 409
+  },
+  {
+   "rank": 406,
+   "slug": "kevin-jennings",
+   "name": "Kevin Jennings",
+   "position": "QB",
+   "school": "SMU",
+   "boards": 4,
+   "high": 284,
+   "low": 465
+  },
+  {
+   "rank": 407,
+   "slug": "jamel-johnson",
+   "name": "Jamel Johnson",
+   "position": "S",
+   "school": "TCU",
+   "boards": 3,
+   "high": 362,
+   "low": 425
+  },
+  {
+   "rank": 408,
+   "slug": "alvin-ebosele",
+   "name": "Alvin Ebosele",
+   "position": "OT",
+   "school": "Houston",
+   "boards": 3,
+   "high": 366,
+   "low": 423
+  },
+  {
+   "rank": 409,
+   "slug": "malcolm-alcorn-crowder",
+   "name": "Malcolm Alcorn-Crowder",
+   "position": "DL",
+   "school": "SMU",
+   "boards": 3,
+   "high": 367,
+   "low": 434
+  },
+  {
+   "rank": 410,
    "slug": "dante-dowdell",
    "name": "Dante Dowdell",
    "position": "RB",
    "school": "Georgia",
-   "declared": false,
    "boards": 2,
    "high": 185,
    "low": 529
   },
   {
-   "rank": 419,
-   "slug": "isaiah-reed",
-   "name": "Isaiah Reed",
-   "position": "CB",
-   "school": "UMass",
-   "declared": false,
-   "boards": 3,
-   "high": 374,
-   "low": 424
-  },
-  {
-   "rank": 420,
-   "slug": "dezz-ricks",
-   "name": "Dezz Ricks",
-   "position": "CB",
-   "school": "Texas A&M",
-   "declared": false,
-   "boards": 3,
-   "high": 263,
-   "low": 521
-  },
-  {
-   "rank": 421,
-   "slug": "quintavius-johnson",
-   "name": "Quintavius Johnson",
-   "position": "EDGE",
-   "school": "Georgia",
-   "declared": false,
-   "boards": 2,
-   "high": 313,
-   "low": 434
-  },
-  {
-   "rank": 422,
-   "slug": "jordan-marshall",
-   "name": "Jordan Marshall",
-   "position": "RB",
-   "school": "Michigan",
-   "declared": false,
-   "boards": 2,
-   "high": 238,
-   "low": 451
-  },
-  {
-   "rank": 423,
-   "slug": "leighton-jones",
-   "name": "Leighton Jones",
-   "position": "IOL",
-   "school": "Iowa",
-   "declared": false,
-   "boards": 3,
-   "high": 372,
-   "low": 430
-  },
-  {
-   "rank": 424,
-   "slug": "michael-molnar",
-   "name": "Michael Molnar",
+   "rank": 411,
+   "slug": "owen-heinecke",
+   "name": "Owen Heinecke",
    "position": "LB",
-   "school": "Ohio",
-   "declared": false,
-   "boards": 3,
-   "high": 397,
-   "low": 412
-  },
-  {
-   "rank": 425,
-   "slug": "preston-zachman",
-   "name": "Preston Zachman",
-   "position": "S",
-   "school": "Indiana",
-   "declared": false,
-   "boards": 3,
-   "high": 388,
-   "low": 439
-  },
-  {
-   "rank": 426,
-   "slug": "devin-mccuin",
-   "name": "Devin McCuin",
-   "position": "WR",
-   "school": "Ohio State",
-   "declared": false,
-   "boards": 3,
-   "high": 389,
-   "low": 421
-  },
-  {
-   "rank": 427,
-   "slug": "davaughn-patterson",
-   "name": "Davaughn Patterson",
-   "position": "S",
-   "school": "Wake Forest",
-   "declared": false,
-   "boards": 3,
-   "high": 369,
-   "low": 447
-  },
-  {
-   "rank": 428,
-   "slug": "ian-moore",
-   "name": "Ian Moore",
-   "position": "OT",
-   "school": "Ohio State",
-   "declared": false,
+   "school": "Oklahoma",
    "boards": 2,
-   "high": 361,
-   "low": 381
+   "high": 338,
+   "low": 377
   },
   {
-   "rank": 429,
+   "rank": 412,
+   "slug": "ian-geffrard",
+   "name": "Ian Geffrard",
+   "position": "DL",
+   "school": "Texas",
+   "boards": 2,
+   "high": 327,
+   "low": 390
+  },
+  {
+   "rank": 413,
+   "slug": "vernon-glover-jr",
+   "name": "Vernon Glover Jr.",
+   "position": "CB",
+   "school": "TCU",
+   "boards": 3,
+   "high": 381,
+   "low": 426
+  },
+  {
+   "rank": 414,
    "slug": "cam-calhoun",
    "name": "Cam Calhoun",
    "position": "CB",
    "school": "Ohio State",
-   "declared": false,
    "boards": 3,
    "high": 155,
    "low": 597
   },
   {
+   "rank": 415,
+   "slug": "miles-capers",
+   "name": "Miles Capers",
+   "position": "EDGE",
+   "school": "Vanderbilt",
+   "boards": 3,
+   "high": 371,
+   "low": 427
+  },
+  {
+   "rank": 416,
+   "slug": "qua-russaw",
+   "name": "Qua Russaw",
+   "position": "EDGE",
+   "school": "Ohio State",
+   "boards": 3,
+   "high": 361,
+   "low": 437
+  },
+  {
+   "rank": 417,
+   "slug": "sione-laulea",
+   "name": "Sione Laulea",
+   "position": "CB",
+   "school": "Missouri",
+   "boards": 2,
+   "high": 304,
+   "low": 468
+  },
+  {
+   "rank": 418,
+   "slug": "braylon-staley",
+   "name": "Braylon Staley",
+   "position": "WR",
+   "school": "Tennessee",
+   "boards": 2,
+   "high": 219,
+   "low": 481
+  },
+  {
+   "rank": 419,
+   "slug": "gavin-freeman",
+   "name": "Gavin Freeman",
+   "position": "WR",
+   "school": "Baylor",
+   "boards": 3,
+   "high": 301,
+   "low": 477
+  },
+  {
+   "rank": 420,
+   "slug": "jordan-marshall",
+   "name": "Jordan Marshall",
+   "position": "RB",
+   "school": "Michigan",
+   "boards": 2,
+   "high": 238,
+   "low": 451
+  },
+  {
+   "rank": 421,
+   "slug": "aiden-gobaira",
+   "name": "Aiden Gobaira",
+   "position": "EDGE",
+   "school": "UCLA",
+   "boards": 3,
+   "high": 384,
+   "low": 430
+  },
+  {
+   "rank": 422,
+   "slug": "quintavius-johnson",
+   "name": "Quintavius Johnson",
+   "position": "EDGE",
+   "school": "Georgia",
+   "boards": 2,
+   "high": 313,
+   "low": 432
+  },
+  {
+   "rank": 423,
+   "slug": "tree-babalade",
+   "name": "Tree Babalade",
+   "position": "OT",
+   "school": "Nebraska",
+   "boards": 2,
+   "high": 172,
+   "low": 578
+  },
+  {
+   "rank": 424,
+   "slug": "dezz-ricks",
+   "name": "Dezz Ricks",
+   "position": "CB",
+   "school": "Texas A&M",
+   "boards": 3,
+   "high": 263,
+   "low": 521
+  },
+  {
+   "rank": 425,
+   "slug": "isaiah-reed",
+   "name": "Isaiah Reed",
+   "position": "CB",
+   "school": "UMass",
+   "boards": 3,
+   "high": 374,
+   "low": 424
+  },
+  {
+   "rank": 426,
+   "slug": "leighton-jones",
+   "name": "Leighton Jones",
+   "position": "IOL",
+   "school": "Iowa",
+   "boards": 3,
+   "high": 372,
+   "low": 430
+  },
+  {
+   "rank": 427,
+   "slug": "ian-moore",
+   "name": "Ian Moore",
+   "position": "OT",
+   "school": "Ohio State",
+   "boards": 2,
+   "high": 361,
+   "low": 380
+  },
+  {
+   "rank": 428,
+   "slug": "michael-molnar",
+   "name": "Michael Molnar",
+   "position": "LB",
+   "school": "Ohio",
+   "boards": 3,
+   "high": 396,
+   "low": 412
+  },
+  {
+   "rank": 429,
+   "slug": "marquis-johnson",
+   "name": "Marquis Johnson",
+   "position": "WR",
+   "school": "Mississippi State",
+   "boards": 2,
+   "high": 192,
+   "low": 533
+  },
+  {
    "rank": 430,
+   "slug": "preston-zachman",
+   "name": "Preston Zachman",
+   "position": "S",
+   "school": "Indiana",
+   "boards": 3,
+   "high": 388,
+   "low": 438
+  },
+  {
+   "rank": 431,
+   "slug": "davaughn-patterson",
+   "name": "Davaughn Patterson",
+   "position": "S",
+   "school": "Wake Forest",
+   "boards": 3,
+   "high": 369,
+   "low": 447
+  },
+  {
+   "rank": 432,
    "slug": "eli-gillman",
    "name": "Eli Gillman",
    "position": "RB",
    "school": "Montana",
-   "declared": false,
+   "invited": true,
    "boards": 3,
    "high": 291,
    "low": 662
   },
   {
-   "rank": 431,
-   "slug": "lavon-johnson",
-   "name": "Lavon Johnson",
-   "position": "DL",
-   "school": "Maryland",
-   "declared": false,
-   "boards": 3,
-   "high": 368,
-   "low": 457
-  },
-  {
-   "rank": 432,
+   "rank": 433,
    "slug": "josiah-freeman",
    "name": "Josiah Freeman",
    "position": "WR",
    "school": "Fresno State",
-   "declared": false,
    "boards": 3,
-   "high": 362,
+   "high": 361,
    "low": 465
   },
   {
-   "rank": 433,
-   "slug": "grant-seagren",
-   "name": "Grant Seagren",
-   "position": "OT",
-   "school": "Northwestern",
-   "declared": false,
-   "boards": 3,
-   "high": 380,
-   "low": 437
-  },
-  {
    "rank": 434,
-   "slug": "ty-bryant",
-   "name": "Ty Bryant",
-   "position": "S",
-   "school": "Kentucky",
-   "declared": false,
+   "slug": "daevin-hobbs",
+   "name": "Daevin Hobbs",
+   "position": "DL",
+   "school": "Tennessee",
    "boards": 2,
-   "high": 324,
-   "low": 474
+   "high": 187,
+   "low": 558
   },
   {
    "rank": 435,
-   "slug": "santana-hopper",
-   "name": "Santana Hopper",
-   "position": "EDGE",
-   "school": "Colorado",
-   "declared": true,
+   "slug": "lavon-johnson",
+   "name": "Lavon Johnson",
+   "position": "DL",
+   "school": "Maryland",
    "boards": 3,
-   "high": 393,
-   "low": 438
+   "high": 368,
+   "low": 457
   },
   {
    "rank": 436,
@@ -4830,340 +4457,311 @@
    "name": "Kam Robinson",
    "position": "LB",
    "school": "Virginia",
-   "declared": false,
    "boards": 2,
    "high": 358,
-   "low": 399
+   "low": 398
   },
   {
    "rank": 437,
-   "slug": "marquis-johnson",
-   "name": "Marquis Johnson",
-   "position": "WR",
-   "school": "Mississippi State",
-   "declared": false,
-   "boards": 2,
-   "high": 192,
-   "low": 533
+   "slug": "grant-seagren",
+   "name": "Grant Seagren",
+   "position": "OT",
+   "school": "Northwestern",
+   "boards": 3,
+   "high": 380,
+   "low": 437
   },
   {
    "rank": 438,
-   "slug": "emmanuel-karnley",
-   "name": "Emmanuel Karnley",
-   "position": "CB",
-   "school": "Washington",
-   "declared": false,
-   "boards": 2,
-   "high": 235,
-   "low": 503
-  },
-  {
-   "rank": 439,
-   "slug": "jaden-platt",
-   "name": "Jaden Platt",
-   "position": "TE",
-   "school": "Arkansas",
-   "declared": false,
-   "boards": 3,
-   "high": 202,
-   "low": 566
-  },
-  {
-   "rank": 440,
-   "slug": "james-jones",
-   "name": "James Jones",
-   "position": "RB",
-   "school": "New Mexico State",
-   "declared": false,
-   "boards": 3,
-   "high": 396,
-   "low": 466
-  },
-  {
-   "rank": 441,
-   "slug": "jayden-bellamy",
-   "name": "Jayden Bellamy",
-   "position": "CB",
-   "school": "UCF",
-   "declared": false,
-   "boards": 3,
-   "high": 361,
-   "low": 459
-  },
-  {
-   "rank": 442,
-   "slug": "beau-brungard",
-   "name": "Beau Brungard",
-   "position": "QB",
-   "school": "Youngstown State",
-   "declared": false,
-   "boards": 3,
-   "high": 379,
-   "low": 477
-  },
-  {
-   "rank": 443,
-   "slug": "sonny-makasini",
-   "name": "Sonny Makasini",
-   "position": "IOL",
-   "school": "BYU",
-   "declared": false,
-   "boards": 3,
-   "high": 418,
-   "low": 428
-  },
-  {
-   "rank": 444,
-   "slug": "randon-fontenette",
-   "name": "Randon Fontenette",
-   "position": "S",
-   "school": "Colorado",
-   "declared": false,
-   "boards": 2,
-   "high": 251,
-   "low": 487
-  },
-  {
-   "rank": 445,
-   "slug": "tree-babalade",
-   "name": "Tree Babalade",
-   "position": "OT",
-   "school": "Nebraska",
-   "declared": false,
-   "boards": 2,
-   "high": 172,
-   "low": 578
-  },
-  {
-   "rank": 446,
    "slug": "nyziah-hunter",
    "name": "Nyziah Hunter",
    "position": "WR",
    "school": "Nebraska",
-   "declared": false,
    "boards": 2,
    "high": 196,
    "low": 545
   },
   {
-   "rank": 447,
-   "slug": "daevin-hobbs",
-   "name": "Daevin Hobbs",
-   "position": "DL",
-   "school": "Tennessee",
-   "declared": false,
-   "boards": 2,
-   "high": 187,
-   "low": 558
-  },
-  {
-   "rank": 448,
-   "slug": "beau-sparks",
-   "name": "Beau Sparks",
-   "position": "WR",
-   "school": "Texas State",
-   "declared": false,
-   "boards": 2,
-   "high": 367,
-   "low": 419
-  },
-  {
-   "rank": 449,
-   "slug": "nic-anderson",
-   "name": "Nic Anderson",
-   "position": "WR",
+   "rank": 439,
+   "slug": "ty-bryant",
+   "name": "Ty Bryant",
+   "position": "S",
    "school": "Kentucky",
-   "declared": false,
-   "boards": 3,
-   "high": 191,
-   "low": 557
+   "boards": 2,
+   "high": 324,
+   "low": 474
   },
   {
-   "rank": 450,
-   "slug": "jamare-glasker",
-   "name": "Jamare Glasker",
-   "position": "CB",
-   "school": "Maryland",
-   "declared": false,
+   "rank": 440,
+   "slug": "santana-hopper",
+   "name": "Santana Hopper",
+   "position": "EDGE",
+   "school": "Colorado",
+   "declared": "2026-12-16",
    "boards": 3,
-   "high": 402,
-   "low": 481
+   "high": 393,
+   "low": 438
   },
   {
-   "rank": 451,
+   "rank": 441,
    "slug": "jackson-arnold",
    "name": "Jackson Arnold",
    "position": "QB",
    "school": "UNLV",
-   "declared": false,
    "boards": 2,
    "high": 193,
    "low": 563
   },
   {
-   "rank": 452,
-   "slug": "jaden-greathouse",
-   "name": "Jaden Greathouse",
-   "position": "WR",
-   "school": "Notre Dame",
-   "declared": false,
-   "boards": 4,
-   "high": 269,
-   "low": 520
-  },
-  {
-   "rank": 453,
-   "slug": "king-mack",
-   "name": "King Mack",
-   "position": "S",
-   "school": "NC State",
-   "declared": false,
-   "boards": 2,
-   "high": 258,
-   "low": 458
-  },
-  {
-   "rank": 454,
-   "slug": "chase-kennedy",
-   "name": "Chase Kennedy",
-   "position": "EDGE",
-   "school": "Arizona",
-   "declared": false,
-   "boards": 3,
-   "high": 398,
-   "low": 450
-  },
-  {
-   "rank": 455,
-   "slug": "jaden-craig",
-   "name": "Jaden Craig",
-   "position": "QB",
-   "school": "TCU",
-   "declared": false,
-   "boards": 3,
-   "high": 304,
-   "low": 530
-  },
-  {
-   "rank": 456,
-   "slug": "katin-houser",
-   "name": "Katin Houser",
-   "position": "QB",
-   "school": "Illinois",
-   "declared": false,
-   "boards": 2,
-   "high": 373,
-   "low": 449
-  },
-  {
-   "rank": 457,
-   "slug": "shelton-lewis",
-   "name": "Shelton Lewis",
+   "rank": 442,
+   "slug": "emmanuel-karnley",
+   "name": "Emmanuel Karnley",
    "position": "CB",
-   "school": "Arkansas",
-   "declared": false,
-   "boards": 3,
-   "high": 396,
-   "low": 453
-  },
-  {
-   "rank": 458,
-   "slug": "adepoju-adebawore",
-   "name": "Adepoju Adebawore",
-   "position": "EDGE",
-   "school": "Oklahoma",
-   "declared": false,
+   "school": "Washington",
    "boards": 2,
-   "high": 242,
-   "low": 493
+   "high": 235,
+   "low": 503
   },
   {
-   "rank": 459,
-   "slug": "waymond-jordan",
-   "name": "Waymond Jordan",
-   "position": "RB",
-   "school": "USC",
-   "declared": false,
-   "boards": 2,
-   "high": 309,
-   "low": 542
-  },
-  {
-   "rank": 460,
-   "slug": "cj-hicks",
-   "name": "C.J. Hicks",
-   "position": "EDGE",
-   "school": "USF",
-   "declared": false,
-   "boards": 3,
-   "high": 420,
-   "low": 463
-  },
-  {
-   "rank": 461,
-   "slug": "charles-jagusah",
-   "name": "Charles Jagusah",
-   "position": "IOL",
-   "school": "Notre Dame",
-   "declared": false,
-   "boards": 3,
-   "high": 298,
-   "low": 540
-  },
-  {
-   "rank": 462,
-   "slug": "marcus-ratcliffe",
-   "name": "Marcus Ratcliffe",
-   "position": "S",
-   "school": "Texas A&M",
-   "declared": false,
-   "boards": 3,
-   "high": 399,
-   "low": 460
-  },
-  {
-   "rank": 463,
+   "rank": 443,
    "slug": "jake-guarnera",
    "name": "Jake Guarnera",
    "position": "IOL",
    "school": "Michigan",
-   "declared": false,
    "boards": 2,
    "high": 170,
    "low": 681
   },
   {
+   "rank": 444,
+   "slug": "jaden-platt",
+   "name": "Jaden Platt",
+   "position": "TE",
+   "school": "Arkansas",
+   "boards": 3,
+   "high": 202,
+   "low": 566
+  },
+  {
+   "rank": 445,
+   "slug": "randon-fontenette",
+   "name": "Randon Fontenette",
+   "position": "S",
+   "school": "Colorado",
+   "boards": 2,
+   "high": 251,
+   "low": 487
+  },
+  {
+   "rank": 446,
+   "slug": "jayden-bellamy",
+   "name": "Jayden Bellamy",
+   "position": "CB",
+   "school": "UCF",
+   "boards": 3,
+   "high": 360,
+   "low": 459
+  },
+  {
+   "rank": 447,
+   "slug": "james-jones",
+   "name": "James Jones",
+   "position": "RB",
+   "school": "New Mexico State",
+   "boards": 3,
+   "high": 395,
+   "low": 466
+  },
+  {
+   "rank": 448,
+   "slug": "beau-brungard",
+   "name": "Beau Brungard",
+   "position": "QB",
+   "school": "Youngstown State",
+   "invited": true,
+   "boards": 3,
+   "high": 378,
+   "low": 477
+  },
+  {
+   "rank": 449,
+   "slug": "sonny-makasini",
+   "name": "Sonny Makasini",
+   "position": "IOL",
+   "school": "BYU",
+   "boards": 3,
+   "high": 418,
+   "low": 427
+  },
+  {
+   "rank": 450,
+   "slug": "nic-anderson",
+   "name": "Nic Anderson",
+   "position": "WR",
+   "school": "Kentucky",
+   "boards": 3,
+   "high": 191,
+   "low": 557
+  },
+  {
+   "rank": 451,
+   "slug": "king-mack",
+   "name": "King Mack",
+   "position": "S",
+   "school": "NC State",
+   "boards": 2,
+   "high": 258,
+   "low": 458
+  },
+  {
+   "rank": 452,
+   "slug": "beau-sparks",
+   "name": "Beau Sparks",
+   "position": "WR",
+   "school": "Texas State",
+   "boards": 2,
+   "high": 367,
+   "low": 418
+  },
+  {
+   "rank": 453,
+   "slug": "adepoju-adebawore",
+   "name": "Adepoju Adebawore",
+   "position": "EDGE",
+   "school": "Oklahoma",
+   "boards": 2,
+   "high": 242,
+   "low": 493
+  },
+  {
+   "rank": 454,
+   "slug": "jamare-glasker",
+   "name": "Jamare Glasker",
+   "position": "CB",
+   "school": "Maryland",
+   "boards": 3,
+   "high": 402,
+   "low": 480
+  },
+  {
+   "rank": 455,
+   "slug": "jaden-greathouse",
+   "name": "Jaden Greathouse",
+   "position": "WR",
+   "school": "Notre Dame",
+   "boards": 4,
+   "high": 269,
+   "low": 520
+  },
+  {
+   "rank": 456,
+   "slug": "jaden-craig",
+   "name": "Jaden Craig",
+   "position": "QB",
+   "school": "TCU",
+   "boards": 3,
+   "high": 304,
+   "low": 530
+  },
+  {
+   "rank": 457,
+   "slug": "justin-okoronkwo",
+   "name": "Justin Okoronkwo",
+   "position": "LB",
+   "school": "South Carolina",
+   "boards": 3,
+   "high": 77,
+   "low": 533
+  },
+  {
+   "rank": 458,
+   "slug": "chase-kennedy",
+   "name": "Chase Kennedy",
+   "position": "EDGE",
+   "school": "Arizona",
+   "boards": 3,
+   "high": 398,
+   "low": 449
+  },
+  {
+   "rank": 459,
+   "slug": "katin-houser",
+   "name": "Katin Houser",
+   "position": "QB",
+   "school": "Illinois",
+   "boards": 2,
+   "high": 373,
+   "low": 449
+  },
+  {
+   "rank": 460,
+   "slug": "shelton-lewis",
+   "name": "Shelton Lewis",
+   "position": "CB",
+   "school": "Arkansas",
+   "boards": 3,
+   "high": 396,
+   "low": 453
+  },
+  {
+   "rank": 461,
+   "slug": "waymond-jordan",
+   "name": "Waymond Jordan",
+   "position": "RB",
+   "school": "USC",
+   "boards": 2,
+   "high": 309,
+   "low": 542
+  },
+  {
+   "rank": 462,
+   "slug": "charles-jagusah",
+   "name": "Charles Jagusah",
+   "position": "IOL",
+   "school": "Notre Dame",
+   "boards": 3,
+   "high": 298,
+   "low": 540
+  },
+  {
+   "rank": 463,
+   "slug": "cj-hicks",
+   "name": "C.J. Hicks",
+   "position": "EDGE",
+   "school": "USF",
+   "boards": 3,
+   "high": 419,
+   "low": 463
+  },
+  {
    "rank": 464,
+   "slug": "marcus-ratcliffe",
+   "name": "Marcus Ratcliffe",
+   "position": "S",
+   "school": "Texas A&M",
+   "boards": 3,
+   "high": 399,
+   "low": 460
+  },
+  {
+   "rank": 465,
    "slug": "chris-corbo",
    "name": "Chris Corbo",
    "position": "TE",
    "school": "Georgia Tech",
-   "declared": false,
    "boards": 3,
-   "high": 360,
+   "high": 359,
    "low": 560
   },
   {
-   "rank": 465,
-   "slug": "roger-carreon",
-   "name": "Roger Carreon",
-   "position": "IOL",
-   "school": "Boise State",
-   "declared": false,
-   "boards": 3,
-   "high": 385,
-   "low": 537
-  },
-  {
    "rank": 466,
-   "slug": "javon-tracy",
-   "name": "Javon Tracy",
-   "position": "WR",
-   "school": "Minnesota",
-   "declared": false,
-   "boards": 3,
-   "high": 411,
-   "low": 475
+   "slug": "quinten-joyner",
+   "name": "Quinten Joyner",
+   "position": "RB",
+   "school": "Texas Tech",
+   "boards": 2,
+   "high": 283,
+   "low": 463
   },
   {
    "rank": 467,
@@ -5171,76 +4769,69 @@
    "name": "Red Morgan",
    "position": "CB",
    "school": "Alabama",
-   "declared": false,
    "boards": 2,
    "high": 380,
-   "low": 438
+   "low": 437
   },
   {
    "rank": 468,
+   "slug": "roger-carreon",
+   "name": "Roger Carreon",
+   "position": "IOL",
+   "school": "Boise State",
+   "boards": 3,
+   "high": 384,
+   "low": 537
+  },
+  {
+   "rank": 469,
+   "slug": "javon-tracy",
+   "name": "Javon Tracy",
+   "position": "WR",
+   "school": "Minnesota",
+   "boards": 3,
+   "high": 411,
+   "low": 474
+  },
+  {
+   "rank": 470,
    "slug": "palmer-williams",
    "name": "Palmer Williams",
    "position": "P",
    "school": "Baylor",
-   "declared": false,
    "boards": 3,
    "high": 403,
    "low": 462
   },
   {
-   "rank": 469,
+   "rank": 471,
    "slug": "derek-mcdonald",
    "name": "Derek McDonald",
    "position": "LB",
    "school": "North Carolina",
-   "declared": false,
    "boards": 3,
    "high": 402,
    "low": 470
   },
   {
-   "rank": 470,
-   "slug": "quinten-joyner",
-   "name": "Quinten Joyner",
-   "position": "RB",
-   "school": "Texas Tech",
-   "declared": false,
-   "boards": 2,
-   "high": 283,
-   "low": 463
-  },
-  {
-   "rank": 471,
+   "rank": 472,
    "slug": "derek-williams-jr",
    "name": "Derek Williams Jr",
    "position": "S",
    "school": "Texas",
-   "declared": false,
    "boards": 2,
    "high": 265,
    "low": 538
   },
   {
-   "rank": 472,
+   "rank": 473,
    "slug": "kenny-soares-jr",
    "name": "Kenny Soares Jr.",
    "position": "LB",
    "school": "Michigan State",
-   "declared": false,
    "boards": 3,
-   "high": 423,
+   "high": 422,
    "low": 484
-  },
-  {
-   "rank": 473,
-   "slug": "elhadj-fall",
-   "name": "Elhadj Fall",
-   "position": "DL",
-   "school": "Virginia Tech",
-   "declared": false,
-   "boards": 3,
-   "high": 390,
-   "low": 497
   },
   {
    "rank": 474,
@@ -5248,395 +4839,362 @@
    "name": "Aycen Stevens",
    "position": "EDGE",
    "school": "Virginia Tech",
-   "declared": false,
    "boards": 2,
    "high": 421,
    "low": 436
   },
   {
    "rank": 475,
+   "slug": "elhadj-fall",
+   "name": "Elhadj Fall",
+   "position": "DL",
+   "school": "Virginia Tech",
+   "boards": 3,
+   "high": 390,
+   "low": 497
+  },
+  {
+   "rank": 476,
    "slug": "aj-green",
    "name": "AJ Green",
    "position": "EDGE",
    "school": "Louisville",
-   "declared": false,
    "boards": 4,
    "high": 301,
    "low": 599
   },
   {
-   "rank": 476,
+   "rank": 477,
    "slug": "gideon-espn-lampron",
    "name": "Gideon ESPN Lampron",
    "position": "LB",
    "school": "Colorado",
-   "declared": true,
+   "declared": "2026-12-11",
    "boards": 2,
    "high": 370,
-   "low": 440
+   "low": 439
   },
   {
-   "rank": 477,
+   "rank": 478,
    "slug": "gio-lopez",
    "name": "Gio Lopez",
    "position": "QB",
    "school": "Wake Forest",
-   "declared": false,
    "boards": 3,
    "high": 448,
-   "low": 456
+   "low": 455
   },
   {
-   "rank": 478,
+   "rank": 479,
    "slug": "marquis-buchanan",
    "name": "Marquis Buchanan",
    "position": "WR",
    "school": "Rhode Island",
-   "declared": false,
+   "invited": true,
    "boards": 3,
    "high": 422,
    "low": 489
   },
   {
-   "rank": 479,
+   "rank": 480,
    "slug": "carson-kent",
    "name": "Carson Kent",
    "position": "TE",
    "school": "Pittsburgh",
-   "declared": false,
    "boards": 3,
    "high": 404,
    "low": 479
   },
   {
-   "rank": 480,
+   "rank": 481,
    "slug": "bruce-mitchell",
    "name": "Bruce Mitchell",
    "position": "IOL",
    "school": "BYU",
-   "declared": false,
    "boards": 2,
    "high": 435,
    "low": 440
   },
   {
-   "rank": 481,
+   "rank": 482,
    "slug": "ikenna-ezeogu",
    "name": "Ikenna Ezeogu",
    "position": "DL",
    "school": "Penn State",
-   "declared": false,
    "boards": 3,
-   "high": 394,
+   "high": 393,
    "low": 538
   },
   {
-   "rank": 482,
+   "rank": 483,
    "slug": "teague-andersen",
    "name": "Teague Andersen",
    "position": "IOL",
    "school": "NC State",
-   "declared": false,
    "boards": 2,
    "high": 421,
    "low": 461
   },
   {
-   "rank": 483,
+   "rank": 484,
    "slug": "timmy-hinspeter",
    "name": "Timmy Hinspeter",
    "position": "LB",
    "school": "UMass",
-   "declared": false,
    "boards": 3,
-   "high": 416,
+   "high": 415,
    "low": 524
   },
   {
-   "rank": 484,
+   "rank": 485,
    "slug": "kp-price",
    "name": "KP Price",
    "position": "S",
    "school": "Boston College",
-   "declared": false,
    "boards": 2,
    "high": 424,
    "low": 469
   },
   {
-   "rank": 485,
+   "rank": 486,
    "slug": "isaiah-horton",
    "name": "Isaiah Horton",
    "position": "WR",
    "school": "Texas A&M",
-   "declared": false,
    "boards": 3,
-   "high": 376,
+   "high": 375,
    "low": 521
   },
   {
-   "rank": 486,
+   "rank": 487,
+   "slug": "jk-johnson",
+   "name": "JK Johnson",
+   "position": "CB",
+   "school": "Florida Atlantic",
+   "boards": 2,
+   "high": 292,
+   "low": 496
+  },
+  {
+   "rank": 488,
    "slug": "ezra-christensen",
    "name": "Ezra Christensen",
    "position": "DL",
    "school": "Colorado",
-   "declared": true,
+   "declared": "2026-12-15",
    "boards": 3,
-   "high": 449,
+   "high": 448,
    "low": 503
   },
   {
-   "rank": 487,
+   "rank": 489,
    "slug": "london-humphreys",
    "name": "London Humphreys",
    "position": "WR",
    "school": "Georgia",
-   "declared": false,
    "boards": 2,
    "high": 300,
    "low": 563
   },
   {
-   "rank": 488,
+   "rank": 490,
    "slug": "jahlil-florence",
    "name": "Jahlil Florence",
    "position": "CB",
    "school": "Missouri",
-   "declared": false,
    "boards": 2,
    "high": 430,
    "low": 486
   },
   {
-   "rank": 489,
+   "rank": 491,
    "slug": "leon-bell",
    "name": "Leon Bell",
    "position": "OT",
    "school": "Colorado",
-   "declared": false,
    "boards": 3,
-   "high": 411,
+   "high": 410,
    "low": 577
   },
   {
-   "rank": 490,
-   "slug": "jk-johnson",
-   "name": "JK Johnson",
-   "position": "CB",
-   "school": "Florida Atlantic",
-   "declared": false,
-   "boards": 2,
-   "high": 292,
-   "low": 497
-  },
-  {
-   "rank": 491,
+   "rank": 492,
    "slug": "john-pica",
    "name": "John Pica",
    "position": "OT",
    "school": "South Dakota State",
-   "declared": false,
    "boards": 2,
    "high": 426,
    "low": 493
   },
   {
-   "rank": 492,
-   "slug": "antwan-peek-jr",
-   "name": "Antwan Peek Jr",
-   "position": "S",
-   "school": "Cincinnati",
-   "declared": false,
-   "boards": 2,
-   "high": 415,
-   "low": 515
-  },
-  {
    "rank": 493,
-   "slug": "joe-hjelle",
-   "name": "Joe Hjelle",
-   "position": "DL",
-   "school": "Indiana",
-   "declared": false,
-   "boards": 2,
-   "high": 431,
-   "low": 499
-  },
-  {
-   "rank": 494,
-   "slug": "robert-woodyard-jr",
-   "name": "Robert Woodyard Jr",
-   "position": "LB",
-   "school": "Missouri",
-   "declared": false,
-   "boards": 2,
-   "high": 427,
-   "low": 504
-  },
-  {
-   "rank": 495,
    "slug": "jake-johnson",
    "name": "Jake Johnson",
    "position": "TE",
    "school": "Auburn",
-   "declared": false,
    "boards": 2,
    "high": 280,
    "low": 586
   },
   {
-   "rank": 496,
-   "slug": "jake-maikkula",
-   "name": "Jake Maikkula",
-   "position": "IOL",
-   "school": "Oklahoma",
-   "declared": false,
+   "rank": 494,
+   "slug": "antwan-peek-jr",
+   "name": "Antwan Peek Jr",
+   "position": "S",
+   "school": "Cincinnati",
    "boards": 2,
-   "high": 439,
-   "low": 494
+   "high": 415,
+   "low": 515
+  },
+  {
+   "rank": 495,
+   "slug": "joe-hjelle",
+   "name": "Joe Hjelle",
+   "position": "DL",
+   "school": "Indiana",
+   "boards": 2,
+   "high": 431,
+   "low": 499
+  },
+  {
+   "rank": 496,
+   "slug": "robert-woodyard-jr",
+   "name": "Robert Woodyard Jr",
+   "position": "LB",
+   "school": "Missouri",
+   "boards": 2,
+   "high": 427,
+   "low": 504
   },
   {
    "rank": 497,
-   "slug": "rocco-becht",
-   "name": "Rocco Becht",
-   "position": "QB",
-   "school": "Penn State",
-   "declared": false,
-   "boards": 2,
-   "high": 417,
-   "low": 524
-  },
-  {
-   "rank": 498,
-   "slug": "charles-pierre-jr",
-   "name": "Charles Pierre Jr.",
-   "position": "RB",
-   "school": "South Dakota",
-   "declared": false,
-   "boards": 3,
-   "high": 405,
-   "low": 541
-  },
-  {
-   "rank": 499,
    "slug": "cole-sullivan",
    "name": "Cole Sullivan",
    "position": "LB",
    "school": "Oklahoma",
-   "declared": false,
    "boards": 2,
    "high": 372,
    "low": 547
   },
   {
+   "rank": 498,
+   "slug": "jake-maikkula",
+   "name": "Jake Maikkula",
+   "position": "IOL",
+   "school": "Oklahoma",
+   "boards": 2,
+   "high": 439,
+   "low": 494
+  },
+  {
+   "rank": 499,
+   "slug": "nijhay-burt",
+   "name": "NiJhay Burt",
+   "position": "CB",
+   "school": "Michigan State",
+   "boards": 2,
+   "high": 392,
+   "low": 520
+  },
+  {
    "rank": 500,
+   "slug": "charles-pierre-jr",
+   "name": "Charles Pierre Jr.",
+   "position": "RB",
+   "school": "South Dakota",
+   "boards": 3,
+   "high": 404,
+   "low": 541
+  },
+  {
+   "rank": 501,
+   "slug": "rocco-becht",
+   "name": "Rocco Becht",
+   "position": "QB",
+   "school": "Penn State",
+   "boards": 2,
+   "high": 417,
+   "low": 524
+  },
+  {
+   "rank": 502,
    "slug": "jonathan-thompson",
    "name": "Jonathan Thompson",
    "position": "LB",
    "school": "Cincinnati",
-   "declared": false,
    "boards": 2,
    "high": 425,
    "low": 517
   },
   {
-   "rank": 501,
-   "slug": "nijhay-burt",
-   "name": "NiJhay Burt",
-   "position": "CB",
-   "school": "Michigan State",
-   "declared": false,
-   "boards": 2,
-   "high": 393,
-   "low": 520
-  },
-  {
-   "rank": 502,
+   "rank": 503,
    "slug": "darren-agu",
    "name": "Darren Agu",
    "position": "EDGE",
    "school": "New Mexico",
-   "declared": false,
    "boards": 3,
-   "high": 429,
+   "high": 428,
    "low": 531
   },
   {
-   "rank": 503,
+   "rank": 504,
    "slug": "emmanuel-kojo-poku",
    "name": "Emmanuel Kojo Poku",
    "position": "IOL",
    "school": "South Carolina",
-   "declared": false,
    "boards": 2,
-   "high": 401,
+   "high": 400,
    "low": 518
   },
   {
-   "rank": 504,
+   "rank": 505,
    "slug": "decker-degraaf",
    "name": "Decker DeGraaf",
    "position": "TE",
    "school": "Washington",
-   "declared": false,
    "boards": 2,
-   "high": 407,
+   "high": 406,
    "low": 492
   },
   {
-   "rank": 505,
+   "rank": 506,
    "slug": "jeremiah-mcclellan",
    "name": "Jeremiah McClellan",
    "position": "WR",
    "school": "Oregon",
-   "declared": false,
    "boards": 2,
-   "high": 443,
+   "high": 442,
    "low": 482
   },
   {
-   "rank": 506,
+   "rank": 507,
    "slug": "aidan-laughery",
    "name": "Aidan Laughery",
    "position": "RB",
    "school": "Illinois",
-   "declared": false,
    "boards": 2,
    "high": 440,
    "low": 523
   },
   {
-   "rank": 507,
+   "rank": 508,
    "slug": "easton-messer",
    "name": "Easton Messer",
    "position": "WR",
    "school": "Florida Atlantic",
-   "declared": false,
    "boards": 2,
    "high": 404,
    "low": 575
   },
   {
-   "rank": 508,
+   "rank": 509,
    "slug": "brandon-inniss",
    "name": "Brandon Inniss",
    "position": "WR",
    "school": "Ohio State",
-   "declared": false,
    "boards": 3,
    "high": 295,
    "low": 642
-  },
-  {
-   "rank": 509,
-   "slug": "jimarion-mccrimon",
-   "name": "Jimarion McCrimon",
-   "position": "OT",
-   "school": "NC State",
-   "declared": false,
-   "boards": 2,
-   "high": 467,
-   "low": 506
   },
   {
    "rank": 510,
@@ -5644,87 +5202,79 @@
    "name": "DQ Smith",
    "position": "S",
    "school": "Virginia Tech",
-   "declared": false,
    "boards": 2,
-   "high": 403,
+   "high": 402,
    "low": 549
   },
   {
    "rank": 511,
+   "slug": "jimarion-mccrimon",
+   "name": "Jimarion McCrimon",
+   "position": "OT",
+   "school": "NC State",
+   "boards": 2,
+   "high": 467,
+   "low": 506
+  },
+  {
+   "rank": 512,
    "slug": "joe-brunner",
    "name": "Joe Brunner",
    "position": "IOL",
    "school": "Indiana",
-   "declared": false,
    "boards": 2,
-   "high": 412,
+   "high": 411,
    "low": 522
   },
   {
-   "rank": 512,
+   "rank": 513,
    "slug": "isaiah-glasker",
    "name": "Isaiah Glasker",
    "position": "LB",
    "school": "BYU",
-   "declared": false,
    "boards": 2,
    "high": 438,
    "low": 574
   },
   {
-   "rank": 513,
+   "rank": 514,
    "slug": "armel-mukam",
    "name": "Armel Mukam",
    "position": "DL",
    "school": "Notre Dame",
-   "declared": false,
    "boards": 2,
    "high": 451,
    "low": 554
   },
   {
-   "rank": 514,
+   "rank": 515,
    "slug": "marcel-reed",
    "name": "Marcel Reed",
    "position": "QB",
    "school": "Texas A&M",
-   "declared": false,
    "boards": 2,
    "high": 456,
    "low": 555
   },
   {
-   "rank": 515,
+   "rank": 516,
    "slug": "quinten-christensen",
    "name": "Quinten Christensen",
    "position": "OT",
    "school": "South Dakota State",
-   "declared": false,
    "boards": 2,
    "high": 441,
    "low": 571
   },
   {
-   "rank": 516,
+   "rank": 517,
    "slug": "hunter-green",
    "name": "Hunter Green",
    "position": "P",
    "school": "Washington",
-   "declared": false,
    "boards": 2,
    "high": 444,
    "low": 574
-  },
-  {
-   "rank": 517,
-   "slug": "justin-okoronkwo",
-   "name": "Justin Okoronkwo",
-   "position": "LB",
-   "school": "South Carolina",
-   "declared": false,
-   "boards": 2,
-   "high": 451,
-   "low": 533
   },
   {
    "rank": 518,
@@ -5732,9 +5282,8 @@
    "name": "Knijeah Harris",
    "position": "IOL",
    "school": "Florida",
-   "declared": false,
    "boards": 3,
-   "high": 464,
+   "high": 463,
    "low": 572
   },
   {
@@ -5743,7 +5292,6 @@
    "name": "Micah Ford",
    "position": "RB",
    "school": "Stanford",
-   "declared": false,
    "boards": 2,
    "high": 443,
    "low": 590
@@ -5754,7 +5302,6 @@
    "name": "Ashton Craig",
    "position": "IOL",
    "school": "Notre Dame",
-   "declared": false,
    "boards": 2,
    "high": 487,
    "low": 544
@@ -5765,54 +5312,49 @@
    "name": "Tyree Adams",
    "position": "OT",
    "school": "Texas A&M",
-   "declared": false,
    "boards": 2,
    "high": 445,
    "low": 595
   },
   {
    "rank": 522,
-   "slug": "thomas-castellanos",
-   "name": "Thomas Castellanos",
-   "position": "QB",
-   "school": "Texas Tech",
-   "declared": false,
-   "boards": 3,
-   "high": 473,
-   "low": 591
-  },
-  {
-   "rank": 523,
-   "slug": "ben-taylor-whitfield",
-   "name": "Ben Taylor-Whitfield",
-   "position": "OT",
-   "school": "TCU",
-   "declared": false,
-   "boards": 2,
-   "high": 462,
-   "low": 595
-  },
-  {
-   "rank": 524,
    "slug": "trace-thaden",
    "name": "Trace Thaden",
    "position": "OT",
    "school": "North Dakota",
-   "declared": false,
    "boards": 2,
-   "high": 368,
+   "high": 367,
    "low": 686
   },
   {
-   "rank": 525,
+   "rank": 523,
+   "slug": "thomas-castellanos",
+   "name": "Thomas Castellanos",
+   "position": "QB",
+   "school": "Texas Tech",
+   "boards": 3,
+   "high": 472,
+   "low": 591
+  },
+  {
+   "rank": 524,
    "slug": "ashton-stamps",
    "name": "Ashton Stamps",
    "position": "CB",
    "school": "Arizona State",
-   "declared": false,
    "boards": 2,
-   "high": 442,
+   "high": 441,
    "low": 575
+  },
+  {
+   "rank": 525,
+   "slug": "ben-taylor-whitfield",
+   "name": "Ben Taylor-Whitfield",
+   "position": "OT",
+   "school": "TCU",
+   "boards": 2,
+   "high": 462,
+   "low": 595
   },
   {
    "rank": 526,
@@ -5820,7 +5362,6 @@
    "name": "Noah Josey",
    "position": "IOL",
    "school": "Virginia",
-   "declared": false,
    "boards": 2,
    "high": 509,
    "low": 540
@@ -5831,43 +5372,39 @@
    "name": "Lucas Carneiro",
    "position": "K",
    "school": "Mississippi",
-   "declared": false,
    "boards": 3,
    "high": 478,
    "low": 641
   },
   {
    "rank": 528,
+   "slug": "jeremiah-cooper",
+   "name": "Jeremiah Cooper",
+   "position": "CB",
+   "school": "Penn State",
+   "boards": 2,
+   "high": 476,
+   "low": 524
+  },
+  {
+   "rank": 529,
    "slug": "raion-strader",
    "name": "Raion Strader",
    "position": "CB",
    "school": "Pittsburgh",
-   "declared": false,
    "boards": 2,
    "high": 511,
    "low": 560
   },
   {
-   "rank": 529,
-   "slug": "jeremiah-cooper",
-   "name": "Jeremiah Cooper",
-   "position": "S",
-   "school": "Penn State",
-   "declared": false,
-   "boards": 2,
-   "high": 477,
-   "low": 524
-  },
-  {
    "rank": 530,
-   "slug": "connor-robertson",
-   "name": "Connor Robertson",
-   "position": "IOL",
-   "school": "Texas",
-   "declared": false,
+   "slug": "walker-eget",
+   "name": "Walker Eget",
+   "position": "QB",
+   "school": "Duke",
    "boards": 2,
-   "high": 513,
-   "low": 567
+   "high": 433,
+   "low": 593
   },
   {
    "rank": 531,
@@ -5875,131 +5412,119 @@
    "name": "Zach Rowell",
    "position": "DL",
    "school": "Stanford",
-   "declared": false,
    "boards": 2,
-   "high": 476,
+   "high": 475,
    "low": 573
   },
   {
    "rank": 532,
+   "slug": "connor-robertson",
+   "name": "Connor Robertson",
+   "position": "IOL",
+   "school": "Texas",
+   "boards": 2,
+   "high": 513,
+   "low": 567
+  },
+  {
+   "rank": 533,
+   "slug": "gabe-burkle",
+   "name": "Gabe Burkle",
+   "position": "TE",
+   "school": "Penn State",
+   "boards": 2,
+   "high": 478,
+   "low": 574
+  },
+  {
+   "rank": 534,
    "slug": "tymere-jackson",
    "name": "Tymere Jackson",
    "position": "EDGE",
    "school": "Texas State",
-   "declared": false,
    "boards": 2,
    "high": 525,
    "low": 561
   },
   {
-   "rank": 533,
-   "slug": "walker-eget",
-   "name": "Walker Eget",
-   "position": "QB",
-   "school": "Duke",
-   "declared": false,
+   "rank": 535,
+   "slug": "judge-collier",
+   "name": "Judge Collier",
+   "position": "CB",
+   "school": "South Carolina",
    "boards": 2,
-   "high": 435,
-   "low": 593
+   "high": 462,
+   "low": 597
   },
   {
-   "rank": 534,
+   "rank": 536,
+   "slug": "jordan-cooke",
+   "name": "Jordan Cooke",
+   "position": "QB",
+   "school": "Idaho State",
+   "boards": 2,
+   "high": 464,
+   "low": 596
+  },
+  {
+   "rank": 537,
    "slug": "caleb-bacon",
    "name": "Caleb Bacon",
    "position": "LB",
    "school": "Penn State",
-   "declared": false,
    "boards": 2,
    "high": 519,
    "low": 572
   },
   {
-   "rank": 535,
-   "slug": "gabe-burkle",
-   "name": "Gabe Burkle",
+   "rank": 538,
+   "slug": "dylan-wade",
+   "name": "Dylan Wade",
    "position": "TE",
-   "school": "Penn State",
-   "declared": false,
+   "school": "UCF",
+   "boards": 2,
+   "high": 482,
+   "low": 581
+  },
+  {
+   "rank": 539,
+   "slug": "louis-brown-iv",
+   "name": "Louis Brown IV",
+   "position": "WR",
+   "school": "Baylor",
    "boards": 2,
    "high": 479,
-   "low": 574
+   "low": 587
   },
   {
-   "rank": 536,
-   "slug": "judge-collier",
-   "name": "Judge Collier",
-   "position": "CB",
-   "school": "South Carolina",
-   "declared": false,
-   "boards": 2,
-   "high": 463,
-   "low": 597
-  },
-  {
-   "rank": 537,
-   "slug": "jordan-cooke",
-   "name": "Jordan Cooke",
-   "position": "QB",
-   "school": "Idaho State",
-   "declared": false,
-   "boards": 2,
-   "high": 465,
-   "low": 596
-  },
-  {
-   "rank": 538,
+   "rank": 540,
    "slug": "jaquez-white",
    "name": "Jaquez White",
    "position": "CB",
    "school": "Virginia Tech",
-   "declared": false,
    "boards": 2,
    "high": 542,
    "low": 555
   },
   {
-   "rank": 539,
-   "slug": "jason-onye",
-   "name": "Jason Onye",
-   "position": "DL",
-   "school": "Notre Dame",
-   "declared": false,
-   "boards": 2,
-   "high": 499,
-   "low": 604
-  },
-  {
-   "rank": 540,
-   "slug": "dylan-wade",
-   "name": "Dylan Wade",
-   "position": "TE",
-   "school": "UCF",
-   "declared": false,
-   "boards": 2,
-   "high": 483,
-   "low": 581
-  },
-  {
    "rank": 541,
-   "slug": "louis-brown-iv",
-   "name": "Louis Brown IV",
-   "position": "WR",
-   "school": "Baylor",
-   "declared": false,
-   "boards": 2,
-   "high": 480,
-   "low": 587
-  },
-  {
-   "rank": 542,
    "slug": "ty-pennington",
    "name": "Ty Pennington",
    "position": "QB",
    "school": "Northern Arizona",
-   "declared": false,
    "boards": 2,
-   "high": 482,
+   "high": 481,
    "low": 554
+  },
+  {
+   "rank": 542,
+   "slug": "jason-onye",
+   "name": "Jason Onye",
+   "position": "DL",
+   "school": "Notre Dame",
+   "boards": 2,
+   "high": 499,
+   "low": 604
   },
   {
    "rank": 543,
@@ -6007,7 +5532,6 @@
    "name": "Ethan Wesloski",
    "position": "LB",
    "school": "Oklahoma State",
-   "declared": false,
    "boards": 2,
    "high": 527,
    "low": 592
@@ -6018,9 +5542,8 @@
    "name": "Brady Small",
    "position": "IOL",
    "school": "Army",
-   "declared": false,
    "boards": 2,
-   "high": 488,
+   "high": 487,
    "low": 587
   },
   {
@@ -6029,9 +5552,8 @@
    "name": "Tate Sandell",
    "position": "K",
    "school": "Oklahoma",
-   "declared": false,
    "boards": 2,
-   "high": 485,
+   "high": 484,
    "low": 628
   },
   {
@@ -6040,43 +5562,39 @@
    "name": "Tyler Ebel",
    "position": "P",
    "school": "Vanderbilt",
-   "declared": false,
    "boards": 2,
    "high": 497,
    "low": 653
   },
   {
    "rank": 547,
+   "slug": "peyton-woodring",
+   "name": "Peyton Woodring",
+   "position": "K",
+   "school": "Georgia",
+   "boards": 2,
+   "high": 488,
+   "low": 636
+  },
+  {
+   "rank": 548,
    "slug": "simeon-harris",
    "name": "Simeon Harris",
    "position": "S",
    "school": "Fresno State",
-   "declared": false,
    "boards": 2,
    "high": 556,
    "low": 588
   },
   {
-   "rank": 548,
+   "rank": 549,
    "slug": "antonio-watts",
    "name": "Antonio Watts",
    "position": "S",
    "school": "Louisville",
-   "declared": false,
    "boards": 2,
    "high": 565,
    "low": 580
-  },
-  {
-   "rank": 549,
-   "slug": "peyton-woodring",
-   "name": "Peyton Woodring",
-   "position": "K",
-   "school": "Georgia",
-   "declared": false,
-   "boards": 2,
-   "high": 489,
-   "low": 636
   },
   {
    "rank": 550,
@@ -6084,9 +5602,8 @@
    "name": "Antonio Chadha",
    "position": "K",
    "school": "Pittsburgh",
-   "declared": false,
    "boards": 2,
-   "high": 491,
+   "high": 490,
    "low": 637
   },
   {
@@ -6095,9 +5612,8 @@
    "name": "Ethan Moczulski",
    "position": "K",
    "school": "Illinois",
-   "declared": false,
    "boards": 2,
-   "high": 494,
+   "high": 493,
    "low": 643
   },
   {
@@ -6106,9 +5622,8 @@
    "name": "Tellek Lockette",
    "position": "IOL",
    "school": "Maryland",
-   "declared": false,
    "boards": 2,
-   "high": 460,
+   "high": 459,
    "low": 693
   },
   {
@@ -6117,9 +5632,8 @@
    "name": "Will Hryszko",
    "position": "K",
    "school": "Ohio",
-   "declared": false,
    "boards": 2,
-   "high": 496,
+   "high": 495,
    "low": 645
   },
   {
@@ -6128,9 +5642,8 @@
    "name": "Stone Harrington",
    "position": "K",
    "school": "Texas Tech",
-   "declared": false,
    "boards": 2,
-   "high": 498,
+   "high": 497,
    "low": 646
   },
   {
@@ -6139,9 +5652,8 @@
    "name": "Gabe Panikowski",
    "position": "K",
    "school": "Florida State",
-   "declared": false,
    "boards": 2,
-   "high": 500,
+   "high": 499,
    "low": 648
   },
   {
@@ -6150,7 +5662,6 @@
    "name": "Joshua Sales Jr",
    "position": "OT",
    "school": "Austin Peay",
-   "declared": false,
    "boards": 2,
    "high": 520,
    "low": 672
@@ -6161,1542 +5672,9 @@
    "name": "Samuel Gbatu Jr",
    "position": "WR",
    "school": "UC Davis",
-   "declared": false,
    "boards": 2,
    "high": 573,
    "low": 695
-  }
- ],
- "decisions": [
-  {
-   "name": "Charlie Becker",
-   "school": "Indiana",
-   "status": "declared"
-  },
-  {
-   "name": "D.J. Hicks",
-   "school": "Texas A&M",
-   "status": "returning"
-  },
-  {
-   "name": "Duke Watson",
-   "school": "UCF",
-   "status": "returning"
-  },
-  {
-   "name": "Lacota Dippre",
-   "school": "Florida",
-   "status": "returning"
-  },
-  {
-   "name": "Matt Wagner",
-   "school": "Boise State",
-   "status": "returning"
-  },
-  {
-   "name": "Tony Diaz",
-   "school": "Iowa",
-   "status": "returning"
-  },
-  {
-   "name": "Wilkin Formby",
-   "school": "Texas A&M",
-   "status": "returning"
-  },
-  {
-   "name": "Alex VanSumeren",
-   "school": "USC",
-   "status": "returning"
-  },
-  {
-   "name": "Bryce Hawthorne",
-   "school": "Iowa",
-   "status": "returning"
-  },
-  {
-   "name": "Cam Buffington",
-   "school": "Iowa",
-   "status": "returning"
-  },
-  {
-   "name": "Christian Driver",
-   "school": "Abilene Christian",
-   "status": "declared"
-  },
-  {
-   "name": "Cole Tabb",
-   "school": "Cincinnati",
-   "status": "returning"
-  },
-  {
-   "name": "Corey Wells",
-   "school": "Auburn",
-   "status": "returning"
-  },
-  {
-   "name": "Devan Thompkins",
-   "school": "Alabama",
-   "status": "declared"
-  },
-  {
-   "name": "Deven Bryant",
-   "school": "USC",
-   "status": "returning"
-  },
-  {
-   "name": "DJ Vonnahme",
-   "school": "Iowa",
-   "status": "returning"
-  },
-  {
-   "name": "Donovan Starr",
-   "school": "Clemson",
-   "status": "returning"
-  },
-  {
-   "name": "Duke Clark",
-   "school": "Florida",
-   "status": "returning"
-  },
-  {
-   "name": "Elbert Hill IV",
-   "school": "USC",
-   "status": "returning"
-  },
-  {
-   "name": "Jelani Thurman",
-   "school": "North Carolina",
-   "status": "declared"
-  },
-  {
-   "name": "Kayden Dixon-Wyatt",
-   "school": "USC",
-   "status": "returning"
-  },
-  {
-   "name": "Khmori House",
-   "school": "Arkansas",
-   "status": "returning"
-  },
-  {
-   "name": "Mario Craver",
-   "school": "Texas A&M",
-   "status": "returning"
-  },
-  {
-   "name": "Owen Chambliss",
-   "school": "Nebraska",
-   "status": "declared"
-  },
-  {
-   "name": "Peyton Bowen",
-   "school": "Oklahoma",
-   "status": "declared"
-  },
-  {
-   "name": "Qua Moss",
-   "school": "Tennessee",
-   "status": "declared"
-  },
-  {
-   "name": "Taevion Swint",
-   "school": "UCF",
-   "status": "returning"
-  },
-  {
-   "name": "Tavion Gadson",
-   "school": "Kentucky",
-   "status": "declared"
-  },
-  {
-   "name": "Aidan O'Callaghan",
-   "school": "Memphis",
-   "status": "returning"
-  },
-  {
-   "name": "Air Noland",
-   "school": "Memphis",
-   "status": "returning"
-  },
-  {
-   "name": "Alex Asparuhov",
-   "school": "Alabama",
-   "status": "returning"
-  },
-  {
-   "name": "Arnold Barnes",
-   "school": "Iowa State",
-   "status": "returning"
-  },
-  {
-   "name": "Carter Smith",
-   "school": "Indiana",
-   "status": "declared"
-  },
-  {
-   "name": "Fatutoa Henry",
-   "school": "Alabama",
-   "status": "declared"
-  },
-  {
-   "name": "Gavin Grover",
-   "school": "Cincinnati",
-   "status": "returning"
-  },
-  {
-   "name": "Hasaan Sykes",
-   "school": "Kentucky",
-   "status": "returning"
-  },
-  {
-   "name": "Jahiem Johnson",
-   "school": "Arkansas",
-   "status": "returning"
-  },
-  {
-   "name": "Jermane Hayes",
-   "school": "Memphis",
-   "status": "returning"
-  },
-  {
-   "name": "Jordan Gant",
-   "school": "Akron",
-   "status": "declared"
-  },
-  {
-   "name": "Jordan Thompson",
-   "school": "Memphis",
-   "status": "returning"
-  },
-  {
-   "name": "Joshua Joseph",
-   "school": "Memphis",
-   "status": "returning"
-  },
-  {
-   "name": "Junior Poyser",
-   "school": "Wisconsin",
-   "status": "returning"
-  },
-  {
-   "name": "Luke Metz",
-   "school": "Alabama",
-   "status": "returning"
-  },
-  {
-   "name": "Omarion Miller",
-   "school": "Arizona State",
-   "status": "returning"
-  },
-  {
-   "name": "Terez Davis",
-   "school": "Ole Miss",
-   "status": "returning"
-  },
-  {
-   "name": "Tobias Raymond",
-   "school": "USC",
-   "status": "returning"
-  },
-  {
-   "name": "Ty Benefield",
-   "school": "LSU",
-   "status": "declared"
-  },
-  {
-   "name": "Yamir Knight",
-   "school": "SMU",
-   "status": "returning"
-  },
-  {
-   "name": "Landon Green",
-   "school": "Jackson State",
-   "status": "declared"
-  },
-  {
-   "name": "Sam Greene",
-   "school": "Kentucky",
-   "status": "returning"
-  },
-  {
-   "name": "Tre Bell III",
-   "school": "Michigan State",
-   "status": "declared"
-  },
-  {
-   "name": "Tyler Smith",
-   "school": "South Carolina State",
-   "status": "declared"
-  },
-  {
-   "name": "Aaron Chiles",
-   "school": "Florida",
-   "status": "returning"
-  },
-  {
-   "name": "Aaron Philo",
-   "school": "Florida",
-   "status": "returning"
-  },
-  {
-   "name": "Ansel Din-Mbuh",
-   "school": "TCU",
-   "status": "returning"
-  },
-  {
-   "name": "Bailey Stockton",
-   "school": "Florida",
-   "status": "returning"
-  },
-  {
-   "name": "Bryce Deas",
-   "school": "Auburn",
-   "status": "returning"
-  },
-  {
-   "name": "Conor Talty",
-   "school": "Alabama",
-   "status": "returning"
-  },
-  {
-   "name": "DK Kalu",
-   "school": "Florida",
-   "status": "returning"
-  },
-  {
-   "name": "Dylan Purter",
-   "school": "Florida",
-   "status": "returning"
-  },
-  {
-   "name": "Evan Tengesdahl",
-   "school": "Cincinnati",
-   "status": "declared"
-  },
-  {
-   "name": "Heze Kent",
-   "school": "Florida",
-   "status": "returning"
-  },
-  {
-   "name": "Jamari Lyons",
-   "school": "Florida",
-   "status": "returning"
-  },
-  {
-   "name": "Jayden Jackson",
-   "school": "Oklahoma",
-   "status": "returning"
-  },
-  {
-   "name": "Judea Milon",
-   "school": "Cincinnati",
-   "status": "declared"
-  },
-  {
-   "name": "Justin Williams",
-   "school": "UCLA",
-   "status": "returning"
-  },
-  {
-   "name": "London Montgomery",
-   "school": "Florida",
-   "status": "returning"
-  },
-  {
-   "name": "Marquez Daniel",
-   "school": "Florida",
-   "status": "returning"
-  },
-  {
-   "name": "Michael Fasusi",
-   "school": "Oklahoma",
-   "status": "returning"
-  },
-  {
-   "name": "Myles Johnson",
-   "school": "Florida",
-   "status": "returning"
-  },
-  {
-   "name": "Patrick Durkin",
-   "school": "Florida",
-   "status": "returning"
-  },
-  {
-   "name": "Taran Tyo",
-   "school": "Cincinnati",
-   "status": "declared"
-  },
-  {
-   "name": "Teddy Hoffmann",
-   "school": "NC State",
-   "status": "returning"
-  },
-  {
-   "name": "TJ Dice Jr.",
-   "school": "Florida",
-   "status": "returning"
-  },
-  {
-   "name": "Trace Johnson",
-   "school": "Tulane",
-   "status": "returning"
-  },
-  {
-   "name": "Ty Jackson",
-   "school": "Florida",
-   "status": "returning"
-  },
-  {
-   "name": "Vernell Brown III",
-   "school": "Florida",
-   "status": "returning"
-  },
-  {
-   "name": "Victor Lincoln Jr.",
-   "school": "Ole Miss",
-   "status": "returning"
-  },
-  {
-   "name": "Blake Purchase",
-   "school": "Ole Miss",
-   "status": "returning"
-  },
-  {
-   "name": "Caleb Komolafe",
-   "school": "Northwestern",
-   "status": "returning"
-  },
-  {
-   "name": "Christian Wingfield",
-   "school": "Florida A&M",
-   "status": "declared"
-  },
-  {
-   "name": "Elinneus Davis",
-   "school": "Washington",
-   "status": "returning"
-  },
-  {
-   "name": "Griffin Wilde",
-   "school": "Northwestern",
-   "status": "returning"
-  },
-  {
-   "name": "Harris Sewell",
-   "school": "Clemson",
-   "status": "returning"
-  },
-  {
-   "name": "J.C. Evans",
-   "school": "James Madison",
-   "status": "returning"
-  },
-  {
-   "name": "Jackson Kleather",
-   "school": "Northwestern",
-   "status": "returning"
-  },
-  {
-   "name": "Jason Zandamela",
-   "school": "Florida",
-   "status": "returning"
-  },
-  {
-   "name": "Jaylen Jennings",
-   "school": "Arkansas-Pine Bluff",
-   "status": "declared"
-  },
-  {
-   "name": "Jeremiah Cobb",
-   "school": "Auburn",
-   "status": "returning"
-  },
-  {
-   "name": "Kaleb Knox",
-   "school": "Arkansas-Pine Bluff",
-   "status": "declared"
-  },
-  {
-   "name": "Kelley Jones",
-   "school": "Mississippi State",
-   "status": "declared"
-  },
-  {
-   "name": "Kerry Brown",
-   "school": "Minnesota",
-   "status": "returning"
-  },
-  {
-   "name": "London Simmons",
-   "school": "Alabama",
-   "status": "returning"
-  },
-  {
-   "name": "Luke Dehnicke",
-   "school": "Northwestern",
-   "status": "returning"
-  },
-  {
-   "name": "Mason Heintschel",
-   "school": "Pittsburgh",
-   "status": "returning"
-  },
-  {
-   "name": "Michael Kilbane",
-   "school": "Northwestern",
-   "status": "returning"
-  },
-  {
-   "name": "Reed Harris",
-   "school": "Arizona State",
-   "status": "declared"
-  },
-  {
-   "name": "Rhys Dakin",
-   "school": "Michigan State",
-   "status": "returning"
-  },
-  {
-   "name": "Scooter Jackson",
-   "school": "UCLA",
-   "status": "returning"
-  },
-  {
-   "name": "Suntarine Perkins",
-   "school": "Ole Miss",
-   "status": "returning"
-  },
-  {
-   "name": "Zach Courtney",
-   "school": "Coastal Carolina",
-   "status": "declared"
-  },
-  {
-   "name": "Aidan Chiles",
-   "school": "Northwestern",
-   "status": "returning"
-  },
-  {
-   "name": "Alex Tatsch",
-   "school": "Penn State",
-   "status": "returning"
-  },
-  {
-   "name": "Anthony Speca",
-   "school": "Purdue",
-   "status": "returning"
-  },
-  {
-   "name": "Brayden Thomas",
-   "school": "Michigan State",
-   "status": "returning"
-  },
-  {
-   "name": "Brendan Bett",
-   "school": "Florida",
-   "status": "returning"
-  },
-  {
-   "name": "C.J. Fite",
-   "school": "Arizona State",
-   "status": "returning"
-  },
-  {
-   "name": "Caleb Woodson",
-   "school": "Alabama",
-   "status": "declared"
-  },
-  {
-   "name": "Damon Ferguson Jr.",
-   "school": "Pittsburgh",
-   "status": "returning"
-  },
-  {
-   "name": "Daniel Hill",
-   "school": "Alabama",
-   "status": "returning"
-  },
-  {
-   "name": "Darius Taylor",
-   "school": "Minnesota",
-   "status": "returning"
-  },
-  {
-   "name": "David Stone",
-   "school": "Oklahoma",
-   "status": "declared"
-  },
-  {
-   "name": "Demond Williams",
-   "school": "Washington",
-   "status": "returning"
-  },
-  {
-   "name": "Dequane Prevo",
-   "school": "Arkansas",
-   "status": "returning"
-  },
-  {
-   "name": "DJ Ackerson Jr.",
-   "school": "Kansas State",
-   "status": "returning"
-  },
-  {
-   "name": "Isaac Nyenabo",
-   "school": "West Georgia",
-   "status": "returning"
-  },
-  {
-   "name": "Joe Caudill",
-   "school": "Michigan State",
-   "status": "returning"
-  },
-  {
-   "name": "John Neider",
-   "school": "West Virginia",
-   "status": "returning"
-  },
-  {
-   "name": "Jourdin Houston",
-   "school": "Rutgers",
-   "status": "returning"
-  },
-  {
-   "name": "Jude Hall",
-   "school": "Arkansas",
-   "status": "returning"
-  },
-  {
-   "name": "Kevin Young Jr.",
-   "school": "Arkansas",
-   "status": "returning"
-  },
-  {
-   "name": "Matt Hofer",
-   "school": "Toledo",
-   "status": "returning"
-  },
-  {
-   "name": "Messiah Mickens",
-   "school": "Virginia Tech",
-   "status": "returning"
-  },
-  {
-   "name": "Noah Jennings",
-   "school": "Minnesota",
-   "status": "returning"
-  },
-  {
-   "name": "Prince Strachan",
-   "school": "West Virginia",
-   "status": "returning"
-  },
-  {
-   "name": "Vernon Allen III",
-   "school": "Rutgers",
-   "status": "returning"
-  },
-  {
-   "name": "Adeon Farmer",
-   "school": "Florida A&M",
-   "status": "declared"
-  },
-  {
-   "name": "Anthony Donkoh",
-   "school": "Penn State",
-   "status": "declared"
-  },
-  {
-   "name": "Audavion Collins",
-   "school": "Penn State",
-   "status": "declared"
-  },
-  {
-   "name": "Ben Murawski",
-   "school": "Michigan State",
-   "status": "declared"
-  },
-  {
-   "name": "Braden Awls",
-   "school": "Iowa State",
-   "status": "returning"
-  },
-  {
-   "name": "Braylon Collier",
-   "school": "Michigan State",
-   "status": "returning"
-  },
-  {
-   "name": "Charles Perkins",
-   "school": "Wisconsin",
-   "status": "declared"
-  },
-  {
-   "name": "Charlie Comella",
-   "school": "Boston College",
-   "status": "returning"
-  },
-  {
-   "name": "Connor Moberly",
-   "school": "Iowa State",
-   "status": "returning"
-  },
-  {
-   "name": "De'Marcus Riddick",
-   "school": "Auburn",
-   "status": "returning"
-  },
-  {
-   "name": "Devon Dampier",
-   "school": "Utah",
-   "status": "returning"
-  },
-  {
-   "name": "Dominic Johnson",
-   "school": "Toledo",
-   "status": "returning"
-  },
-  {
-   "name": "Elijah Kennedy",
-   "school": "North Carolina A&T",
-   "status": "declared"
-  },
-  {
-   "name": "Jackson Lloyd",
-   "school": "Alabama",
-   "status": "returning"
-  },
-  {
-   "name": "Javontay Martin",
-   "school": "Norfolk State",
-   "status": "declared"
-  },
-  {
-   "name": "Jaylen Raynor",
-   "school": "Iowa State",
-   "status": "returning"
-  },
-  {
-   "name": "Jordan Nunuha",
-   "school": "UCF",
-   "status": "returning"
-  },
-  {
-   "name": "JT Lindsey",
-   "school": "Ole Miss",
-   "status": "returning"
-  },
-  {
-   "name": "Luke Fahey",
-   "school": "Ohio State",
-   "status": "returning"
-  },
-  {
-   "name": "Matayo Uiagalelei",
-   "school": "Oregon",
-   "status": "declared"
-  },
-  {
-   "name": "Micah Alejado",
-   "school": "Hawaii",
-   "status": "returning"
-  },
-  {
-   "name": "Moses Umoren",
-   "school": "South Carolina State",
-   "status": "declared"
-  },
-  {
-   "name": "Nick Krahe",
-   "school": "West Virginia",
-   "status": "returning"
-  },
-  {
-   "name": "Pat Farrell",
-   "school": "Illinois",
-   "status": "returning"
-  },
-  {
-   "name": "Samuel Singleton Jr.",
-   "school": "Florida State",
-   "status": "returning"
-  },
-  {
-   "name": "Santana Hopper",
-   "school": "Colorado",
-   "status": "declared"
-  },
-  {
-   "name": "Trey Lisle",
-   "school": "Michigan State",
-   "status": "returning"
-  },
-  {
-   "name": "Yhonzae Pierre",
-   "school": "Alabama",
-   "status": "declared"
-  },
-  {
-   "name": "Alex McLaughlin",
-   "school": "Washington",
-   "status": "returning"
-  },
-  {
-   "name": "Ashton Hampton",
-   "school": "Clemson",
-   "status": "declared"
-  },
-  {
-   "name": "Autavius Ison",
-   "school": "Toledo",
-   "status": "returning"
-  },
-  {
-   "name": "Cayden Green",
-   "school": "Missouri",
-   "status": "declared"
-  },
-  {
-   "name": "EJ Crowell",
-   "school": "Alabama",
-   "status": "returning"
-  },
-  {
-   "name": "Evan Chieca",
-   "school": "Florida",
-   "status": "returning"
-  },
-  {
-   "name": "Ezra Christensen",
-   "school": "New Mexico State",
-   "status": "declared"
-  },
-  {
-   "name": "Fred Johnson",
-   "school": "South Carolina",
-   "status": "declared"
-  },
-  {
-   "name": "Fredrick Moore",
-   "school": "Michigan State",
-   "status": "returning"
-  },
-  {
-   "name": "Geimere Latimer",
-   "school": "West Virginia",
-   "status": "returning"
-  },
-  {
-   "name": "Jacarrius Peak",
-   "school": "South Carolina",
-   "status": "declared"
-  },
-  {
-   "name": "Jayden Limar",
-   "school": "Washington",
-   "status": "returning"
-  },
-  {
-   "name": "Jaylen McClain",
-   "school": "Ohio State",
-   "status": "declared"
-  },
-  {
-   "name": "Jermaine Mathews Jr.",
-   "school": "Ohio State",
-   "status": "declared"
-  },
-  {
-   "name": "Juice Clarke",
-   "school": "Illinois",
-   "status": "returning"
-  },
-  {
-   "name": "Kash Courtney",
-   "school": "Arkansas",
-   "status": "returning"
-  },
-  {
-   "name": "Reggie Powers III",
-   "school": "Oklahoma",
-   "status": "returning"
-  },
-  {
-   "name": "Rodney Fields Jr.",
-   "school": "Kansas State",
-   "status": "returning"
-  },
-  {
-   "name": "Taye Brown",
-   "school": "Arizona",
-   "status": "returning"
-  },
-  {
-   "name": "Trae'Shawn Brown",
-   "school": "Alabama",
-   "status": "returning"
-  },
-  {
-   "name": "Trevor Buhr",
-   "school": "Penn State",
-   "status": "returning"
-  },
-  {
-   "name": "Tyler White",
-   "school": "Texas A&M",
-   "status": "declared"
-  },
-  {
-   "name": "Vicari Swain",
-   "school": "South Carolina",
-   "status": "declared"
-  },
-  {
-   "name": "Adam Hawkes",
-   "school": "Arkansas",
-   "status": "returning"
-  },
-  {
-   "name": "Alessio Milivojevic",
-   "school": "Michigan State",
-   "status": "returning"
-  },
-  {
-   "name": "Anelu Lafaele",
-   "school": "Michigan State",
-   "status": "returning"
-  },
-  {
-   "name": "Antonio Johnson",
-   "school": "Michigan State",
-   "status": "returning"
-  },
-  {
-   "name": "CJ Mims",
-   "school": "Texas A&M",
-   "status": "declared"
-  },
-  {
-   "name": "Dante Moore",
-   "school": "Oregon",
-   "status": "returning"
-  },
-  {
-   "name": "Devin Vaught",
-   "school": "Michigan State",
-   "status": "returning"
-  },
-  {
-   "name": "Elijah Paige",
-   "school": "USC",
-   "status": "declared"
-  },
-  {
-   "name": "Isaiah Hung",
-   "school": "Washington State",
-   "status": "returning"
-  },
-  {
-   "name": "Kayd Coffman",
-   "school": "Michigan State",
-   "status": "returning"
-  },
-  {
-   "name": "Kwabena Asamoah",
-   "school": "Rutgers",
-   "status": "declared"
-  },
-  {
-   "name": "LaNorris Sellers",
-   "school": "South Carolina",
-   "status": "returning"
-  },
-  {
-   "name": "Rakeem Johnson",
-   "school": "Michigan State",
-   "status": "returning"
-  },
-  {
-   "name": "Tony Rojas",
-   "school": "Penn State",
-   "status": "declared"
-  },
-  {
-   "name": "Will Heldt",
-   "school": "Clemson",
-   "status": "declared"
-  },
-  {
-   "name": "Ben Finneseth",
-   "school": "Colorado",
-   "status": "declared"
-  },
-  {
-   "name": "Clay Thevenin",
-   "school": "Rutgers",
-   "status": "returning"
-  },
-  {
-   "name": "Corey Myrick",
-   "school": "Clemson",
-   "status": "returning"
-  },
-  {
-   "name": "Devonte Anderson",
-   "school": "Rutgers",
-   "status": "returning"
-  },
-  {
-   "name": "DJ Epps",
-   "school": "West Virginia",
-   "status": "declared"
-  },
-  {
-   "name": "Dylan Senda",
-   "school": "Toledo",
-   "status": "returning"
-  },
-  {
-   "name": "Eli Holstein",
-   "school": "Virginia",
-   "status": "returning"
-  },
-  {
-   "name": "Jacob Kropchak",
-   "school": "Toledo",
-   "status": "returning"
-  },
-  {
-   "name": "Jay Crawford",
-   "school": "Ole Miss",
-   "status": "returning"
-  },
-  {
-   "name": "Julian Sayin",
-   "school": "Ohio State",
-   "status": "returning"
-  },
-  {
-   "name": "Keshaun Singleton",
-   "school": "Auburn",
-   "status": "returning"
-  },
-  {
-   "name": "Mo Veney",
-   "school": "Vanderbilt",
-   "status": "returning"
-  },
-  {
-   "name": "Owen Long",
-   "school": "Arizona State",
-   "status": "returning"
-  },
-  {
-   "name": "Tariq Hayer",
-   "school": "Rutgers",
-   "status": "returning"
-  },
-  {
-   "name": "Tyler Martinez",
-   "school": "Colorado",
-   "status": "declared"
-  },
-  {
-   "name": "Ashton Tripp",
-   "school": "Washington State",
-   "status": "returning"
-  },
-  {
-   "name": "Chris Lawson",
-   "school": "Washington",
-   "status": "returning"
-  },
-  {
-   "name": "Colton Hinton",
-   "school": "Coastal Carolina",
-   "status": "returning"
-  },
-  {
-   "name": "Da'Shawn Womack",
-   "school": "Auburn",
-   "status": "returning"
-  },
-  {
-   "name": "Darin Conley",
-   "school": "Washington",
-   "status": "returning"
-  },
-  {
-   "name": "Daryl Barnett Jr.",
-   "school": "Toledo",
-   "status": "returning"
-  },
-  {
-   "name": "Derrick Simmons",
-   "school": "Michigan State",
-   "status": "returning"
-  },
-  {
-   "name": "Dezmen Roebuck",
-   "school": "Washington",
-   "status": "returning"
-  },
-  {
-   "name": "DJ Coleman",
-   "school": "Florida",
-   "status": "returning"
-  },
-  {
-   "name": "Drew Mestemaker",
-   "school": "Oklahoma State",
-   "status": "declared"
-  },
-  {
-   "name": "Eli Coenen",
-   "school": "Michigan State",
-   "status": "returning"
-  },
-  {
-   "name": "Eric Winters",
-   "school": "Auburn",
-   "status": "returning"
-  },
-  {
-   "name": "Greg Johnson",
-   "school": "Minnesota",
-   "status": "declared"
-  },
-  {
-   "name": "Jacob Lane",
-   "school": "Washington",
-   "status": "returning"
-  },
-  {
-   "name": "Jayden Savoury",
-   "school": "Michigan State",
-   "status": "returning"
-  },
-  {
-   "name": "John Mills",
-   "school": "Washington",
-   "status": "returning"
-  },
-  {
-   "name": "Rico Scott",
-   "school": "Alabama",
-   "status": "returning"
-  },
-  {
-   "name": "Samson Gash",
-   "school": "Michigan State",
-   "status": "returning"
-  },
-  {
-   "name": "Tyran Chappell",
-   "school": "Michigan State",
-   "status": "returning"
-  },
-  {
-   "name": "Baron Naone",
-   "school": "Washington",
-   "status": "returning"
-  },
-  {
-   "name": "Caleb Odom",
-   "school": "Ole Miss",
-   "status": "returning"
-  },
-  {
-   "name": "Derek Colman-Brusa",
-   "school": "Washington",
-   "status": "returning"
-  },
-  {
-   "name": "DeSean Watts",
-   "school": "Washington",
-   "status": "returning"
-  },
-  {
-   "name": "Dylan Robinson",
-   "school": "Washington",
-   "status": "returning"
-  },
-  {
-   "name": "Gideon Lampron",
-   "school": "Colorado",
-   "status": "declared"
-  },
-  {
-   "name": "Jared Smith",
-   "school": "Auburn",
-   "status": "returning"
-  },
-  {
-   "name": "Jeron Jones",
-   "school": "Washington",
-   "status": "returning"
-  },
-  {
-   "name": "Jonathan Echols",
-   "school": "Auburn",
-   "status": "returning"
-  },
-  {
-   "name": "Keelon Russell",
-   "school": "Alabama",
-   "status": "returning"
-  },
-  {
-   "name": "Koby Howard",
-   "school": "Penn State",
-   "status": "returning"
-  },
-  {
-   "name": "Kolt Dieterich",
-   "school": "Washington",
-   "status": "returning"
-  },
-  {
-   "name": "Kyle Konrardy",
-   "school": "Iowa State",
-   "status": "returning"
-  },
-  {
-   "name": "Landon Rink",
-   "school": "Texas A&M",
-   "status": "returning"
-  },
-  {
-   "name": "Lotzeir Brooks",
-   "school": "Alabama",
-   "status": "returning"
-  },
-  {
-   "name": "Owen Eshelman",
-   "school": "Washington State",
-   "status": "returning"
-  },
-  {
-   "name": "Ryan Ward",
-   "school": "West Virginia",
-   "status": "returning"
-  },
-  {
-   "name": "Sanfrisco Magee",
-   "school": "Mississippi State",
-   "status": "returning"
-  },
-  {
-   "name": "Trey'Dez Green",
-   "school": "LSU",
-   "status": "declared"
-  },
-  {
-   "name": "Zack Harden",
-   "school": "Minnesota",
-   "status": "returning"
-  },
-  {
-   "name": "Amaree Williams",
-   "school": "Mississippi State",
-   "status": "returning"
-  },
-  {
-   "name": "Collin Dixon",
-   "school": "Illinois",
-   "status": "declared"
-  },
-  {
-   "name": "Duke Clayton",
-   "school": "Jackson State",
-   "status": "declared"
-  },
-  {
-   "name": "Dylan Stewart",
-   "school": "South Carolina",
-   "status": "declared"
-  },
-  {
-   "name": "Eli Finley",
-   "school": "Louisiana Tech",
-   "status": "declared"
-  },
-  {
-   "name": "Jared Curtis",
-   "school": "Vanderbilt",
-   "status": "returning"
-  },
-  {
-   "name": "Jayden Woods",
-   "school": "Florida",
-   "status": "returning"
-  },
-  {
-   "name": "Jeffrey Overton Jr.",
-   "school": "Virginia Tech",
-   "status": "returning"
-  },
-  {
-   "name": "Jide Abasiri",
-   "school": "USC",
-   "status": "declared"
-  },
-  {
-   "name": "John Nestor",
-   "school": "Minnesota",
-   "status": "declared"
-  },
-  {
-   "name": "Julio Humphrey",
-   "school": "Texas A&M",
-   "status": "declared"
-  },
-  {
-   "name": "Quincy Rhodes Jr.",
-   "school": "Arkansas",
-   "status": "declared"
-  },
-  {
-   "name": "Samari Reed",
-   "school": "Ole Miss",
-   "status": "returning"
-  },
-  {
-   "name": "Sullivan Schlimgen",
-   "school": "Iowa State",
-   "status": "returning"
-  },
-  {
-   "name": "TaRon Francis",
-   "school": "West Virginia",
-   "status": "returning"
-  },
-  {
-   "name": "Caleb Cunningham",
-   "school": "Ole Miss",
-   "status": "returning"
-  },
-  {
-   "name": "Emanuel Faulkner",
-   "school": "Ole Miss",
-   "status": "returning"
-  },
-  {
-   "name": "Isaiah Washburn",
-   "school": "Bethune-Cookman",
-   "status": "declared"
-  },
-  {
-   "name": "Kedrick Green",
-   "school": "Howard",
-   "status": "declared"
-  },
-  {
-   "name": "LJ Prudhomme",
-   "school": "Mississippi State",
-   "status": "returning"
-  },
-  {
-   "name": "Que'Sean Brown",
-   "school": "Virginia Tech",
-   "status": "returning"
-  },
-  {
-   "name": "Ray Coney",
-   "school": "Texas A&M",
-   "status": "returning"
-  },
-  {
-   "name": "Zabien Brown",
-   "school": "Alabama",
-   "status": "declared"
-  },
-  {
-   "name": "David Olano",
-   "school": "Texas A&M",
-   "status": "declared"
-  },
-  {
-   "name": "Manase Tupou",
-   "school": "Montana",
-   "status": "returning"
-  },
-  {
-   "name": "Andrew Rappleyea",
-   "school": "Penn State",
-   "status": "declared"
-  },
-  {
-   "name": "Austin Simmons",
-   "school": "Missouri",
-   "status": "declared"
-  },
-  {
-   "name": "Kaleb Gallop",
-   "school": "Howard",
-   "status": "declared"
-  },
-  {
-   "name": "Kenny Olson",
-   "school": "Cal Poly",
-   "status": "declared"
-  },
-  {
-   "name": "Makai Cope",
-   "school": "Missouri State",
-   "status": "declared"
-  },
-  {
-   "name": "Nate Rembert",
-   "school": "Jackson State",
-   "status": "declared"
-  },
-  {
-   "name": "Ryan Coleman-Williams",
-   "school": "Alabama",
-   "status": "declared"
-  },
-  {
-   "name": "Cam Cook",
-   "school": "West Virginia",
-   "status": "declared"
-  },
-  {
-   "name": "Jamal Hailey",
-   "school": "Florida A&M",
-   "status": "declared"
-  },
-  {
-   "name": "Whit Weeks",
-   "school": "LSU",
-   "status": "declared"
-  },
-  {
-   "name": "Jaden Lockhart",
-   "school": "Jackson State",
-   "status": "declared"
-  },
-  {
-   "name": "Bernard Johnson",
-   "school": "Grambling",
-   "status": "declared"
-  },
-  {
-   "name": "Bryan Jackson II",
-   "school": "Wisconsin",
-   "status": "returning"
-  },
-  {
-   "name": "Isaiah Marshall",
-   "school": "Kansas",
-   "status": "returning"
-  },
-  {
-   "name": "Jordan Dwyer",
-   "school": "TCU",
-   "status": "declared"
-  },
-  {
-   "name": "Samuel McCall",
-   "school": "Bethune-Cookman",
-   "status": "declared"
-  },
-  {
-   "name": "Ben Roberts",
-   "school": "Texas Tech",
-   "status": "declared"
-  },
-  {
-   "name": "Mike Franklin",
-   "school": "Southern",
-   "status": "declared"
-  },
-  {
-   "name": "Keyshawn Johnson",
-   "school": "Syracuse",
-   "status": "returning"
-  },
-  {
-   "name": "Luke Hasz",
-   "school": "Ole Miss",
-   "status": "returning"
-  },
-  {
-   "name": "Tae'Shaun Johnson",
-   "school": "Gardner-Webb",
-   "status": "declared"
-  },
-  {
-   "name": "Zay Franks",
-   "school": "Southern",
-   "status": "declared"
-  },
-  {
-   "name": "Benjamin Brahmer",
-   "school": "Penn State",
-   "status": "returning"
-  },
-  {
-   "name": "Du'Wayne Paulhill Jr.",
-   "school": "Arkansas-Pine Bluff",
-   "status": "declared"
-  },
-  {
-   "name": "Junior Sherrill",
-   "school": "Vanderbilt",
-   "status": "declared"
-  },
-  {
-   "name": "Liam Boyd",
-   "school": "Michigan State",
-   "status": "returning"
-  },
-  {
-   "name": "Lincoln Kienholz",
-   "school": "Louisville",
-   "status": "returning"
-  },
-  {
-   "name": "Marquis Cagle",
-   "school": "Arkansas-Pine Bluff",
-   "status": "declared"
-  },
-  {
-   "name": "Leroy Harris III",
-   "school": "Kansas",
-   "status": "returning"
-  },
-  {
-   "name": "Tre Richardson",
-   "school": "Louisville",
-   "status": "declared"
-  },
-  {
-   "name": "Fluff Bothwell",
-   "school": "Mississippi State",
-   "status": "returning"
-  },
-  {
-   "name": "Kooper Ebel",
-   "school": "Penn State",
-   "status": "returning"
-  },
-  {
-   "name": "Anthony Colandrea",
-   "school": "Nebraska",
-   "status": "returning"
-  },
-  {
-   "name": "Nico Iamaleava",
-   "school": "UCLA",
-   "status": "returning"
-  },
-  {
-   "name": "Ethan Davis",
-   "school": "Tennessee",
-   "status": "returning"
   }
  ]
 }

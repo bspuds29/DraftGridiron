@@ -10,6 +10,7 @@ import PercentileCards from "@/components/prospect/PercentileCards";
 import { useScoutingReport } from "@/hooks/useScoutingReport";
 import { usePlayerPercentiles } from "@/hooks/usePlayerPercentiles";
 import { formatHeight, formatForty, formatRAS, ROUND_NAMES } from "@/lib/utils";
+import { entryLine } from "@/lib/draft-status";
 import { COMBINE_NOTE } from "@/lib/prospects-data";
 import { REPORTS_READY } from "@/lib/site";
 
@@ -40,6 +41,7 @@ export default function RightPanel({ prospect }: RightPanelProps) {
     );
   }
 
+  const entry = entryLine(prospect);
   const measurables = [
     { label: "Height", value: prospect.height_in && formatHeight(prospect.height_in) },
     { label: "Weight", value: prospect.weight_lbs },
@@ -86,7 +88,12 @@ export default function RightPanel({ prospect }: RightPanelProps) {
             </div>
           ))}
         </div>
-        {COMBINE_NOTE && <p className="mt-3 text-base leading-tight" style={{ color: "var(--text2)" }}>{COMBINE_NOTE}</p>}
+        {entry && (
+          <p className="mt-3 text-base leading-tight font-semibold">
+            <Link href="/declarations" className="hover:underline underline-offset-4">{entry}</Link>
+          </p>
+        )}
+        {COMBINE_NOTE && <p className="mt-1.5 text-base leading-tight" style={{ color: "var(--text2)" }}>{COMBINE_NOTE}</p>}
       </div>
 
       {/* Rank cards */}

@@ -234,8 +234,13 @@ for (const { slug, position } of prospects) {
   const years = Object.keys(statsByYear).map(Number);
   if (years.length) stats[slug] = { statsByYear, career: careerLine(Object.values(statsByYear)), mostRecentYear: Math.max(...years) };
 }
-const knownProfiles = everyoneKnown && Object.keys(oldProfiles).length ? oldProfiles : undefined;
+const knownProfiles = everyoneKnown && Object.values(oldProfiles).some((p) => p.recruit?.year) ? oldProfiles : undefined;
 const profiles = await readProfiles(api, SEASON, people, knownProfiles);
+// A fifth season uses up a player's college years, so he is in the draft without declaring.
+for (const slug of Object.keys(players)) {
+  const first = Math.min(profiles[slug]?.recruit?.year ?? Infinity, ...Object.keys(stats[slug]?.statsByYear ?? {}).map(Number));
+  if (first <= SEASON - 4) players[slug].final_season = true;
+}
 const headshots = await readHeadshots(players, oldHeadshots);
 console.log(`${Object.keys(stats).length} with stats, ${Object.keys(headshots).length} with a photo`);
 

@@ -18,6 +18,9 @@ export type Trend = "up" | "dn" | "--";
 
 export type RoundProjection = "R1" | "R2" | "R3" | "R4-7" | "UDFA";
 
+/** declared: announced it. senior: out of college years, so in the draft without declaring. open: nothing announced. */
+export type EntryStatus = "declared" | "senior" | "open";
+
 export interface ScoutingReport {
   summary: string;
   offensive_summary?: string;
@@ -64,6 +67,8 @@ export interface Prospect {
   positional_rank?: number;
   /** Why the player missed the last season, with the report it comes from. */
   absence?: { text: string; source: string; url: string };
+  /** Where the player stands on entering the draft. Unset for past classes. */
+  entry?: { status: EntryStatus; date?: string };
   /** How many of the source boards list the player. */
   boards?: number;
   round_projection?: RoundProjection;

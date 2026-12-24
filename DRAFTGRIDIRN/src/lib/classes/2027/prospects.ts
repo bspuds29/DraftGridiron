@@ -6,7 +6,8 @@ import players from "./players.json";
 
 type CombineResults = Pick<Prospect,
   "height_in" | "weight_lbs" | "forty_time" | "bench_press" | "vertical_in" | "broad_jump_in" | "three_cone" | "shuttle">;
-type RosterInfo = { conference?: string; height_in?: number; weight_lbs?: number };
+type RosterInfo = { conference?: string; height_in?: number; weight_lbs?: number; final_season?: boolean };
+type Entry = { declared?: string; invited?: boolean };
 
 const COMBINE: Record<string, CombineResults> = combine.players;
 const PLAYERS: Record<string, RosterInfo> = players;
@@ -19,6 +20,12 @@ const ABSENCES: Record<string, Prospect["absence"]> = {
     url: "https://www.nfl.com/news/nfl-network-qb-brendan-sorsby-will-sit-out-2026-be-eligible-for-2027-nfl-draft",
   },
 };
+
+/** A senior in an all-star game has no need to declare, and neither does anyone after a fifth season. */
+function entryOf({ declared, invited }: Entry, roster?: RosterInfo): Prospect["entry"] {
+  if (declared) return { status: "declared", date: declared };
+  return { status: invited || roster?.final_season ? "senior" : "open" };
+}
 
 const positionCount: Partial<Record<Position, number>> = {};
 
@@ -47,6 +54,7 @@ export const PROSPECTS: Prospect[] = consensus.prospects.map(({ rank, slug, name
     round_projection: roundFromRank(rank),
     trend: "--",
     absence: ABSENCES[slug],
+    entry: entryOf(rest, roster),
     ...measured,
     height_in: measured?.height_in ?? roster?.height_in,
     weight_lbs: measured?.weight_lbs ?? roster?.weight_lbs,

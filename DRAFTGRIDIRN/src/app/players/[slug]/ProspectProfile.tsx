@@ -6,6 +6,7 @@ import Facts, { type Fact } from "@/components/ui/Facts";
 import ShareButton from "@/components/ui/ShareButton";
 import { GROUP_NAMES, type Percentile } from "@/lib/percentiles";
 import type { getPlayerPage } from "@/lib/player-pages";
+import { entryLine } from "@/lib/draft-status";
 import { COMBINE_NOTE } from "@/lib/prospects-data";
 import { DRAFT_YEAR } from "@/lib/site";
 import { TEAM_NAMES } from "@/lib/teams";
@@ -78,6 +79,7 @@ export default function ProspectProfile({
     [String(p.composite_grade), "grade"],
   ];
   const { profile, profileNote, stats: ranked, statsNote } = percentiles;
+  const entry = entryLine(p);
   const combine = measurements(p);
   const combineNote = isPastClass ? null : COMBINE_NOTE;
   const evaluations: [string, string | undefined][] = [
@@ -102,6 +104,7 @@ export default function ProspectProfile({
           <div className={styles.intro}>
             <h1><span>{first}</span> {last}</h1>
             <p>{[p.position, p.school, ...(card.sizeOnly ? [] : size)].filter(Boolean).join(", ")}</p>
+            {entry && <p className={styles.entry}><Link href="/declarations" prefetch={false}>{entry}</Link></p>}
             <Facts items={facts} className={styles.facts} />
           </div>
           <HeroPhoto name={p.name} school={p.school} photo={headshot} />

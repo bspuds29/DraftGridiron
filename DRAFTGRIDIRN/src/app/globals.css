@@ -109,7 +109,7 @@ a,
   }
 
   .nav-link {
-    @apply rounded px-2.5 xl:px-3 py-2 text-[17px] leading-tight font-semibold transition-colors;
+    @apply rounded px-1.5 xl:px-2.5 py-2 text-[17px] leading-tight font-semibold transition-colors;
     color: var(--text2);
   }
   .nav-link:hover {
