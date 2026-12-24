@@ -5,7 +5,7 @@ import type { ProfileData } from "./percentiles";
 import { SEED_PROSPECTS } from "./prospects-data";
 import SCHOOL_COLORS from "./school-colors.json";
 import { DRAFT_YEAR } from "./site";
-import { formatHeight } from "./utils";
+import { formatHeight, whiteContrast } from "./utils";
 
 /** A number and what it counts, such as ["3,926", "pass yards"]. */
 export type Figure = [value: string, label: string];
@@ -81,15 +81,6 @@ export function getCardInfo(): Record<string, CardInfo> {
   const stats = STATS as unknown as Record<string, PlayerStats>;
   const profiles: Record<string, ProfileData> = PROFILES;
   return Object.fromEntries(SEED_PROSPECTS.map((p) => [p.id, cardInfo(p, stats[p.id], profiles[p.id])]));
-}
-
-/** WCAG contrast of white on a #rrggbb color. */
-export function whiteContrast(hex: string) {
-  const [r, g, b] = [1, 3, 5].map((i) => {
-    const v = parseInt(hex.slice(i, i + 2), 16) / 255;
-    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-  });
-  return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
 }
 
 /** A school's color. One without it keeps the neutral color of the card or page. */

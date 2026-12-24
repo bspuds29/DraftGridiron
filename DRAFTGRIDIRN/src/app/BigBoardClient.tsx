@@ -13,6 +13,7 @@ import { useEscapeKey } from "@/hooks/useEscapeKey";
 import Headshot from "@/components/ui/Headshot";
 import BoardExplainer from "@/components/prospect/BoardExplainer";
 import { PhoneFilters, PhoneMenu } from "@/components/prospect/PhoneBoardTools";
+import SharePicture, { type PictureChoice } from "@/components/ui/SharePicture";
 import PhoneMyBoardRow from "@/components/prospect/PhoneMyBoardRow";
 import ProspectTable from "@/components/prospect/ProspectTable";
 import RightPanel from "@/components/prospect/RightPanel";
@@ -308,6 +309,17 @@ export default function BigBoard() {
     setPosFilter(posFilter === pos ? null : pos);
   };
 
+  const boardSizes = [10, 20, 32].filter((size) => size <= myBoard.length);
+  const boardPictures: PictureChoice[] = (boardSizes.length ? boardSizes : [myBoard.length]).map((size) => ({
+    label: `Top ${size}`,
+    picture: () => ({
+      title: "My Big Board",
+      subtitle: `My top ${size} for the ${DRAFT_YEAR} NFL Draft`,
+      rows: myBoard.slice(0, size).map((player, i) => ({ number: i + 1, player })),
+    }),
+  }));
+  const boardMessage = `My ${DRAFT_YEAR} NFL Draft big board, made on Draft Gridiron.`;
+
   /** On phones the list can be scrolled far down when a filter shortens it. */
   const backToTop = () => window.scrollTo({ top: 0 });
 
@@ -487,7 +499,7 @@ export default function BigBoard() {
           style={{ borderColor: "var(--border)", background: "var(--bg2)" }}
         >
           {myBoardMode
-            ? <p className="flex-1 text-[17px] leading-tight" style={{ color: "var(--text2)" }}>Tap a number to move a player, or use the arrows.</p>
+            ? <p className="flex-1 text-[17px] leading-tight" style={{ color: "var(--text2)" }}>Tap a number or use the arrows.</p>
             : (
               <PhoneFilters
                 search={search}
@@ -496,6 +508,14 @@ export default function BigBoard() {
                 onShow={handlePhoneShow}
               />
             )}
+          {myBoardMode && (
+            <SharePicture
+              choices={boardPictures}
+              message={boardMessage}
+              className="flex h-11 flex-shrink-0 items-center gap-2 rounded-lg px-4 text-[17px] font-bold"
+              style={{ background: "var(--accent)", color: "var(--bg)" }}
+            />
+          )}
           <PhoneMenu
             onStartOver={myBoardMode ? () => setShowScopeModal(true) : undefined}
             onUpload={() => importRef.current?.click()}
@@ -639,6 +659,12 @@ export default function BigBoard() {
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
+              <SharePicture
+                choices={boardPictures}
+                message={boardMessage}
+                className="flex items-center gap-1.5 rounded px-4 py-1.5 text-[15px] font-bold leading-tight"
+                style={{ background: "var(--accent)", color: "var(--bg)" }}
+              />
               <button
                 onClick={resetMyBoard}
                 className="text-[11px] px-2.5 py-1.5 rounded transition"

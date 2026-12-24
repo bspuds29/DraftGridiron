@@ -9,7 +9,8 @@ import PICK_TRADES from "./classes/2027/pick-trades.json";
 import { PROFILES, STATS } from "./college-stats";
 import { HEADSHOTS } from "./headshots";
 import type { ProfileData } from "./percentiles";
-import { cardInfo, getSchoolColor, whiteContrast } from "./prospect-cards";
+import { cardInfo, getSchoolColor } from "./prospect-cards";
+import { whiteContrast } from "./utils";
 import { SEED_PROSPECTS } from "./prospects-data";
 import { TEAMS, teamSlug, type Team } from "./teams";
 

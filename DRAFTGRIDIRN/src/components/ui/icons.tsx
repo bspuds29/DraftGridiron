@@ -32,6 +32,12 @@ export const DownloadIcon = (p: IconProps) => (
   </Stroke>
 );
 
+export const ShareIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13" />
+  </Stroke>
+);
+
 export const ChevronUpIcon = (p: IconProps) => <Stroke {...p}><path d="M6 15l6-6 6 6" /></Stroke>;
 export const ChevronDownIcon = (p: IconProps) => <Stroke {...p}><path d="M6 9l6 6 6-6" /></Stroke>;
 export const CloseIcon = (p: IconProps) => <Stroke {...p}><path d="M18 6L6 18M6 6l12 12" /></Stroke>;

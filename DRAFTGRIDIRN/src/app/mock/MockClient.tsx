@@ -13,7 +13,10 @@ import { useScoutingReport } from "@/hooks/useScoutingReport";
 import { usePlayerPercentiles } from "@/hooks/usePlayerPercentiles";
 import { CollegeLogo, TeamLogo } from "@/components/ui/Logos";
 import { BoltIcon, CloseIcon, PauseIcon, PlayIcon, RestartIcon, SkipIcon, SwapIcon } from "@/components/ui/icons";
+import Headshot from "@/components/ui/Headshot";
 import PositionBadge from "@/components/ui/PositionBadge";
+import { PhoneFilters } from "@/components/prospect/PhoneBoardTools";
+import SharePicture, { type PictureChoice } from "@/components/ui/SharePicture";
 import GradeBar from "@/components/ui/GradeBar";
 import PercentileCards from "@/components/prospect/PercentileCards";
 import {
@@ -26,6 +29,9 @@ import {
   pressable,
 } from "@/lib/utils";
 
+
+/** The sides of the ball here, and what the phone menu calls them. */
+const PHONE_SIDES = { all: "ALL", off: "OFFENSE", def: "DEFENSE", spec: "SPECIAL" };
 
 /** Where a draft in progress is saved in the browser. */
 const LS_KEY = `dg_mock_${DRAFT_YEAR}`;
@@ -177,6 +183,44 @@ function gradePick(
   const grade = scoreToGrade(score);
 
   return { pick, score, grade, label: valueLabel(diff), gradeColor: gradeColor(grade) };
+}
+
+interface ResultRowProps {
+  pick: DraftPick;
+  showTeam?: boolean;
+  /** One of the user's own picks, in a list of everyone's. */
+  mine?: boolean;
+  scored?: ScoredPick;
+  /** Adds the round and the player's place on the board. */
+  detailed?: boolean;
+}
+
+/** One pick of a finished draft. */
+function ResultRow({ pick, showTeam, mine, scored, detailed }: ResultRowProps) {
+  const p = pick.prospect!;
+  return (
+    <div className="flex items-center gap-3 border-b py-2.5" style={{ borderColor: "var(--border)" }}>
+      <span className="w-9 flex-shrink-0 text-center text-xl font-bold" style={{ color: "var(--text2)" }}>{pick.pick}</span>
+      {showTeam && <TeamLogo abbr={pick.teamAbbr} size={36} />}
+      <Headshot prospect={p} size={48} />
+      <div className="min-w-0 flex-1 leading-tight">
+        <div className="text-xl font-bold" style={{ color: mine ? "var(--accent)" : "var(--text)" }}>{p.name}</div>
+        <div className="text-base" style={{ color: "var(--text2)" }}>
+          <b style={{ color: "var(--text)" }}>{p.position}</b> {p.school}
+        </div>
+        {detailed && (
+          <div className="text-base" style={{ color: "var(--text2)" }}>
+            #{p.overall_rank} on our board{scored && `, ${scored.label.toLowerCase()}`}
+          </div>
+        )}
+      </div>
+      {scored && (
+        <span className="w-12 flex-shrink-0 text-center text-xl font-black" style={{ color: scored.gradeColor, fontFamily: "var(--font-orbitron, monospace)" }}>
+          {scored.grade}
+        </span>
+      )}
+    </div>
+  );
 }
 
 function SliderInput({
@@ -813,6 +857,8 @@ export default function MockDraftPage() {
   // Auto-scroll left panel to current pick when it's the user's turn
   const currentPickRowRef = useRef<HTMLDivElement>(null);
   const leftPanelRef = useRef<HTMLDivElement>(null);
+  const phoneListRef = useRef<HTMLDivElement>(null);
+  const phoneRowRef = useRef<HTMLDivElement>(null);
 
   const userTeams = allMode ? ALL_ABBRS : selectedTeams;
   const canEnter = userTeams.length > 0;
@@ -941,6 +987,15 @@ export default function MockDraftPage() {
     const panelHeight = panel.clientHeight;
     panel.scrollTo({ top: rowTop - panelHeight / 2 + row.clientHeight / 2, behavior: "smooth" });
   }, [isUserTurn, currentPickIdx]);
+
+  // Phones follow every pick: the list is short and nothing else shows how far the draft is.
+  useEffect(() => {
+    const list = phoneListRef.current;
+    const row = phoneRowRef.current;
+    if (!list?.clientHeight || !row) return;
+    const top = row.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    list.scrollBy({ top: top - list.clientHeight * 0.6 });
+  }, [currentPickIdx, mobileDraftTab, boardTab]);
 
   const enterDraft = () => {
     clearTeamLink();
@@ -1327,212 +1382,120 @@ export default function MockDraftPage() {
     const overallGrade = scoreToGrade(overallScore);
     const overallColor = gradeColor(overallGrade);
 
+    const teamOf = (abbr: string) => TEAMS.find((t) => t.abbr === abbr);
+    const onlyTeam = userTeams.length === 1 ? teamOf(userTeams[0]) : undefined;
+    /** Only a draft for one team gets grades. With more they are too much to take in. */
+    const canGrade = onlyTeam !== undefined;
+    const graded = canGrade && showGrades;
+    const length = `${rounds} ${rounds === 1 ? "round" : "rounds"}`;
+    /** More than this and the names on the picture get too small to read. */
+    const shown = myPicksScored.slice(0, 32);
+    const pictures: PictureChoice[] = [
+      ...(!allMode && shown.length > 0 ? [{
+        label: "My picks",
+        picture: () => ({
+          title: onlyTeam ? onlyTeam.name : "My Mock Draft",
+          subtitle: `My ${DRAFT_YEAR} mock draft, ${length}${shown.length < myPicksScored.length ? `, first ${shown.length} picks` : ""}`,
+          team: onlyTeam,
+          picks: true,
+          grade: graded ? overallGrade : undefined,
+          rows: shown.map((sp) => ({
+            number: sp.pick.pick,
+            player: sp.pick.prospect!,
+            team: onlyTeam ? undefined : teamOf(sp.pick.teamAbbr),
+            teamBand: !onlyTeam,
+            // With one pick its grade is the draft's grade, which the top already shows.
+            grade: graded && shown.length > 1 ? { text: sp.grade, color: sp.gradeColor } : undefined,
+          })),
+        }),
+      }] : []),
+      ...Array.from({ length: rounds }, (_, i) => ({
+        label: `Round ${i + 1}`,
+        picture: () => ({
+          title: `Mock Draft Round ${i + 1}`,
+          subtitle: `${DRAFT_YEAR} NFL Draft${allMode ? "" : ", my picks outlined in gold"}`,
+          rows: picks.filter((pk) => pk.round === i + 1 && pk.prospect).map((pk) => ({
+            number: pk.pick,
+            player: pk.prospect!,
+            team: teamOf(pk.teamAbbr),
+            teamBand: true,
+            outlined: !allMode && userTeams.includes(pk.teamAbbr),
+          })),
+        }),
+      })),
+    ];
+
     return (
-      <div style={{ fontFamily: "var(--font-barlow, sans-serif)", minHeight: "calc(100vh - 56px)", display: "flex", flexDirection: "column" }}>
+      <div style={{ fontFamily: "var(--font-barlow, sans-serif)", minHeight: "calc(100dvh - 56px)", display: "flex", flexDirection: "column" }}>
         {/* Results header */}
-        <div className="px-6 py-3 border-b flex items-center gap-4 flex-shrink-0" style={{ borderColor: "var(--border)", background: "var(--bg2)" }}>
-          {/* Tabs */}
-          <div className="flex gap-1">
-            {(allMode ? ["full"] : ["mypicks", "full"] as const).map((tab) => (
-              <button key={tab} onClick={() => setResultsTab(tab as "mypicks" | "full")}
-                className="px-4 py-2 rounded text-xs font-bold uppercase tracking-wider transition"
-                style={{
-                  background: (allMode ? "full" : resultsTab) === tab ? "rgba(0,229,255,0.12)" : "transparent",
-                  border: `1px solid ${(allMode ? "full" : resultsTab) === tab ? "rgba(0,229,255,0.35)" : "var(--border)"}`,
-                  color: (allMode ? "full" : resultsTab) === tab ? "var(--accent)" : "var(--text3)",
-                  letterSpacing: "0.1em",
-                }}>
-                {tab === "mypicks" ? "My Draft" : "Full Results"}
+        <div className="px-4 md:px-6 py-3 border-b flex flex-wrap items-center gap-2 flex-shrink-0" style={{ borderColor: "var(--border)", background: "var(--bg2)" }}>
+          {!allMode && (
+            <div className="segmented flex-1 md:flex-none" role="group" aria-label="Picks to show">
+              {(["mypicks", "full"] as const).map((tab) => (
+                <button key={tab} type="button" aria-pressed={resultsTab === tab} onClick={() => setResultsTab(tab)}>
+                  {tab === "mypicks" ? "My picks" : "All picks"}
+                </button>
+              ))}
+            </div>
+          )}
+          {canGrade && resultsTab === "mypicks" && (
+            <label className="flex min-h-[44px] cursor-pointer items-center gap-2 px-2 text-[17px] font-semibold">
+              <input type="checkbox" checked={showGrades} onChange={(e) => setShowGrades(e.target.checked)} className="h-5 w-5" style={{ accentColor: "var(--accent)" }} />
+              Grades
+            </label>
+          )}
+          <div className="flex w-full gap-2 md:ml-auto md:w-auto">
+            <SharePicture
+              choices={pictures}
+              message={`My ${DRAFT_YEAR} ${onlyTeam ? `${onlyTeam.name} ` : ""}mock draft, made on Draft Gridiron.`}
+              className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg px-5 text-lg font-bold md:flex-none"
+              style={{ background: "var(--accent)", color: "var(--bg)" }}
+            />
+            {[["Draft board", () => setShowResults(false)], ["New draft", resetDraft]].map(([label, action]) => (
+              <button key={label as string} type="button" onClick={action as () => void}
+                className="min-h-[44px] whitespace-nowrap rounded-lg px-4 text-[17px] font-semibold"
+                style={{ border: "1px solid var(--border)", background: "var(--panel)" }}>
+                {label as string}
               </button>
             ))}
           </div>
-          <button onClick={() => setShowResults(false)}
-            className="px-4 py-2 rounded text-xs font-bold uppercase tracking-wider transition"
-            style={{ background: "rgba(0,229,255,0.07)", border: "1px solid rgba(0,229,255,0.2)", color: "var(--accent)", letterSpacing: "0.08em" }}>
-            ◀ Board
-          </button>
-          <div className="flex-1" />
-          {/* Grades toggle */}
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] uppercase tracking-widest font-bold" style={{ color: showGrades ? "var(--accent)" : "var(--text3)", letterSpacing: "0.12em" }}>
-              Grades
-            </span>
-            <button
-              onClick={() => setShowGrades((v) => !v)}
-              className="relative transition"
-              style={{
-                width: 36, height: 20, borderRadius: 10,
-                background: showGrades ? "rgba(0,229,255,0.25)" : "var(--bg3, #1a1a2e)",
-                border: `1px solid ${showGrades ? "rgba(0,229,255,0.5)" : "var(--border)"}`,
-                flexShrink: 0,
-              }}
-            >
-              <span style={{
-                position: "absolute", top: 2,
-                left: showGrades ? 18 : 2,
-                width: 14, height: 14, borderRadius: "50%",
-                background: showGrades ? "var(--accent)" : "var(--text3)",
-                transition: "left 0.2s",
-              }} />
-            </button>
-          </div>
-          <button onClick={resetDraft}
-            className="px-4 py-2 rounded text-xs font-bold uppercase tracking-wider transition"
-            style={{ background: "rgba(255,61,87,0.08)", border: "1px solid rgba(255,61,87,0.25)", color: "var(--accent2)", letterSpacing: "0.08em" }}>
-            Restart
-          </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6" style={{ scrollbarWidth: "thin" }}>
+        <div className="mx-auto w-full max-w-3xl flex-1 px-4 py-5 md:p-6">
           {!allMode && resultsTab === "mypicks" ? (
-            <div className="max-w-3xl mx-auto space-y-6">
-              {/* Overall grade card */}
-              {myPicksScored.length > 0 && (
-                <div className="rounded-xl overflow-hidden" style={{ border: showGrades ? `1px solid ${alpha(overallColor, 25)}` : "1px solid var(--border)" }}>
-                  {/* Team header */}
-                  <div className="px-5 py-3 flex items-center gap-3"
-                    style={{ background: showGrades ? alpha(overallColor, 7) : "var(--bg2)", borderBottom: showGrades ? `1px solid ${alpha(overallColor, 19)}` : "1px solid var(--border)" }}>
-                    <div className="flex gap-2 items-center flex-wrap">
-                      {userTeams.slice(0, 8).map((abbr) => (
-                        <TeamLogo key={abbr} abbr={abbr} size={28} />
-                      ))}
-                      {userTeams.length > 8 && <span className="text-xs" style={{ color: "var(--text3)" }}>+{userTeams.length - 8} more</span>}
-                    </div>
-                    <div className="flex-1" />
-                    <span className="text-xs font-bold uppercase tracking-widest" style={{ color: "var(--text3)", fontFamily: "var(--font-orbitron, monospace)" }}>
-                      {rounds}R Mock Draft
-                    </span>
+            myPicksScored.length > 0 ? (
+              <>
+                <div className="flex items-center gap-4 pb-4">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {userTeams.slice(0, 8).map((abbr) => <TeamLogo key={abbr} abbr={abbr} size={onlyTeam ? 64 : 32} />)}
+                    {userTeams.length > 8 && <span className="text-base" style={{ color: "var(--text2)" }}>and {userTeams.length - 8} more</span>}
                   </div>
-                  {/* Overall grade banner */}
-                  {showGrades && (
-                    <div className="px-5 py-4 flex items-center justify-between"
-                      style={{ background: alpha(overallColor, 9), borderBottom: `1px solid ${alpha(overallColor, 15)}` }}>
-                      <span className="text-sm font-black uppercase tracking-widest"
-                        style={{ color: overallColor, fontFamily: "var(--font-orbitron, monospace)", letterSpacing: "0.15em" }}>
-                        Overall Draft Grade
-                      </span>
-                      <span className="text-4xl font-black" style={{ color: overallColor, fontFamily: "var(--font-orbitron, monospace)" }}>
-                        {overallGrade}
-                      </span>
+                  <div className="min-w-0 flex-1 leading-tight">
+                    <h1 className="text-2xl font-bold">{onlyTeam ? onlyTeam.name : "My mock draft"}</h1>
+                    <p className="text-[17px]" style={{ color: "var(--text2)" }}>{length}, {myPicksScored.length} {myPicksScored.length === 1 ? "pick" : "picks"}</p>
+                  </div>
+                  {graded && (
+                    <div className="flex-shrink-0 text-center leading-none">
+                      <div className="text-4xl font-black" style={{ color: overallColor, fontFamily: "var(--font-orbitron, monospace)" }}>{overallGrade}</div>
+                      <div className="mt-1.5 text-base" style={{ color: "var(--text2)" }}>Draft grade</div>
                     </div>
                   )}
-                  {/* Individual picks */}
-                  <div>
-                    {myPicksScored.map((sp, i) => (
-                      <div key={sp.pick.pick}
-                        className="flex items-center gap-4 px-5 py-3 border-b transition"
-                        style={{ borderColor: "var(--border)", background: i % 2 === 0 ? "var(--tint)" : "transparent" }}>
-                        {/* Pick # */}
-                        <div className="flex-shrink-0 w-16 text-center">
-                          <div className="text-[11px] uppercase tracking-wider mb-0.5" style={{ color: "var(--text3)" }}>Pick</div>
-                          <div className="text-sm font-black" style={{ color: sp.pick.round === 1 && sp.pick.pick <= 10 ? "var(--gold)" : "var(--text2)", fontFamily: "var(--font-space-mono, monospace)" }}>
-                            {sp.pick.round}.{sp.pick.pick}
-                          </div>
-                        </div>
-                        {/* Team logo */}
-                        <TeamLogo abbr={sp.pick.teamAbbr} size={30} />
-                        {/* Position badge */}
-                        <PositionBadge position={sp.pick.prospect!.position} size="sm" />
-                        {/* Player info */}
-                        <div className="flex-1 min-w-0">
-                          <div className="text-sm font-bold truncate" style={{ color: "var(--text)" }}>
-                            {sp.pick.prospect!.name}
-                          </div>
-                          <div className="flex items-center gap-1 text-[11px]" style={{ color: "var(--text3)" }}>
-                            <CollegeLogo school={sp.pick.prospect!.school} size={12} />
-                            {sp.pick.prospect!.school} · Rank #{sp.pick.prospect!.overall_rank}
-                          </div>
-                        </div>
-                        {/* Value label */}
-                        {showGrades && (
-                          <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-1 rounded flex-shrink-0 hidden sm:block"
-                            style={{
-                              background: alpha(sp.gradeColor, 8),
-                              border: `1px solid ${alpha(sp.gradeColor, 21)}`,
-                              color: sp.gradeColor,
-                              letterSpacing: "0.06em",
-                            }}>
-                            {sp.label}
-                          </span>
-                        )}
-                        {/* Grade */}
-                        {showGrades && (
-                          <div className="flex items-center gap-2 flex-shrink-0">
-                            <div className="w-1 h-8 rounded-full" style={{ background: sp.gradeColor }} />
-                            <span className="text-xl font-black w-8 text-center"
-                              style={{ color: sp.gradeColor, fontFamily: "var(--font-orbitron, monospace)" }}>
-                              {sp.grade}
-                            </span>
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
                 </div>
-              )}
-              {myPicksScored.length === 0 && (
-                <div className="text-center py-16">
-                  <div className="text-sm" style={{ color: "var(--text3)" }}>No picks to grade — try selecting a team next time.</div>
-                </div>
-              )}
-            </div>
+                {myPicksScored.map((sp) => <ResultRow key={sp.pick.pick} pick={sp.pick} showTeam={!onlyTeam} scored={graded ? sp : undefined} detailed />)}
+              </>
+            ) : (
+              <p className="py-16 text-center text-[17px]" style={{ color: "var(--text2)" }}>Your team had no picks in this draft. Try more rounds next time.</p>
+            )
           ) : (
-            // Full results — all picks
-            <div className="max-w-3xl mx-auto">
-              <div className="rounded-xl overflow-hidden" style={{ border: "1px solid var(--border)" }}>
-                {Array.from({ length: rounds }, (_, r) => r + 1).map((round) => {
-                  const roundPicks = picks.filter((p) => p.round === round && p.prospect);
-                  if (roundPicks.length === 0) return null;
-                  return (
-                    <div key={round}>
-                      <div className="px-5 py-2 text-[11px] uppercase tracking-widest font-bold flex items-center gap-2 sticky top-0"
-                        style={{ background: "var(--bg)", borderBottom: "1px solid var(--border)", color: "var(--text3)", letterSpacing: "0.12em" }}>
-                        <div className="w-1 h-3 rounded-full" style={{ background: "var(--accent3)" }} />
-                        Round {round}
-                      </div>
-                      {roundPicks.map((pk, i) => {
-                        const isUser = userTeams.includes(pk.teamAbbr);
-                        const sp = isUser ? gradePick(pk, picks, allProspects) : null;
-                        return (
-                          <div key={pk.pick}
-                            className="flex items-center gap-3 px-5 py-2.5 border-b"
-                            style={{
-                              borderColor: "var(--border)",
-                              background: isUser ? "rgba(0,229,255,0.03)" : i % 2 === 0 ? "var(--tint)" : "transparent",
-                              borderLeft: isUser ? "2px solid rgba(0,229,255,0.3)" : "2px solid transparent",
-                            }}>
-                            <span className="w-7 text-[11px] font-bold text-center flex-shrink-0"
-                              style={{ color: round === 1 && pk.pick <= 10 ? "var(--gold)" : "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
-                              {pk.pick}
-                            </span>
-                            <TeamLogo abbr={pk.teamAbbr} size={22} />
-                            <PositionBadge position={pk.prospect!.position} size="sm" />
-                            <div className="flex-1 min-w-0">
-                              <div className="text-xs font-semibold truncate" style={{ color: isUser ? "var(--accent)" : "var(--text)" }}>
-                                {pk.prospect!.name}
-                              </div>
-                              <div className="flex items-center gap-1 text-[11px]" style={{ color: "var(--text3)" }}>
-                                <CollegeLogo school={pk.prospect!.school} size={11} />
-                                {pk.prospect!.school}
-                              </div>
-                            </div>
-                            {sp && showGrades && (
-                              <div className="flex items-center gap-1.5 flex-shrink-0">
-                                <div className="w-0.5 h-6 rounded-full" style={{ background: sp.gradeColor }} />
-                                <span className="text-sm font-black w-7 text-right"
-                                  style={{ color: sp.gradeColor, fontFamily: "var(--font-orbitron, monospace)" }}>
-                                  {sp.grade}
-                                </span>
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  );
+            Array.from({ length: rounds }, (_, r) => r + 1).map((round) => (
+              <section key={round} className="pb-6">
+                <h2 className="pb-1 text-2xl font-bold">Round {round}</h2>
+                {picks.filter((pk) => pk.round === round && pk.prospect).map((pk) => {
+                  const mine = !allMode && userTeams.includes(pk.teamAbbr);
+                  return <ResultRow key={pk.pick} pick={pk} showTeam mine={mine} />;
                 })}
-              </div>
-            </div>
+              </section>
+            ))
           )}
         </div>
       </div>
@@ -1541,11 +1504,34 @@ export default function MockDraftPage() {
 
   // ── DRAFT BOARD ───────────────────────────────────────────────────────────
 
+  const openBoard = (tab: "board" | "mypicks") => { setBoardTab(tab); setMobileDraftTab("board"); };
+  const phoneTabs = [
+    { label: "All picks", active: mobileDraftTab === "board" && boardTab === "board", open: () => openBoard("board") },
+    ...(allMode ? [] : [{ label: "My picks", active: mobileDraftTab === "board" && boardTab === "mypicks", open: () => openBoard("mypicks") }]),
+    { label: "Players", active: mobileDraftTab === "pick", open: () => setMobileDraftTab("pick") },
+  ];
+  const phoneActions: { label: string; icon?: React.ReactNode; action: () => void }[] = [
+    ...(isDraftComplete ? [] : [
+      ...(isUserTurn ? [{ label: "Pick for me", action: autoPick }] : [
+        { label: "Skip ahead", action: skipToMyPick },
+        { label: paused ? "Resume" : "Pause", icon: paused ? <PlayIcon size={18} /> : <PauseIcon size={18} />, action: () => setPaused((p) => !p) },
+      ]),
+      { label: "Trade", action: () => setTradeOpen(true) },
+    ]),
+    { label: "New draft", action: resetDraft },
+  ];
+  const handlePhoneShow = (value: string) => {
+    const side = (Object.keys(PHONE_SIDES) as (keyof typeof PHONE_SIDES)[]).find((key) => PHONE_SIDES[key] === value);
+    const positionSide = OFFENSE_POS.includes(value) ? "off" : DEFENSE_POS.includes(value) ? "def" : "spec";
+    setPosFilter(side ?? positionSide);
+    setPosSubFilter(side ? null : value);
+  };
+
   return (
-    <div style={{ fontFamily: "var(--font-barlow, sans-serif)", height: "calc(100vh - 56px)", display: "flex", flexDirection: "column" }}>
+    <div style={{ fontFamily: "var(--font-barlow, sans-serif)", height: "calc(100dvh - 56px)", display: "flex", flexDirection: "column" }}>
 
       {/* Slim progress header */}
-      <div className="px-6 py-2.5 border-b flex items-center gap-5 flex-shrink-0"
+      <div className="px-6 py-2.5 border-b hidden md:flex items-center gap-5 flex-shrink-0"
         style={{ borderColor: "var(--border)", background: "var(--bg2)" }}>
         <div className="flex-shrink-0">
           <span className="text-[11px] uppercase tracking-widest font-bold" style={{ color: "var(--accent3)", fontFamily: "var(--font-orbitron, monospace)", letterSpacing: "0.12em" }}>
@@ -1565,292 +1551,115 @@ export default function MockDraftPage() {
 
       {/* ── MOBILE LAYOUT ── */}
       <div className="flex md:hidden flex-col flex-1 overflow-hidden">
-        {/* Mobile tab bar */}
-        <div className="flex border-b flex-shrink-0" style={{ borderColor: "var(--border)", background: "var(--bg2)" }}>
-          {([
-            { key: "board", label: "Draft Board" },
-            { key: "pick",  label: isUserTurn ? "Make Pick" : "Available" },
-          ] as const).map(({ key, label }) => (
-            <button key={key} onClick={() => setMobileDraftTab(key)}
-              className="flex-1 py-3 text-xs font-bold uppercase tracking-wider transition"
-              style={{
-                color: mobileDraftTab === key ? (key === "pick" && isUserTurn ? "var(--accent3)" : "var(--accent)") : "var(--text3)",
-                borderBottom: mobileDraftTab === key ? `2px solid ${key === "pick" && isUserTurn ? "var(--accent3)" : "var(--accent)"}` : "2px solid transparent",
-                background: mobileDraftTab === key && key === "pick" && isUserTurn ? "rgba(127,255,0,0.04)" : "transparent",
-                letterSpacing: "0.1em",
-                fontFamily: "var(--font-barlow, sans-serif)",
-              }}>
-              {label}
-            </button>
-          ))}
+        <div className="px-3 py-2 flex-shrink-0" style={{ background: "var(--bg2)" }}>
+          <div className="segmented" role="group" aria-label="What to show">
+            {phoneTabs.map(({ label, active, open }) => (
+              <button key={label} type="button" aria-pressed={active} onClick={open}>{label}</button>
+            ))}
+          </div>
+        </div>
+
+        {/* Whose turn it is */}
+        <div className="flex min-h-[68px] items-center gap-3 px-4 py-2 flex-shrink-0 border-b"
+          style={{ borderColor: "var(--border)", background: isUserTurn ? "color-mix(in srgb, var(--accent3) 12%, var(--bg2))" : "var(--bg2)" }}>
+          {currentPick ? (
+            <>
+              <TeamLogo key={currentPick.pick} abbr={currentPick.teamAbbr} size={44} />
+              <div className="min-w-0 flex-1 leading-tight">
+                <div className="truncate text-xl font-bold">{isUserTurn ? "Your pick" : TEAM_NAMES[currentPick.teamAbbr]}</div>
+                <div className="text-base" style={{ color: "var(--text2)" }}>Round {currentPick.round}, pick {currentPick.pick}</div>
+              </div>
+              {isUserTurn && mobileDraftTab === "board" && (
+                <button type="button" onClick={() => setMobileDraftTab("pick")} className="min-h-[44px] rounded-lg px-4 text-lg font-bold" style={{ background: "var(--accent3)", color: "var(--bg)" }}>
+                  Choose a player
+                </button>
+              )}
+            </>
+          ) : (
+            <>
+              <p className="flex-1 text-xl font-bold">Your draft is done</p>
+              <button type="button" onClick={() => setShowResults(true)} className="min-h-[44px] rounded-lg px-4 text-lg font-bold" style={{ background: "var(--accent)", color: "var(--bg)" }}>See results</button>
+            </>
+          )}
         </div>
 
         {mobileDraftTab === "board" ? (
-          /* Draft board tab */
-          <div className="flex flex-col flex-1 overflow-hidden" style={{ background: "var(--bg2)" }}>
-            {/* Sub-tabs: Board / My Picks */}
-            <div className="flex border-b flex-shrink-0" style={{ borderColor: "var(--border)" }}>
-              {(["board","mypicks"] as const).map((tab) => (
-                <button key={tab} onClick={() => setBoardTab(tab)}
-                  className="flex-1 py-2.5 text-xs font-semibold uppercase tracking-wider transition"
-                  style={{
-                    color: boardTab === tab ? "var(--accent)" : "var(--text3)",
-                    borderBottom: boardTab === tab ? "2px solid var(--accent)" : "2px solid transparent",
-                    background: "transparent", letterSpacing: "0.08em",
-                  }}>
-                  {tab === "board" ? "All Picks" : "My Picks"}
-                </button>
-              ))}
-            </div>
-            {/* Current pick banner */}
-            {currentPick && !isDraftComplete && (
-              <div className="flex items-center gap-3 px-4 py-2.5 flex-shrink-0 border-b"
-                style={{
-                  borderColor: "var(--border)",
-                  background: isUserTurn ? "rgba(127,255,0,0.06)" : "var(--bg)",
-                }}>
-                <TeamLogo abbr={currentPick.teamAbbr} size={28} />
-                <div className="flex-1 min-w-0">
-                  <div className="text-[11px] uppercase tracking-wider" style={{ color: "var(--text3)" }}>On the Clock</div>
-                  <div className="text-xs font-bold truncate" style={{ color: isUserTurn ? "var(--accent3)" : "var(--text)" }}>
-                    {isUserTurn ? "Your Pick!" : TEAM_NAMES[currentPick.teamAbbr]}
-                  </div>
-                </div>
-                <span className="text-[11px] font-bold" style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
-                  R{currentPick.round} · #{currentPick.pick}
-                </span>
-                {isUserTurn && (
-                  <button onClick={() => setMobileDraftTab("pick")}
-                    className="px-3 py-1.5 rounded text-[11px] font-bold uppercase tracking-wider"
-                    style={{ background: "rgba(127,255,0,0.15)", border: "1px solid rgba(127,255,0,0.4)", color: "var(--accent3)", letterSpacing: "0.06em" }}>
-                    Pick →
-                  </button>
-                )}
-              </div>
-            )}
-            <div ref={leftPanelRef} className="flex-1 overflow-y-auto" style={{ scrollbarWidth: "thin" }}>
-              {boardTab === "board" ? (
-                Array.from({ length: rounds }, (_, r) => r + 1).map((round) => {
-                  const roundPicks = picks.filter((p) => p.round === round);
-                  return (
-                    <div key={round}>
-                      <div className="px-4 py-2 text-[11px] uppercase tracking-widest font-bold flex items-center gap-2"
-                        style={{ color: "var(--text3)", background: "var(--bg)", borderBottom: "1px solid var(--border)", letterSpacing: "0.12em" }}>
-                        <div className="w-1 h-3 rounded-full" style={{ background: "var(--accent3)" }} />
-                        Round {round}
-                      </div>
-                      {roundPicks.map((pick) => {
-                        const idx = picks.indexOf(pick);
-                        const isCurrent = idx === currentPickIdx && !isDraftComplete;
-                        const isUser = userTeams.includes(pick.teamAbbr);
-                        return (
-                          <div key={pick.pick}
-                            className="flex items-center gap-3 px-4 py-2.5 border-b transition"
-                            style={{
-                              borderColor: "var(--border)",
-                              background: isCurrent ? (isUserTurn ? "rgba(127,255,0,0.06)" : "var(--tint)") : "transparent",
-                              borderLeft: isCurrent ? `2px solid ${isUserTurn ? "var(--accent3)" : "var(--border2)"}` : "2px solid transparent",
-                            }}>
-                            <span className="w-6 text-[11px] font-bold text-center flex-shrink-0"
-                              style={{ color: round === 1 && pick.pick <= 10 ? "var(--gold)" : "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
-                              {pick.pick}
-                            </span>
-                            <div className="w-6 h-6 flex-shrink-0 flex items-center justify-center">
-                              <TeamLogo abbr={pick.teamAbbr} size={22} />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              {pick.prospect ? (
-                                <div className="flex items-center gap-1.5">
-                                  <PositionBadge position={pick.prospect.position} size="sm" />
-                                  <span className="text-xs font-semibold truncate" style={{ color: isUser ? "var(--accent)" : "var(--text)" }}>{pick.prospect.name}</span>
-                                </div>
-                              ) : isCurrent && isUserTurn ? (
-                                <span className="text-xs italic" style={{ color: "var(--accent3)" }}>Your pick…</span>
-                              ) : isCurrent ? (
-                                <span className="text-xs italic" style={{ color: "var(--text3)" }}>Simulating…</span>
-                              ) : (
-                                <span className="text-xs truncate" style={{ color: "var(--text3)" }}>{TEAM_NAMES[pick.teamAbbr]}</span>
-                              )}
-                            </div>
-                            {pick.via && !pick.prospect && (
-                              <span className="text-[11px] font-bold flex-shrink-0 px-1.5 py-0.5 rounded"
-                                style={{
-                                  color: pick.via === "COMP" ? "var(--gold)" : "var(--text3)",
-                                  background: pick.via === "COMP" ? "rgba(255,215,0,0.08)" : "var(--tint)",
-                                  border: `1px solid ${pick.via === "COMP" ? "rgba(255,215,0,0.2)" : "var(--border)"}`,
-                                  fontFamily: "var(--font-space-mono, monospace)",
-                                }}>
-                                {pick.via === "COMP" ? "COMP" : `via ${pick.via}`}
-                              </span>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  );
-                })
-              ) : (
-                myPicks.length === 0 ? (
-                  <div className="flex items-center justify-center h-32">
-                    <span className="text-xs italic" style={{ color: "var(--text3)" }}>No picks yet</span>
-                  </div>
-                ) : (
-                  myPicks.map((pick) => (
-                    <div key={pick.pick} className="flex items-center gap-3 px-4 py-3 border-b" style={{ borderColor: "var(--border)" }}>
-                      <span className="text-[11px] font-bold w-8 text-center flex-shrink-0"
-                        style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
-                        R{pick.round}.{pick.pick}
-                      </span>
-                      <TeamLogo abbr={pick.teamAbbr} size={22} />
-                      <div className="flex-1 min-w-0">
-                        {pick.prospect && (
-                          <>
-                            <div className="flex items-center gap-1.5">
-                              <PositionBadge position={pick.prospect.position} size="sm" />
-                              <span className="text-xs font-semibold truncate" style={{ color: "var(--text)" }}>{pick.prospect.name}</span>
-                            </div>
-                            <div className="flex items-center gap-1 text-[11px] mt-0.5" style={{ color: "var(--text3)" }}>
-                              <CollegeLogo school={pick.prospect.school} size={12} />
-                              {pick.prospect.school}
-                            </div>
-                          </>
-                        )}
-                      </div>
-                    </div>
-                  ))
-                )
-              )}
-            </div>
-            {/* Mobile action bar */}
-            <div className="flex gap-2 px-3 py-2.5 border-t flex-shrink-0" style={{ borderColor: "var(--border)", background: "var(--bg)" }}>
-              {!isDraftComplete && (
-                <button onClick={autoPick}
-                  className="flex-1 py-2 rounded text-[11px] font-bold uppercase tracking-wider"
-                  style={{ background: "rgba(0,229,255,0.1)", border: "1px solid rgba(0,229,255,0.25)", color: "var(--accent)", letterSpacing: "0.06em" }}>
-                  Auto
-                </button>
-              )}
-              {!isDraftComplete && !isUserTurn && (
-                <button onClick={skipToMyPick}
-                  className="flex-1 py-2 rounded text-[11px] font-bold uppercase tracking-wider"
-                  style={{ background: "rgba(127,255,0,0.08)", border: "1px solid rgba(127,255,0,0.2)", color: "var(--accent3)", letterSpacing: "0.06em" }}>
-                  Skip
-                </button>
-              )}
-              {!isDraftComplete && (
-                <button onClick={() => setPaused((p) => !p)} aria-label={paused ? "Resume" : "Pause"}
-                  className="flex flex-1 items-center justify-center py-2 rounded text-[11px] font-bold uppercase tracking-wider"
-                  style={{ background: paused ? "rgba(0,229,255,0.12)" : "var(--tint)", border: `1px solid ${paused ? "rgba(0,229,255,0.35)" : "var(--tint)"}`, color: paused ? "var(--accent)" : "var(--text3)", letterSpacing: "0.06em" }}>
-                  {paused ? <PlayIcon /> : <PauseIcon />}
-                </button>
-              )}
-              <button onClick={() => setTradeOpen(true)}
-                className="flex-1 py-2 rounded text-[11px] font-bold uppercase tracking-wider"
-                style={{ background: "rgba(255,215,0,0.07)", border: "1px solid rgba(255,215,0,0.2)", color: "var(--gold)", letterSpacing: "0.06em" }}>
-                Trade
-              </button>
-              <button onClick={resetDraft}
-                className="py-2 px-3 rounded text-[11px] font-bold uppercase tracking-wider"
-                style={{ background: "rgba(255,61,87,0.07)", border: "1px solid rgba(255,61,87,0.2)", color: "var(--accent2)", letterSpacing: "0.06em" }}>
-                <RestartIcon />
-              </button>
-            </div>
-          </div>
-        ) : (
-          /* Make Pick tab */
-          <div className="flex flex-col flex-1 overflow-hidden" style={{ background: "var(--bg2)" }}>
-            {/* Position filter */}
-            <div className="border-b flex-shrink-0" style={{ borderColor: "var(--border)" }}>
-              <div className="flex items-center">
-                {([
-                  { key: "all", label: "All" },
-                  { key: "off", label: "Off" },
-                  { key: "def", label: "Def" },
-                  { key: "spec", label: "Spec" },
-                ] as { key: "all"|"off"|"def"|"spec"; label: string }[]).map(({ key, label }) => (
-                  <button key={key} onClick={() => { setPosFilter(key); setPosSubFilter(null); }}
-                    className="px-3 py-3 text-xs font-bold uppercase tracking-wider transition"
-                    style={{
-                      color: posFilter === key && !posSubFilter ? "var(--accent)" : "var(--text3)",
-                      borderBottom: posFilter === key && !posSubFilter ? "2px solid var(--accent)" : "2px solid transparent",
-                      background: "transparent", letterSpacing: "0.1em",
-                    }}>
-                    {label}
-                  </button>
-                ))}
-                <div className="flex-1" />
-                <span className="pr-3 text-[11px]" style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
-                  {filteredAvailable.length} left
-                </span>
-              </div>
-              {posFilter !== "all" && (
-                <div className="flex flex-wrap gap-1.5 px-3 pb-2 pt-1">
-                  {(posFilter === "off" ? OFFENSE_POS : posFilter === "def" ? DEFENSE_POS : SPEC_POS).map((pos) => {
-                    const active = posSubFilter === pos;
-                    const cssPos = pos === "DL" ? "idl" : pos.toLowerCase();
+          <div ref={phoneListRef} className="flex-1 overflow-y-auto overscroll-contain" style={{ background: "var(--bg2)" }}>
+            {boardTab === "board" ? (
+              Array.from({ length: rounds }, (_, r) => r + 1).map((round) => (
+                <section key={round}>
+                  {rounds > 1 && <h2 className="px-4 pb-1 pt-4 text-xl font-bold">Round {round}</h2>}
+                  {picks.filter((p) => p.round === round).map((pick) => {
+                    const isCurrent = pick === currentPick;
+                    const p = pick.prospect;
                     return (
-                      <button key={pos} onClick={() => setPosSubFilter(active ? null : pos)}
-                        className="px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wider transition"
-                        style={{
-                          background: active ? `var(--pos-${cssPos}, var(--accent))` : "var(--bg)",
-                          border: `1px solid ${active ? `var(--pos-${cssPos}, var(--accent))` : "var(--border)"}`,
-                          color: active ? "#050810" : "var(--text3)", letterSpacing: "0.08em",
-                        }}>
-                        {pos}
-                      </button>
+                      <div key={pick.pick} ref={isCurrent ? phoneRowRef : undefined}
+                        className="flex min-h-[60px] items-center gap-3 border-b px-4 py-2"
+                        style={{ borderColor: "var(--border)", background: isCurrent ? "var(--row-selected)" : undefined }}>
+                        <span className="w-8 flex-shrink-0 text-center text-xl font-bold" style={{ color: "var(--text2)" }}>{pick.pick}</span>
+                        <TeamLogo abbr={pick.teamAbbr} size={34} />
+                        {p && <Headshot prospect={p} size={42} />}
+                        <div className="min-w-0 flex-1 leading-tight">
+                          <div className="truncate text-[19px]" style={{ fontWeight: p ? 700 : 500, color: !p ? "var(--text2)" : userTeams.includes(pick.teamAbbr) && !allMode ? "var(--accent)" : "var(--text)" }}>
+                            {p?.name ?? TEAM_NAMES[pick.teamAbbr]}
+                          </div>
+                          {p ? (
+                            <div className="truncate text-base" style={{ color: "var(--text2)" }}><b style={{ color: "var(--text)" }}>{p.position}</b> {p.school}</div>
+                          ) : pick.via && (
+                            <div className="text-base" style={{ color: "var(--text2)" }}>{pick.via === "COMP" ? "Compensatory pick" : `From ${TEAM_NAMES[pick.via] ?? pick.via}`}</div>
+                          )}
+                        </div>
+                      </div>
                     );
                   })}
-                </div>
-              )}
+                </section>
+              ))
+            ) : myPicks.length === 0 ? (
+              <p className="px-4 py-10 text-center text-[17px]" style={{ color: "var(--text2)" }}>You haven&apos;t picked anyone yet.</p>
+            ) : (
+              <div className="px-4">{myPicks.map((pick) => <ResultRow key={pick.pick} pick={pick} showTeam={userTeams.length > 1} detailed />)}</div>
+            )}
+          </div>
+        ) : (
+          <>
+            <div className="flex gap-2 border-b px-3 py-2 flex-shrink-0" style={{ borderColor: "var(--border)", background: "var(--bg2)" }}>
+              <PhoneFilters search={searchQ} onSearch={setSearchQ} show={posSubFilter ?? PHONE_SIDES[posFilter]} onShow={handlePhoneShow} />
             </div>
-            {/* Search */}
-            <div className="px-3 py-2 border-b flex-shrink-0" style={{ borderColor: "var(--border)" }}>
-              <input type="text" placeholder="Search name, position, school…"
-                value={searchQ} onChange={(e) => setSearchQ(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg text-xs"
-                style={{ background: "var(--panel)", border: "1px solid var(--border)", color: "var(--text)", fontFamily: "var(--font-barlow, sans-serif)" }} />
-            </div>
-            {/* Prospect list */}
-            <div className="flex-1 overflow-y-auto" style={{ scrollbarWidth: "thin" }}>
-              {filteredAvailable.slice(0, 100).map((p, i) => (
-                <div key={p.id}
-                  onClick={() => setPreviewProspect(p)}
-                  className="flex items-center gap-3 px-3 py-3 border-b transition cursor-pointer"
-                  style={{ borderColor: "var(--border)" }}
-                  onTouchStart={(e) => { (e.currentTarget as HTMLDivElement).style.background = "rgba(0,229,255,0.04)"; }}
-                  onTouchEnd={(e) => { (e.currentTarget as HTMLDivElement).style.background = "transparent"; }}>
-                  <span className="w-6 text-[11px] font-bold text-right flex-shrink-0"
-                    style={{ color: i < 3 ? "var(--gold)" : "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
-                    {p.overall_rank}.
-                  </span>
-                  <PositionBadge position={p.position} size="sm" />
-                  <div className="flex-1 min-w-0">
-                    <div className="text-sm font-semibold truncate" style={{ color: "var(--text)" }}>{p.name}</div>
-                    <div className="text-[11px]" style={{ color: "var(--text3)" }}>{p.school}</div>
-                  </div>
-                  <span className="text-[11px] font-bold flex-shrink-0"
-                    style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
-                    {p.composite_grade}
-                  </span>
+            <div className="flex-1 overflow-y-auto overscroll-contain" style={{ background: "var(--bg2)" }}>
+              {filteredAvailable.length === 0 && <p className="px-4 py-10 text-center text-[17px]" style={{ color: "var(--text2)" }}>No players match.</p>}
+              {filteredAvailable.slice(0, 100).map((p) => (
+                <div key={p.id} className="flex items-center gap-2 border-b px-4 py-2" style={{ borderColor: "var(--border)" }}>
+                  <button type="button" onClick={() => setPreviewProspect(p)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
+                    <span className="w-8 flex-shrink-0 text-center text-xl font-bold" style={{ color: "var(--text2)" }}>{p.overall_rank}</span>
+                    <Headshot prospect={p} size={44} />
+                    <span className="min-w-0 flex-1 leading-tight">
+                      <b className="block truncate text-[19px]">{p.name}</b>
+                      <span className="block truncate text-base" style={{ color: "var(--text2)" }}><b style={{ color: "var(--text)" }}>{p.position}</b> {p.school}</span>
+                    </span>
+                  </button>
                   {isUserTurn && (
-                    <button
-                      onClick={(e) => { e.stopPropagation(); makePickForSlot(currentPickIdx, p); setMobileDraftTab("board"); }}
-                      className="flex-shrink-0 px-3 py-1.5 rounded text-[11px] font-bold uppercase tracking-wider"
-                      style={{
-                        background: "rgba(127,255,0,0.15)",
-                        border: "1px solid rgba(127,255,0,0.4)",
-                        color: "var(--accent3)",
-                        letterSpacing: "0.06em",
-                        fontFamily: "var(--font-orbitron, monospace)",
-                      }}>
+                    <button type="button" aria-label={`Draft ${p.name}`}
+                      onClick={() => { makePickForSlot(currentPickIdx, p); setMobileDraftTab("board"); }}
+                      className="min-h-[44px] flex-shrink-0 rounded-lg px-4 text-lg font-bold"
+                      style={{ background: "color-mix(in srgb, var(--accent3) 16%, transparent)", color: "var(--accent3)" }}>
                       Draft
                     </button>
                   )}
                 </div>
               ))}
             </div>
-          </div>
+          </>
         )}
+
+        <div className="flex gap-2 border-t px-3 py-2 flex-shrink-0" style={{ borderColor: "var(--border)", background: "var(--bg)" }}>
+          {phoneActions.map(({ label, icon, action }) => (
+            <button key={label} type="button" onClick={action} aria-label={icon ? label : undefined}
+              className={`flex min-h-[44px] items-center justify-center rounded-lg text-[17px] font-semibold ${icon ? "w-12" : "flex-1 px-2"}`}
+              style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
+              {icon ?? label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Three-panel body */}
