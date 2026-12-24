@@ -1,17 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { HEADSHOTS } from "@/lib/headshots";
+import { HEADSHOTS, resizedPhoto } from "@/lib/headshots";
 import { alpha, getPositionColor } from "@/lib/utils";
 import type { Prospect } from "@/types";
-
-const ESPN = "https://a.espncdn.com";
-
-/** ESPN's resized copy at twice the shown height, for sharp screens. The originals are about 200 KB each. */
-function smallPhoto(url: string, size: number) {
-  if (!url.startsWith(`${ESPN}/i/`)) return url;
-  return `${ESPN}/combiner/i?img=${url.slice(ESPN.length)}&w=${Math.round(size * 2.75)}&h=${size * 2}`;
-}
 
 /** A small square photo to sit beside a player's name, or their initials without one. */
 export default function Headshot({ prospect, size = 36 }: { prospect: Prospect; size?: number }) {
@@ -26,7 +18,7 @@ export default function Headshot({ prospect, size = 36 }: { prospect: Prospect; 
     >
       {url && failed !== url ? (
         <img
-          src={smallPhoto(url, size)}
+          src={resizedPhoto(url, size * 2.75, size * 2)}
           alt=""
           width={size}
           height={size}

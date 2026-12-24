@@ -1,0 +1,117 @@
+.page { font-size: 16px; font-weight: 500; line-height: 1.4; padding-bottom: 72px; }
+
+.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding: 40px 32px 28px; }
+.top h1 { font: 900 48px/1 var(--font-orbitron), sans-serif; letter-spacing: -0.02em; }
+.top p { margin-top: 12px; font-size: 19px; color: var(--text2); }
+.tools { display: flex; align-items: center; gap: 20px; }
+.tools input {
+  width: 300px; height: 48px; padding: 0 16px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--panel); color: var(--text); font-size: 17px;
+}
+.tools input::placeholder { color: var(--text3); opacity: 1; }
+
+.views { display: flex; padding: 4px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); }
+.views button {
+  flex: 1; min-height: 38px; padding: 0 16px; border-radius: 5px; font-size: 17px; font-weight: 600;
+  white-space: nowrap; color: var(--text2); transition: background 0.15s, color 0.15s;
+}
+.views button:hover { color: var(--text); }
+.views button[aria-pressed="true"] { background: var(--border); color: var(--text); }
+
+/* Sits right under the site header, which is 56px tall. */
+.menu { position: sticky; top: 56px; z-index: 20; display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 24px; background: var(--bg2); }
+.menu button {
+  flex: none; min-height: 40px; padding: 0 10px; border-radius: 8px;
+  font-size: 16px; font-weight: 600; color: var(--text2); transition: background 0.15s, color 0.15s;
+}
+.menu button:hover { background: var(--panel); color: var(--text); }
+.menu button[aria-current] { background: var(--accent); color: var(--bg); }
+
+.list { padding: 32px 32px 0; }
+.list section { scroll-margin-top: 130px; }
+/* Tall enough for the menu to bring the last position to the top. */
+.list section:last-child { min-height: calc(100vh - 202px); }
+.list section + section { margin-top: 56px; }
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.head h2 { font: 900 30px/1.1 var(--font-orbitron), sans-serif; letter-spacing: -0.01em; }
+.more { min-height: 44px; font-size: 18px; font-weight: 600; white-space: nowrap; color: var(--accent); }
+.more:hover { text-decoration: underline; text-underline-offset: 4px; }
+.foot { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 36px; color: var(--text2); }
+.showMore { min-height: 48px; padding: 0 28px; border-radius: 8px; font-size: 18px; font-weight: 700; background: var(--accent); color: var(--bg); }
+.showMore:hover { opacity: 0.88; }
+.empty { padding: 48px 0; font-size: 20px; color: var(--text2); }
+
+.grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+
+.card {
+  position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 10px;
+  background: #1e2f4a; color: #fff; transition: transform 0.18s ease-out;
+}
+.stage { position: relative; height: 168px; overflow: hidden; }
+.mark {
+  position: absolute; right: -26px; top: -18px; width: 150px; height: 150px; max-width: none;
+  object-fit: contain; filter: grayscale(1) brightness(1.5); mix-blend-mode: screen; opacity: 0.28;
+}
+.light .mark { filter: none; mix-blend-mode: luminosity; opacity: 0.35; }
+.rank { position: absolute; left: 12px; top: 8px; font: 900 30px/1 var(--font-orbitron), sans-serif; }
+.light .rank, .light .initials { color: #0b1220; }
+.face {
+  position: absolute; left: 50%; bottom: 0; width: 206px; height: 150px; max-width: none; margin-left: -103px;
+  object-fit: cover; object-position: top; transform-origin: 50% 100%; transition: transform 0.18s ease-out;
+}
+.initials { position: absolute; inset: auto 0 28px; text-align: center; font: 900 48px/1.2 var(--font-orbitron), sans-serif; }
+.plate { flex: 1; padding: 12px 14px 14px; background: var(--panel); color: var(--text); }
+.name { font-size: 20px; font-weight: 700; line-height: 1.1; }
+.meta { margin-top: 3px; font-size: 15px; color: var(--text2); }
+.line { margin-top: 8px; font-weight: 600; }
+
+.lead { grid-column: span 2; grid-row: span 2; }
+.lead .stage { flex: 1; height: auto; min-height: 330px; }
+.lead .mark { width: 340px; height: 340px; right: -70px; top: -40px; }
+.lead .rank { left: 18px; top: 16px; font-size: 76px; }
+.lead .face { width: 440px; height: 319px; margin-left: -220px; }
+.lead .plate { flex: none; padding: 18px 20px 20px; }
+.lead .name { font-size: 36px; letter-spacing: -0.005em; }
+.lead .meta { font-size: 18px; }
+.figures { display: flex; gap: 28px; margin-top: 16px; }
+.figures b { display: block; font-size: 32px; font-weight: 700; line-height: 1; }
+.figures span { font-size: 15px; color: var(--text2); }
+
+:global([data-theme="light"]) .plate { box-shadow: inset 0 0 0 1px var(--border); border-radius: 0 0 10px 10px; }
+
+@media (hover: hover) {
+  .card:hover { transform: translateY(-4px); }
+  .card:hover .face { transform: scale(1.04); }
+}
+
+@media (max-width: 1180px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .menu { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+}
+
+@media (max-width: 860px) {
+  .top { display: block; }
+  .tools { flex-direction: row-reverse; justify-content: flex-end; margin-top: 18px; }
+}
+
+@media (max-width: 700px) {
+  .top { padding: 28px 16px 16px; }
+  .top h1 { font-size: 34px; }
+  .tools { flex-direction: column-reverse; align-items: stretch; gap: 10px; }
+  .views button { min-height: 44px; }
+  .tools input { width: 100%; }
+  .menu { padding: 6px 12px; }
+  .menu button { min-height: 44px; }
+  .list { padding: 20px 16px 0; }
+  .head h2 { font-size: 23px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .stage { height: 140px; }
+  .face { width: 172px; height: 125px; margin-left: -86px; }
+  .name { font-size: 19px; }
+  .lead { grid-row: auto; }
+  .lead .stage { min-height: 270px; }
+  .lead .face { width: 360px; height: 261px; margin-left: -180px; }
+  .lead .name { font-size: 31px; }
+  .figures { gap: 22px; }
+  .figures b { font-size: 28px; }
+}

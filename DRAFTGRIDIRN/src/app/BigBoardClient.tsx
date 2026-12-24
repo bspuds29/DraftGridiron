@@ -259,6 +259,23 @@ export default function BigBoard() {
     return defaultSort(list, sortField, sortDir);
   }, [posFilter, sideGroup, search, sortField, sortDir]);
 
+  /** The full board as it is filtered and sorted right now. */
+  function exportProspects() {
+    downloadCsv(`draft-gridiron-prospects-${DRAFT_YEAR}.csv`, [
+      [
+        "Rank", "Name", "Position", "Pos Rank", "School", "Conference", "Composite Grade", "Round Projection",
+        "Height (in)", "Weight (lbs)", "40-Yard", "RAS", "Vertical (in)", "Broad Jump (in)", "3-Cone", "Shuttle",
+        "Bench Press", "Player Comp",
+      ],
+      ...filtered.map((p) => [
+        p.overall_rank, p.name, p.position, p.positional_rank ?? "", p.school, p.conference ?? "", p.composite_grade,
+        p.round_projection ?? "", p.height_in ?? "", p.weight_lbs ?? "", p.forty_time ?? "", p.ras_score ?? "",
+        p.vertical_in ?? "", p.broad_jump_in ?? "", p.three_cone ?? "", p.shuttle ?? "", p.bench_press ?? "",
+        p.player_comp ?? "",
+      ]),
+    ]);
+  }
+
   const handleSort = (field: SortField) => {
     setSortDir(sortField === field && sortDir === "asc" ? "desc" : "asc");
     setSortField(field);
@@ -484,6 +501,21 @@ export default function BigBoard() {
               >
                 <UploadIcon />
                 Import CSV
+              </button>
+              <button
+                onClick={exportProspects}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded text-[11px] font-bold uppercase tracking-wider transition"
+                style={{
+                  background: "var(--tint)",
+                  border: "1px solid var(--border)",
+                  color: "var(--text3)",
+                  fontFamily: "var(--font-barlow, sans-serif)",
+                  letterSpacing: "0.08em",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                <DownloadIcon />
+                Export CSV
               </button>
             </div>
           </div>
