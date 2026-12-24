@@ -506,6 +506,24 @@ function save(file, data) {
 }
 
 /**
+ * The players a shared mock draft can name. Links hold a player's place in this list, so it only
+ * ever grows at the end: reordering or removing would change drafts people have already shared.
+ */
+export function withNewPlayers(listed, prospects) {
+  const known = new Set(listed.map(([slug]) => slug));
+  return [...listed, ...prospects.filter((p) => !known.has(p.slug)).map((p) => [p.slug, p.name, p.position, p.school])];
+}
+
+function saveLinkPlayers(prospects) {
+  const listed = load("link-players.json") ?? [];
+  const next = withNewPlayers(listed, prospects);
+  if (next.length === listed.length) return console.log("link-players.json: no changes");
+  if (DRY_RUN) return console.log("link-players.json: would change (dry run)");
+  fs.writeFileSync(path.join(CLASS_DIR, "link-players.json"), `[\n${next.map((p) => JSON.stringify(p)).join(",\n")}\n]\n`);
+  console.log(`link-players.json: ${next.length - listed.length} added`);
+}
+
+/**
  * One line per update that moved the board: the date, the boards used, and the players in order.
  * The Trends page compares updates made from the same boards, because adding or losing
  * a board moves hundreds of players on its own.
@@ -586,6 +604,7 @@ async function main() {
     const boardsAt = (ranks, rank) => Object.keys(ranks).filter((name) => ranks[name] === rank);
     save("spread.json", Object.fromEntries(prospects.map((p) =>
       [p.slug, { high: p.high, highOn: boardsAt(p.ranks, p.high), low: p.low, lowOn: boardsAt(p.ranks, p.low) }])));
+    saveLinkPlayers(prospects);
     saveHistory({ date: today, sources: boards.map((b) => b.name).sort(), order: prospects.map((p) => p.slug) });
     if (REVIEW_FILE) {
       const names = boards.map((b) => b.name);

@@ -6,7 +6,7 @@ import { alpha, getPositionColor, ink } from "@/lib/utils";
 import type { Prospect } from "@/types";
 
 /** A small square photo to sit beside a player's name, or their initials without one. */
-export default function Headshot({ prospect, size = 36 }: { prospect: Prospect; size?: number }) {
+export default function Headshot({ prospect, size = 36 }: { prospect: Pick<Prospect, "id" | "name" | "position">; size?: number }) {
   const [failed, setFailed] = useState<string | null>(null);
   const url = HEADSHOTS[prospect.id];
   const { color } = getPositionColor(prospect.position);

@@ -8,6 +8,7 @@ import { HEADSHOTS } from "@/lib/headshots";
 import { COMBINE_NOTE, SEED_PROSPECTS } from "@/lib/prospects-data";
 import { AFC_DIVS, NFC_DIVS, TEAMS, TEAM_ABBRS as ALL_ABBRS, TEAM_NAMES } from "@/lib/teams";
 import { DRAFT_YEAR, REPORTS_READY } from "@/lib/site";
+import { gradeColor } from "@/lib/draft-grades";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
 import { useScoutingReport } from "@/hooks/useScoutingReport";
 import { usePlayerPercentiles } from "@/hooks/usePlayerPercentiles";
@@ -19,6 +20,7 @@ import { PhoneFilters } from "@/components/prospect/PhoneBoardTools";
 import SharePicture, { type PictureChoice } from "@/components/ui/SharePicture";
 import GradeBar from "@/components/ui/GradeBar";
 import PercentileCards from "@/components/prospect/PercentileCards";
+import ResultRow from "./ResultRow";
 import {
   formatBroadJump, alpha, formatDay, formatHeight,
   formatForty,
@@ -27,6 +29,7 @@ import {
   getPositionColor,
   ink,
   getGradeColor,
+  isoToday,
   pressable,
 } from "@/lib/utils";
 
@@ -122,14 +125,6 @@ function scoreToGrade(score: number): string {
   return "F";
 }
 
-function gradeColor(grade: string): string {
-  if (grade.startsWith("A")) return "#7fff00";
-  if (grade.startsWith("B")) return "#00e5ff";
-  if (grade.startsWith("C")) return "#ffd700";
-  if (grade.startsWith("D")) return "#ff8c00";
-  return "#ff3d57";
-}
-
 function valueLabel(diff: number): string {
   if (diff > 20) return "Steal";
   if (diff > 8)  return "Great Value";
@@ -184,44 +179,6 @@ function gradePick(
   const grade = scoreToGrade(score);
 
   return { pick, score, grade, label: valueLabel(diff), gradeColor: gradeColor(grade) };
-}
-
-interface ResultRowProps {
-  pick: DraftPick;
-  showTeam?: boolean;
-  /** One of the user's own picks, in a list of everyone's. */
-  mine?: boolean;
-  scored?: ScoredPick;
-  /** Adds the round and the player's place on the board. */
-  detailed?: boolean;
-}
-
-/** One pick of a finished draft. */
-function ResultRow({ pick, showTeam, mine, scored, detailed }: ResultRowProps) {
-  const p = pick.prospect!;
-  return (
-    <div className="flex items-center gap-3 border-b py-2.5" style={{ borderColor: "var(--border)" }}>
-      <span className="w-9 flex-shrink-0 text-center text-xl font-bold" style={{ color: "var(--text2)" }}>{pick.pick}</span>
-      {showTeam && <TeamLogo abbr={pick.teamAbbr} size={36} />}
-      <Headshot prospect={p} size={48} />
-      <div className="min-w-0 flex-1 leading-tight">
-        <div className="text-xl font-bold" style={{ color: mine ? "var(--accent)" : "var(--text)" }}>{p.name}</div>
-        <div className="text-base" style={{ color: "var(--text2)" }}>
-          <b style={{ color: "var(--text)" }}>{p.position}</b> {p.school}
-        </div>
-        {detailed && (
-          <div className="text-base" style={{ color: "var(--text2)" }}>
-            #{p.overall_rank} on our board{scored && `, ${scored.label.toLowerCase()}`}
-          </div>
-        )}
-      </div>
-      {scored && (
-        <span className="w-12 flex-shrink-0 text-center text-xl font-black" style={{ color: ink(scored.gradeColor), fontFamily: "var(--font-orbitron, monospace)" }}>
-          {scored.grade}
-        </span>
-      )}
-    </div>
-  );
 }
 
 function SliderInput({
@@ -1383,6 +1340,20 @@ export default function MockDraftPage() {
       })),
     ];
 
+    /** The address where anyone can open this draft. Null if it holds a player links cannot name. */
+    const draftLink = async () => {
+      const { encodeDraft } = await import("@/lib/mock-link");
+      const grades = new Map(myPicksScored.map((sp) => [sp.pick.pick, sp.grade]));
+      const code = encodeDraft({
+        rounds,
+        day: isoToday(),
+        teams: userTeams,
+        grade: graded && myPicksScored.length > 0 ? overallGrade : undefined,
+        picks: picks.map(({ round, pick, teamAbbr, prospect }) => ({ round, pick, teamAbbr, player: prospect!.id, grade: grades.get(pick) })),
+      });
+      return code && `${window.location.origin}/mock/${code}`;
+    };
+
     return (
       <div style={{ minHeight: "calc(100dvh - 56px)", display: "flex", flexDirection: "column" }}>
         {/* Results header */}
@@ -1405,6 +1376,7 @@ export default function MockDraftPage() {
           <div className="flex w-full gap-2 md:ml-auto md:w-auto">
             <SharePicture
               choices={pictures}
+              link={draftLink}
               message={`My ${DRAFT_YEAR} ${onlyTeam ? `${onlyTeam.name} ` : ""}mock draft, made on Draft Gridiron.`}
               className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg px-5 text-lg font-bold md:flex-none"
               style={{ background: "var(--accent)", color: "var(--bg)" }}
@@ -1439,7 +1411,7 @@ export default function MockDraftPage() {
                     </div>
                   )}
                 </div>
-                {myPicksScored.map((sp) => <ResultRow key={sp.pick.pick} pick={sp.pick} showTeam={!onlyTeam} scored={graded ? sp : undefined} detailed />)}
+                {myPicksScored.map((sp) => <ResultRow key={sp.pick.pick} pick={{ ...sp.pick, prospect: sp.pick.prospect! }} showTeam={!onlyTeam} grade={graded ? sp.grade : undefined} note={graded ? sp.label.toLowerCase() : undefined} detailed />)}
               </>
             ) : (
               <p className="py-16 text-center text-[17px]" style={{ color: "var(--text2)" }}>Your team had no picks in this draft. Try more rounds next time.</p>
@@ -1450,7 +1422,7 @@ export default function MockDraftPage() {
                 <h2 className="pb-1 text-2xl font-bold">Round {round}</h2>
                 {picks.filter((pk) => pk.round === round && pk.prospect).map((pk) => {
                   const mine = !allMode && userTeams.includes(pk.teamAbbr);
-                  return <ResultRow key={pk.pick} pick={pk} showTeam mine={mine} />;
+                  return <ResultRow key={pk.pick} pick={{ ...pk, prospect: pk.prospect! }} showTeam mine={mine} />;
                 })}
               </section>
             ))
@@ -1575,7 +1547,7 @@ export default function MockDraftPage() {
             ) : myPicks.length === 0 ? (
               <p className="px-4 py-10 text-center text-[17px]" style={{ color: "var(--text2)" }}>You haven&apos;t picked anyone yet.</p>
             ) : (
-              <div className="px-4">{myPicks.map((pick) => <ResultRow key={pick.pick} pick={pick} showTeam={userTeams.length > 1} detailed />)}</div>
+              <div className="px-4">{myPicks.map((pick) => <ResultRow key={pick.pick} pick={{ ...pick, prospect: pick.prospect! }} showTeam={userTeams.length > 1} detailed />)}</div>
             )}
           </div>
         ) : (

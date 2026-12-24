@@ -2,6 +2,7 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 import { DRAFT_YEAR } from "@/lib/site";
+import { isoToday } from "@/lib/utils";
 
 export const MAX_GUESSES = 6;
 const KEY = `dg_guess_${DRAFT_YEAR}`;
@@ -13,12 +14,6 @@ type Rounds = Record<string, Round>;
 
 export const isSolved = (round: Round) => round.guesses.at(-1) === round.answer;
 export const isOver = (round: Round) => isSolved(round) || round.guesses.length >= MAX_GUESSES;
-
-/** Today where the visitor is. */
-function today() {
-  const now = new Date();
-  return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
-}
 
 // Used when the browser does not let the site save anything.
 let unsaved = "{}";
@@ -76,7 +71,7 @@ function streak(rounds: Rounds, day: string) {
 
 /** Today's round, kept in the browser. Null while the page is still being built on the server. */
 export function useGuessGame(start: string, days: string[]) {
-  const day = useSyncExternalStore(subscribe, today, () => null);
+  const day = useSyncExternalStore(subscribe, isoToday, () => null);
   const saved = useSyncExternalStore(subscribe, read, () => "{}");
   return useMemo(() => {
     if (!day) return null;

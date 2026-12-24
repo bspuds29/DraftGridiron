@@ -14,6 +14,8 @@ interface Props {
   choices: PictureChoice[];
   /** The words that go with the picture in a post. */
   message: string;
+  /** Prepares an address that opens the whole thing. Null when there is none. */
+  link?: () => Promise<string | null>;
   className?: string;
   style?: React.CSSProperties;
 }
@@ -22,13 +24,15 @@ type Result = { file: File; url: string };
 
 const SITE = "https://www.draftgridiron.com";
 
+const isPhone = () => window.matchMedia("(pointer: coarse)").matches;
+
 /** Phones hand the picture to the app of choice. Computers copy it, since few share sheets there reach X. */
 function canShareFile(file: File) {
-  return window.matchMedia("(pointer: coarse)").matches && !!navigator.canShare?.({ files: [file] });
+  return isPhone() && !!navigator.canShare?.({ files: [file] });
 }
 
 /** A button that turns a mock draft or a board into a picture to post. */
-export default function SharePicture({ choices, message, className, style }: Props) {
+export default function SharePicture({ choices, message, link, className, style }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   /** Counts requests, so a slow picture cannot replace the one chosen after it. */
   const request = useRef(0);
@@ -37,6 +41,8 @@ export default function SharePicture({ choices, message, className, style }: Pro
   const [failed, setFailed] = useState(false);
   const [note, setNote] = useState("");
   const [toApp, setToApp] = useState(false);
+  const [address, setAddress] = useState<string | null>(null);
+  const [linkNote, setLinkNote] = useState("");
 
   async function draw(index: number) {
     const id = ++request.current;
@@ -58,7 +64,31 @@ export default function SharePicture({ choices, message, className, style }: Pro
     }
   }
 
+  function open() {
+    dialog.current?.showModal();
+    draw(0);
+    setAddress(null);
+    setLinkNote("");
+    // Ready before the button is pressed: Safari only copies right after a tap.
+    link?.().then(setAddress, () => setAddress(null));
+  }
+
   const close = () => dialog.current?.close();
+
+  async function shareLink(url: string) {
+    if (isPhone() && navigator.share) {
+      try {
+        await navigator.share({ text: message, url });
+      } catch { /* closed the share sheet */ }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setLinkNote("Link copied. Paste it anywhere.");
+    } catch {
+      setLinkNote("This browser can't copy the link.");
+    }
+  }
 
   async function share(file: File) {
     try {
@@ -81,12 +111,12 @@ export default function SharePicture({ choices, message, className, style }: Pro
 
   return (
     <>
-      <button type="button" onClick={() => { dialog.current?.showModal(); draw(0); }} className={className} style={style}>
+      <button type="button" onClick={open} className={className} style={style}>
         <ShareIcon size={16} /> Share
       </button>
       <dialog
         ref={dialog}
-        aria-label="Share a picture"
+        aria-label="Share"
         // The box itself is filled by its content, so a click on the dialog element is on the backdrop.
         onClick={(e) => { if (e.target === e.currentTarget) close(); }}
         className="m-auto max-h-[94dvh] w-[calc(100%-24px)] max-w-[460px] overflow-y-auto overscroll-contain rounded-xl backdrop:bg-black/80"
@@ -94,7 +124,7 @@ export default function SharePicture({ choices, message, className, style }: Pro
       >
         <div className="p-4">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-2xl font-bold">Share a picture</h2>
+            <h2 className="text-2xl font-bold">{link ? "Share your draft" : "Share a picture"}</h2>
             <button type="button" onClick={close} aria-label="Close" className="icon-button flex !h-11 !w-11"><CloseIcon size={16} /></button>
           </div>
 
@@ -118,7 +148,7 @@ export default function SharePicture({ choices, message, className, style }: Pro
             )
           )}
 
-          <div className="mx-auto mt-3 flex aspect-[4/5] max-h-[58dvh] items-center justify-center overflow-hidden rounded-lg" style={{ background: "var(--bg)" }}>
+          <div className={`mx-auto mt-3 flex aspect-[4/5] ${link ? "max-h-[46dvh]" : "max-h-[58dvh]"} items-center justify-center overflow-hidden rounded-lg`} style={{ background: "var(--bg)" }}>
             {result ? (
               <img src={result.url} alt={`Preview: ${choices[chosen]?.label ?? "picture"}`} className="h-full w-full object-contain" />
             ) : (
@@ -150,7 +180,7 @@ export default function SharePicture({ choices, message, className, style }: Pro
             <p className="mt-3 text-center text-[17px]" style={{ color: "var(--text2)" }}>
               <span role="status">{note || "Copy it, then paste it into your post."}</span>{" "}
               <a
-                href={`https://x.com/intent/post?text=${encodeURIComponent(message)}&url=${encodeURIComponent(SITE)}`}
+                href={`https://x.com/intent/post?text=${encodeURIComponent(message)}&url=${encodeURIComponent(address ?? SITE)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-bold underline underline-offset-4"
@@ -159,6 +189,18 @@ export default function SharePicture({ choices, message, className, style }: Pro
                 Write a post on X
               </a>
             </p>
+          )}
+
+          {address && (
+            <div className="mt-4 flex items-center gap-4 border-t pt-4" style={{ borderColor: "var(--border)" }}>
+              <p className="min-w-0 flex-1 text-[17px] leading-snug" style={{ color: "var(--text2)" }}>
+                <b className="block text-lg" style={{ color: "var(--text)" }}>Send the whole draft</b>
+                <span role="status">{linkNote || "The link opens every pick."}</span>
+              </p>
+              <button type="button" onClick={() => shareLink(address)} className="min-h-[48px] flex-shrink-0 rounded-lg px-5 text-lg font-bold" style={secondary}>
+                {isPhone() ? "Share link" : "Copy link"}
+              </button>
+            </div>
           )}
         </div>
       </dialog>

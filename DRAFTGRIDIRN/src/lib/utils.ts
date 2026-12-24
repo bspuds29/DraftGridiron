@@ -152,6 +152,12 @@ export function whiteContrast(hex: string) {
   return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
 }
 
+/** Today where the visitor is, such as "2026-12-24". */
+export function isoToday() {
+  const now = new Date();
+  return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+}
+
 /** Projected rounds, written out. */
 export const ROUND_NAMES: Record<RoundProjection, string> = {
   R1: "Round 1", R2: "Round 2", R3: "Round 3", "R4-7": "Rounds 4-7", UDFA: "Undrafted",
