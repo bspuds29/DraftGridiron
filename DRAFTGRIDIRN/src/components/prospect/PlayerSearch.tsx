@@ -3,20 +3,21 @@
 import { useId, useState, type KeyboardEvent } from "react";
 import { SEED_PROSPECTS } from "@/lib/prospects-data";
 import type { Prospect } from "@/types";
-import styles from "./compare.module.css";
+import styles from "./player-search.module.css";
 
 const MAX_RESULTS = 8;
 
 interface Props {
   label: string;
-  /** Players already on the page. */
+  /** Players who cannot be picked again. */
   taken: Prospect[];
   onPick: (player: Prospect) => void;
   /** Escape, for a search that opened on request. */
   onCancel?: () => void;
+  className?: string;
 }
 
-export default function PlayerSearch({ label, taken, onPick, onCancel }: Props) {
+export default function PlayerSearch({ label, taken, onPick, onCancel, className = "" }: Props) {
   const id = useId();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -51,7 +52,7 @@ export default function PlayerSearch({ label, taken, onPick, onCancel }: Props) 
   }
 
   return (
-    <div className={styles.search}>
+    <div className={`${styles.search} ${className}`}>
       <label htmlFor={id}>{label}</label>
       <input
         id={id}

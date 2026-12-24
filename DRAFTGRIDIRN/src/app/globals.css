@@ -109,15 +109,35 @@ a,
   }
 
   .nav-link {
-    @apply rounded px-1.5 xl:px-2.5 py-2 text-[17px] leading-tight font-semibold transition-colors;
+    @apply rounded px-2 xl:px-2.5 py-2 text-[17px] leading-tight font-semibold transition-colors;
     color: var(--text2);
   }
   .nav-link:hover {
     color: var(--text);
   }
-  .nav-link[aria-current="page"] {
+  .nav-link[aria-current="page"],
+  .nav-link[data-active="true"] {
     color: var(--accent);
     background: color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+
+  .more-menu {
+    @apply absolute right-0 top-full mt-2 flex flex-col rounded-lg p-1.5;
+    min-width: 180px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.4);
+  }
+  .more-menu a {
+    @apply flex items-center rounded px-3 text-[18px] font-semibold;
+    min-height: 44px;
+    color: var(--text);
+  }
+  .more-menu a:hover {
+    background: var(--border);
+  }
+  .more-menu a[aria-current="page"] {
+    color: var(--accent);
   }
 
   .mobile-nav-link {

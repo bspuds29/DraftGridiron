@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
+import PlayerSearch from "@/components/prospect/PlayerSearch";
 import ShareButton from "@/components/ui/ShareButton";
 import { useCollegeData } from "@/hooks/useCollegeData";
 import { getLogoMark } from "@/lib/college-logos";
@@ -15,7 +16,6 @@ import { COMBINE_NOTE, SEED_PROSPECTS } from "@/lib/prospects-data";
 import { DRAFT_YEAR } from "@/lib/site";
 import type { Prospect } from "@/types";
 import PlayerPhoto from "./PlayerPhoto";
-import PlayerSearch from "./PlayerSearch";
 import styles from "./compare.module.css";
 
 interface Props {
@@ -151,7 +151,7 @@ function Comparison({ schools, ranges }: Props) {
               {players.map((p, i) => (
                 <div key={p.id}>
                   {slot === i ? (
-                    <PlayerSearch label={`Swap ${p.name} for`} taken={players} onPick={(next) => put(next, i)} onCancel={() => search(null)} />
+                    <PlayerSearch label={`Swap ${p.name} for`} taken={players} onPick={(next) => put(next, i)} onCancel={() => search(null)} className={styles.search} />
                   ) : (
                     <>
                       <button type="button" aria-label={`Change ${p.name}`} onClick={() => search(i)}>Change</button>

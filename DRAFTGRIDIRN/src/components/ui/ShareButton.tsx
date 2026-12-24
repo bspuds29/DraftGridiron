@@ -2,18 +2,19 @@
 
 import { useState } from "react";
 
-export default function ShareButton({ title }: { title: string }) {
+/** Shares the page, or `text` when there is one. */
+export default function ShareButton({ title, text, className }: { title: string; text?: string; className?: string }) {
   const [copied, setCopied] = useState(false);
 
   async function share() {
     const url = window.location.href;
     try {
-      if (navigator.share) return await navigator.share({ title, url });
-      await navigator.clipboard.writeText(url);
+      if (navigator.share) return await navigator.share(text ? { text } : { title, url });
+      await navigator.clipboard.writeText(text ?? url);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch { /* closed the share sheet, or the clipboard is blocked */ }
   }
 
-  return <button type="button" onClick={share}><span aria-live="polite">{copied ? "Link copied" : "Share"}</span></button>;
+  return <button type="button" onClick={share} className={className}><span aria-live="polite">{copied ? (text ? "Copied" : "Link copied") : "Share"}</span></button>;
 }

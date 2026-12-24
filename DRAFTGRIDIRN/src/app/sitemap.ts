@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/teams`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/compare`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/analytics`, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${SITE_URL}/guess`, changeFrequency: "daily", priority: 0.8 },
     { url: `${SITE_URL}/redraft`, changeFrequency: "monthly", priority: 0.6 },
   ];
   const players: MetadataRoute.Sitemap = PLAYER_SLUGS.map((slug) => ({

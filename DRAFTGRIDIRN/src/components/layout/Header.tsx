@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import MoreMenu from "@/components/layout/MoreMenu";
 import { useTheme } from "@/components/layout/ThemeProvider";
 import { CloseIcon, HeartIcon, MenuIcon, MoonIcon, SunIcon, XLogoIcon } from "@/components/ui/icons";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
@@ -11,12 +12,17 @@ import { DRAFT_YEAR } from "@/lib/site";
 const NAV_ITEMS = [
   { href: "/", label: "Big Board" },
   { href: "/players", label: "Prospects" },
+  { href: "/mock", label: "Mock Draft" },
   { href: "/declarations", label: "Who's In" },
+  { href: "/teams", label: "Teams" },
+  { href: "/guess", label: "Who's that Prospect?" },
+];
+
+/** Behind "More" on a computer. Phones list every page. */
+const MORE_ITEMS = [
   { href: "/trends", label: "Trends" },
   { href: "/compare", label: "Compare" },
-  { href: "/mock", label: "Mock Draft" },
   { href: "/analytics", label: "Analytics" },
-  { href: "/teams", label: "Teams" },
   { href: "/redraft", label: "Redraft" },
 ];
 
@@ -51,12 +57,13 @@ export default function Header() {
           </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden lg:flex items-center xl:gap-1">
+        <nav aria-label="Main" className="hidden lg:flex items-center gap-1">
           {NAV_ITEMS.map(({ href, label }) => (
             <Link key={href} href={href} aria-current={isActive(href) ? "page" : undefined} className="nav-link">
               {label}
             </Link>
           ))}
+          <MoreMenu items={MORE_ITEMS} isActive={isActive} />
         </nav>
 
         <div className="flex items-center gap-2">
@@ -94,7 +101,7 @@ export default function Header() {
       {menuOpen && (
         <div id="mobile-menu" className="lg:hidden border-t" style={{ background: "var(--bg)", borderColor: "var(--border)" }}>
           <nav aria-label="Main" className="flex flex-col py-2">
-            {NAV_ITEMS.map(({ href, label }) => (
+            {[...NAV_ITEMS, ...MORE_ITEMS].map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
