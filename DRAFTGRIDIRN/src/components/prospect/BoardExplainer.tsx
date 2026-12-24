@@ -23,7 +23,7 @@ export default function BoardExplainer() {
       <button
         type="button"
         onClick={() => dialog.current?.showModal()}
-        className="text-base md:text-xs font-semibold underline underline-offset-4 py-1.5"
+        className="text-base md:text-[15px] font-semibold underline underline-offset-4 py-1.5"
         style={{ color: "var(--accent)" }}
       >
         How this board was built
@@ -59,11 +59,11 @@ export default function BoardExplainer() {
                 <a href={url} target="_blank" rel="noopener noreferrer" className="font-semibold hover:underline underline-offset-4" style={{ color: "var(--accent)" }}>
                   {name}
                 </a>
-                <span className="text-sm whitespace-nowrap" style={{ color: "var(--text2)" }}>{formatDay(updated)}</span>
+                <span className="text-base whitespace-nowrap" style={{ color: "var(--text2)" }}>{formatDay(updated)}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-1 text-sm" style={{ color: "var(--text2)" }}>
+          <p className="mt-1 text-base" style={{ color: "var(--text2)" }}>
             The date is when that board was last updated. Some of them already combine several boards themselves.
           </p>
 

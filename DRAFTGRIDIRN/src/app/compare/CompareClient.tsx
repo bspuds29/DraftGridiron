@@ -11,7 +11,7 @@ import {
 } from "@/lib/compare";
 import { getPlayerPercentiles, GROUP_NAMES } from "@/lib/percentiles";
 import type { SchoolColor } from "@/lib/prospect-cards";
-import { SEED_PROSPECTS } from "@/lib/prospects-data";
+import { COMBINE_NOTE, SEED_PROSPECTS } from "@/lib/prospects-data";
 import { DRAFT_YEAR } from "@/lib/site";
 import type { Prospect } from "@/types";
 import PlayerPhoto from "./PlayerPhoto";
@@ -95,7 +95,7 @@ function Numbers({ players, ranges }: { players: Prospect[]; ranges: Props["rang
           />
         </>
       ) : <p className={styles.note} role="status">Loading stats…</p>}
-      <Rows title="Combine results" rows={combineRows(players)} players={players} />
+      <Rows title="Combine results" note={COMBINE_NOTE ?? undefined} rows={combineRows(players)} players={players} />
     </>
   );
 }

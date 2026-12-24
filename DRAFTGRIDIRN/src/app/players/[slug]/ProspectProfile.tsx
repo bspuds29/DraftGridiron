@@ -6,6 +6,7 @@ import Facts, { type Fact } from "@/components/ui/Facts";
 import ShareButton from "@/components/ui/ShareButton";
 import { GROUP_NAMES, type Percentile } from "@/lib/percentiles";
 import type { getPlayerPage } from "@/lib/player-pages";
+import { COMBINE_NOTE } from "@/lib/prospects-data";
 import { DRAFT_YEAR } from "@/lib/site";
 import { TEAM_NAMES } from "@/lib/teams";
 import { formatBroadJump, formatForty, formatHeight, formatMeasurement, formatRAS } from "@/lib/utils";
@@ -78,6 +79,7 @@ export default function ProspectProfile({
   ];
   const { profile, profileNote, stats: ranked, statsNote } = percentiles;
   const combine = measurements(p);
+  const combineNote = isPastClass ? null : COMBINE_NOTE;
   const evaluations: [string, string | undefined][] = [
     ["Summary", report?.summary],
     ["Offense", report?.offensive_summary],
@@ -107,6 +109,9 @@ export default function ProspectProfile({
       </header>
 
       <div className={styles.body}>
+        {p.absence && (
+          <p className={styles.absence}>{p.absence.text} <a href={p.absence.url} target="_blank" rel="noopener noreferrer">Read the report on {p.absence.source}</a></p>
+        )}
         <div className={styles.lead}>
           {card.figures.length > 0 && (
             <section>
@@ -144,14 +149,14 @@ export default function ProspectProfile({
           <h2>College stats</h2>
           <SeasonStats stats={stats} position={p.position} />
           {ranked.length > 0 && <h3>How the {season} numbers rank</h3>}
-          <p className={styles.note}>{statsNote}</p>
+          {!(p.absence && !ranked.length) && <p className={styles.note}>{statsNote}</p>}
           {ranked.length > 0 && <div className={styles.wide}><Bars items={ranked} /></div>}
         </section>
 
-        {combine.length > 0 && (
+        {(combine.length > 0 || combineNote) && (
           <section>
             <h2>Combine results</h2>
-            <Facts items={combine} className={styles.combine} />
+            {combineNote ? <p className={styles.note}>{combineNote}</p> : <Facts items={combine} className={styles.combine} />}
           </section>
         )}
 

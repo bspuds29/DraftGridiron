@@ -68,8 +68,8 @@ export default function ProspectNotes({ prospectId, prospectName }: Props) {
   return (
     <section aria-label="My notes">
       <div className="flex items-center justify-between mb-3" style={{ color: "var(--gold)" }}>
-        <h3 className="flex items-center gap-2 text-xs uppercase tracking-widest font-semibold">
-          <PencilIcon /> My Notes
+        <h3 className="flex items-center gap-2 text-xl font-bold leading-tight">
+          <PencilIcon /> My notes
         </h3>
         {!editing && note && (
           <button onClick={startEdit} className="note-button">Edit</button>
@@ -88,12 +88,12 @@ export default function ProspectNotes({ prospectId, prospectName }: Props) {
             aria-label={`Notes on ${prospectName}`}
             placeholder={`Notes on ${prospectName}…`}
             rows={4}
-            className="w-full rounded px-3 py-2 text-sm leading-relaxed resize-none"
+            className="w-full rounded px-3 py-2 text-base leading-relaxed resize-none"
             style={{ background: "rgba(255,215,0,0.05)", border: "1px solid rgba(255,215,0,0.35)", color: "var(--text)" }}
           />
           <div className="flex items-center justify-between gap-2 mt-1.5">
-            <span className="text-[11px]" style={{ color: "var(--text3)" }}>
-              {draft.length}/{MAX_CHARS} · ⌘↵ to save · Esc to cancel
+            <span className="text-[15px]" style={{ color: "var(--text3)" }}>
+              {draft.length} of {MAX_CHARS}
             </span>
             {/* preventDefault on mousedown keeps focus, so the blur handler does not save first */}
             <div className="flex gap-1.5" onMouseDown={(e) => e.preventDefault()}>
@@ -110,15 +110,15 @@ export default function ProspectNotes({ prospectId, prospectName }: Props) {
         >
           {note ? (
             <>
-              <span className="block text-sm leading-relaxed whitespace-pre-wrap break-words" style={{ color: "var(--text2)" }}>
+              <span className="block text-base leading-relaxed whitespace-pre-wrap break-words" style={{ color: "var(--text2)" }}>
                 {note.text}
               </span>
-              <span className="block text-[11px] mt-1.5" style={{ color: "var(--text3)" }}>
+              <span className="block text-[15px] mt-1.5" style={{ color: "var(--text3)" }}>
                 Saved {savedAtFormat.format(new Date(note.updatedAt))}
               </span>
             </>
           ) : (
-            <span className="text-sm italic" style={{ color: "var(--text3)" }}>Add a note on {prospectName}…</span>
+            <span className="text-base" style={{ color: "var(--text3)" }}>Add a note on {prospectName}…</span>
           )}
         </button>
       )}

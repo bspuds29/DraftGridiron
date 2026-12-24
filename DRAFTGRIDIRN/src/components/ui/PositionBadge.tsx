@@ -1,5 +1,5 @@
 import { Position } from "@/types";
-import { alpha, getPositionColor } from "@/lib/utils";
+import { alpha, getPositionColor, ink } from "@/lib/utils";
 
 interface PositionBadgeProps {
   position: Position;
@@ -10,20 +10,18 @@ export default function PositionBadge({ position, size = "md" }: PositionBadgePr
   const { color, bg } = getPositionColor(position);
 
   const sizeClasses = {
-    sm: "text-[11px] px-1.5 py-0.5",
-    md: "text-[11px] px-2 py-1",
-    lg: "text-sm px-3 py-1.5",
+    sm: "min-w-[48px] text-base px-2 py-0.5",
+    md: "text-[17px] px-2.5 py-1",
+    lg: "text-lg px-3 py-1.5",
   };
 
   return (
     <span
-      className={`inline-flex items-center font-bold rounded tracking-widest ${sizeClasses[size]}`}
+      className={`inline-flex items-center justify-center font-bold rounded leading-tight ${sizeClasses[size]}`}
       style={{
-        color,
+        color: ink(color),
         background: bg,
         border: `1px solid ${alpha(color, 25)}`,
-        fontFamily: "var(--font-orbitron, monospace)",
-        letterSpacing: "0.1em",
       }}
     >
       {position}

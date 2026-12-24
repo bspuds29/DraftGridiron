@@ -245,6 +245,7 @@ export function getPlayerPercentiles(
 
   function noStatsReason() {
     if (!metrics.length) return `Colleges don't publish individual stats for ${groupName}.`;
+    if (!lineOf(prospect) && prospect.absence) return prospect.absence.text;
     if (!lineOf(prospect)) return `No stats recorded for the ${season} season.`;
     if (group.slice(1).filter(lineOf).length < MIN_GROUP) return `Too few ${groupName} in the ${draftYear} class have stats to compare them.`;
     return `Too few plays in ${season} to rank.`;

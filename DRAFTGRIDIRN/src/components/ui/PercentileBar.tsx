@@ -1,6 +1,6 @@
 "use client";
 
-import { alpha, getPercentileColor } from "@/lib/utils";
+import { alpha, getPercentileColor, ink } from "@/lib/utils";
 
 interface PercentileBarProps {
   label: string;
@@ -17,48 +17,37 @@ export default function PercentileBar({
   const color = getPercentileColor(value);
   const tier =
     value >= 90
-      ? "ELITE"
+      ? "Elite"
       : value >= 75
-      ? "GREAT"
+      ? "Great"
       : value >= 60
-      ? "GOOD"
+      ? "Good"
       : value >= 40
-      ? "AVG"
-      : "BELOW";
+      ? "Average"
+      : "Below average";
 
   return (
     <div className="space-y-1">
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-end gap-3">
         <span
-          className="text-xs uppercase tracking-wider"
-          style={{
-            color: "var(--text2)",
-            fontFamily: "var(--font-barlow, sans-serif)",
-            fontSize: "11px",
-            letterSpacing: "0.08em",
-          }}
+          className="text-base leading-tight"
+          style={{ color: "var(--text2)" }}
         >
           {label}
-          {detail && <span className="ml-2 normal-case tracking-normal font-semibold" style={{ color: "var(--text)" }}>{detail}</span>}
+          {detail && <span className="ml-1.5 font-semibold" style={{ color: "var(--text)" }}>{detail}</span>}
         </span>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 whitespace-nowrap">
           <span
-            className="text-xs font-bold"
-            style={{
-              color,
-              fontFamily: "var(--font-space-mono, monospace)",
-              fontSize: "11px",
-            }}
+            className="text-lg leading-none font-bold"
+            style={{ color: ink(color) }}
           >
             {value}
           </span>
           <span
-            className="text-[11px] px-1 py-0.5 rounded"
+            className="text-[15px] leading-tight px-1.5 py-0.5 rounded"
             style={{
-              color,
+              color: ink(color),
               background: alpha(color, 8),
-              fontFamily: "var(--font-orbitron, monospace)",
-              letterSpacing: "0.05em",
             }}
           >
             {tier}

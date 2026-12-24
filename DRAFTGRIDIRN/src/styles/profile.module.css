@@ -35,6 +35,9 @@
 .body > section, .close { margin-top: 64px; }
 .note { max-width: 80ch; color: var(--text2); }
 
+.absence { max-width: 70ch; margin-top: 36px; font-size: 20px; text-wrap: pretty; }
+.absence a { color: var(--accent); white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
+
 .lead { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 40px; }
 .figures { gap: 16px 40px; }
 .figures dd { font-size: 48px; font-weight: 700; line-height: 1; }

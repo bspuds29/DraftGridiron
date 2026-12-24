@@ -268,6 +268,14 @@ export function nameKey(raw) {
 }
 const slugify = (name) => name.toLowerCase().normalize("NFD").replace(/[^a-z0-9\s-]/g, "").trim().replace(/[\s-]+/g, "-");
 
+// Players the boards list under different schools, or none, because of an unusual situation.
+const KNOWN_SCHOOLS = {
+  // Moved to Texas Tech in January 2026 but was ruled ineligible before playing there.
+  "brendan sorsby": "Cincinnati",
+};
+/** What boards write for a player without a school. */
+const NO_SCHOOL = /^(NA|unaffiliated|transfer( portal)?)$/i;
+
 /** The value with the most weight behind it. */
 function vote(entries) {
   const totals = new Map();
@@ -366,7 +374,8 @@ function buildConsensus(boards) {
       key, name, score,
       slug: slugify(name),
       position: vote(entries.map(([p, w]) => [POSITIONS[p.pos], w])),
-      school: vote(entries.map(([p, w]) => [/^(NA|unaffiliated)$/i.test(cleanSchool(p.school)) ? null : cleanSchool(p.school), w])),
+      school: KNOWN_SCHOOLS[key]
+        ?? vote(entries.map(([p, w]) => [NO_SCHOOL.test(cleanSchool(p.school)) ? null : cleanSchool(p.school), w])),
       boards: listed.length,
       high: Math.min(...ranks),
       low: Math.max(...ranks),

@@ -9,7 +9,7 @@ interface RadarChartProps {
 export default function RadarChart({
   metrics,
   size = 200,
-  color = "#00e5ff",
+  color = "var(--accent)",
 }: RadarChartProps) {
   const count = metrics.length;
   const cx = size / 2;
@@ -138,9 +138,7 @@ export default function RadarChart({
             textAnchor={Math.abs(lp.x - cx) < 1 ? "middle" : lp.x > cx ? "start" : "end"}
             dominantBaseline="middle"
             fill="var(--text2)"
-            fontSize="11"
-            fontFamily="var(--font-barlow, sans-serif)"
-            style={{ letterSpacing: "0.05em", textTransform: "uppercase" }}
+            fontSize="16"
           >
             {m.label}
           </text>

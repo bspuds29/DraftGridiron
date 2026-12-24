@@ -1,4 +1,4 @@
-import type { Position } from "@/types";
+import type { Position, RoundProjection } from "@/types";
 
 export function getPositionColor(position: string): {
   color: string;
@@ -106,6 +106,11 @@ export function alpha(color: string, percent: number): string {
   return `color-mix(in srgb, ${color} ${percent}%, transparent)`;
 }
 
+/** A bright color as text: as is on the dark theme, darkened on the light one so it can be read. */
+export function ink(color: string): string {
+  return `color-mix(in srgb, ${color} var(--ink-share), var(--text))`;
+}
+
 /** Downloads rows as a CSV file, quoting every field. */
 export function downloadCsv(filename: string, rows: (string | number)[][]) {
   const csv = rows
@@ -146,3 +151,8 @@ export function whiteContrast(hex: string) {
   });
   return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
 }
+
+/** Projected rounds, written out. */
+export const ROUND_NAMES: Record<RoundProjection, string> = {
+  R1: "Round 1", R2: "Round 2", R3: "Round 3", "R4-7": "Rounds 4-7", UDFA: "Undrafted",
+};

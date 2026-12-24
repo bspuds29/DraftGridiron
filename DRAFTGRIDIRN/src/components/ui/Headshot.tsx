@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { HEADSHOTS, resizedPhoto } from "@/lib/headshots";
-import { alpha, getPositionColor } from "@/lib/utils";
+import { alpha, getPositionColor, ink } from "@/lib/utils";
 import type { Prospect } from "@/types";
 
 /** A small square photo to sit beside a player's name, or their initials without one. */
@@ -28,7 +28,7 @@ export default function Headshot({ prospect, size = 36 }: { prospect: Prospect; 
           onError={() => setFailed(url)}
         />
       ) : (
-        <span className="text-[11px] font-bold" style={{ color, fontFamily: "var(--font-orbitron, monospace)" }}>
+        <span className="text-[15px] font-bold" style={{ color: ink(color) }}>
           {prospect.name.split(" ").map((n) => n[0]).join("").slice(0, 2)}
         </span>
       )}

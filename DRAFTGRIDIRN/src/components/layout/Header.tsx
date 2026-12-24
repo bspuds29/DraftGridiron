@@ -43,7 +43,7 @@ export default function Header() {
             className="object-contain"
           />
           <span
-            className="text-sm font-black"
+            className="text-base font-black"
             style={{ fontFamily: "var(--font-orbitron, monospace)", color: "var(--accent)", letterSpacing: "0.12em" }}
           >
             DRAFT <span style={{ color: "var(--text)" }}>GRIDIRON</span>
@@ -60,21 +60,20 @@ export default function Header() {
 
         <div className="flex items-center gap-2">
           <span
-            className="hidden xl:inline text-[11px] px-2 py-1 rounded"
+            className="hidden xl:inline text-[15px] px-2 py-1 rounded"
             style={{
               background: "rgba(255,215,0,0.1)",
               color: "var(--gold)",
               border: "1px solid rgba(255,215,0,0.2)",
-              fontFamily: "var(--font-space-mono, monospace)",
             }}
           >
-            {DRAFT_YEAR} NFL DRAFT
+            {DRAFT_YEAR} NFL Draft
           </span>
           <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label="Follow @DraftGridiron on X" className="icon-button hidden lg:flex">
             <XLogoIcon />
           </a>
-          <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" className="support-link hidden lg:flex">
-            <HeartIcon /> <span>Support<span className="hidden xl:inline"> Creator</span></span>
+          <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" aria-label="Support Creator" className="support-link hidden lg:flex">
+            <HeartIcon /> <span className="hidden xl:inline">Support Creator</span>
           </a>
           <button onClick={toggle} aria-label="Toggle light and dark theme" className="icon-button flex">
             {theme === "dark" ? <SunIcon size={16} /> : <MoonIcon size={16} />}
@@ -106,10 +105,10 @@ export default function Header() {
               </Link>
             ))}
             <div className="px-6 pt-3 pb-1 flex items-center gap-4 border-t mt-1" style={{ borderColor: "var(--border)" }}>
-              <a href={X_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 py-2 text-sm" style={{ color: "var(--text2)" }}>
+              <a href={X_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 py-2 text-base" style={{ color: "var(--text2)" }}>
                 <XLogoIcon size={12} /> @DraftGridiron
               </a>
-              <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 py-2 text-sm" style={{ color: "var(--accent)" }}>
+              <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 py-2 text-base" style={{ color: "var(--accent)" }}>
                 <HeartIcon /> Support Creator
               </a>
             </div>

@@ -5,7 +5,7 @@ import { Prospect } from "@/types";
 import DRAFT_ORDER from "@/lib/classes/2027/draft-order.json";
 import PICK_TRADES from "@/lib/classes/2027/pick-trades.json";
 import { HEADSHOTS } from "@/lib/headshots";
-import { SEED_PROSPECTS } from "@/lib/prospects-data";
+import { COMBINE_NOTE, SEED_PROSPECTS } from "@/lib/prospects-data";
 import { AFC_DIVS, NFC_DIVS, TEAMS, TEAM_ABBRS as ALL_ABBRS, TEAM_NAMES } from "@/lib/teams";
 import { DRAFT_YEAR, REPORTS_READY } from "@/lib/site";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
@@ -23,8 +23,9 @@ import {
   formatBroadJump, alpha, formatDay, formatHeight,
   formatForty,
   formatRAS,
-  formatMeasurement,
+  ROUND_NAMES,
   getPositionColor,
+  ink,
   getGradeColor,
   pressable,
 } from "@/lib/utils";
@@ -215,7 +216,7 @@ function ResultRow({ pick, showTeam, mine, scored, detailed }: ResultRowProps) {
         )}
       </div>
       {scored && (
-        <span className="w-12 flex-shrink-0 text-center text-xl font-black" style={{ color: scored.gradeColor, fontFamily: "var(--font-orbitron, monospace)" }}>
+        <span className="w-12 flex-shrink-0 text-center text-xl font-black" style={{ color: ink(scored.gradeColor), fontFamily: "var(--font-orbitron, monospace)" }}>
           {scored.grade}
         </span>
       )}
@@ -241,8 +242,8 @@ function SliderInput({
   return (
     <div>
       <div className="flex justify-between items-center mb-1.5">
-        <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--text2)", letterSpacing: "0.1em" }}>{label}</span>
-        <span className="text-[11px] font-bold" style={{ color, fontFamily: "var(--font-space-mono, monospace)" }}>{value}</span>
+        <span className="text-[17px] leading-tight font-semibold" style={{ color: "var(--text2)" }}>{label}</span>
+        <span className="text-[17px] leading-tight font-bold" style={{ color }}>{value}</span>
       </div>
       <input
         type="range"
@@ -257,8 +258,8 @@ function SliderInput({
         }}
       />
       <div className="flex justify-between mt-1">
-        <span className="text-[11px] uppercase tracking-wider" style={{ color: "var(--text3)" }}>{leftLabel}</span>
-        <span className="text-[11px] uppercase tracking-wider" style={{ color: "var(--text3)" }}>{rightLabel}</span>
+        <span className="text-[15px]" style={{ color: "var(--text2)" }}>{leftLabel}</span>
+        <span className="text-[15px]" style={{ color: "var(--text2)" }}>{rightLabel}</span>
       </div>
     </div>
   );
@@ -443,16 +444,15 @@ function TradeModal({ picks, allPicks, futures, userTeams, defaultCpuTeam, onClo
   const canOffer  = totalUserSide > 0 && totalCpuSide > 0;
 
   const barLabel =
-    barPct < 50  ? "Far Off" :
+    barPct < 50  ? "Far off" :
     barPct < 75  ? "Close" :
-    barPct < 90  ? "Very Close" :
-    barPct < 100 ? "Almost There" : "Accepted";
+    barPct < 90  ? "Very close" :
+    barPct < 100 ? "Almost there" : "Accepted";
 
   const barColor =
-    barPct < 50  ? "#ff3d57" :
-    barPct < 75  ? "#ff8c00" :
-    barPct < 90  ? "#ffd700" :
-    barPct < 100 ? "#7fff00" : "#00e5ff";
+    barPct < 50  ? "var(--accent2)" :
+    barPct < 90  ? "var(--gold)" :
+    barPct < 100 ? "var(--accent3)" : "var(--accent)";
 
   // Add the cheapest of the user's remaining picks that closes the gap, or the
   // most valuable one if no single pick is enough.
@@ -461,7 +461,7 @@ function TradeModal({ picks, allPicks, futures, userTeams, defaultCpuTeam, onClo
     const options = [
       ...userFutAvail.filter((p) => !userFutures.includes(p.id)).map((p) => ({
         value: futurePickValue(p),
-        label: `${p.year} R${p.round}`,
+        label: `${p.year}, round ${p.round}`,
         add: () => { setUserFutures((prev) => [...prev, p.id]); setShowFutures(true); },
       })),
       ...userAvail.filter((p) => !userGiving.includes(p.pick)).map((p) => ({
@@ -478,32 +478,32 @@ function TradeModal({ picks, allPicks, futures, userTeams, defaultCpuTeam, onClo
   };
 
   const tierLabel = getTeamTier(tradeTeam) === "bad" ? "Rebuilding" : getTeamTier(tradeTeam) === "good" ? "Contender" : "Neutral";
-  const tierColor = getTeamTier(tradeTeam) === "bad" ? "#ff6b35" : getTeamTier(tradeTeam) === "good" ? "#7fff00" : "var(--accent)";
+  const tierColor = getTeamTier(tradeTeam) === "bad" ? "var(--accent2)" : getTeamTier(tradeTeam) === "good" ? "var(--accent3)" : "var(--accent)";
 
   // Pick row renderer — no point values shown
   const renderPick = (p: DraftPick, on: boolean, onClick: () => void, onColor: string) => (
     <div key={p.pick} {...pressable(onClick)} aria-pressed={on} style={{
-      padding: "10px 16px", cursor: "pointer",
+      padding: "10px 14px", cursor: "pointer",
       display: "flex", alignItems: "center", gap: 10,
       background: on ? alpha(onColor, 7) : "transparent",
       borderLeft: `2px solid ${on ? onColor : "transparent"}`,
       transition: "all 0.13s",
     }}>
       <div style={{ flex: 1 }}>
-        <div style={{ fontSize: 12, fontWeight: 700, color: on ? onColor : "var(--text)", display: "flex", alignItems: "center", gap: 5 }}>
-          {p.pick <= 10 && <span style={{ fontSize: 11, color: "var(--gold)" }}>★</span>}
+        <div style={{ fontSize: 17, fontWeight: 700, color: on ? onColor : "var(--text)", display: "flex", alignItems: "center", gap: 5 }}>
           Pick {p.pick}
-          <span style={{ fontSize: 11, color: "var(--text3)", fontWeight: 400 }}>· R{p.round}</span>
         </div>
-        <div style={{ fontSize: 11, color: "var(--text3)", marginTop: 1 }}>{TEAM_NAMES[p.teamAbbr]}</div>
+        <div style={{ fontSize: 17, lineHeight: 1.2, color: "var(--text2)" }}>
+          Round {p.round}{userTeams.length > 1 && userTeams.includes(p.teamAbbr) && `, ${TEAM_NAMES[p.teamAbbr]}`}
+        </div>
       </div>
       <div style={{
-        width: 16, height: 16, borderRadius: 4, flexShrink: 0,
+        width: 22, height: 22, borderRadius: 5, flexShrink: 0,
         border: `1.5px solid ${on ? onColor : "var(--border2)"}`,
         background: on ? onColor : "transparent",
         display: "flex", alignItems: "center", justifyContent: "center",
       }}>
-        {on && <span style={{ color: onColor === "var(--accent3)" ? "#050810" : "#fff", fontSize: 11 }}>✓</span>}
+        {on && <span style={{ color: onColor === "var(--accent3)" ? "#050810" : "#fff", fontSize: 16, lineHeight: 1 }}>✓</span>}
       </div>
     </div>
   );
@@ -515,106 +515,96 @@ function TradeModal({ picks, allPicks, futures, userTeams, defaultCpuTeam, onClo
       display: "flex", alignItems: "center", justifyContent: "center",
       backdropFilter: "blur(6px)",
     }}>
-      <div role="dialog" aria-modal="true" aria-label="Propose a trade" style={{
+      <div role="dialog" aria-modal="true" aria-label="Offer a trade" style={{
         width: 860, maxWidth: "96vw",
         background: "var(--bg)", border: "1px solid var(--border2)",
         borderRadius: 18, overflow: "hidden",
-        display: "flex", flexDirection: "column", maxHeight: "88vh",
+        display: "flex", flexDirection: "column", maxHeight: "88dvh",
         boxShadow: "0 24px 64px rgba(0,0,0,0.5)",
       }}>
 
         {/* ── Header ── */}
-        <div style={{
-          padding: "13px 20px",
-          background: "linear-gradient(135deg, rgba(255,215,0,0.07), transparent 70%)",
-          borderBottom: "1px solid var(--border)",
-          display: "flex", alignItems: "center", gap: 14, flexShrink: 0,
-        }}>
-          <SwapIcon size={14} />
-          <div>
-            <div style={{ fontSize: 11, letterSpacing: "0.18em", color: "var(--gold)", textTransform: "uppercase", fontFamily: "var(--font-orbitron, monospace)" }}>Trade Machine</div>
-            <div style={{ fontSize: 14, fontWeight: 900, color: "var(--text)", fontFamily: "var(--font-orbitron, monospace)" }}>Propose Trade</div>
-          </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, marginLeft: "auto" }}>
-            <span style={{ fontSize: 11, color: "var(--text3)", textTransform: "uppercase", letterSpacing: "0.1em" }}>With</span>
+        <div className="flex flex-shrink-0 flex-wrap items-center gap-x-3.5 gap-y-2 border-b px-4 py-3 md:px-5" style={{ borderColor: "var(--border)" }}>
+          <h2 className="flex-1 text-2xl font-bold leading-tight">Offer a trade</h2>
+          <div className="order-1 flex w-full items-center gap-2 md:order-none md:w-auto">
+            <span style={{ fontSize: 17, color: "var(--text2)" }}>With</span>
             <TeamLogo abbr={tradeTeam} size={24} />
-            <select aria-label="Trade partner" value={tradeTeam} onChange={e => handleTeamChange(e.target.value)} style={{
-              background: "var(--panel)", border: "1px solid var(--border)",
-              color: "var(--text)", borderRadius: 6, padding: "4px 8px", fontSize: 11, outline: "none",
+            <select aria-label="Trade partner" value={tradeTeam} onChange={e => handleTeamChange(e.target.value)} className="min-h-[44px] min-w-0 flex-1 rounded-md px-2 text-[17px]" style={{
+              background: "var(--panel)", border: "1px solid var(--border)", color: "var(--text)",
             }}>
               {allCpuTeams.map(t => {
                 const info = cpuNextPickInfo(t);
                 const pickLabel = info.round > 0
-                  ? `  ·  next: #${info.pick} (R${info.round})`
-                  : "  ·  no picks";
-                return <option key={t} value={t}>{t} — {TEAM_NAMES[t]}{pickLabel}</option>;
+                  ? `, next pick ${info.pick} in round ${info.round}`
+                  : ", no picks";
+                return <option key={t} value={t}>{TEAM_NAMES[t]}{pickLabel}</option>;
               })}
             </select>
             <span style={{
-              fontSize: 11, padding: "2px 8px", borderRadius: 4,
+              fontSize: 17, padding: "2px 8px", borderRadius: 4,
               background: "var(--tint)", border: `1px solid ${alpha(tierColor, 25)}`,
-              color: tierColor, textTransform: "uppercase", letterSpacing: "0.1em",
+              color: tierColor, 
             }}>{tierLabel}</span>
           </div>
           <button onClick={onClose} aria-label="Close" style={{
-            width: 32, height: 32, borderRadius: "50%",
+            width: 44, height: 44, borderRadius: "50%",
             background: "var(--tint)", border: "1px solid var(--border)",
-            color: "var(--text3)", cursor: "pointer", fontSize: 16, fontWeight: 700,
-            display: "flex", alignItems: "center", justifyContent: "center", marginLeft: 6,
+            color: "var(--text2)", cursor: "pointer", fontSize: 17, fontWeight: 700,
+            display: "flex", alignItems: "center", justifyContent: "center",
           }}><CloseIcon /></button>
         </div>
 
         {/* ── 3-column body ── */}
-        <div style={{ display: "flex", flex: 1, minHeight: 0, overflow: "hidden" }}>
+        <div className="grid min-h-0 flex-1 grid-cols-2 grid-rows-[minmax(0,1fr)_auto] overflow-hidden md:flex">
 
           {/* YOU SEND */}
-          <div style={{ flex: 1, display: "flex", flexDirection: "column", borderRight: "1px solid var(--border)" }}>
-            <div style={{ padding: "10px 16px", borderBottom: "1px solid var(--border)", background: "var(--bg2)", flexShrink: 0 }}>
-              <div style={{ fontSize: 11, color: "var(--text3)", textTransform: "uppercase", letterSpacing: "0.12em" }}>You Send</div>
-              <div style={{ fontSize: 13, fontWeight: 700, color: totalUserSide ? "#ff3d57" : "var(--text3)", marginTop: 2 }}>
-                {totalUserSide === 0 ? "Select picks below" : `${totalUserSide} pick${totalUserSide !== 1 ? "s" : ""} selected`}
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col md:border-r" style={{ borderColor: "var(--border)" }}>
+            <div style={{ padding: "10px 14px", borderBottom: "1px solid var(--border)", background: "var(--bg2)", flexShrink: 0 }}>
+              <div style={{ fontSize: 17, color: "var(--text2)" }}>You send</div>
+              <div style={{ fontSize: 17, fontWeight: 700, color: totalUserSide ? "var(--accent2)" : "var(--text2)", marginTop: 2 }}>
+                {totalUserSide === 0 ? "None yet" : `${totalUserSide} pick${totalUserSide !== 1 ? "s" : ""} selected`}
               </div>
             </div>
             <div style={{ flex: 1, overflowY: "auto" }}>
               {userAvail.length === 0
-                ? <div style={{ padding: 16, textAlign: "center", color: "var(--text3)", fontSize: 11 }}>No current picks available</div>
-                : userAvail.map(p => renderPick(p, userGiving.includes(p.pick), () => toggleCurrent(userGiving, setUserGiving, p.pick), "#ff3d57"))
+                ? <div style={{ padding: 16, textAlign: "center", color: "var(--text2)", fontSize: 17 }}>No current picks available</div>
+                : userAvail.map(p => renderPick(p, userGiving.includes(p.pick), () => toggleCurrent(userGiving, setUserGiving, p.pick), "var(--accent2)"))
               }
               {/* Future picks */}
               <div {...pressable(() => setShowFutures(v => !v))} aria-expanded={showFutures} style={{
-                padding: "7px 16px", cursor: "pointer",
+                padding: "10px 14px", cursor: "pointer",
                 display: "flex", alignItems: "center", justifyContent: "space-between",
                 borderTop: "1px solid var(--border)",
                 background: "rgba(255,215,0,0.04)",
               }}>
-                <span style={{ fontSize: 11, color: "var(--gold)", textTransform: "uppercase", letterSpacing: "0.12em", fontWeight: 700 }}>
-                  Future Picks ({DRAFT_YEAR + 1}–{DRAFT_YEAR + 3})
+                <span style={{ fontSize: 17, color: "var(--gold)", fontWeight: 700 }}>
+                  Future picks ({DRAFT_YEAR + 1} to {DRAFT_YEAR + 3})
                 </span>
-                <span style={{ fontSize: 11, color: "var(--text3)" }}>{showFutures ? "▲" : "▼"}</span>
+                <span style={{ fontSize: 17, color: "var(--text2)" }}>{showFutures ? "▲" : "▼"}</span>
               </div>
               {showFutures && userFutAvail.map(p => {
                 const on = userFutures.includes(p.id);
                 return (
                   <div key={p.id} {...pressable(() => toggleFuture(userFutures, setUserFutures, p.id))} aria-pressed={on} style={{
-                    padding: "8px 16px", cursor: "pointer",
+                    padding: "8px 14px", cursor: "pointer",
                     display: "flex", alignItems: "center", gap: 10,
                     background: on ? "rgba(255,61,87,0.09)" : "transparent",
-                    borderLeft: `2px solid ${on ? "#ff3d57" : "transparent"}`,
+                    borderLeft: `2px solid ${on ? "var(--accent2)" : "transparent"}`,
                     transition: "all 0.13s",
                   }}>
                     <div style={{ flex: 1 }}>
-                      <div style={{ fontSize: 12, fontWeight: 700, color: on ? "#ff3d57" : "var(--text2)", display: "flex", alignItems: "center", gap: 5 }}>
-                        {p.year} R{p.round}
-                        {p.originalTeam && <span style={{ fontSize: 11, color: "var(--text3)" }}>· orig. {p.originalTeam}</span>}
+                      <div style={{ fontSize: 17, fontWeight: 700, color: on ? "var(--accent2)" : "var(--text2)", display: "flex", alignItems: "center", gap: 5 }}>
+                        {p.year}, round {p.round}
+                        {p.originalTeam && <span style={{ fontSize: 17, color: "var(--text2)" }}>from {p.originalTeam}</span>}
                       </div>
-                      {p.note && <div style={{ fontSize: 11, color: "var(--text3)", marginTop: 1 }}>{p.note}</div>}
+                      {p.note && <div style={{ fontSize: 17, color: "var(--text2)", marginTop: 1 }}>{p.note}</div>}
                     </div>
                     <div style={{
-                      width: 16, height: 16, borderRadius: 4, flexShrink: 0,
-                      border: `1.5px solid ${on ? "#ff3d57" : "var(--border2)"}`,
-                      background: on ? "#ff3d57" : "transparent",
+                      width: 22, height: 22, borderRadius: 5, flexShrink: 0,
+                      border: `1.5px solid ${on ? "var(--accent2)" : "var(--border2)"}`,
+                      background: on ? "var(--accent2)" : "transparent",
                       display: "flex", alignItems: "center", justifyContent: "center",
-                    }}>{on && <span style={{ color: "#fff", fontSize: 11 }}>✓</span>}</div>
+                    }}>{on && <span style={{ color: "#fff", fontSize: 16, lineHeight: 1 }}>✓</span>}</div>
                   </div>
                 );
               })}
@@ -622,38 +612,34 @@ function TradeModal({ picks, allPicks, futures, userTeams, defaultCpuTeam, onClo
           </div>
 
           {/* CENTER — bar or offer button */}
-          <div style={{
-            width: 180, flexShrink: 0,
-            display: "flex", flexDirection: "column", alignItems: "center",
-            justifyContent: "center", gap: 16,
-            padding: "20px 14px", background: "var(--bg)",
-          }}>
+          <div
+            className={`${offered ? "flex" : "hidden md:flex"} col-span-2 row-start-2 flex-shrink-0 items-center justify-center gap-4 border-t px-3.5 py-2.5 md:w-[180px] md:flex-col md:border-t-0 md:py-5`}
+            style={{ background: "var(--bg)", borderColor: "var(--border)" }}
+          >
             {!offered ? (
               /* Before offer: prompt */
               <div style={{ textAlign: "center", display: "flex", flexDirection: "column", gap: 14, alignItems: "center" }}>
-                <div style={{ fontSize: 11, color: "var(--text3)", lineHeight: 1.5 }}>
+                <div style={{ fontSize: 17, color: "var(--text2)", lineHeight: 1.5 }}>
                   Select picks on both sides, then send the offer.
                 </div>
                 <button
                   onClick={() => { if (canOffer) setOffered(true); }}
                   disabled={!canOffer}
                   style={{
-                    padding: "10px 16px", borderRadius: 10, cursor: canOffer ? "pointer" : "not-allowed",
+                    padding: "10px 14px", borderRadius: 10, cursor: canOffer ? "pointer" : "not-allowed",
                     background: canOffer ? "rgba(255,215,0,0.12)" : "var(--tint)",
                     border: `1px solid ${canOffer ? "rgba(255,215,0,0.45)" : "var(--border)"}`,
-                    color: canOffer ? "var(--gold)" : "var(--text3)",
-                    fontSize: 11, fontWeight: 800,
-                    textTransform: "uppercase", letterSpacing: "0.1em",
-                    fontFamily: "var(--font-orbitron, monospace)",
+                    color: canOffer ? "var(--gold)" : "var(--text2)",
+                    fontSize: 17, fontWeight: 700,
                     opacity: canOffer ? 1 : 0.5,
                     transition: "all 0.2s",
                   }}
-                >Offer Trade</button>
+                >Send the offer</button>
               </div>
             ) : (
               /* After offer: bar + result */
               <>
-                <div style={{ position: "relative", width: 24, height: 160, background: "var(--tint)", borderRadius: 12, overflow: "hidden" }}>
+                <div className="hidden md:block" style={{ position: "relative", width: 24, height: 160, background: "var(--tint)", borderRadius: 12, overflow: "hidden" }}>
                   <div style={{
                     position: "absolute", bottom: 0, left: 0, right: 0,
                     height: `${barPct}%`,
@@ -664,13 +650,13 @@ function TradeModal({ picks, allPicks, futures, userTeams, defaultCpuTeam, onClo
                 </div>
                 <div style={{ textAlign: "center" }}>
                   <div style={{
-                    fontSize: 26, fontWeight: 900, lineHeight: 1,
+                    fontSize: 26, fontWeight: 700, lineHeight: 1,
                     color: barColor, fontFamily: "var(--font-orbitron, monospace)",
                     transition: "color 0.3s",
                   }}>{Math.round(barPct)}%</div>
                   <div style={{
-                    fontSize: 11, fontWeight: 700, color: barColor,
-                    textTransform: "uppercase", letterSpacing: "0.1em", marginTop: 4,
+                    fontSize: 17, fontWeight: 700, color: barColor,
+                    marginTop: 4,
                   }}>{barLabel}</div>
                 </div>
                 <button
@@ -678,65 +664,64 @@ function TradeModal({ picks, allPicks, futures, userTeams, defaultCpuTeam, onClo
                   style={{
                     padding: "5px 12px", borderRadius: 6, cursor: "pointer",
                     background: "transparent", border: "1px solid var(--border)",
-                    color: "var(--text3)", fontSize: 11,
-                    textTransform: "uppercase", letterSpacing: "0.08em",
+                    color: "var(--text2)", fontSize: 17,
                   }}
-                >Edit Offer</button>
+                >Change the offer</button>
               </>
             )}
           </div>
 
           {/* YOU RECEIVE */}
-          <div style={{ flex: 1, display: "flex", flexDirection: "column", borderLeft: "1px solid var(--border)" }}>
-            <div style={{ padding: "10px 16px", borderBottom: "1px solid var(--border)", background: "var(--bg2)", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+          <div className="col-start-2 row-start-1 flex min-h-0 min-w-0 flex-1 flex-col border-l" style={{ borderColor: "var(--border)" }}>
+            <div style={{ padding: "10px 14px", borderBottom: "1px solid var(--border)", background: "var(--bg2)", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <TeamLogo abbr={tradeTeam} size={20} />
               <div>
-                <div style={{ fontSize: 11, color: "var(--text3)", textTransform: "uppercase", letterSpacing: "0.12em" }}>You Receive</div>
-                <div style={{ fontSize: 13, fontWeight: 700, color: totalCpuSide ? "var(--accent3)" : "var(--text3)", marginTop: 2 }}>
-                  {totalCpuSide === 0 ? "Select picks below" : `${totalCpuSide} pick${totalCpuSide !== 1 ? "s" : ""} selected`}
+                <div style={{ fontSize: 17, color: "var(--text2)" }}>You get</div>
+                <div style={{ fontSize: 17, fontWeight: 700, color: totalCpuSide ? "var(--accent3)" : "var(--text2)", marginTop: 2 }}>
+                  {totalCpuSide === 0 ? "None yet" : `${totalCpuSide} pick${totalCpuSide !== 1 ? "s" : ""} selected`}
                 </div>
               </div>
             </div>
             <div style={{ flex: 1, overflowY: "auto" }}>
               {cpuAvail.length === 0
-                ? <div style={{ padding: 16, textAlign: "center", color: "var(--text3)", fontSize: 11 }}>{tradeTeam} has no current picks remaining</div>
+                ? <div style={{ padding: 16, textAlign: "center", color: "var(--text2)", fontSize: 17 }}>{tradeTeam} has no current picks remaining</div>
                 : cpuAvail.map(p => renderPick(p, cpuGiving.includes(p.pick), () => toggleCurrent(cpuGiving, setCpuGiving, p.pick), "var(--accent3)"))
               }
               {/* Future picks */}
               <div {...pressable(() => setShowFutures(v => !v))} aria-expanded={showFutures} style={{
-                padding: "7px 16px", cursor: "pointer",
+                padding: "10px 14px", cursor: "pointer",
                 display: "flex", alignItems: "center", justifyContent: "space-between",
                 borderTop: "1px solid var(--border)",
                 background: "rgba(255,215,0,0.04)",
               }}>
-                <span style={{ fontSize: 11, color: "var(--gold)", textTransform: "uppercase", letterSpacing: "0.12em", fontWeight: 700 }}>
-                  Future Picks ({DRAFT_YEAR + 1}–{DRAFT_YEAR + 3})
+                <span style={{ fontSize: 17, color: "var(--gold)", fontWeight: 700 }}>
+                  Future picks ({DRAFT_YEAR + 1} to {DRAFT_YEAR + 3})
                 </span>
-                <span style={{ fontSize: 11, color: "var(--text3)" }}>{showFutures ? "▲" : "▼"}</span>
+                <span style={{ fontSize: 17, color: "var(--text2)" }}>{showFutures ? "▲" : "▼"}</span>
               </div>
               {showFutures && cpuFutAvail.map(p => {
                 const on = cpuFutures.includes(p.id);
                 return (
                   <div key={p.id} {...pressable(() => toggleFuture(cpuFutures, setCpuFutures, p.id))} aria-pressed={on} style={{
-                    padding: "8px 16px", cursor: "pointer",
+                    padding: "8px 14px", cursor: "pointer",
                     display: "flex", alignItems: "center", gap: 10,
                     background: on ? "rgba(127,255,0,0.08)" : "transparent",
                     borderLeft: `2px solid ${on ? "var(--accent3)" : "transparent"}`,
                     transition: "all 0.13s",
                   }}>
                     <div style={{ flex: 1 }}>
-                      <div style={{ fontSize: 12, fontWeight: 700, color: on ? "var(--accent3)" : "var(--text2)", display: "flex", alignItems: "center", gap: 5 }}>
-                        {p.year} R{p.round}
-                        {p.originalTeam && <span style={{ fontSize: 11, color: "var(--text3)" }}>· orig. {p.originalTeam}</span>}
+                      <div style={{ fontSize: 17, fontWeight: 700, color: on ? "var(--accent3)" : "var(--text2)", display: "flex", alignItems: "center", gap: 5 }}>
+                        {p.year}, round {p.round}
+                        {p.originalTeam && <span style={{ fontSize: 17, color: "var(--text2)" }}>from {p.originalTeam}</span>}
                       </div>
-                      {p.note && <div style={{ fontSize: 11, color: "var(--text3)", marginTop: 1 }}>{p.note}</div>}
+                      {p.note && <div style={{ fontSize: 17, color: "var(--text2)", marginTop: 1 }}>{p.note}</div>}
                     </div>
                     <div style={{
-                      width: 16, height: 16, borderRadius: 4, flexShrink: 0,
+                      width: 22, height: 22, borderRadius: 5, flexShrink: 0,
                       border: `1.5px solid ${on ? "var(--accent3)" : "var(--border2)"}`,
                       background: on ? "var(--accent3)" : "transparent",
                       display: "flex", alignItems: "center", justifyContent: "center",
-                    }}>{on && <span style={{ color: "#050810", fontSize: 11 }}>✓</span>}</div>
+                    }}>{on && <span style={{ color: "#050810", fontSize: 16, lineHeight: 1 }}>✓</span>}</div>
                   </div>
                 );
               })}
@@ -745,45 +730,36 @@ function TradeModal({ picks, allPicks, futures, userTeams, defaultCpuTeam, onClo
         </div>
 
         {/* ── Footer ── */}
-        <div style={{
-          padding: "11px 20px", borderTop: "1px solid var(--border)",
-          background: "var(--bg2)",
-          display: "flex", alignItems: "center", gap: 8, flexShrink: 0,
-        }}>
-          {suggestion && <div style={{ fontSize: 11, color: "var(--accent3)", flex: 1 }}>{suggestion}</div>}
-          {!suggestion && <div style={{ flex: 1 }} />}
+        <div className="flex flex-shrink-0 flex-wrap items-center justify-end gap-2 border-t px-4 py-3 md:px-5" style={{ borderColor: "var(--border)", background: "var(--bg2)" }}>
+          {suggestion && <p className="w-full text-[17px] leading-tight md:w-auto md:flex-1" style={{ color: "var(--accent3)" }}>{suggestion}</p>}
 
           {/* Make it work — only after offer shown */}
           {offered && (
             <button onClick={handleMakeItWork} disabled={accepted}
               style={{
-                padding: "7px 14px", borderRadius: 7, cursor: accepted ? "not-allowed" : "pointer",
+                padding: "9px 16px", borderRadius: 7, cursor: accepted ? "not-allowed" : "pointer",
                 background: "rgba(255,215,0,0.08)", border: "1px solid rgba(255,215,0,0.28)",
-                color: "var(--gold)", fontSize: 11, fontWeight: 700,
-                textTransform: "uppercase", letterSpacing: "0.08em",
+                color: "var(--gold)", fontSize: 17, fontWeight: 700,
                 opacity: accepted ? 0.4 : 1,
               }}
-            >Make This Work</button>
+            >Make it work</button>
           )}
 
           <button onClick={onClose} style={{
-            padding: "7px 16px", borderRadius: 7, cursor: "pointer",
+            padding: "9px 16px", borderRadius: 7, cursor: "pointer",
             background: "rgba(255,61,87,0.07)", border: "1px solid rgba(255,61,87,0.25)",
-            color: "var(--accent2)", fontSize: 11, fontWeight: 700,
-            textTransform: "uppercase", letterSpacing: "0.08em",
+            color: "var(--accent2)", fontSize: 17, fontWeight: 700,
           }}>Cancel</button>
 
           {/* Force Trade — always available once offer sent */}
           {offered && (
             <button onClick={() => onAccept(userGiving, cpuGiving, tradeTeam, userFutures, cpuFutures)}
               style={{
-                padding: "7px 16px", borderRadius: 7, cursor: "pointer",
-                background: "rgba(255,140,0,0.12)", border: "1px solid rgba(255,140,0,0.4)",
-                color: "#ff8c00", fontSize: 11, fontWeight: 800,
-                textTransform: "uppercase", letterSpacing: "0.08em",
-                fontFamily: "var(--font-orbitron, monospace)",
+                padding: "9px 16px", borderRadius: 7, cursor: "pointer",
+                background: "rgba(255,215,0,0.08)", border: "1px solid rgba(255,215,0,0.28)",
+                color: "var(--gold)", fontSize: 17, fontWeight: 700,
               }}
-            >Force Trade</button>
+            >Force the trade</button>
           )}
 
           {/* Accept Trade — only when bar hits 100 */}
@@ -791,34 +767,30 @@ function TradeModal({ picks, allPicks, futures, userTeams, defaultCpuTeam, onClo
             <button onClick={() => { if (accepted) onAccept(userGiving, cpuGiving, tradeTeam, userFutures, cpuFutures); }}
               disabled={!accepted}
               style={{
-                padding: "7px 20px", borderRadius: 7,
+                padding: "9px 20px", borderRadius: 7,
                 cursor: accepted ? "pointer" : "not-allowed",
                 background: accepted ? "var(--accent3)" : "var(--tint)",
                 border: `1px solid ${accepted ? "var(--accent3)" : "var(--border)"}`,
-                color: accepted ? "#050810" : "var(--text3)",
-                fontSize: 11, fontWeight: 900,
-                textTransform: "uppercase", letterSpacing: "0.1em",
-                fontFamily: "var(--font-orbitron, monospace)",
+                color: accepted ? "#050810" : "var(--text2)",
+                fontSize: 17, fontWeight: 700,
                 transition: "all 0.25s",
               }}
-            >{accepted ? "Accept Trade" : "CPU Declined"}</button>
+            >{accepted ? "Make the trade" : "They said no"}</button>
           )}
 
           {/* Before offer: primary CTA is Offer Trade */}
           {!offered && (
             <button onClick={() => { if (canOffer) setOffered(true); }} disabled={!canOffer}
               style={{
-                padding: "7px 20px", borderRadius: 7,
+                padding: "9px 20px", borderRadius: 7,
                 cursor: canOffer ? "pointer" : "not-allowed",
                 background: canOffer ? "rgba(255,215,0,0.12)" : "var(--tint)",
                 border: `1px solid ${canOffer ? "rgba(255,215,0,0.45)" : "var(--border)"}`,
-                color: canOffer ? "var(--gold)" : "var(--text3)",
-                fontSize: 11, fontWeight: 900,
-                textTransform: "uppercase", letterSpacing: "0.1em",
+                color: canOffer ? "var(--gold)" : "var(--text2)",
+                fontSize: 17, fontWeight: 700,
                 opacity: canOffer ? 1 : 0.5,
-                fontFamily: "var(--font-orbitron, monospace)",
               }}
-            >Offer Trade</button>
+            >Send the offer</button>
           )}
         </div>
       </div>
@@ -1123,18 +1095,15 @@ export default function MockDraftPage() {
   // ── SETUP SCREEN ──────────────────────────────────────────────────────────
   if (phase === "setup") {
     return (
-      <div className="min-h-screen" style={{ fontFamily: "var(--font-barlow, sans-serif)" }}>
+      <div className="min-h-screen">
         <div
           className="px-4 md:px-8 py-5 border-b"
           style={{ borderColor: "var(--border)" }}
         >
-          <div className="text-[11px] uppercase tracking-widest mb-1" style={{ color: "var(--accent3)", letterSpacing: "0.15em" }}>
-            Interactive Tool
-          </div>
           <h1 className="text-3xl font-black" style={{ fontFamily: "var(--font-orbitron, monospace)", color: "var(--text)" }}>
             Mock Draft <span style={{ color: "var(--accent3)" }}>Simulator</span>
           </h1>
-          <p className="text-sm mt-1.5" style={{ color: "var(--text2)" }}>
+          <p className="text-[17px] leading-snug mt-1.5" style={{ color: "var(--text2)" }}>
             Pick order if the season ended today, updated {formatDay(DRAFT_ORDER.updated)}. Compensatory picks join once the NFL awards them.
           </p>
         </div>
@@ -1144,39 +1113,35 @@ export default function MockDraftPage() {
           <div className="flex-1">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <div className="text-xs uppercase tracking-widest font-semibold" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>
-                  Select Your Team(s)
-                </div>
-                <div className="text-[11px] mt-0.5" style={{ color: "var(--text3)" }}>
+                <h2 className="text-2xl font-bold leading-tight">Pick your teams</h2>
+                <div className="text-[17px] leading-tight mt-1" style={{ color: "var(--text2)" }}>
                   {allMode ? "All 32 teams selected" : selectedTeams.length === 0 ? "No team selected" : `${selectedTeams.length} team${selectedTeams.length !== 1 ? "s" : ""} selected`}
                 </div>
               </div>
               <button
                 onClick={toggleAll}
-                className="flex items-center gap-2 px-3 py-1.5 rounded text-xs font-semibold uppercase tracking-wider transition"
+                className="flex items-center gap-2 px-3 min-h-[44px] rounded text-[17px] font-semibold transition"
                 style={{
                   background: allMode ? "rgba(0,229,255,0.15)" : "var(--tint)",
                   border: `1px solid ${allMode ? "rgba(0,229,255,0.4)" : "var(--border)"}`,
-                  color: allMode ? "var(--accent)" : "var(--text3)",
-                  letterSpacing: "0.1em",
+                  color: allMode ? "var(--accent)" : "var(--text2)",
                 }}
               >
                 <span className="w-8 h-4 rounded-full relative transition inline-block flex-shrink-0" style={{ background: allMode ? "var(--accent)" : "var(--border2)" }}>
                   <span className="absolute top-0.5 w-3 h-3 rounded-full transition" style={{ background: "#fff", left: allMode ? "calc(100% - 14px)" : "2px" }} />
                 </span>
-                All
+                All 32
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-5">
+            <div className="grid gap-6 md:grid-cols-2 md:gap-5">
               {/* AFC */}
               <div>
                 <button onClick={() => toggleConference("AFC")}
-                  className="w-full text-center text-xs font-black uppercase tracking-widest py-2 rounded-t mb-3 transition"
+                  className="w-full text-center text-lg leading-tight font-bold py-2 rounded-t mb-3 transition"
                   style={{
                     background: AFC_DIVS.flatMap(d => d.teams).every(t => selectedTeams.includes(t) || allMode) ? "rgba(220,40,40,0.25)" : "rgba(220,40,40,0.12)",
                     border: "1px solid rgba(220,40,40,0.25)", color: "#e05050",
-                    fontFamily: "var(--font-orbitron, monospace)", letterSpacing: "0.15em",
                     cursor: allMode ? "default" : "pointer",
                   }}>
                   AFC
@@ -1184,7 +1149,7 @@ export default function MockDraftPage() {
                 <div className="space-y-4">
                   {AFC_DIVS.map(({ div, teams }) => (
                     <div key={div}>
-                      <div className="text-[11px] uppercase tracking-widest mb-1.5 px-1" style={{ color: "var(--text3)" }}>{div}</div>
+                      <div className="text-base leading-tight mb-1.5 px-1" style={{ color: "var(--text2)" }}>{div}</div>
                       <div className="grid grid-cols-4 gap-1.5">
                         {teams.map((abbr) => {
                           const active = selectedTeams.includes(abbr) || allMode;
@@ -1196,9 +1161,9 @@ export default function MockDraftPage() {
                                 background: active ? "rgba(0,229,255,0.12)" : "var(--panel)",
                                 border: `2px solid ${active ? "rgba(0,229,255,0.5)" : "var(--border)"}`,
                                 cursor: allMode ? "default" : "pointer",
-                                minHeight: 52,
+                                minHeight: 60,
                               }}>
-                              <TeamLogo abbr={abbr} size={32} />
+                              <span className="scale-[1.35]"><TeamLogo abbr={abbr} size={32} /></span>
                             </button>
                           );
                         })}
@@ -1211,11 +1176,10 @@ export default function MockDraftPage() {
               {/* NFC */}
               <div>
                 <button onClick={() => toggleConference("NFC")}
-                  className="w-full text-center text-xs font-black uppercase tracking-widest py-2 rounded-t mb-3 transition"
+                  className="w-full text-center text-lg leading-tight font-bold py-2 rounded-t mb-3 transition"
                   style={{
                     background: NFC_DIVS.flatMap(d => d.teams).every(t => selectedTeams.includes(t) || allMode) ? "rgba(30,60,180,0.28)" : "rgba(30,60,180,0.12)",
                     border: "1px solid rgba(30,60,180,0.3)", color: "#6080e0",
-                    fontFamily: "var(--font-orbitron, monospace)", letterSpacing: "0.15em",
                     cursor: allMode ? "default" : "pointer",
                   }}>
                   NFC
@@ -1223,7 +1187,7 @@ export default function MockDraftPage() {
                 <div className="space-y-4">
                   {NFC_DIVS.map(({ div, teams }) => (
                     <div key={div}>
-                      <div className="text-[11px] uppercase tracking-widest mb-1.5 px-1" style={{ color: "var(--text3)" }}>{div}</div>
+                      <div className="text-base leading-tight mb-1.5 px-1" style={{ color: "var(--text2)" }}>{div}</div>
                       <div className="grid grid-cols-4 gap-1.5">
                         {teams.map((abbr) => {
                           const active = selectedTeams.includes(abbr) || allMode;
@@ -1235,9 +1199,9 @@ export default function MockDraftPage() {
                                 background: active ? "rgba(0,229,255,0.12)" : "var(--panel)",
                                 border: `2px solid ${active ? "rgba(0,229,255,0.5)" : "var(--border)"}`,
                                 cursor: allMode ? "default" : "pointer",
-                                minHeight: 52,
+                                minHeight: 60,
                               }}>
-                              <TeamLogo abbr={abbr} size={32} />
+                              <span className="scale-[1.35]"><TeamLogo abbr={abbr} size={32} /></span>
                             </button>
                           );
                         })}
@@ -1250,24 +1214,21 @@ export default function MockDraftPage() {
           </div>
 
           {/* Settings panel */}
-          <div className="w-full md:w-72 flex-shrink-0">
+          <div className="w-full md:w-80 flex-shrink-0">
             <div className="rounded-xl p-6 space-y-5" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
-              <div className="text-sm font-black uppercase tracking-widest" style={{ color: "var(--text)", fontFamily: "var(--font-orbitron, monospace)", letterSpacing: "0.1em" }}>
-                Draft Settings
-              </div>
+              <h2 className="text-2xl font-bold leading-tight">Draft settings</h2>
 
               {/* Rounds */}
               <div>
-                <div className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: "var(--text2)", letterSpacing: "0.1em" }}>Rounds</div>
+                <div className="text-[17px] leading-tight font-semibold mb-2" style={{ color: "var(--text2)" }}>Rounds</div>
                 <div className="flex gap-1.5">
                   {[1,2,3,4,5,6,7].map((r) => (
                     <button key={r} onClick={() => setRounds(r)}
-                      className="w-9 h-9 rounded-lg text-sm font-bold transition"
+                      className="flex-1 h-11 rounded-lg text-lg font-bold transition"
                       style={{
                         background: rounds === r ? "var(--accent)" : "var(--bg2)",
                         border: `1px solid ${rounds === r ? "var(--accent)" : "var(--border)"}`,
                         color: rounds === r ? "#050810" : "var(--text2)",
-                        fontFamily: "var(--font-space-mono, monospace)",
                       }}>
                       {r}
                     </button>
@@ -1277,16 +1238,15 @@ export default function MockDraftPage() {
 
               {/* Speed */}
               <div>
-                <div className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: "var(--text2)", letterSpacing: "0.1em" }}>Draft Speed</div>
+                <div className="text-[17px] leading-tight font-semibold mb-2" style={{ color: "var(--text2)" }}>Speed</div>
                 <div className="flex gap-2">
                   {(["slow","normal","fast","lightspeed"] as const).map((s) => (
                     <button key={s} onClick={() => setSpeed(s)}
-                      className="flex-auto px-1.5 py-2 rounded-lg text-xs font-semibold capitalize transition"
+                      className="flex-auto px-1.5 min-h-[44px] rounded-lg text-[17px] leading-tight font-semibold capitalize transition"
                       style={{
                         background: speed === s ? (s === "lightspeed" ? "rgba(255,215,0,0.12)" : "rgba(0,229,255,0.12)") : "var(--bg2)",
                         border: `1px solid ${speed === s ? (s === "lightspeed" ? "rgba(255,215,0,0.5)" : "rgba(0,229,255,0.4)") : "var(--border)"}`,
-                        color: speed === s ? (s === "lightspeed" ? "var(--gold)" : "var(--accent)") : "var(--text3)",
-                        letterSpacing: "0.06em",
+                        color: speed === s ? (s === "lightspeed" ? "var(--gold)" : "var(--accent)") : "var(--text2)",
                       }}>
                       {s === "lightspeed" ? "Lightspeed" : s}
                     </button>
@@ -1306,9 +1266,9 @@ export default function MockDraftPage() {
 
               {/* Team needs slider */}
               <SliderInput
-                label="Team Needs"
-                leftLabel="Best Player"
-                rightLabel="Need-Based"
+                label="Team needs"
+                leftLabel="Best player"
+                rightLabel="Biggest need"
                 value={teamNeedsSlider}
                 onChange={setTeamNeedsSlider}
                 color="var(--accent)"
@@ -1319,18 +1279,18 @@ export default function MockDraftPage() {
                 {[
                   { label: "Teams", value: allMode ? "All 32" : selectedTeams.length > 0 ? selectedTeams.slice(0,4).join(", ") + (selectedTeams.length > 4 ? ` +${selectedTeams.length - 4}` : "") : "None" },
                   { label: "Rounds", value: String(rounds) },
-                  { label: "Total Picks", value: String(buildPicks(rounds).length) },
+                  { label: "Total picks", value: String(buildPicks(rounds).length) },
                   { label: "Speed", value: speed === "lightspeed" ? "Lightspeed" : speed.charAt(0).toUpperCase() + speed.slice(1) },
                 ].map(({ label, value }) => (
                   <div key={label} className="flex justify-between items-center">
-                    <span className="text-[11px] uppercase tracking-wider" style={{ color: "var(--text3)" }}>{label}</span>
-                    <span className="text-[11px] font-bold" style={{ color: "var(--text2)", fontFamily: "var(--font-space-mono, monospace)" }}>{value}</span>
+                    <span className="text-[17px] leading-tight" style={{ color: "var(--text2)" }}>{label}</span>
+                    <span className="text-[17px] leading-tight font-bold" style={{ color: "var(--text2)" }}>{value}</span>
                   </div>
                 ))}
               </div>
 
               {hasSaved && (
-                <p className="text-sm" style={{ color: "var(--text2)" }}>
+                <p className="text-base" style={{ color: "var(--text2)" }}>
                   You have a saved draft. Starting a new one replaces it.{" "}
                   <button
                     type="button"
@@ -1347,16 +1307,14 @@ export default function MockDraftPage() {
               <button
                 onClick={enterDraft}
                 disabled={!canEnter}
-                className="w-full py-3 rounded-xl font-black uppercase tracking-widest transition duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="w-full py-2.5 rounded-xl font-bold transition duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
                 style={{
                   background: canEnter ? "var(--accent3)" : "var(--bg2)",
                   border: `1px solid ${canEnter ? "var(--accent3)" : "var(--border)"}`,
-                  color: canEnter ? "#050810" : "var(--text3)",
-                  fontFamily: "var(--font-orbitron, monospace)",
-                  fontSize: "12px",
-                  letterSpacing: "0.12em",
+                  color: canEnter ? "#050810" : "var(--text2)",
+                  fontSize: "20px",
                 }}>
-                Enter Draft
+                Start the draft
               </button>
             </div>
           </div>
@@ -1426,7 +1384,7 @@ export default function MockDraftPage() {
     ];
 
     return (
-      <div style={{ fontFamily: "var(--font-barlow, sans-serif)", minHeight: "calc(100dvh - 56px)", display: "flex", flexDirection: "column" }}>
+      <div style={{ minHeight: "calc(100dvh - 56px)", display: "flex", flexDirection: "column" }}>
         {/* Results header */}
         <div className="px-4 md:px-6 py-3 border-b flex flex-wrap items-center gap-2 flex-shrink-0" style={{ borderColor: "var(--border)", background: "var(--bg2)" }}>
           {!allMode && (
@@ -1476,7 +1434,7 @@ export default function MockDraftPage() {
                   </div>
                   {graded && (
                     <div className="flex-shrink-0 text-center leading-none">
-                      <div className="text-4xl font-black" style={{ color: overallColor, fontFamily: "var(--font-orbitron, monospace)" }}>{overallGrade}</div>
+                      <div className="text-4xl font-black" style={{ color: ink(overallColor), fontFamily: "var(--font-orbitron, monospace)" }}>{overallGrade}</div>
                       <div className="mt-1.5 text-base" style={{ color: "var(--text2)" }}>Draft grade</div>
                     </div>
                   )}
@@ -1528,14 +1486,14 @@ export default function MockDraftPage() {
   };
 
   return (
-    <div style={{ fontFamily: "var(--font-barlow, sans-serif)", height: "calc(100dvh - 56px)", display: "flex", flexDirection: "column" }}>
+    <div style={{ height: "calc(100dvh - 56px)", display: "flex", flexDirection: "column" }}>
 
       {/* Slim progress header */}
-      <div className="px-6 py-2.5 border-b hidden md:flex items-center gap-5 flex-shrink-0"
+      <div className="px-6 py-2.5 border-b hidden lg:flex items-center gap-5 flex-shrink-0"
         style={{ borderColor: "var(--border)", background: "var(--bg2)" }}>
         <div className="flex-shrink-0">
-          <span className="text-[11px] uppercase tracking-widest font-bold" style={{ color: "var(--accent3)", fontFamily: "var(--font-orbitron, monospace)", letterSpacing: "0.12em" }}>
-            {rounds}R Mock Draft
+          <span className="text-[15px] font-bold" style={{ color: "var(--accent3)" }}>
+            {rounds}-round mock draft
           </span>
         </div>
         <div className="flex-1">
@@ -1544,13 +1502,13 @@ export default function MockDraftPage() {
               style={{ width: `${(completedCount / totalPicks) * 100}%`, background: "var(--accent3)" }} />
           </div>
         </div>
-        <span className="text-[11px] flex-shrink-0" style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
-          {isDraftComplete ? "Complete" : `${completedCount + 1} / ${totalPicks}`}
+        <span className="text-[15px] flex-shrink-0" style={{ color: "var(--text3)" }}>
+          {isDraftComplete ? "Complete" : `Pick ${completedCount + 1} of ${totalPicks}`}
         </span>
       </div>
 
       {/* ── MOBILE LAYOUT ── */}
-      <div className="flex md:hidden flex-col flex-1 overflow-hidden">
+      <div className="flex lg:hidden flex-col flex-1 overflow-hidden">
         <div className="px-3 py-2 flex-shrink-0" style={{ background: "var(--bg2)" }}>
           <div className="segmented" role="group" aria-label="What to show">
             {phoneTabs.map(({ label, active, open }) => (
@@ -1663,7 +1621,7 @@ export default function MockDraftPage() {
       </div>
 
       {/* Three-panel body */}
-      <div className="hidden md:flex flex-1 overflow-hidden">
+      <div className="hidden lg:flex flex-1 overflow-hidden">
 
         {/* ── LEFT: Draft Board / My Picks ── */}
         <div className="flex flex-col border-r" style={{ width: 340, borderColor: "var(--border)", background: "var(--bg2)", flexShrink: 0 }}>
@@ -1671,15 +1629,13 @@ export default function MockDraftPage() {
           <div className="flex border-b flex-shrink-0" style={{ borderColor: "var(--border)" }}>
             {(["board","mypicks"] as const).map((tab) => (
               <button key={tab} onClick={() => setBoardTab(tab)}
-                className="flex-1 py-3 text-xs font-bold uppercase tracking-wider transition"
+                className="flex-1 py-2.5 text-lg leading-tight font-bold transition"
                 style={{
                   color: boardTab === tab ? "var(--accent)" : "var(--text3)",
                   borderBottom: boardTab === tab ? "2px solid var(--accent)" : "2px solid transparent",
                   background: "transparent",
-                  letterSpacing: "0.1em",
-                  fontFamily: "var(--font-barlow, sans-serif)",
                 }}>
-                {tab === "board" ? "Draft Board" : "My Picks"}
+                {tab === "board" ? "Draft board" : "My picks"}
               </button>
             ))}
           </div>
@@ -1691,8 +1647,8 @@ export default function MockDraftPage() {
                 const roundPicks = picks.filter((p) => p.round === round);
                 return (
                   <div key={round}>
-                    <div className="px-4 py-2 text-[11px] uppercase tracking-widest font-bold flex items-center gap-2"
-                      style={{ color: "var(--text3)", background: "var(--bg)", borderBottom: "1px solid var(--border)", letterSpacing: "0.12em" }}>
+                    <div className="px-4 py-2 text-[17px] leading-tight font-bold flex items-center gap-2"
+                      style={{ color: "var(--text3)", background: "var(--bg)", borderBottom: "1px solid var(--border)" }}>
                       <div className="w-1 h-3 rounded-full" style={{ background: "var(--accent3)" }} />
                       Round {round}
                     </div>
@@ -1713,8 +1669,8 @@ export default function MockDraftPage() {
                               ? `2px solid ${isUserTurn ? "var(--accent3)" : "var(--border2)"}`
                               : "2px solid transparent",
                           }}>
-                          <span className="w-6 text-[11px] font-bold text-center flex-shrink-0"
-                            style={{ color: round === 1 && pick.pick <= 10 ? "var(--gold)" : "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
+                          <span className="w-7 text-lg leading-none font-bold text-center flex-shrink-0"
+                            style={{ color: round === 1 && pick.pick <= 10 ? "var(--gold)" : "var(--text3)" }}>
                             {pick.pick}
                           </span>
                           <div className="w-6 h-6 flex-shrink-0 flex items-center justify-center">
@@ -1724,27 +1680,26 @@ export default function MockDraftPage() {
                             {pick.prospect ? (
                               <div className="flex items-center gap-1.5">
                                 <PositionBadge position={pick.prospect.position} size="sm" />
-                                <span className="text-xs font-semibold truncate" style={{ color: isUser ? "var(--accent)" : "var(--text)" }}>
+                                <span className="text-[17px] leading-tight font-bold truncate" style={{ color: isUser ? "var(--accent)" : "var(--text)" }}>
                                   {pick.prospect.name}
                                 </span>
                               </div>
                             ) : isCurrent && isUserTurn ? (
-                              <span className="text-xs italic" style={{ color: "var(--accent3)" }}>Your pick…</span>
+                              <span className="text-[17px] font-bold" style={{ color: "var(--accent3)" }}>Your pick…</span>
                             ) : isCurrent ? (
-                              <span className="text-xs italic" style={{ color: "var(--text3)" }}>Simulating…</span>
+                              <span className="text-[17px]" style={{ color: "var(--text2)" }}>Simulating…</span>
                             ) : (
-                              <span className="text-xs truncate" style={{ color: "var(--text3)" }}>{TEAM_NAMES[pick.teamAbbr]}</span>
+                              <span className="text-[17px] truncate" style={{ color: "var(--text2)" }}>{TEAM_NAMES[pick.teamAbbr]}</span>
                             )}
                           </div>
                           {pick.via && !pick.prospect && (
-                            <span className="text-[11px] font-bold flex-shrink-0 px-1.5 py-0.5 rounded"
+                            <span className="text-[15px] font-bold flex-shrink-0 px-1.5 py-0.5 rounded"
                               style={{
                                 color: pick.via === "COMP" ? "var(--gold)" : "var(--text3)",
                                 background: pick.via === "COMP" ? "rgba(255,215,0,0.08)" : "var(--tint)",
                                 border: `1px solid ${pick.via === "COMP" ? "rgba(255,215,0,0.2)" : "var(--border)"}`,
-                                fontFamily: "var(--font-space-mono, monospace)",
                               }}>
-                              {pick.via === "COMP" ? "COMP" : `via ${pick.via}`}
+                              {pick.via === "COMP" ? "Comp" : `from ${pick.via}`}
                             </span>
                           )}
                           {isUser && !pick.prospect && (
@@ -1761,14 +1716,14 @@ export default function MockDraftPage() {
               // My picks only
               myPicks.length === 0 ? (
                 <div className="flex items-center justify-center h-32">
-                  <span className="text-xs italic" style={{ color: "var(--text3)" }}>No picks yet</span>
+                  <span className="text-[17px]" style={{ color: "var(--text2)" }}>No picks yet</span>
                 </div>
               ) : (
                 myPicks.map((pick) => (
                   <div key={pick.pick} className="flex items-center gap-3 px-4 py-3 border-b" style={{ borderColor: "var(--border)" }}>
-                    <span className="text-[11px] font-bold w-8 text-center flex-shrink-0"
-                      style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
-                      R{pick.round}.{pick.pick}
+                    <span className="text-lg leading-none font-bold w-7 text-center flex-shrink-0"
+                      style={{ color: "var(--text3)" }}>
+                      {pick.pick}
                     </span>
                     <TeamLogo abbr={pick.teamAbbr} size={22} />
                     <div className="flex-1 min-w-0">
@@ -1776,10 +1731,10 @@ export default function MockDraftPage() {
                         <>
                           <div className="flex items-center gap-1.5">
                             <PositionBadge position={pick.prospect.position} size="sm" />
-                            <span className="text-xs font-semibold truncate" style={{ color: "var(--text)" }}>{pick.prospect.name}</span>
+                            <span className="text-[17px] leading-tight font-bold truncate" style={{ color: "var(--text)" }}>{pick.prospect.name}</span>
                           </div>
-                          <div className="flex items-center gap-1 text-[11px] mt-0.5" style={{ color: "var(--text3)" }}>
-                            <CollegeLogo school={pick.prospect.school} size={12} />
+                          <div className="flex items-center gap-1 text-base leading-tight mt-1" style={{ color: "var(--text2)" }}>
+                            <CollegeLogo school={pick.prospect.school} size={16} />
                             {pick.prospect.school}
                           </div>
                         </>
@@ -1793,38 +1748,38 @@ export default function MockDraftPage() {
         </div>
 
         {/* ── MIDDLE: Command Center ── */}
-        <div className="flex flex-col items-center justify-center gap-5 flex-shrink-0 px-8"
+        <div className="flex flex-col items-center justify-center gap-5 flex-shrink-0 px-5"
           style={{ width: 220, background: "var(--bg)" }}>
 
           {/* On the clock card */}
           <div className="w-full rounded-xl p-4 text-center" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
-            <div className="text-[11px] uppercase tracking-widest mb-2" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>
-              {isDraftComplete ? "Status" : "On the Clock"}
+            <div className="text-[17px] leading-tight mb-2" style={{ color: "var(--text2)" }}>
+              {isDraftComplete ? "All done" : "On the clock"}
             </div>
             {isDraftComplete ? (
               <div className="flex flex-col items-center gap-2">
-                <div className="text-sm font-bold" style={{ color: "var(--accent3)" }}>Draft Complete</div>
+                <div className="text-base font-bold" style={{ color: "var(--accent3)" }}>Draft complete</div>
                 <button onClick={() => setShowResults(true)}
-                  className="px-3 py-1.5 rounded text-xs font-bold uppercase tracking-wider transition"
-                  style={{ background: "rgba(0,229,255,0.1)", border: "1px solid rgba(0,229,255,0.3)", color: "var(--accent)", letterSpacing: "0.08em" }}>
-                  View Results
+                  className="px-4 min-h-[44px] rounded text-[17px] font-bold transition"
+                  style={{ background: "rgba(0,229,255,0.1)", border: "1px solid rgba(0,229,255,0.3)", color: "var(--accent)" }}>
+                  See results
                 </button>
               </div>
             ) : currentPick ? (
               <>
                 <div className="flex justify-center mb-2">
-                  <TeamLogo abbr={currentPick.teamAbbr} size={40} />
+                  <TeamLogo abbr={currentPick.teamAbbr} size={64} />
                 </div>
-                <div className="text-xs font-bold mb-0.5" style={{ color: "var(--text)", fontFamily: "var(--font-orbitron, monospace)", fontSize: "11px" }}>
-                  {currentPick.teamAbbr}
+                <div className="text-xl leading-tight font-bold mb-1">
+                  {TEAM_NAMES[currentPick.teamAbbr] ?? currentPick.teamAbbr}
                 </div>
-                <div className="text-[11px]" style={{ color: "var(--text3)" }}>
-                  Rd {currentPick.round} · Pick {currentPick.pick}
+                <div className="text-[17px] leading-tight" style={{ color: "var(--text2)" }}>
+                  Round {currentPick.round}, pick {currentPick.pick}
                 </div>
                 {isUserTurn && (
-                  <div className="mt-2 text-[11px] font-bold uppercase tracking-wider px-2 py-1 rounded"
+                  <div className="mt-3 text-lg leading-tight font-bold px-2 py-1.5 rounded"
                     style={{ background: "rgba(127,255,0,0.1)", color: "var(--accent3)", border: "1px solid rgba(127,255,0,0.25)" }}>
-                    Your Pick
+                    Your pick
                   </div>
                 )}
               </>
@@ -1837,10 +1792,10 @@ export default function MockDraftPage() {
             {!isDraftComplete && (
               <button
                 onClick={autoPick}
-                className="w-full py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition hover:opacity-80 flex items-center justify-center gap-2"
-                style={{ background: "rgba(0,229,255,0.1)", border: "1px solid rgba(0,229,255,0.25)", color: "var(--accent)", letterSpacing: "0.08em" }}>
+                className="w-full py-2.5 rounded-xl text-lg leading-tight font-bold transition hover:opacity-80 flex items-center justify-center gap-2"
+                style={{ background: "rgba(0,229,255,0.1)", border: "1px solid rgba(0,229,255,0.25)", color: "var(--accent)" }}>
                 <BoltIcon size={14} />
-                Auto Pick
+                Pick for me
               </button>
             )}
 
@@ -1848,10 +1803,10 @@ export default function MockDraftPage() {
             {!isDraftComplete && !isUserTurn && (
               <button
                 onClick={skipToMyPick}
-                className="w-full py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition hover:opacity-80 flex items-center justify-center gap-2"
-                style={{ background: "rgba(127,255,0,0.08)", border: "1px solid rgba(127,255,0,0.2)", color: "var(--accent3)", letterSpacing: "0.08em" }}>
+                className="w-full py-2.5 rounded-xl text-lg leading-tight font-bold transition hover:opacity-80 flex items-center justify-center gap-2"
+                style={{ background: "rgba(127,255,0,0.08)", border: "1px solid rgba(127,255,0,0.2)", color: "var(--accent3)" }}>
                 <SkipIcon size={14} />
-                Skip to Mine
+                Skip to my pick
               </button>
             )}
 
@@ -1859,12 +1814,11 @@ export default function MockDraftPage() {
             {!isDraftComplete && (
               <button
                 onClick={() => setPaused((p) => !p)}
-                className="w-full py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition hover:opacity-80 flex items-center justify-center gap-2"
+                className="w-full py-2.5 rounded-xl text-lg leading-tight font-bold transition hover:opacity-80 flex items-center justify-center gap-2"
                 style={{
                   background: paused ? "rgba(0,229,255,0.12)" : "var(--tint)",
                   border: `1px solid ${paused ? "rgba(0,229,255,0.35)" : "var(--tint)"}`,
                   color: paused ? "var(--accent)" : "var(--text3)",
-                  letterSpacing: "0.08em",
                 }}>
                 {paused ? <PlayIcon /> : <PauseIcon />}
                 {paused ? "Resume" : "Pause"}
@@ -1874,17 +1828,17 @@ export default function MockDraftPage() {
             {/* Propose Trade */}
             <button
               onClick={() => setTradeOpen(true)}
-              className="w-full py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition hover:opacity-80 flex items-center justify-center gap-2"
-              style={{ background: "rgba(255,215,0,0.07)", border: "1px solid rgba(255,215,0,0.2)", color: "var(--gold)", letterSpacing: "0.08em" }}>
+              className="w-full py-2.5 rounded-xl text-lg leading-tight font-bold transition hover:opacity-80 flex items-center justify-center gap-2"
+              style={{ background: "rgba(255,215,0,0.07)", border: "1px solid rgba(255,215,0,0.2)", color: "var(--gold)" }}>
               <SwapIcon size={14} />
-              Propose Trade
+              Offer a trade
             </button>
 
             {/* Back to setup */}
             <button
               onClick={resetDraft}
-              className="w-full py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition hover:opacity-80 flex items-center justify-center gap-2"
-              style={{ background: "rgba(255,61,87,0.07)", border: "1px solid rgba(255,61,87,0.2)", color: "var(--accent2)", letterSpacing: "0.08em" }}>
+              className="w-full py-2.5 rounded-xl text-lg leading-tight font-bold transition hover:opacity-80 flex items-center justify-center gap-2"
+              style={{ background: "rgba(255,61,87,0.07)", border: "1px solid rgba(255,61,87,0.2)", color: "var(--accent2)" }}>
               <RestartIcon size={14} />
               Restart
             </button>
@@ -1892,7 +1846,7 @@ export default function MockDraftPage() {
         </div>
 
         {/* ── RIGHT: Available Prospects ── */}
-        <div className="flex flex-col flex-1 border-l" style={{ borderColor: "var(--border)", background: "var(--bg2)" }}>
+        <div className="flex min-w-0 flex-col flex-1 border-l" style={{ borderColor: "var(--border)", background: "var(--bg2)" }}>
           {/* Position filter tabs */}
           <div className="border-b flex-shrink-0" style={{ borderColor: "var(--border)" }}>
             {/* Side of ball row */}
@@ -1901,22 +1855,21 @@ export default function MockDraftPage() {
                 { key: "all",  label: "All" },
                 { key: "off",  label: "Offense" },
                 { key: "def",  label: "Defense" },
-                { key: "spec", label: "Special" },
+                { key: "spec", label: "Special teams" },
               ] as { key: "all"|"off"|"def"|"spec"; label: string }[]).map(({ key, label }) => (
                 <button key={key}
                   onClick={() => { setPosFilter(key); setPosSubFilter(null); }}
-                  className="px-4 py-3 text-xs font-bold uppercase tracking-wider transition"
+                  className="px-4 py-2.5 text-lg leading-tight font-bold transition"
                   style={{
                     color: posFilter === key && !posSubFilter ? "var(--accent)" : "var(--text3)",
                     borderBottom: posFilter === key && !posSubFilter ? "2px solid var(--accent)" : "2px solid transparent",
                     background: "transparent",
-                    letterSpacing: "0.1em",
                   }}>
                   {label}
                 </button>
               ))}
               <div className="flex-1" />
-              <span className="pr-4 text-[11px]" style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
+              <span className="pr-4 text-[17px]" style={{ color: "var(--text2)" }}>
                 {filteredAvailable.length} left
               </span>
             </div>
@@ -1931,12 +1884,11 @@ export default function MockDraftPage() {
                   return (
                     <button key={pos}
                       onClick={() => setPosSubFilter(active ? null : pos)}
-                      className="px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wider transition"
+                      className="px-3 py-1.5 rounded text-[17px] leading-tight font-bold transition"
                       style={{
                         background: active ? `var(--pos-${cssPos}, var(--accent))` : "var(--bg)",
                         border: `1px solid ${active ? `var(--pos-${cssPos}, var(--accent))` : "var(--border)"}`,
                         color: active ? "#050810" : "var(--text3)",
-                        letterSpacing: "0.08em",
                       }}>
                       {label}
                     </button>
@@ -1953,8 +1905,8 @@ export default function MockDraftPage() {
               placeholder="Search name, position, school…"
               value={searchQ}
               onChange={(e) => setSearchQ(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg text-xs"
-              style={{ background: "var(--panel)", border: "1px solid var(--border)", color: "var(--text)", fontFamily: "var(--font-barlow, sans-serif)" }}
+              className="w-full px-3 py-2 rounded-lg text-[17px] leading-tight"
+              style={{ background: "var(--panel)", border: "1px solid var(--border)", color: "var(--text)" }}
             />
           </div>
 
@@ -1967,49 +1919,47 @@ export default function MockDraftPage() {
                 style={{ borderColor: "var(--border)" }}
                 onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.background = "rgba(0,229,255,0.04)"; }}
                 onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.background = "transparent"; }}>
-                <span className="w-6 text-[11px] font-bold text-right flex-shrink-0"
-                  style={{ color: i < 3 ? "var(--gold)" : "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
-                  {p.overall_rank}.
+                <span className="w-8 text-lg leading-none font-bold text-right flex-shrink-0"
+                  style={{ color: i < 3 ? "var(--gold)" : "var(--text3)" }}>
+                  {p.overall_rank}
                 </span>
                 {/* Headshot */}
                 <div className="flex-shrink-0 rounded overflow-hidden"
-                  style={{ width: 32, height: 32, background: "var(--bg2)", border: "1px solid var(--border)" }}>
+                  style={{ width: 44, height: 44, background: "var(--bg2)", border: "1px solid var(--border)" }}>
                   {HEADSHOTS[p.id] ? (
                     <img src={HEADSHOTS[p.id]} alt={p.name}
                       style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center" }}
                       onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-[11px] font-bold opacity-30"
-                      style={{ color: "var(--text)", fontFamily: "var(--font-orbitron, monospace)" }}>
+                    <div className="w-full h-full flex items-center justify-center text-[15px] font-bold opacity-30"
+                      style={{ color: "var(--text)" }}>
                       {p.name[0]}
                     </div>
                   )}
                 </div>
-                <PositionBadge position={p.position} size="sm" />
+                <span className="w-14 flex-shrink-0 text-center"><PositionBadge position={p.position} size="sm" /></span>
                 <div className="flex-1 min-w-0">
-                  <button className="block max-w-full text-left text-sm font-semibold truncate" style={{ color: "var(--text)" }}>
+                  <button className="block max-w-full text-left text-xl leading-tight font-bold truncate" style={{ color: "var(--text)" }}>
                     {p.name}
                   </button>
-                  <div className="flex items-center gap-1 text-[11px]" style={{ color: "var(--text3)" }}>
-                    <CollegeLogo school={p.school} size={12} />
-                    {p.position} · {p.school}
+                  <div className="flex items-center gap-1.5 text-base leading-tight mt-0.5" style={{ color: "var(--text2)" }}>
+                    <CollegeLogo school={p.school} size={18} />
+                    {p.school}
                   </div>
                 </div>
-                <span className="text-[11px] font-bold flex-shrink-0 mr-2"
-                  style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
+                <span className="text-xl leading-none font-bold flex-shrink-0 mr-2"
+                  style={{ color: ink(getGradeColor(p.composite_grade)) }}>
                   {p.composite_grade}
                 </span>
                 {isUserTurn && (
                   <button
                     onClick={(e) => { e.stopPropagation(); makePickForSlot(currentPickIdx, p); }}
-                    className="flex-shrink-0 px-3 py-1 rounded text-[11px] font-bold uppercase tracking-wider transition"
+                    className="flex-shrink-0 px-4 min-h-[44px] rounded text-lg font-bold transition"
                     style={{
                       background: "rgba(127,255,0,0.12)",
                       border: "1px solid rgba(127,255,0,0.35)",
                       color: "var(--accent3)",
-                      letterSpacing: "0.08em",
-                      fontFamily: "var(--font-orbitron, monospace)",
                     }}
                     onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "rgba(127,255,0,0.22)"; }}
                     onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "rgba(127,255,0,0.12)"; }}>
@@ -2041,18 +1991,15 @@ export default function MockDraftPage() {
       {/* Prospect profile modal */}
       {previewProspect && (() => {
         const { color: posColor } = getPositionColor(previewProspect.position);
+        const p = previewProspect;
         const measurables = [
-          { label: "Height",     value: formatHeight(previewProspect.height_in) },
-          { label: "Weight",     value: previewProspect.weight_lbs ? `${previewProspect.weight_lbs} lbs` : "—" },
-          { label: "40-yd Dash", value: previewProspect.forty_time ? `${formatForty(previewProspect.forty_time)}s` : "—" },
-          { label: "Vertical",   value: previewProspect.vertical_in ? `${previewProspect.vertical_in}"` : "—" },
-          { label: "Broad Jump", value: formatBroadJump(previewProspect.broad_jump_in) },
-          { label: "3-Cone",     value: previewProspect.three_cone ? `${previewProspect.three_cone}s` : "—" },
-          { label: "Hand Size",  value: formatMeasurement(previewProspect.hand_size_raw) },
-          { label: "Arm Length", value: formatMeasurement(previewProspect.arm_length_raw) },
-          { label: "Wingspan",   value: formatMeasurement(previewProspect.wingspan_raw) },
-          { label: "RAS Score",  value: formatRAS(previewProspect.ras_score) },
-        ];
+          { label: "Height",     value: p.height_in && formatHeight(p.height_in) },
+          { label: "Weight",     value: p.weight_lbs && `${p.weight_lbs} lbs` },
+          { label: "40-yard",    value: p.forty_time && `${formatForty(p.forty_time)}s` },
+          { label: "Vertical",   value: p.vertical_in && `${p.vertical_in}"` },
+          { label: "Broad jump", value: p.broad_jump_in && formatBroadJump(p.broad_jump_in) },
+          { label: "3-cone",     value: p.three_cone && `${p.three_cone}s` },
+        ].filter(({ value }) => value);
         return (
           <>
             {/* Backdrop */}
@@ -2063,31 +2010,40 @@ export default function MockDraftPage() {
             />
             {/* Centered modal */}
             <div
-              className="fixed inset-0 z-50 flex items-center justify-center p-6"
+              className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-6"
               style={{ pointerEvents: "none" }}
             >
               <div
                 role="dialog"
                 aria-modal="true"
                 aria-label={previewProspect.name}
-                className="flex flex-col rounded-2xl overflow-hidden"
+                className="relative flex flex-col rounded-2xl overflow-hidden"
                 style={{
-                  width: "min(900px, 95vw)",
-                  maxHeight: "90vh",
+                  width: "min(900px, 100%)",
+                  maxHeight: "90dvh",
                   background: "var(--bg)",
                   border: `1px solid ${alpha(posColor, 19)}`,
                   boxShadow: "0 24px 64px rgba(0,0,0,0.5)",
                   pointerEvents: "all",
                 }}
               >
+                <button
+                  onClick={() => setPreviewProspect(null)}
+                  aria-label="Close"
+                  className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-lg md:right-5 md:top-5"
+                  style={{ color: "var(--text2)", background: "var(--panel)", border: "1px solid var(--border)" }}>
+                  <CloseIcon size={14} />
+                </button>
+                {/* Phones scroll the whole window; wider screens keep the header in place. */}
+                <div className="min-h-0 flex-1 overflow-y-auto md:flex md:flex-col md:overflow-hidden" style={{ scrollbarWidth: "thin" }}>
                 {/* Header */}
                 <div
-                  className="px-8 py-5 border-b flex-shrink-0"
+                  className="px-4 py-4 md:px-8 md:py-5 border-b flex-shrink-0"
                   style={{
                     borderColor: "var(--border)",
                   }}
                 >
-                  <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="flex flex-wrap items-start justify-between gap-4 pr-14 max-md:pr-0">
                     <div className="flex items-center gap-4 min-w-0">
                       {/* Headshot */}
                       {HEADSHOTS[previewProspect.id] && (
@@ -2111,61 +2067,55 @@ export default function MockDraftPage() {
                         </div>
                       )}
                       <div className="min-w-0">
-                        <div className="flex items-center gap-3 mb-2">
+                        <div className="flex items-center gap-2 mb-2 max-md:pr-12">
                           <PositionBadge position={previewProspect.position} size="lg" />
                           {previewProspect.round_projection && (
-                            <span className="text-xs px-2 py-1 rounded" style={{ background: "rgba(127,255,0,0.1)", border: "1px solid rgba(127,255,0,0.2)", color: "var(--accent3)", fontFamily: "var(--font-space-mono, monospace)" }}>
-                              {previewProspect.round_projection} Projection
+                            <span className="text-[17px] leading-tight px-2.5 py-1.5 rounded" style={{ background: "rgba(127,255,0,0.1)", border: "1px solid rgba(127,255,0,0.2)", color: "var(--accent3)" }}>
+                              {ROUND_NAMES[previewProspect.round_projection]}
                             </span>
                           )}
                         </div>
-                        <h2 className="text-3xl font-black" style={{ fontFamily: "var(--font-orbitron, monospace)", color: "var(--text)", letterSpacing: "-0.02em" }}>
+                        <h2 className="text-2xl leading-tight md:text-3xl font-black" style={{ fontFamily: "var(--font-orbitron, monospace)", color: "var(--text)", letterSpacing: "-0.02em" }}>
                           {previewProspect.name}
                         </h2>
-                        <div className="flex items-center gap-1.5 text-sm mt-0.5" style={{ color: "var(--text2)" }}>
-                          <CollegeLogo school={previewProspect.school} size={16} />
-                          {previewProspect.school}{previewProspect.conference ? ` · ${previewProspect.conference}` : ""}{previewProspect.class_year ? ` · ${previewProspect.class_year}` : ""}
+                        <div className="flex items-center gap-1.5 text-lg leading-tight mt-1" style={{ color: "var(--text2)" }}>
+                          <CollegeLogo school={previewProspect.school} size={22} />
+                          {[previewProspect.school, previewProspect.conference, previewProspect.class_year].filter(Boolean).join(", ")}
                         </div>
                       </div>
                     </div>
 
                     {/* Stat badges */}
-                    <div className="flex flex-wrap gap-3 items-start">
+                    <div className="flex w-full gap-2 md:w-auto md:gap-3">
                       {[
-                        { label: "Overall Rank", value: `#${previewProspect.overall_rank}`, color: "var(--accent)" },
-                        { label: "Pos Rank",     value: `#${previewProspect.positional_rank || "—"}`, color: "var(--gold)" },
-                        { label: "Composite",    value: String(previewProspect.composite_grade), color: getGradeColor(previewProspect.composite_grade) },
-                        { label: "RAS",          value: formatRAS(previewProspect.ras_score), color: "var(--accent3)" },
+                        { label: "Overall", value: `#${previewProspect.overall_rank}`, color: "var(--accent)" },
+                        { label: "At position",     value: `#${previewProspect.positional_rank || "—"}`, color: "var(--gold)" },
+                        { label: "Grade",    value: String(previewProspect.composite_grade), color: getGradeColor(previewProspect.composite_grade) },
+                        ...(previewProspect.ras_score ? [{ label: "RAS", value: formatRAS(previewProspect.ras_score), color: "var(--accent3)" }] : []),
                       ].map(({ label, value, color }) => (
-                        <div key={label} className="text-center px-4 py-3 rounded-lg" style={{ background: alpha(color, 3), border: `1px solid ${alpha(color, 15)}`, minWidth: 72 }}>
-                          <div className="text-xl font-bold" style={{ color, fontFamily: "var(--font-orbitron, monospace)" }}>{value}</div>
-                          <div className="text-[11px] uppercase tracking-widest mt-0.5" style={{ color: "var(--text3)" }}>{label}</div>
+                        <div key={label} className="flex-1 text-center px-2 md:px-4 py-3 rounded-lg whitespace-nowrap" style={{ background: alpha(color, 3), border: `1px solid ${alpha(color, 15)}`, minWidth: 72 }}>
+                          <div className="text-xl font-bold" style={{ color: ink(color), fontFamily: "var(--font-orbitron, monospace)" }}>{value}</div>
+                          <div className="text-base leading-tight mt-1" style={{ color: "var(--text2)" }}>{label}</div>
                         </div>
                       ))}
-                      <button
-                        onClick={() => setPreviewProspect(null)}
-                        aria-label="Close"
-                        className="w-10 h-10 rounded-lg flex flex-shrink-0 items-center justify-center ml-2"
-                        style={{ color: "var(--text3)", background: "var(--panel)", border: "1px solid var(--border)" }}>
-                        <CloseIcon size={14} />
-                      </button>
                     </div>
                   </div>
 
                   {/* Measurables bar */}
                   <div className="flex flex-wrap gap-x-6 gap-y-3 mt-4 pt-4 border-t" style={{ borderColor: "var(--border)" }}>
-                    {measurables.slice(0, 6).map(({ label, value }) => (
+                    {measurables.map(({ label, value }) => (
                       <div key={label}>
-                        <div className="text-[11px] uppercase tracking-widest mb-0.5" style={{ color: "var(--text3)" }}>{label}</div>
-                        <div className="text-sm font-semibold" style={{ color: "var(--text2)", fontFamily: "var(--font-space-mono, monospace)" }}>{value}</div>
+                        <div className="text-base leading-tight" style={{ color: "var(--text2)" }}>{label}</div>
+                        <div className="text-xl leading-tight font-bold">{value}</div>
                       </div>
                     ))}
+                    {COMBINE_NOTE && <p className="self-end text-[17px] leading-tight" style={{ color: "var(--text2)" }}>{COMBINE_NOTE}</p>}
                   </div>
                 </div>
 
                 {/* Body: two-column */}
-                <div className="flex-1 overflow-y-auto" style={{ scrollbarWidth: "thin" }}>
-                  <div className="grid grid-cols-2 gap-6 p-8">
+                <div className="md:flex-1 md:overflow-y-auto" style={{ scrollbarWidth: "thin" }}>
+                  <div className="grid gap-4 p-4 md:grid-cols-2 md:gap-6 md:p-8">
                     {/* Left: radar + percentiles */}
                     <div className="space-y-5">
                       <PercentileCards
@@ -2180,14 +2130,14 @@ export default function MockDraftPage() {
                     <div className="space-y-5">
                       {/* Grade breakdown */}
                       <div className="rounded-xl p-5" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
-                        <div className="text-[11px] uppercase tracking-widest mb-4" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>Grade Breakdown</div>
+                        <h3 className="text-xl font-bold leading-tight mb-3">Grades</h3>
                         <div className="space-y-4">
                           {[
-                            { label: "Composite Grade", value: previewProspect.composite_grade },
-                            { label: "Floor Grade",     value: previewProspect.floor_grade || 0 },
-                          ].map(({ label, value }) => (
+                            { label: "Overall", value: previewProspect.composite_grade },
+                            { label: "Floor",     value: previewProspect.floor_grade || 0 },
+                          ].filter(({ value }) => value).map(({ label, value }) => (
                             <div key={label}>
-                              <div className="text-xs mb-1.5" style={{ color: "var(--text2)" }}>{label}</div>
+                              <div className="text-[17px] leading-tight mb-1.5" style={{ color: "var(--text2)" }}>{label}</div>
                               <GradeBar grade={value} height={6} />
                             </div>
                           ))}
@@ -2197,29 +2147,29 @@ export default function MockDraftPage() {
                       {/* Player comp */}
                       {previewProspect.player_comp && (
                         <div className="rounded-xl p-5" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
-                          <div className="text-[11px] uppercase tracking-widest mb-2" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>Player Comparison</div>
-                          <div className="text-xl font-bold" style={{ color: "var(--gold)", fontFamily: "var(--font-barlow, sans-serif)" }}>{previewProspect.player_comp}</div>
-                          <div className="text-xs mt-1" style={{ color: "var(--text3)" }}>Historical comp based on athletic profile and production</div>
+                          <h3 className="text-xl font-bold leading-tight mb-3">Plays like</h3>
+                          <div className="text-xl font-bold" style={{ color: "var(--gold)" }}>{previewProspect.player_comp}</div>
+                          <div className="text-[15px] mt-1" style={{ color: "var(--text3)" }}>Historical comp based on athletic profile and production</div>
                         </div>
                       )}
 
                       {/* Summary */}
                       {(report?.summary || !REPORTS_READY) && (
                         <div className="rounded-xl p-5" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
-                          <div className="text-[11px] uppercase tracking-widest mb-3" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>Executive Summary</div>
-                          <p className="text-sm leading-relaxed" style={{ color: "var(--text2)", lineHeight: "1.7" }}>{report?.summary ?? "Coming soon!"}</p>
+                          <h3 className="text-xl font-bold leading-tight mb-3">Scouting report</h3>
+                          <p className="text-[17px]" style={{ color: "var(--text2)", lineHeight: "1.5" }}>{report?.summary ?? "Coming soon!"}</p>
                         </div>
                       )}
 
                       {/* Team fits */}
                       {previewProspect.team_fits && previewProspect.team_fits.length > 0 && (
                         <div className="rounded-xl p-5" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
-                          <div className="text-[11px] uppercase tracking-widest mb-3" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>Team Fits</div>
+                          <h3 className="text-xl font-bold leading-tight mb-3">Team fits</h3>
                           <div className="flex flex-wrap gap-2">
                             {previewProspect.team_fits.map((abbr) => (
                               <div key={abbr} className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg" style={{ background: "var(--bg2)", border: "1px solid var(--border)" }}>
                                 <TeamLogo abbr={abbr} size={18} />
-                                <span className="text-[11px] font-bold" style={{ color: "var(--text2)", fontFamily: "var(--font-orbitron, monospace)" }}>{abbr}</span>
+                                <span className="text-[15px] font-bold" style={{ color: "var(--text2)" }}>{abbr}</span>
                               </div>
                             ))}
                           </div>
@@ -2229,22 +2179,22 @@ export default function MockDraftPage() {
                   </div>
                 </div>
 
+                </div>
+
                 {/* Footer: draft button */}
                 {isUserTurn && (
-                  <div className="px-8 py-4 border-t flex-shrink-0 flex items-center justify-between gap-4" style={{ borderColor: "var(--border)", background: "var(--bg2)" }}>
-                    <span className="text-xs" style={{ color: "var(--text3)" }}>
-                      Pick {currentPick?.pick} · {currentPick?.teamAbbr}
+                  <div className="px-4 py-3 md:px-8 md:py-4 border-t flex-shrink-0 flex items-center justify-between gap-4" style={{ borderColor: "var(--border)", background: "var(--bg2)" }}>
+                    <span className="text-lg leading-tight">
+                      Pick {currentPick?.pick}, {currentPick && TEAM_NAMES[currentPick.teamAbbr]}
                     </span>
                     <button
                       onClick={() => { makePickForSlot(currentPickIdx, previewProspect); setPreviewProspect(null); }}
-                      className="px-8 py-3 rounded-xl font-black uppercase tracking-widest transition"
+                      className="px-6 md:px-8 py-2.5 rounded-xl leading-tight font-bold transition"
                       style={{
                         background: "var(--accent3)",
                         border: "1px solid var(--accent3)",
                         color: "#050810",
-                        fontFamily: "var(--font-orbitron, monospace)",
-                        fontSize: "12px",
-                        letterSpacing: "0.12em",
+                        fontSize: "20px",
                       }}>
                       Draft {previewProspect.name.split(" ").pop()}
                     </button>

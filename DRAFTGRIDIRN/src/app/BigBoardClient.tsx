@@ -7,7 +7,7 @@ import {
 } from "@/types";
 import { BOARD_SOURCES, SEED_PROSPECTS } from "@/lib/prospects-data";
 import { DRAFT_YEAR } from "@/lib/site";
-import { alpha, downloadCsv, formatDay, getPositionColor, getGradeColor } from "@/lib/utils";
+import { alpha, downloadCsv, formatDay, getPositionColor, ink, getGradeColor } from "@/lib/utils";
 import { useDaysUntilDraft } from "@/hooks/useDaysUntilDraft";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
 import Headshot from "@/components/ui/Headshot";
@@ -20,6 +20,7 @@ import RightPanel from "@/components/prospect/RightPanel";
 import { ChevronDownIcon, ChevronUpIcon, CloseIcon, DownloadIcon, GripIcon, PencilIcon, UploadIcon } from "@/components/ui/icons";
 
 type SideGroup = "ALL" | "OFFENSE" | "DEFENSE" | "SPECIAL";
+const GROUP_LABELS: Record<SideGroup, string> = { ALL: "All", OFFENSE: "Offense", DEFENSE: "Defense", SPECIAL: "Special teams" };
 type BoardScope = "ALL" | "TOP100" | "TOP50" | "TOP30";
 
 /** Parse one CSV row respecting double-quoted fields */
@@ -54,12 +55,13 @@ function defaultSort(list: Prospect[], field: SortField, dir: "asc" | "desc") {
 }
 
 const SCOPE_LABELS: { key: BoardScope; label: string; limit: number | null }[] = [
-  { key: "ALL",    label: "Entire Board", limit: null },
+  { key: "ALL",    label: "Everyone", limit: null },
   { key: "TOP100", label: "Top 100",      limit: 100  },
   { key: "TOP50",  label: "Top 50",       limit: 50   },
   { key: "TOP30",  label: "Top 30",       limit: 30   },
 ];
 
+const HAS_RAS = SEED_PROSPECTS.some((p) => p.ras_score);
 const BOARD_KEY = `dg_myboard_${DRAFT_YEAR}`;
 const UPDATED = formatDay(BOARD_SOURCES.refreshed);
 
@@ -243,7 +245,7 @@ export default function BigBoard() {
   const days = useDaysUntilDraft();
   const stats = [
     { label: "Prospects", value: String(SEED_PROSPECTS.length), color: "var(--accent)" },
-    ...(days === null ? [] : [{ label: "Days Until Draft", value: String(days), color: "var(--accent2)" }]),
+    ...(days === null ? [] : [{ label: "Days to the draft", value: String(days), color: "var(--accent2)" }]),
   ];
 
   useEscapeKey(showScopeModal, () => setShowScopeModal(false));
@@ -331,7 +333,7 @@ export default function BigBoard() {
   };
 
   return (
-    <div className="flex flex-col md:flex-row md:h-[calc(100vh-56px)]" style={{ fontFamily: "var(--font-barlow, sans-serif)" }}>
+    <div className="flex flex-col md:flex-row md:h-[calc(100vh-56px)]">
 
       {/* ── SCOPE PICKER MODAL ──────────────────────────────────── */}
       {showScopeModal && (
@@ -343,17 +345,17 @@ export default function BigBoard() {
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="My Big Board"
+            aria-label="My board"
             className="rounded-xl p-6 w-[380px] max-w-[calc(100vw-32px)]"
             style={{ background: "var(--panel)", border: "1px solid rgba(0,229,255,0.25)" }}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-base font-black tracking-widest" style={{ fontFamily: "var(--font-orbitron, monospace)", color: "var(--accent)" }}>
-                MY BIG BOARD
+              <span className="text-2xl leading-tight font-bold">
+                My board
               </span>
             </div>
-            <p className="text-base md:text-[13px] leading-snug mb-5" style={{ color: "var(--text2)" }}>
+            <p className="text-base leading-snug mb-5" style={{ color: "var(--text2)" }}>
               Pick how many players to start with, then put them in your own order. It saves in this browser.
               {myBoard.length > 0 && (
                 <span style={{ color: "var(--gold)" }}> This replaces the board you have saved.</span>
@@ -367,8 +369,8 @@ export default function BigBoard() {
                   className="w-full flex items-center justify-between px-4 py-3 rounded-lg transition"
                   style={{ background: "rgba(0,229,255,0.06)", border: "1px solid rgba(0,229,255,0.18)", color: "var(--text)" }}
                 >
-                  <span className="font-semibold text-sm" style={{ fontFamily: "var(--font-barlow, sans-serif)" }}>{label}</span>
-                  <span className="text-[11px]" style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
+                  <span className="font-semibold text-base">{label}</span>
+                  <span className="text-[15px]" style={{ color: "var(--text3)" }}>
                     {limit ? `${limit} players` : `${SEED_PROSPECTS.length} players`}
                   </span>
                 </button>
@@ -377,7 +379,7 @@ export default function BigBoard() {
             {myBoard.length > 0 && (
               <button
                 onClick={() => { setMyBoardMode(true); setShowScopeModal(false); }}
-                className="w-full mt-3 min-h-[44px] rounded text-base md:text-xs font-semibold transition"
+                className="w-full mt-3 min-h-[44px] rounded text-base font-semibold transition"
                 style={{ background: "transparent", border: "1px solid var(--border)", color: "var(--text3)" }}
               >
                 Keep my saved board
@@ -411,7 +413,7 @@ export default function BigBoard() {
                 </p>
               )}
               <div className={`${myBoardMode ? "hidden md:flex" : "flex"} flex-wrap items-center gap-x-3 mt-1`}>
-                <p className="w-full md:w-auto mt-1 md:mt-0 text-base leading-tight md:text-xs md:leading-4 text-[var(--text2)] md:text-[var(--text3)]">
+                <p className="w-full md:w-auto mt-1 md:mt-0 text-base leading-tight text-[var(--text2)]">
                   <span className="hidden md:inline">Consensus of </span>{BOARD_SOURCES.boards} boards, updated {UPDATED}
                 </p>
                 <BoardExplainer />
@@ -437,7 +439,7 @@ export default function BigBoard() {
                   <div className="text-xl font-bold" style={{ color, fontFamily: "var(--font-orbitron, monospace)" }}>
                     {value}
                   </div>
-                  <div className="text-[11px] uppercase tracking-widest" style={{ color: "var(--text3)", letterSpacing: "0.1em" }}>
+                  <div className="text-[15px]" style={{ color: "var(--text3)" }}>
                     {label}
                   </div>
                 </div>
@@ -453,15 +455,14 @@ export default function BigBoard() {
                 <button
                   key={g}
                   onClick={() => handleSideGroup(g)}
-                  className="px-3 py-1 rounded text-[11px] font-semibold uppercase tracking-wider transition"
+                  className="px-3 py-1 rounded text-[15px] font-semibold transition"
                   style={{
                     background: sideGroup === g ? "rgba(0,229,255,0.14)" : "var(--tint)",
                     border: `1px solid ${sideGroup === g ? "rgba(0,229,255,0.4)" : "var(--border)"}`,
-                    color: sideGroup === g ? "var(--accent)" : "var(--text3)",
-                    letterSpacing: "0.1em",
+                    color: sideGroup === g ? "var(--accent)" : "var(--text2)",
                   }}
                 >
-                  {g}
+                  {GROUP_LABELS[g]}
                 </button>
               ))}
             </div>
@@ -475,13 +476,11 @@ export default function BigBoard() {
                   <button
                     key={pos}
                     onClick={() => handlePosFilter(pos)}
-                    className="text-[11px] px-2 py-0.5 rounded font-bold transition uppercase"
+                    className="text-[15px] px-2 py-0.5 rounded font-bold transition"
                     style={{
-                      color: active ? color : "var(--text3)",
+                      color: active ? ink(color) : "var(--text2)",
                       background: active ? bg : "var(--tint)",
                       border: `1px solid ${active ? alpha(color, 31) : "var(--border)"}`,
-                      fontFamily: "var(--font-orbitron, monospace)",
-                      letterSpacing: "0.05em",
                     }}
                   >
                     {pos}
@@ -530,22 +529,20 @@ export default function BigBoard() {
             style={{ borderColor: "var(--border)", background: "var(--bg2)" }}
           >
             <div className="flex items-center gap-2">
-              <span className="text-[11px] uppercase tracking-widest" style={{ color: "var(--text3)" }}>Sort:</span>
+              <span className="text-[15px]" style={{ color: "var(--text2)" }}>Sort by</span>
               {([
-                { field: "overall_rank" as SortField, label: "OVR" },
+                { field: "overall_rank" as SortField, label: "Rank" },
                 { field: "composite_grade" as SortField, label: "Grade" },
-                { field: "ras_score" as SortField, label: "RAS" },
+                ...(HAS_RAS ? [{ field: "ras_score" as SortField, label: "RAS" }] : []),
               ]).map(({ field, label }) => (
                 <button
                   key={field}
                   onClick={() => handleSort(field)}
-                  className="text-[11px] px-2.5 py-1 rounded transition"
+                  className="text-[15px] px-2.5 py-1 rounded transition"
                   style={{
                     background: sortField === field ? "rgba(0,229,255,0.12)" : "var(--tint)",
                     border: `1px solid ${sortField === field ? "rgba(0,229,255,0.3)" : "var(--tint)"}`,
-                    color: sortField === field ? "var(--accent)" : "var(--text3)",
-                    letterSpacing: "0.06em",
-                    textTransform: "uppercase",
+                    color: sortField === field ? "var(--accent)" : "var(--text2)",
                   }}
                 >
                   {label}
@@ -558,58 +555,52 @@ export default function BigBoard() {
                 placeholder="Search prospects…"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="px-3 py-1.5 rounded text-xs w-52"
-                style={{ background: "var(--tint)", border: "1px solid var(--border)", color: "var(--text)", fontFamily: "var(--font-barlow, sans-serif)", fontSize: "12px" }}
+                className="px-3 py-1.5 rounded text-[15px] w-52"
+                style={{ background: "var(--tint)", border: "1px solid var(--border)", color: "var(--text)", fontSize: "15px" }}
               />
-              <span className="text-[11px] whitespace-nowrap" style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
+              <span className="text-[15px] whitespace-nowrap" style={{ color: "var(--text2)" }}>
                 {filtered.length} prospects
               </span>
               {/* My Board button */}
               <button
                 onClick={() => setShowScopeModal(true)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded text-[11px] font-bold uppercase tracking-wider transition"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded text-[15px] font-bold transition"
                 style={{
                   background: "rgba(255,215,0,0.08)",
                   border: "1px solid rgba(255,215,0,0.3)",
                   color: "var(--gold)",
-                  fontFamily: "var(--font-barlow, sans-serif)",
-                  letterSpacing: "0.08em",
                   whiteSpace: "nowrap",
                 }}
               >
                 <PencilIcon />
-                {myBoard.length > 0 ? "Edit My Board" : "Create My Board"}
+                {myBoard.length > 0 ? "Edit my board" : "Create my board"}
               </button>
               {/* Import CSV (accessible without entering edit mode) */}
               <button
                 onClick={() => importRef.current?.click()}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded text-[11px] font-bold uppercase tracking-wider transition"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded text-[15px] font-bold transition"
                 style={{
                   background: "var(--tint)",
                   border: "1px solid var(--border)",
-                  color: "var(--text3)",
-                  fontFamily: "var(--font-barlow, sans-serif)",
-                  letterSpacing: "0.08em",
+                  color: "var(--text2)",
                   whiteSpace: "nowrap",
                 }}
               >
                 <UploadIcon />
-                Import CSV
+                Import
               </button>
               <button
                 onClick={exportProspects}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded text-[11px] font-bold uppercase tracking-wider transition"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded text-[15px] font-bold transition"
                 style={{
                   background: "var(--tint)",
                   border: "1px solid var(--border)",
-                  color: "var(--text3)",
-                  fontFamily: "var(--font-barlow, sans-serif)",
-                  letterSpacing: "0.08em",
+                  color: "var(--text2)",
                   whiteSpace: "nowrap",
                 }}
               >
                 <DownloadIcon />
-                Export CSV
+                Export
               </button>
             </div>
           </div>
@@ -632,8 +623,8 @@ export default function BigBoard() {
           >
           <div className="px-4 md:px-6 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
             <div className="flex flex-wrap items-center gap-2 md:gap-3">
-              <span className="text-[11px] font-black uppercase tracking-widest" style={{ color: "var(--gold)", fontFamily: "var(--font-orbitron, monospace)", letterSpacing: "0.15em" }}>
-                MY BOARD
+              <span className="text-[15px] font-black" style={{ color: "var(--gold)" }}>
+                My board
               </span>
               <div className="w-px h-4" style={{ background: "rgba(255,215,0,0.2)" }} />
               {/* Scope selector */}
@@ -641,21 +632,18 @@ export default function BigBoard() {
                 <button
                   key={key}
                   onClick={() => initMyBoard(key)}
-                  className="text-[11px] px-2.5 py-1 rounded transition"
+                  className="text-[15px] px-2.5 py-1 rounded transition"
                   style={{
                     background: myBoardScope === key ? "rgba(255,215,0,0.15)" : "var(--tint)",
                     border: `1px solid ${myBoardScope === key ? "rgba(255,215,0,0.4)" : "var(--tint)"}`,
-                    color: myBoardScope === key ? "var(--gold)" : "var(--text3)",
-                    letterSpacing: "0.06em",
-                    textTransform: "uppercase",
-                    fontFamily: "var(--font-barlow, sans-serif)",
+                    color: myBoardScope === key ? "var(--gold)" : "var(--text2)",
                   }}
                 >
                   {label}
                 </button>
               ))}
-              <span className="text-[11px]" style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
-                {myBoard.length} players · drag to reorder
+              <span className="text-[15px]" style={{ color: "var(--text2)" }}>
+                {myBoard.length} players
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -667,45 +655,41 @@ export default function BigBoard() {
               />
               <button
                 onClick={resetMyBoard}
-                className="text-[11px] px-2.5 py-1.5 rounded transition"
-                style={{ background: "var(--tint)", border: "1px solid var(--border)", color: "var(--text3)", letterSpacing: "0.06em", textTransform: "uppercase" }}
+                className="text-[15px] px-2.5 py-1.5 rounded transition"
+                style={{ background: "var(--tint)", border: "1px solid var(--border)", color: "var(--text2)" }}
               >
                 Reset
               </button>
               {/* Import CSV */}
               <button
                 onClick={() => importRef.current?.click()}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded text-[11px] font-bold uppercase tracking-wider transition"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded text-[15px] font-bold transition"
                 style={{
                   background: "rgba(255,215,0,0.08)",
                   border: "1px solid rgba(255,215,0,0.3)",
                   color: "var(--gold)",
-                  fontFamily: "var(--font-barlow, sans-serif)",
-                  letterSpacing: "0.08em",
                 }}
               >
                 <UploadIcon />
-                Import CSV
+                Import
               </button>
               {/* Export CSV */}
               <button
                 onClick={exportCSV}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded text-[11px] font-bold uppercase tracking-wider transition"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded text-[15px] font-bold transition"
                 style={{
                   background: "rgba(0,229,255,0.1)",
                   border: "1px solid rgba(0,229,255,0.3)",
                   color: "var(--accent)",
-                  fontFamily: "var(--font-barlow, sans-serif)",
-                  letterSpacing: "0.08em",
                 }}
               >
                 <DownloadIcon />
-                Export CSV
+                Export
               </button>
               <button
                 onClick={exitMyBoard}
-                className="text-[11px] px-2.5 py-1.5 rounded transition"
-                style={{ background: "var(--tint)", border: "1px solid var(--border)", color: "var(--text3)", letterSpacing: "0.06em", textTransform: "uppercase" }}
+                className="text-[15px] px-2.5 py-1.5 rounded transition"
+                style={{ background: "var(--tint)", border: "1px solid var(--border)", color: "var(--text2)" }}
               >
                 Exit
               </button>
@@ -718,7 +702,7 @@ export default function BigBoard() {
         {importStatus && (
           <div
             role="status"
-            className="px-4 md:px-6 py-2 md:py-1.5 flex items-center justify-between text-base md:text-[11px]"
+            className="px-4 md:px-6 py-2 md:py-1.5 flex items-center justify-between text-base"
             style={{
               background: importStatus.type === "error"
                 ? "rgba(255,60,60,0.08)"
@@ -768,17 +752,17 @@ export default function BigBoard() {
             <div className="hidden md:block h-full overflow-y-auto">
               {/* Column headers */}
               <div
-                className="sticky top-0 z-10 flex items-center gap-3 px-4 py-2 border-b text-[11px] uppercase tracking-widest select-none"
-                style={{ background: "var(--bg2)", borderColor: "var(--border)", color: "var(--text3)" }}
+                className="sticky top-0 z-10 flex items-center gap-3 px-4 py-2 border-b text-base font-semibold select-none"
+                style={{ background: "var(--bg2)", borderColor: "var(--border)", color: "var(--text2)" }}
               >
                 <span className="w-6" />
-                <span className="w-8 text-center">Rank</span>
-                <span className="w-10">Pos</span>
+                <span className="w-10 text-center">Rank</span>
+                <span className="w-14">Position</span>
                 <span className="flex-1">Name</span>
-                <span className="w-28 hidden sm:block">School</span>
+                <span className="w-36 hidden xl:block">School</span>
                 <span className="w-14 text-center">Grade</span>
-                <span className="w-14 text-center">Consensus</span>
-                <span className="w-14 text-center">Move</span>
+                <span className="w-20 text-center">Consensus</span>
+                <span className="w-[76px] text-center">Move</span>
               </div>
 
               {myBoard.map((p, i) => {
@@ -804,14 +788,14 @@ export default function BigBoard() {
                     <span className="w-6 flex justify-center opacity-30 hover:opacity-70 transition-opacity" style={{ color: "var(--text3)" }}><GripIcon /></span>
 
                     {/* Custom rank */}
-                    <span className="w-8 text-center text-xs font-bold" style={{ color: "var(--gold)", fontFamily: "var(--font-space-mono, monospace)" }}>
+                    <span className="w-10 text-center text-lg font-bold" style={{ color: "var(--gold)" }}>
                       {i + 1}
                     </span>
 
                     {/* Position badge */}
                     <span
-                      className="w-10 text-center text-[11px] font-bold px-1 py-0.5 rounded"
-                      style={{ color, background: bg, border: `1px solid ${alpha(color, 19)}`, fontFamily: "var(--font-orbitron, monospace)", letterSpacing: "0.04em" }}
+                      className="w-14 text-center text-base leading-tight font-bold px-1 py-0.5 rounded"
+                      style={{ color: ink(color), background: bg, border: `1px solid ${alpha(color, 19)}` }}
                     >
                       {p.position}
                     </span>
@@ -820,28 +804,28 @@ export default function BigBoard() {
                     <div className="hidden sm:block"><Headshot prospect={p} size={32} /></div>
 
                     {/* Name */}
-                    <span className="flex-1 text-sm font-semibold truncate" style={{ color: "var(--text)" }}>
+                    <span className="flex-1 text-[19px] font-bold truncate" style={{ color: "var(--text)" }}>
                       {p.name}
                     </span>
 
                     {/* School */}
-                    <span className="w-28 text-xs truncate hidden sm:block" style={{ color: "var(--text2)" }}>
+                    <span className="w-36 text-[17px] truncate hidden xl:block" style={{ color: "var(--text2)" }}>
                       {p.school}
                     </span>
 
                     {/* Composite grade */}
-                    <span className="w-14 text-center text-xs font-bold" style={{ color: gradeColor, fontFamily: "var(--font-space-mono, monospace)" }}>
+                    <span className="w-14 text-center text-lg font-bold" style={{ color: ink(gradeColor) }}>
                       {p.composite_grade}
                     </span>
 
                     {/* Consensus rank + delta */}
-                    <div className="w-14 flex items-center justify-center gap-1">
-                      <span className="text-xs" style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
+                    <div className="w-20 flex items-center justify-center gap-1.5">
+                      <span className="text-[17px]" style={{ color: "var(--text2)" }}>
                         #{p.overall_rank}
                       </span>
                       {rankDiff !== 0 && (
                         <span
-                          className="text-[11px] font-bold"
+                          className="text-[15px] font-bold"
                           style={{ color: rankDiff > 0 ? "var(--accent3)" : "var(--gold)" }}
                         >
                           {rankDiff > 0 ? `▲${rankDiff}` : `▼${Math.abs(rankDiff)}`}
@@ -850,24 +834,24 @@ export default function BigBoard() {
                     </div>
 
                     {/* Up / Down buttons */}
-                    <div className="w-14 flex items-center justify-center gap-1">
+                    <div className="w-[76px] flex items-center justify-center gap-1">
                       <button
                         onClick={(e) => { e.stopPropagation(); moveUp(i); }}
                         disabled={i === 0}
                         aria-label={`Move ${p.name} up`}
-                        className="w-6 h-6 rounded flex items-center justify-center transition"
+                        className="w-9 h-9 rounded flex items-center justify-center transition"
                         style={{ background: "var(--tint)", border: "1px solid var(--border)", color: i === 0 ? "var(--text3)" : "var(--text2)", opacity: i === 0 ? 0.3 : 1 }}
                       >
-                        <ChevronUpIcon size={10} />
+                        <ChevronUpIcon size={14} />
                       </button>
                       <button
                         onClick={(e) => { e.stopPropagation(); moveDown(i); }}
                         disabled={i === myBoard.length - 1}
                         aria-label={`Move ${p.name} down`}
-                        className="w-6 h-6 rounded flex items-center justify-center transition"
+                        className="w-9 h-9 rounded flex items-center justify-center transition"
                         style={{ background: "var(--tint)", border: "1px solid var(--border)", color: i === myBoard.length - 1 ? "var(--text3)" : "var(--text2)", opacity: i === myBoard.length - 1 ? 0.3 : 1 }}
                       >
-                        <ChevronDownIcon size={10} />
+                        <ChevronDownIcon size={14} />
                       </button>
                     </div>
                   </div>
@@ -875,7 +859,7 @@ export default function BigBoard() {
               })}
 
               {/* Footer hint */}
-              <div className="px-4 py-4 text-center text-[11px]" style={{ color: "var(--text3)" }}>
+              <div className="px-4 py-4 text-center text-[15px]" style={{ color: "var(--text3)" }}>
                 Drag rows to reorder, or use the arrows. Changes save in this browser.
               </div>
             </div>
@@ -893,37 +877,10 @@ export default function BigBoard() {
           )}
 
         </div>
-
-        {/* ── BOTTOM ANALYTICS STRIP ─────────────────────────── */}
-        <div className="px-6 py-2 border-t hidden md:flex items-center gap-8 flex-shrink-0" style={{ borderColor: "var(--border)", background: "var(--bg2)" }}>
-          {[
-            { label: "Prospects", value: String(SEED_PROSPECTS.length), color: "var(--accent)" },
-            { label: "Consensus #1", value: SEED_PROSPECTS[0]?.name.split(" ").slice(-1)[0] || "—", color: "var(--accent3)" },
-            ...(days === null ? [] : [{ label: "Days Until Draft", value: `${days}d`, color: "var(--text2)" }]),
-          ].map(({ label, value, color }) => (
-            <div key={label} className="flex items-center gap-1.5">
-              <span className="text-[11px] uppercase tracking-wider" style={{ color: "var(--text3)" }}>{label}:</span>
-              <span className="text-[11px] font-bold" style={{ color, fontFamily: "var(--font-space-mono, monospace)" }}>{value}</span>
-            </div>
-          ))}
-          {myBoardMode && myBoard.length > 0 && (
-            <div className="ml-auto flex items-center gap-1.5">
-              <span className="text-[11px] uppercase tracking-wider" style={{ color: "var(--text3)" }}>My Board:</span>
-              <span className="text-[11px] font-bold" style={{ color: "var(--gold)", fontFamily: "var(--font-space-mono, monospace)" }}>
-                {myBoard.length} players · #1 {myBoard[0]?.name.split(" ").slice(-1)[0]}
-              </span>
-            </div>
-          )}
-        </div>
       </div>
 
       {/* ── RIGHT PANEL (desktop) ──────────────────────────────── */}
-      <aside className="hidden md:flex w-[300px] flex-shrink-0 border-l flex-col overflow-hidden" style={{ background: "var(--bg2)", borderColor: "var(--border)" }}>
-        <div className="px-4 py-3 border-b flex items-center justify-between flex-shrink-0" style={{ borderColor: "var(--border)", background: "var(--bg)" }}>
-          <span className="text-[11px] uppercase tracking-widest font-semibold" style={{ color: "var(--accent)", letterSpacing: "0.15em" }}>
-            Prospect Details
-          </span>
-        </div>
+      <aside className="hidden lg:flex w-[300px] xl:w-[340px] flex-shrink-0 border-l flex-col overflow-hidden" style={{ background: "var(--bg2)", borderColor: "var(--border)" }}>
         <div className="flex-1 overflow-y-auto">
           <RightPanel prospect={selectedProspect} />
         </div>
@@ -932,14 +889,14 @@ export default function BigBoard() {
       {/* ── MOBILE BOTTOM SHEET ────────────────────────────────── */}
       {showMobilePanel && selectedProspect && (
         <div
-          className="md:hidden fixed inset-0 z-40"
+          className="lg:hidden fixed inset-0 z-40"
           style={{ background: "rgba(0,0,0,0.6)", backdropFilter: "blur(4px)" }}
           onClick={() => setShowMobilePanel(false)}
         >
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="Prospect details"
+            aria-label="Player details"
             className="absolute bottom-0 left-0 right-0 rounded-t-2xl overflow-hidden flex flex-col"
             style={{ maxHeight: "82vh", background: "var(--bg2)", border: "1px solid var(--border)" }}
             onClick={(e) => e.stopPropagation()}
@@ -949,12 +906,12 @@ export default function BigBoard() {
               className="flex items-center justify-between px-4 py-3 flex-shrink-0 border-b"
               style={{ background: "var(--bg)", borderColor: "var(--border)" }}
             >
-              <span className="text-[11px] uppercase tracking-widest font-semibold" style={{ color: "var(--accent)", letterSpacing: "0.15em" }}>
-                Prospect Details
+              <span className="text-xl leading-tight font-bold">
+                Player details
               </span>
               <button
                 onClick={() => setShowMobilePanel(false)}
-                className="flex items-center justify-center w-9 h-9 rounded-full text-base leading-none"
+                className="flex items-center justify-center w-11 h-11 rounded-full text-base leading-none"
                 aria-label="Close"
                 style={{ background: "var(--panel)", border: "1px solid var(--border)", color: "var(--text2)" }}
               >

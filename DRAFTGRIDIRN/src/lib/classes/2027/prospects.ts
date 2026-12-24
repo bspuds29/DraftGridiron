@@ -11,6 +11,15 @@ type RosterInfo = { conference?: string; height_in?: number; weight_lbs?: number
 const COMBINE: Record<string, CombineResults> = combine.players;
 const PLAYERS: Record<string, RosterInfo> = players;
 
+/** Players who missed the whole 2026 season for a reason their page should explain. */
+const ABSENCES: Record<string, Prospect["absence"]> = {
+  "brendan-sorsby": {
+    text: "Did not play in 2026. After he moved from Cincinnati to Texas Tech, the NCAA ruled him ineligible for betting on sports. The NFL has confirmed he can be drafted in 2027.",
+    source: "NFL.com",
+    url: "https://www.nfl.com/news/nfl-network-qb-brendan-sorsby-will-sit-out-2026-be-eligible-for-2027-nfl-draft",
+  },
+};
+
 const positionCount: Partial<Record<Position, number>> = {};
 
 /**
@@ -37,6 +46,7 @@ export const PROSPECTS: Prospect[] = consensus.prospects.map(({ rank, slug, name
     positional_rank: (positionCount[position] = (positionCount[position] ?? 0) + 1),
     round_projection: roundFromRank(rank),
     trend: "--",
+    absence: ABSENCES[slug],
     ...measured,
     height_in: measured?.height_in ?? roster?.height_in,
     weight_lbs: measured?.weight_lbs ?? roster?.weight_lbs,
@@ -46,3 +56,6 @@ export const PROSPECTS: Prospect[] = consensus.prospects.map(({ rank, slug, name
 
 /** Where the ranking comes from, for the Big Board heading and its explainer. */
 export const BOARD_SOURCES = { boards: consensus.sources.length, refreshed: consensus.refreshed, list: consensus.sources };
+
+/** Shown where combine results will go. Null, and so gone, as soon as any have loaded. */
+export const COMBINE_NOTE = Object.keys(COMBINE).length ? null : "Combine data will appear after the combine.";

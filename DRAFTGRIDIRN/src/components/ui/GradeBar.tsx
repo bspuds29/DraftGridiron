@@ -1,6 +1,6 @@
 "use client";
 
-import { getGradeColor } from "@/lib/utils";
+import { getGradeColor, ink } from "@/lib/utils";
 
 interface GradeBarProps {
   grade: number;
@@ -22,12 +22,8 @@ export default function GradeBar({
     <div className="flex items-center gap-2 w-full">
       {showLabel && (
         <span
-          className="text-sm font-bold tabular-nums w-8 text-right"
-          style={{
-            color,
-            fontFamily: "var(--font-space-mono, monospace)",
-            fontSize: "13px",
-          }}
+          className="text-lg leading-none font-bold tabular-nums w-8 text-right"
+          style={{ color: ink(color) }}
         >
           {grade}
         </span>

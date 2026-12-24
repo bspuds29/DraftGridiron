@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Orbitron, Barlow_Condensed, Space_Mono } from "next/font/google";
+import { Orbitron, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import ThemeProvider, { THEME_SCRIPT } from "@/components/layout/ThemeProvider";
@@ -17,12 +17,6 @@ const barlowCondensed = Barlow_Condensed({
   variable: "--font-barlow",
   weight: ["300", "400", "500", "600", "700"],
   style: ["normal", "italic"],
-});
-
-const spaceMono = Space_Mono({
-  subsets: ["latin"],
-  variable: "--font-space-mono",
-  weight: ["400", "700"],
 });
 
 const TITLE = `${SITE_NAME} | ${DRAFT_YEAR} NFL Draft Big Board & Analytics`;
@@ -86,7 +80,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${orbitron.variable} ${barlowCondensed.variable} ${spaceMono.variable}`}
+      className={`${orbitron.variable} ${barlowCondensed.variable}`}
       suppressHydrationWarning
     >
       <body>

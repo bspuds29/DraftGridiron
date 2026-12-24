@@ -19,6 +19,7 @@
   --text3: #7b91ae;
   --header-bg: rgba(8, 13, 26, 0.97);
   --track-bg: #1a2638;
+  --ink-share: 100%;
   --row-hover: rgba(0, 153, 187, 0.07);
   --row-selected: rgba(0, 153, 187, 0.12);
   --tint: rgba(255, 255, 255, 0.05);
@@ -41,6 +42,7 @@
   --text3: #546a82;
   --header-bg: rgba(244, 247, 251, 0.98);
   --track-bg: #dde8f0;
+  --ink-share: 45%;
   --row-hover: rgba(0, 100, 180, 0.06);
   --row-selected: rgba(0, 100, 180, 0.1);
   --tint: rgba(14, 28, 45, 0.05);
@@ -96,7 +98,7 @@ a,
 
 @layer components {
   .skip-link {
-    @apply fixed left-3 top-3 z-[100] rounded px-4 py-2 text-sm font-semibold -translate-y-20 focus:translate-y-0;
+    @apply fixed left-3 top-3 z-[100] rounded px-4 py-2 text-base font-semibold -translate-y-20 focus:translate-y-0;
     background: var(--accent);
     color: var(--bg);
   }
@@ -107,9 +109,8 @@ a,
   }
 
   .nav-link {
-    @apply rounded px-2 xl:px-3 py-2 text-xs font-medium uppercase transition-colors;
+    @apply rounded px-2.5 xl:px-3 py-2 text-[17px] leading-tight font-semibold transition-colors;
     color: var(--text2);
-    letter-spacing: 0.08em;
   }
   .nav-link:hover {
     color: var(--text);
@@ -120,9 +121,8 @@ a,
   }
 
   .mobile-nav-link {
-    @apply px-6 py-3 text-sm font-semibold uppercase;
+    @apply px-6 py-2.5 text-[20px] font-semibold;
     color: var(--text2);
-    letter-spacing: 0.1em;
   }
   .mobile-nav-link[aria-current="page"] {
     color: var(--accent);
@@ -130,7 +130,7 @@ a,
   }
 
   .icon-button {
-    @apply h-9 w-9 items-center justify-center rounded transition-colors;
+    @apply w-11 h-11 lg:w-9 lg:h-9 items-center justify-center rounded transition-colors;
     background: var(--panel);
     border: 1px solid var(--border);
     color: var(--text2);
@@ -141,11 +141,10 @@ a,
   }
 
   .support-link {
-    @apply h-9 items-center gap-1.5 rounded px-3 text-[11px] font-bold uppercase transition-colors;
+    @apply h-9 items-center gap-1.5 rounded px-3 text-base font-bold transition-colors;
     background: color-mix(in srgb, var(--accent) 8%, transparent);
     border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
     color: var(--accent);
-    letter-spacing: 0.08em;
   }
   .support-link:hover {
     background: color-mix(in srgb, var(--accent) 16%, transparent);
@@ -178,7 +177,7 @@ a,
   }
 
   .note-button {
-    @apply rounded px-2.5 py-1 text-xs font-medium transition-colors;
+    @apply rounded px-2.5 py-1 text-[15px] font-medium transition-colors;
     background: rgba(255, 215, 0, 0.08);
     border: 1px solid rgba(255, 215, 0, 0.25);
     color: var(--gold);
@@ -198,10 +197,8 @@ a,
 
 .prospect-table th {
   background: var(--bg2);
-  color: var(--text3);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  color: var(--text2);
+  font-size: 16px;
   font-weight: 600;
   padding: 10px 12px;
   border-bottom: 1px solid var(--border);

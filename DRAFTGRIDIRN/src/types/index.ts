@@ -62,6 +62,8 @@ export interface Prospect {
   pff_grade?: number;
   overall_rank: number;
   positional_rank?: number;
+  /** Why the player missed the last season, with the report it comes from. */
+  absence?: { text: string; source: string; url: string };
   /** How many of the source boards list the player. */
   boards?: number;
   round_projection?: RoundProjection;

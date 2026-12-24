@@ -13,9 +13,9 @@ export default function NotFound() {
         404
       </p>
       <h1 className="mt-6 text-2xl md:text-3xl font-black" style={{ fontFamily: "var(--font-orbitron, monospace)" }}>
-        Page Not Found
+        Page not found
       </h1>
-      <p className="mt-3 max-w-sm text-base" style={{ color: "var(--text2)" }}>
+      <p className="mt-3 max-w-sm text-[19px] leading-snug" style={{ color: "var(--text2)" }}>
         Looks like this one went undrafted. The page doesn&apos;t exist or has moved.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -23,7 +23,7 @@ export default function NotFound() {
           <Link
             key={href}
             href={href}
-            className="rounded px-5 py-3 text-sm font-semibold transition-colors hover:text-accent"
+            className="rounded px-5 py-3 text-lg leading-tight font-semibold transition-colors hover:text-accent"
             style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
           >
             {label}

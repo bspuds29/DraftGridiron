@@ -21,9 +21,9 @@ export default function PercentileCards({ percentiles, boxClassName, boxStyle, c
 
   const bars = (title: string, items: Percentile[], note: string) => (
     <>
-      <div className="text-[11px] uppercase tracking-widest" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>{title}</div>
+      <h3 className="text-xl font-bold leading-tight">{title}</h3>
       {items.map((item) => <PercentileBar key={item.label} {...item} />)}
-      <p className="text-xs leading-relaxed" style={{ color: "var(--text3)" }}>{note}</p>
+      <p className="text-base leading-snug" style={{ color: "var(--text2)" }}>{note}</p>
     </>
   );
 
@@ -35,11 +35,11 @@ export default function PercentileCards({ percentiles, boxClassName, boxStyle, c
             <RadarChart metrics={profile} size={chartSize} color={color} />
           </div>
         )}
-        {bars("Player Profile", profile, profileNote)}
+        {bars("Player profile", profile, profileNote)}
       </div>
       {statsNote && (
         <div className={`${boxClassName} space-y-3`} style={boxStyle}>
-          {bars("Production Stats", stats, statsNote)}
+          {bars("Production stats", stats, statsNote)}
         </div>
       )}
     </>
