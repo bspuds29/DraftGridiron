@@ -27,7 +27,7 @@ const MORE_ITEMS = [
 ];
 
 const X_URL = "https://x.com/DraftGridiron";
-const SUPPORT_URL = "https://account.venmo.com/u/bspuds";
+const SUPPORT_URL = "https://ko-fi.com/bspuds";
 
 export default function Header() {
   const pathname = usePathname();
@@ -80,8 +80,8 @@ export default function Header() {
           <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label="Follow @DraftGridiron on X" className="icon-button hidden lg:flex">
             <XLogoIcon />
           </a>
-          <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" aria-label="Support Creator" className="support-link hidden lg:flex">
-            <HeartIcon /> <span className="hidden xl:inline">Support Creator</span>
+          <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" aria-label="Support the site" className="support-link hidden lg:flex">
+            <HeartIcon /> <span className="hidden xl:inline">Support the site</span>
           </a>
           <button onClick={toggle} aria-label="Toggle light and dark theme" className="icon-button flex">
             {theme === "dark" ? <SunIcon size={16} /> : <MoonIcon size={16} />}
@@ -117,7 +117,7 @@ export default function Header() {
                 <XLogoIcon size={12} /> @DraftGridiron
               </a>
               <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 py-2 text-base" style={{ color: "var(--accent)" }}>
-                <HeartIcon /> Support Creator
+                <HeartIcon /> Support the site
               </a>
             </div>
           </nav>
