@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import RankRange, { RankRangeKey } from "@/components/prospect/RankRange";
 import Headshot from "@/components/ui/Headshot";
 import type { Movement, Spread } from "@/lib/board-trends";
 import { BOARD_SOURCES, SEED_PROSPECTS } from "@/lib/prospects-data";
@@ -107,17 +108,14 @@ function Movers({ movement, range }: { movement: Movement | null; range: Range }
   );
 }
 
-const boardNames = (names: string[]) => (names.length > 1 ? `${names[0]} and ${names.length - 1} more` : names[0]);
-
 function Disagreements({ spread, range }: { spread: Record<string, Spread>; range: Range }) {
   const [all, setAll] = useState(false);
   const rows = SEED_PROSPECTS
     .filter((p) => (!range || p.overall_rank <= range) && (p.boards ?? 0) >= MIN_BOARDS && spread[p.id])
-    .map((prospect) => ({ prospect, ...spread[prospect.id] }))
-    .sort((a, b) => (b.low - b.high) - (a.low - a.high))
+    .map((prospect) => ({ prospect, gap: spread[prospect.id] }))
+    .sort((a, b) => (b.gap.low - b.gap.high) - (a.gap.low - a.gap.high))
     .slice(0, all ? 40 : GAPS_SHOWN);
-  const end = Math.max(...rows.map((r) => r.low), 2);
-  const at = (rank: number) => `${((rank - 1) / (end - 1)) * 100}%`;
+  const end = Math.max(...rows.map((r) => r.gap.low), 2);
 
   return (
     <section>
@@ -126,27 +124,13 @@ function Disagreements({ spread, range }: { spread: Record<string, Spread>; rang
         The biggest gaps between a player&apos;s best and worst rank, among players on at least {MIN_BOARDS} of
         our {BOARD_SOURCES.boards} boards.
       </p>
-      <ul className={styles.key} aria-hidden="true">
-        <li><i className={styles.dot} /> Best and worst rank</li>
-        <li><i className={styles.ours} /> Our board</li>
-      </ul>
+      <div className={styles.key}><RankRangeKey /></div>
       <ol>
-        {rows.map(({ prospect: p, high, highOn, low, lowOn }) => (
+        {rows.map(({ prospect: p, gap }) => (
           <li key={p.id}>
             <Link href={`/players/${p.slug}`} prefetch={false} className={styles.gap}>
               <Player prospect={p} detail={`${p.position}, ${p.school}, on ${p.boards} boards`} />
-              <span className={styles.range}>
-                <span className={styles.track} aria-hidden="true">
-                  <i className={styles.span} style={{ left: at(high), right: `calc(100% - ${at(low)})` }} />
-                  <i className={styles.dot} style={{ left: at(high) }} />
-                  <i className={styles.dot} style={{ left: at(low) }} />
-                  <i className={styles.ours} style={{ left: at(p.overall_rank) }} />
-                </span>
-                <span className={styles.ends}>
-                  <span><b>#{high}</b> {boardNames(highOn)}</span>
-                  <span><b>#{low}</b> {boardNames(lowOn)}</span>
-                </span>
-              </span>
+              <span className={styles.range}><RankRange rank={p.overall_rank} spread={gap} end={end} /></span>
               <span className={styles.rank}><b>#{p.overall_rank}</b> our board</span>
             </Link>
           </li>

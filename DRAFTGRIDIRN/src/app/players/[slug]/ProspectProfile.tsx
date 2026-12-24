@@ -1,593 +1,190 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
-import type { DraftResult, Prospect, ScoutingReport } from "@/types";
-import type { PlayerPercentiles } from "@/lib/percentiles";
+import RadarChart from "@/components/charts/RadarChart";
+import ProspectNotes from "@/components/prospect/ProspectNotes";
+import RankRange, { RankRangeKey } from "@/components/prospect/RankRange";
+import { GROUP_NAMES, type Percentile } from "@/lib/percentiles";
+import type { getPlayerPage } from "@/lib/player-pages";
 import { DRAFT_YEAR } from "@/lib/site";
 import { TEAM_NAMES } from "@/lib/teams";
-import {
-  formatBroadJump, alpha,
-  formatHeight,
-  formatForty,
-  formatRAS,
-  formatMeasurement,
-  getPositionColor,
-  getGradeColor,
-} from "@/lib/utils";
-import PositionBadge from "@/components/ui/PositionBadge";
-import GradeBar from "@/components/ui/GradeBar";
-import { CollegeLogo } from "@/components/ui/Logos";
-import ProspectNotes from "@/components/prospect/ProspectNotes";
-import PercentileCards from "@/components/prospect/PercentileCards";
-import StatsTab, { type PlayerStats } from "./StatsTab";
-import PastDraftComparisons, { type HistoricalMatch } from "./PastDraftComparisons";
+import { formatBroadJump, formatForty, formatHeight, formatMeasurement, formatRAS } from "@/lib/utils";
+import type { Prospect, RoundProjection } from "@/types";
+import HeroPhoto from "./HeroPhoto";
+import PastDraftComparisons from "./PastDraftComparisons";
+import SeasonStats from "./SeasonStats";
+import ShareButton from "./ShareButton";
+import styles from "./profile.module.css";
 
-const PROFILE_TABS = ["Overview", "Stats", "Measurables", "Scouting", "Compare", "Past Draft Comparisons"] as const;
-type ProfileTab = (typeof PROFILE_TABS)[number];
+type Fact = [value: string, label: string];
 
-interface Props {
-  prospect: Prospect;
-  report: ScoutingReport | null;
-  stats: PlayerStats | null;
-  percentiles: PlayerPercentiles;
-  matches: HistoricalMatch[];
-  headshot: string | null;
-  result: DraftResult | null;
+const PROJECTIONS: Record<RoundProjection, Fact> = {
+  R1: ["Round 1", "projected"],
+  R2: ["Round 2", "projected"],
+  R3: ["Round 3", "projected"],
+  "R4-7": ["Rounds 4-7", "projected"],
+  UDFA: ["Undrafted", "projected"],
+};
+
+/** A shape needs three corners; with fewer parts only the bars are shown. */
+const MIN_CORNERS = 3;
+
+/** Combine results, leaving out whatever has not been measured. */
+function measurements(p: Prospect): Fact[] {
+  const inches = (v?: number) => v && `${v}"`;
+  const all: [string | number | false | undefined, string][] = [
+    [!p.listed_size && p.height_in && formatHeight(p.height_in), "height"],
+    [!p.listed_size && p.weight_lbs, "pounds"],
+    [p.forty_time && formatForty(p.forty_time), "40-yard dash"],
+    [inches(p.vertical_in), "vertical"],
+    [p.broad_jump_in && formatBroadJump(p.broad_jump_in), "broad jump"],
+    [p.bench_press, "bench reps"],
+    [p.three_cone && formatForty(p.three_cone), "3-cone"],
+    [p.shuttle && formatForty(p.shuttle), "shuttle"],
+    [p.hand_size_raw && formatMeasurement(p.hand_size_raw), "hand"],
+    [p.arm_length_raw && formatMeasurement(p.arm_length_raw), "arm"],
+    [p.wingspan_raw && formatMeasurement(p.wingspan_raw), "wingspan"],
+    [p.ras_score && formatRAS(p.ras_score), "athletic score out of 10"],
+  ];
+  return all.flatMap(([value, label]): Fact[] => (value ? [[String(value), label]] : []));
 }
 
-export default function ProspectProfile({ prospect, report, stats, percentiles, matches, headshot, result }: Props) {
-  const [activeTab, setActiveTab] = useState<ProfileTab>("Overview");
-  const [copied, setCopied] = useState(false);
-
-  function shareProspect() {
-    const url = window.location.href;
-    if (navigator.share) {
-      navigator.share({ title: `${prospect.name} | Draft Gridiron`, url }).catch(() => {});
-    } else {
-      navigator.clipboard.writeText(url).then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      });
-    }
-  }
-
-  // Compare and the round projection only make sense for the class being scouted now.
-  const isPastClass = prospect.draft_year !== DRAFT_YEAR;
-  const tabs = PROFILE_TABS.filter((tab) => tab !== "Compare" || !isPastClass);
-  const pastLabel = result
-    ? `${prospect.draft_year} · Round ${result.round}, Pick ${result.pick} · ${TEAM_NAMES[result.team]}`
-    : `${prospect.draft_year} Draft Class`;
-  const badge = isPastClass ? pastLabel : prospect.round_projection && `${prospect.round_projection} Projection`;
-
-  const { color: posColor } = getPositionColor(prospect.position);
-
-  const notesCard = (
-    <div
-      className="rounded-lg p-4 md:p-6"
-      style={{ background: "rgba(255,215,0,0.04)", border: "1px solid rgba(255,215,0,0.18)" }}
-    >
-      <ProspectNotes prospectId={prospect.id} prospectName={prospect.name} />
-    </div>
+function Facts({ items, className }: { items: Fact[]; className: string }) {
+  return (
+    <dl className={className}>
+      {items.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl>
   );
+}
 
-  const measurables = [
-    { label: "Height", value: formatHeight(prospect.height_in) },
-    { label: "Weight", value: prospect.weight_lbs ? `${prospect.weight_lbs} lbs` : "—" },
-    { label: "40-yd Dash", value: prospect.forty_time ? `${formatForty(prospect.forty_time)}s` : "—" },
-    { label: "Vertical", value: prospect.vertical_in ? `${prospect.vertical_in}"` : "—" },
-    { label: "Broad Jump", value: formatBroadJump(prospect.broad_jump_in) },
-    { label: "3-Cone", value: prospect.three_cone ? `${prospect.three_cone}s` : "—" },
-    { label: "Shuttle", value: prospect.shuttle ? `${prospect.shuttle}s` : "—" },
-    { label: "Hand Size", value: formatMeasurement(prospect.hand_size_raw) },
-    { label: "Arm Length", value: formatMeasurement(prospect.arm_length_raw) },
-    { label: "Wingspan", value: formatMeasurement(prospect.wingspan_raw) },
-    { label: "RAS Score", value: formatRAS(prospect.ras_score) },
+function Bars({ items }: { items: Percentile[] }) {
+  return (
+    <ul className={styles.bars}>
+      {items.map(({ label, detail, value }) => (
+        <li key={label}>
+          <span className={styles.barLabel}><b>{label}</b> {detail}</span>
+          <span className={styles.barValue}>{value}</span>
+          <span className={styles.bar} aria-hidden="true"><i style={{ width: `${value}%` }} /></span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default function ProspectProfile({
+  prospect: p, report, stats, percentiles, matches, headshot, result, card, school, spread,
+}: NonNullable<ReturnType<typeof getPlayerPage>>) {
+  const isPastClass = p.draft_year !== DRAFT_YEAR;
+  const season = (p.draft_year ?? DRAFT_YEAR) - 1;
+  const [first, ...rest] = p.name.split(" ");
+  const last = rest.join(" ");
+  const size = [p.height_in && formatHeight(p.height_in), p.weight_lbs && `${p.weight_lbs} lbs`];
+
+  const facts: Fact[] = [
+    ...(result ? [[`Pick ${result.pick}`, `round ${result.round}, ${TEAM_NAMES[result.team]}`] as Fact] : []),
+    [`#${p.overall_rank}`, isPastClass ? "on our board" : "overall"],
+    ...(p.positional_rank ? [[`#${p.positional_rank}`, `among ${GROUP_NAMES[p.position]}`] as Fact] : []),
+    ...(!isPastClass && p.round_projection ? [PROJECTIONS[p.round_projection]] : []),
+    [String(p.composite_grade), "grade"],
+  ];
+  const { profile, profileNote, stats: ranked, statsNote } = percentiles;
+  const combine = measurements(p);
+  const evaluations: [string, string | undefined][] = [
+    ["Summary", report?.summary],
+    ["Offense", report?.offensive_summary],
+    ["Defense", report?.defensive_summary],
+    ["Risks", report?.risk_factors],
   ];
 
   return (
-    <div
-      className="min-h-screen"
-      style={{ fontFamily: "var(--font-barlow, sans-serif)" }}
-    >
-      {/* Back link + share (top bar) */}
-      <div className="px-4 md:px-8 pt-4 flex items-center justify-between">
-        <Link
-          href="/"
-          className="text-xs uppercase tracking-widest hover:opacity-80 transition-opacity flex items-center gap-1.5"
-          style={{ color: "var(--text3)", letterSpacing: "0.1em" }}
-        >
-          ← Big Board
-        </Link>
-        {/* Share button — always visible */}
-        <button
-          onClick={shareProspect}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition hover:opacity-90 active:scale-95"
-          style={{
-            background: copied ? "rgba(0,200,130,0.12)" : "rgba(0,229,255,0.08)",
-            border: `1px solid ${copied ? "rgba(0,200,130,0.35)" : "rgba(0,229,255,0.2)"}`,
-            color: copied ? "var(--accent3)" : "var(--accent)",
-            letterSpacing: "0.08em",
-            fontFamily: "var(--font-barlow, sans-serif)",
-          }}
-        >
-          {copied ? (
-            <>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="20 6 9 17 4 12"/>
-              </svg>
-              Copied!
-            </>
-          ) : (
-            <>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
-                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-              </svg>
-              Share
-            </>
+    <div className={styles.page}>
+      <div className={styles.links}>
+        <Link href="/">← Big Board</Link>
+        <span>
+          {!isPastClass && <Link href={`/compare?ids=${p.id}`}>Compare</Link>}
+          <ShareButton title={`${p.name} | Draft Gridiron`} />
+        </span>
+      </div>
+
+      <header className={`${styles.hero} ${school?.light ? styles.light : ""}`} style={school ? { background: school.color } : undefined}>
+        <div className={styles.heroInner}>
+          <div className={styles.intro}>
+            <h1><span>{first}</span> {last}</h1>
+            <p>{[p.position, p.school, ...(card.sizeOnly ? [] : size)].filter(Boolean).join(", ")}</p>
+            <Facts items={facts} className={styles.facts} />
+          </div>
+          <HeroPhoto name={p.name} school={p.school} photo={headshot} />
+        </div>
+      </header>
+
+      <div className={styles.body}>
+        <div className={styles.lead}>
+          {card.figures.length > 0 && (
+            <section>
+              <h2>{card.sizeOnly ? "Size" : `${season} season`}</h2>
+              <Facts items={card.figures} className={styles.figures} />
+            </section>
           )}
-        </button>
-      </div>
-
-      {/* Header */}
-      <div
-        className="px-4 md:px-8 py-5 md:py-6 border-b"
-        style={{
-          borderColor: "var(--border)",
-        }}
-      >
-        {/* Top: headshot + name + badges (stacks on mobile) */}
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 max-w-6xl">
-          <div className="flex items-center gap-4">
-            {/* Headshot */}
-            {headshot && (
-              <div
-                className="flex-shrink-0 rounded-xl overflow-hidden"
-                style={{
-                  width: 90,
-                  height: 90,
-                  background: "var(--bg2)",
-                  border: `2px solid ${alpha(posColor, 19)}`,
-                }}
-              >
-                <img
-                  src={headshot}
-                  alt={prospect.name}
-                  width={90}
-                  height={90}
-                  style={{ objectFit: "cover", objectPosition: "top center", width: "100%", height: "100%" }}
-                  onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
-                />
-              </div>
-            )}
-
-            <div>
-              <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                <PositionBadge position={prospect.position} size="lg" />
-                {badge && (
-                  <span
-                    className="text-xs px-2 py-1 rounded"
-                    style={{
-                      background: "rgba(127,255,0,0.1)",
-                      border: "1px solid rgba(127,255,0,0.2)",
-                      color: "var(--accent3)",
-                      fontFamily: "var(--font-space-mono, monospace)",
-                    }}
-                  >
-                    {badge}
-                  </span>
-                )}
-              </div>
-              <h1
-                className="text-2xl md:text-4xl font-black tracking-tight"
-                style={{
-                  fontFamily: "var(--font-orbitron, monospace)",
-                  color: "var(--text)",
-                  letterSpacing: "-0.02em",
-                }}
-              >
-                {prospect.name}
-              </h1>
-              <div className="flex items-center gap-2 mt-1 text-sm md:text-base" style={{ color: "var(--text2)" }}>
-                <CollegeLogo school={prospect.school} size={16} />
-                <span className="truncate">{[prospect.school, prospect.conference, prospect.class_year].filter(Boolean).join(" · ")}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Grade badges — 2x2 grid on mobile, row on desktop */}
-          <div className="grid grid-cols-2 md:flex gap-2 md:gap-4 flex-shrink-0">
-            {[
-              { label: "Overall Rank", value: `#${prospect.overall_rank}`, color: "var(--accent)" },
-              { label: "Pos Rank", value: `#${prospect.positional_rank || "—"}`, color: "var(--gold)" },
-              { label: "Composite", value: String(prospect.composite_grade), color: getGradeColor(prospect.composite_grade) },
-              { label: "RAS", value: formatRAS(prospect.ras_score), color: "var(--accent3)" },
-            ].map(({ label, value, color }) => (
-              <div
-                key={label}
-                className="text-center p-2 md:p-3 rounded-lg"
-                style={{
-                  background: alpha(color, 4),
-                  border: `1px solid ${alpha(color, 20)}`,
-                  minWidth: 0,
-                }}
-              >
-                <div
-                  className="text-lg md:text-2xl font-bold"
-                  style={{ color, fontFamily: "var(--font-orbitron, monospace)" }}
-                >
-                  {value}
-                </div>
-                <div
-                  className="text-[11px] md:text-[11px] uppercase tracking-widest mt-1"
-                  style={{ color: "var(--text3)" }}
-                >
-                  {label}
-                </div>
-              </div>
-            ))}
-          </div>
+          {spread && (
+            <section>
+              <h2>On {p.boards} boards</h2>
+              {spread.high === spread.low ? (
+                <p className={styles.note}>Every board has {p.name} at #{spread.high}.</p>
+              ) : (
+                <>
+                  <RankRange rank={p.overall_rank} spread={spread} />
+                  <div className={styles.key}><RankRangeKey /></div>
+                </>
+              )}
+            </section>
+          )}
         </div>
 
-        {/* Measurables bar */}
-        <div
-          className="flex gap-4 md:gap-6 mt-4 pt-4 border-t overflow-x-auto"
-          style={{ borderColor: "var(--border)", scrollbarWidth: "none" }}
-        >
-          {measurables.slice(0, 6).map(({ label, value }) => (
-            <div key={label} className="flex-shrink-0">
-              <div
-                className="text-[11px] uppercase tracking-widest mb-0.5"
-                style={{ color: "var(--text3)" }}
-              >
-                {label}
-              </div>
-              <div
-                className="text-sm font-semibold"
-                style={{
-                  color: "var(--text2)",
-                  fontFamily: "var(--font-space-mono, monospace)",
-                }}
-              >
-                {value}
-              </div>
+        <section>
+          <h2>Against the other {GROUP_NAMES[p.position]}</h2>
+          <p className={styles.note}>{profileNote}</p>
+          {profile.length > 0 && (
+            <div className={profile.length >= MIN_CORNERS ? styles.graph : undefined}>
+              {profile.length >= MIN_CORNERS && <div className={`${styles.radar} ${profile.length === 3 ? styles.triangle : ""}`}><RadarChart metrics={profile} size={380} color="var(--accent)" /></div>}
+              <Bars items={profile} />
             </div>
-          ))}
+          )}
+        </section>
+
+        <section>
+          <h2>College stats</h2>
+          <SeasonStats stats={stats} position={p.position} />
+          {ranked.length > 0 && <h3>How the {season} numbers rank</h3>}
+          <p className={styles.note}>{statsNote}</p>
+          {ranked.length > 0 && <div className={styles.wide}><Bars items={ranked} /></div>}
+        </section>
+
+        {combine.length > 0 && (
+          <section>
+            <h2>Combine results</h2>
+            <Facts items={combine} className={styles.combine} />
+          </section>
+        )}
+
+        {matches.length > 0 && (
+          <section>
+            <h2>Past players with similar results</h2>
+            <PastDraftComparisons prospect={p} matches={matches} />
+          </section>
+        )}
+
+        <div className={styles.close}>
+          <section>
+            <h2>Scouting report</h2>
+            {p.player_comp && <p className={styles.comp}>Plays like <b>{p.player_comp}</b></p>}
+            {report ? (
+              evaluations.map(([title, text]) => text && (
+                <div key={title} className={styles.report}><h3>{title}</h3><p>{text}</p></div>
+              ))
+            ) : (
+              <p className={styles.note}>{isPastClass ? "No scouting report was written for this player." : "Coming soon!"}</p>
+            )}
+          </section>
+          <div className={styles.notes}><ProspectNotes prospectId={p.id} prospectName={p.name} /></div>
         </div>
-      </div>
-
-      {/* Profile tabs */}
-      <div
-        className="flex gap-0 border-b overflow-x-auto"
-        style={{ borderColor: "var(--border)", background: "var(--bg2)", scrollbarWidth: "none" }}
-      >
-        {tabs.map((tab) =>
-          tab === "Compare" ? (
-            <Link
-              key={tab}
-              href={`/compare?ids=${prospect.id}`}
-              className="flex-shrink-0 px-3 md:px-4 py-3 text-[11px] md:text-xs uppercase tracking-wider font-medium transition duration-150 whitespace-nowrap"
-              style={{
-                color: "var(--text3)",
-                borderBottom: "2px solid transparent",
-                fontFamily: "var(--font-barlow, sans-serif)",
-                letterSpacing: "0.08em",
-              }}
-            >
-              {tab}
-            </Link>
-          ) : (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab as ProfileTab)}
-              className="flex-shrink-0 px-3 md:px-4 py-3 text-[11px] md:text-xs uppercase tracking-wider font-medium transition duration-150 whitespace-nowrap"
-              style={{
-                color: activeTab === tab ? "var(--accent)" : "var(--text3)",
-                borderBottom: activeTab === tab ? "2px solid var(--accent)" : "2px solid transparent",
-                fontFamily: "var(--font-barlow, sans-serif)",
-                letterSpacing: "0.08em",
-              }}
-            >
-              {tab}
-            </button>
-          )
-        )}
-      </div>
-
-      {/* Tab content */}
-      <div className="px-4 md:px-8 py-4 md:py-6 max-w-6xl">
-        {activeTab === "Overview" && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
-            {/* Left: radar + percentiles */}
-            <div className="space-y-4 md:space-y-6">
-              <PercentileCards
-                percentiles={percentiles}
-                boxClassName="rounded-lg p-4 md:p-6"
-                boxStyle={{ background: "var(--panel)", border: "1px solid var(--border)" }}
-                color={posColor}
-              />
-            </div>
-
-            {/* Right: grades + summary */}
-            <div className="space-y-4 md:space-y-6">
-              {/* Grade breakdown */}
-              <div
-                className="rounded-lg p-4 md:p-6"
-                style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
-              >
-                <div
-                  className="text-[11px] uppercase tracking-widest mb-4"
-                  style={{ color: "var(--text3)", letterSpacing: "0.12em" }}
-                >
-                  Grade Breakdown
-                </div>
-                <div className="space-y-4">
-                  {[
-                    { label: "Composite Grade", value: prospect.composite_grade },
-                    { label: "Floor Grade", value: prospect.floor_grade || 0 },
-                  ].map(({ label, value }) => (
-                    <div key={label}>
-                      <div
-                        className="text-xs mb-1.5"
-                        style={{ color: "var(--text2)" }}
-                      >
-                        {label}
-                      </div>
-                      <GradeBar grade={value} height={6} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Player comp */}
-              {prospect.player_comp && (
-                <div
-                  className="rounded-lg p-4 md:p-6"
-                  style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
-                >
-                  <div
-                    className="text-[11px] uppercase tracking-widest mb-2"
-                    style={{ color: "var(--text3)", letterSpacing: "0.12em" }}
-                  >
-                    Player Comparison
-                  </div>
-                  <div
-                    className="text-xl font-bold"
-                    style={{ color: "var(--gold)", fontFamily: "var(--font-barlow, sans-serif)" }}
-                  >
-                    {prospect.player_comp}
-                  </div>
-                  <div
-                    className="text-xs mt-1"
-                    style={{ color: "var(--text3)" }}
-                  >
-                    Historical comp based on athletic profile and production
-                  </div>
-                </div>
-              )}
-
-              {/* Summary */}
-              {(report?.summary || !isPastClass) && (
-                <div
-                  className="rounded-lg p-4 md:p-6"
-                  style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
-                >
-                  <div
-                    className="text-[11px] uppercase tracking-widest mb-3"
-                    style={{ color: "var(--text3)", letterSpacing: "0.12em" }}
-                  >
-                    Executive Summary
-                  </div>
-                  <p
-                    className="text-sm leading-relaxed"
-                    style={{ color: "var(--text2)", lineHeight: "1.7" }}
-                  >
-                    {report?.summary ?? "Coming soon!"}
-                  </p>
-                </div>
-              )}
-
-              {/* Risk factors */}
-              {report?.risk_factors && (
-                <div
-                  className="rounded-lg p-4 md:p-6"
-                  style={{
-                    background: "rgba(255,61,87,0.05)",
-                    border: "1px solid rgba(255,61,87,0.2)",
-                  }}
-                >
-                  <div
-                    className="text-[11px] uppercase tracking-widest mb-3"
-                    style={{ color: "var(--accent2)", letterSpacing: "0.12em" }}
-                  >
-                    Risk Factors
-                  </div>
-                  <p
-                    className="text-sm leading-relaxed"
-                    style={{ color: "rgba(255,61,87,0.8)", lineHeight: "1.7" }}
-                  >
-                    {report?.risk_factors}
-                  </p>
-                </div>
-              )}
-
-              {/* My Notes */}
-              {notesCard}
-            </div>
-          </div>
-        )}
-
-        {activeTab === "Measurables" && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
-            <div
-              className="rounded-lg p-4 md:p-6"
-              style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
-            >
-              <div
-                className="text-[11px] uppercase tracking-widest mb-4"
-                style={{ color: "var(--text3)", letterSpacing: "0.12em" }}
-              >
-                Combine Measurables
-              </div>
-              {prospect.listed_size && (
-                <p className="text-xs mb-3" style={{ color: "var(--text3)" }}>
-                  Height and weight are the school&apos;s listing until the NFL Combine.
-                </p>
-              )}
-              <div className="space-y-3">
-                {measurables.map(({ label, value }) => (
-                  <div
-                    key={label}
-                    className="flex justify-between items-center py-2 border-b"
-                    style={{ borderColor: "var(--border)" }}
-                  >
-                    <span className="text-sm" style={{ color: "var(--text2)" }}>
-                      {label}
-                    </span>
-                    <span
-                      className="text-sm font-bold"
-                      style={{
-                        color: "var(--text)",
-                        fontFamily: "var(--font-space-mono, monospace)",
-                      }}
-                    >
-                      {value}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div
-              className="rounded-lg p-4 md:p-6"
-              style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
-            >
-              <div
-                className="text-[11px] uppercase tracking-widest mb-4"
-                style={{ color: "var(--text3)", letterSpacing: "0.12em" }}
-              >
-                RAS Breakdown
-              </div>
-              <div className="flex flex-col items-center justify-center h-40">
-                <div
-                  className="text-6xl font-black"
-                  style={{
-                    color:
-                      (prospect.ras_score || 0) >= 9
-                        ? "var(--accent3)"
-                        : (prospect.ras_score || 0) >= 7.5
-                        ? "var(--accent)"
-                        : "var(--text2)",
-                    fontFamily: "var(--font-orbitron, monospace)",
-                  }}
-                >
-                  {formatRAS(prospect.ras_score)}
-                </div>
-                <div
-                  className="text-xs uppercase tracking-widest mt-2"
-                  style={{ color: "var(--text3)" }}
-                >
-                  Relative Athletic Score
-                </div>
-                <div
-                  className="text-xs mt-1"
-                  style={{ color: "var(--text3)" }}
-                >
-                  Scale: 0.00 – 10.00
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {activeTab === "Scouting" && (
-          <div className="space-y-4 md:space-y-6 max-w-3xl">
-            {report?.offensive_summary && (
-              <div
-                className="rounded-lg p-4 md:p-6"
-                style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
-              >
-                <div
-                  className="text-[11px] uppercase tracking-widest mb-3"
-                  style={{ color: "var(--accent)", letterSpacing: "0.12em" }}
-                >
-                  Offensive Evaluation
-                </div>
-                <p className="text-sm leading-relaxed" style={{ color: "var(--text2)", lineHeight: "1.7" }}>
-                  {report?.offensive_summary}
-                </p>
-              </div>
-            )}
-
-            {report?.defensive_summary && (
-              <div
-                className="rounded-lg p-4 md:p-6"
-                style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
-              >
-                <div
-                  className="text-[11px] uppercase tracking-widest mb-3"
-                  style={{ color: "var(--accent2)", letterSpacing: "0.12em" }}
-                >
-                  Defensive Evaluation
-                </div>
-                <p className="text-sm leading-relaxed" style={{ color: "var(--text2)", lineHeight: "1.7" }}>
-                  {report?.defensive_summary}
-                </p>
-              </div>
-            )}
-
-            <div
-              className="rounded-lg p-4 md:p-6"
-              style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
-            >
-              <div
-                className="text-[11px] uppercase tracking-widest mb-3"
-                style={{ color: "var(--gold)", letterSpacing: "0.12em" }}
-              >
-                Executive Summary
-              </div>
-              <p className="text-sm leading-relaxed" style={{ color: "var(--text2)", lineHeight: "1.7" }}>
-                {report?.summary ?? (isPastClass ? "No scouting report was written for this player." : "Coming soon!")}
-              </p>
-            </div>
-
-            {report?.risk_factors && (
-              <div
-                className="rounded-lg p-4 md:p-6"
-                style={{
-                  background: "rgba(255,61,87,0.05)",
-                  border: "1px solid rgba(255,61,87,0.2)",
-                }}
-              >
-                <div
-                  className="text-[11px] uppercase tracking-widest mb-3"
-                  style={{ color: "var(--accent2)", letterSpacing: "0.12em" }}
-                >
-                  Risk Factors
-                </div>
-                <p className="text-sm leading-relaxed" style={{ color: "rgba(255,61,87,0.8)", lineHeight: "1.7" }}>
-                  {report?.risk_factors}
-                </p>
-              </div>
-            )}
-
-            {/* My Notes */}
-            {notesCard}
-          </div>
-        )}
-
-        {activeTab === "Stats" && (
-          <StatsTab
-            stats={stats}
-            position={prospect.position}
-            name={prospect.name}
-          />
-        )}
-
-        {activeTab === "Past Draft Comparisons" && (
-          <PastDraftComparisons prospect={prospect} matches={matches} posColor={posColor} />
-        )}
       </div>
     </div>
   );

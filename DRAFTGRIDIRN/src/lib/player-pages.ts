@@ -3,9 +3,12 @@
  * Server only: this loads the full data sets, so never import it from a client component.
  */
 import type { HistoricalMatch } from "@/app/players/[slug]/PastDraftComparisons";
-import type { PlayerStats } from "@/app/players/[slug]/StatsTab";
+import type { PlayerStats } from "@/app/players/[slug]/SeasonStats";
 import type { DraftResult, Prospect, ScoutingReport } from "@/types";
+import { SPREAD } from "./board-trends";
 import { getPlayerPercentiles, type ProfileData } from "./percentiles";
+import { cardInfo, getSchoolColor } from "./prospect-cards";
+import { DRAFT_YEAR } from "./site";
 import { PROSPECTS as PROSPECTS_2026 } from "./classes/2026/prospects";
 import { SCOUTING as REPORTS_2026 } from "./classes/2026/reports";
 import { PROSPECTS as PROSPECTS_2027 } from "./classes/2027/prospects";
@@ -75,5 +78,9 @@ export function getPlayerPage(slug: string) {
     matches: draftClass.matches[id] ?? [],
     headshot: draftClass.headshots[id] ?? null,
     result: draftClass.results[id] ?? null,
+    card: cardInfo(prospect, draftClass.stats[id], draftClass.profiles[id]),
+    school: getSchoolColor(prospect.school),
+    /** Where the source boards have the player. Only kept for the current class. */
+    spread: (prospect.draft_year === DRAFT_YEAR && SPREAD[id]) || null,
   };
 }

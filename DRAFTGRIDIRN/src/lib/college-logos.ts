@@ -173,3 +173,13 @@ export function getCollegeLogo(school: string, px = 80): string | null {
   const id = COLLEGE_LOGO_IDS[school];
   return id ? `https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/${id}.png&w=${px}&h=${px}` : null;
 }
+
+/** These schools' logos for dark backgrounds are nearly the color of the school itself. */
+const REGULAR_MARK = ["Iowa", "Wake Forest"];
+
+/** The logo to fade into a field of the school's color. Needs `mix-blend-mode: luminosity`. */
+export function getLogoMark(school: string, px: number): string | null {
+  const id = COLLEGE_LOGO_IDS[school];
+  const folder = REGULAR_MARK.includes(school) ? "500" : "500-dark";
+  return id ? `https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/${folder}/${id}.png&w=${px}&h=${px}` : null;
+}

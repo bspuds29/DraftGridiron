@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { COLLEGE_LOGO_IDS } from "@/lib/college-logos";
+import { getLogoMark } from "@/lib/college-logos";
 import { HEADSHOTS, resizedPhoto } from "@/lib/headshots";
 import type { CardInfo, Figure, SchoolColor } from "@/lib/prospect-cards";
 import { SEED_PROSPECTS } from "@/lib/prospects-data";
@@ -52,7 +52,7 @@ interface CardProps {
 function ProspectCard({ prospect: p, info, school, rank, lead, showPosition }: CardProps) {
   const [photoFailed, setPhotoFailed] = useState(false);
   const photo = HEADSHOTS[p.id];
-  const logo = COLLEGE_LOGO_IDS[p.school];
+  const logo = getLogoMark(p.school, lead ? 500 : 240);
   const size = [p.height_in && formatHeight(p.height_in), p.weight_lbs && `${p.weight_lbs} lbs`].filter(Boolean);
   const meta = [showPosition && p.position, p.school, ...(lead && !info.sizeOnly ? size : [])].filter(Boolean).join(", ");
 
@@ -66,7 +66,7 @@ function ProspectCard({ prospect: p, info, school, rank, lead, showPosition }: C
       <div className={styles.stage}>
         {logo && (
           <img
-            src={`https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/${logo}.png&w=${lead ? 500 : 240}&h=${lead ? 500 : 240}`}
+            src={logo}
             alt=""
             loading="lazy"
             decoding="async"

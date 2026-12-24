@@ -1,4 +1,4 @@
-import type { PlayerStats } from "@/app/players/[slug]/StatsTab";
+import type { PlayerStats } from "@/app/players/[slug]/SeasonStats";
 import type { Position, Prospect } from "@/types";
 import { PROFILES, STATS } from "./college-stats";
 import type { ProfileData } from "./percentiles";
@@ -69,15 +69,18 @@ function sizeFigures(p: Prospect, profile?: ProfileData): Figure[] {
   return figures;
 }
 
+/** A player's headline numbers from the season before the draft. */
+export function cardInfo(p: Prospect, stats?: PlayerStats, profile?: ProfileData): CardInfo {
+  const line = stats?.statsByYear[(p.draft_year ?? DRAFT_YEAR) - 1] as Line | undefined;
+  const figures = line ? statFigures(p.position, line) : [];
+  return figures.length ? { figures, sizeOnly: false } : { figures: sizeFigures(p, profile), sizeOnly: true };
+}
+
 /** What each player's card shows. Built on the server so the full stats file is never sent to the browser. */
 export function getCardInfo(): Record<string, CardInfo> {
   const stats = STATS as unknown as Record<string, PlayerStats>;
   const profiles: Record<string, ProfileData> = PROFILES;
-  return Object.fromEntries(SEED_PROSPECTS.map((p) => {
-    const line = stats[p.id]?.statsByYear[DRAFT_YEAR - 1] as Line | undefined;
-    const figures = line ? statFigures(p.position, line) : [];
-    return [p.id, figures.length ? { figures, sizeOnly: false } : { figures: sizeFigures(p, profiles[p.id]), sizeOnly: true }];
-  }));
+  return Object.fromEntries(SEED_PROSPECTS.map((p) => [p.id, cardInfo(p, stats[p.id], profiles[p.id])]));
 }
 
 /** WCAG contrast of white on a #rrggbb color. */
@@ -89,9 +92,16 @@ function whiteContrast(hex: string) {
   return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
 }
 
-/** Colors for the schools in the class. A school without one keeps the card's neutral color. */
+/** A school's color. One without it keeps the neutral color of the card or page. */
+export function getSchoolColor(school: string): SchoolColor | null {
+  const color = (SCHOOL_COLORS as Record<string, string>)[school];
+  return color ? { color, light: whiteContrast(color) < 3 } : null;
+}
+
+/** Colors for the schools in the class. */
 export function getSchoolColors(): Record<string, SchoolColor> {
-  const colors: Record<string, string> = SCHOOL_COLORS;
-  const schools = [...new Set(SEED_PROSPECTS.map((p) => p.school))].filter((school) => colors[school]);
-  return Object.fromEntries(schools.map((school) => [school, { color: colors[school], light: whiteContrast(colors[school]) < 3 }]));
+  return Object.fromEntries([...new Set(SEED_PROSPECTS.map((p) => p.school))].flatMap((school) => {
+    const color = getSchoolColor(school);
+    return color ? [[school, color]] : [];
+  }));
 }

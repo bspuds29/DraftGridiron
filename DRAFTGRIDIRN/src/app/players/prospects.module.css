@@ -42,9 +42,8 @@
 .stage { position: relative; height: 168px; overflow: hidden; }
 .mark {
   position: absolute; right: -26px; top: -18px; width: 150px; height: 150px; max-width: none;
-  object-fit: contain; filter: grayscale(1) brightness(1.5); mix-blend-mode: screen; opacity: 0.28;
+  object-fit: contain; mix-blend-mode: luminosity; opacity: 0.35;
 }
-.light .mark { filter: none; mix-blend-mode: luminosity; opacity: 0.35; }
 .rank { position: absolute; left: 12px; top: 8px; font: 900 30px/1 var(--font-orbitron), sans-serif; }
 .light .rank, .light .initials { color: #0b1220; }
 .face {

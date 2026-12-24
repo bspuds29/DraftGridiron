@@ -26,19 +26,8 @@
 .up { color: var(--accent3); }
 .down { color: var(--accent2); }
 
-.key { display: flex; gap: 24px; margin: 18px 0 8px; font-size: 15px; color: var(--text2); }
-.key li { display: flex; align-items: center; gap: 8px; }
-.key .dot, .key .ours { position: static; margin: 0; }
+.key { margin: 18px 0 8px; }
 .gap { grid-template-columns: 270px minmax(0, 1fr) 84px; gap: 32px; }
-.track { position: relative; display: block; height: 18px; margin: 0 6px; }
-.track::before { content: ""; position: absolute; inset: 8px 0; border-radius: 1px; background: var(--border); }
-.span { position: absolute; top: 7px; height: 4px; background: color-mix(in srgb, var(--accent) 45%, var(--bg)); }
-.dot, .ours { position: absolute; top: 3px; display: block; box-shadow: 0 0 0 2px var(--bg); }
-.dot { width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--accent); }
-.ours { top: 0; width: 4px; height: 18px; margin-left: -2px; border-radius: 2px; background: var(--text); }
-.ends { display: flex; justify-content: space-between; gap: 16px; margin-top: 4px; font-size: 15px; color: var(--text2); }
-.ends b { color: var(--text); font-weight: 700; }
-.ends span:last-child { text-align: right; }
 .rank { font-size: 15px; line-height: 1.2; text-align: right; color: var(--text2); }
 .rank b { display: block; font-size: 24px; font-weight: 700; color: var(--text); }
 

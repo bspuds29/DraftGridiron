@@ -1,4 +1,4 @@
-import type { PlayerStats } from "@/app/players/[slug]/StatsTab";
+import type { PlayerStats } from "@/app/players/[slug]/SeasonStats";
 import { DRAFT_YEAR } from "@/lib/site";
 import type { Position, Prospect } from "@/types";
 
@@ -44,7 +44,7 @@ interface Metric {
   lowerIsBetter?: boolean;
 }
 
-const GROUP_NAMES: Record<Position, string> = {
+export const GROUP_NAMES: Record<Position, string> = {
   QB: "quarterbacks", RB: "running backs", WR: "receivers", TE: "tight ends",
   OT: "offensive tackles", IOL: "interior linemen", EDGE: "edge rushers", DL: "defensive linemen",
   LB: "linebackers", CB: "cornerbacks", S: "safeties", K: "kickers", P: "punters", LS: "long snappers",

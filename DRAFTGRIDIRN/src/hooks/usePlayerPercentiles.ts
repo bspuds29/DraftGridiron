@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import type { PlayerStats } from "@/app/players/[slug]/StatsTab";
+import type { PlayerStats } from "@/app/players/[slug]/SeasonStats";
 import { getPlayerPercentiles, type PlayerPercentiles, type ProfileData } from "@/lib/percentiles";
 import { SEED_PROSPECTS } from "@/lib/prospects-data";
 import type { Prospect } from "@/types";
