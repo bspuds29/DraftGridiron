@@ -10,7 +10,6 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { createRequire } from "module";
 import { execSync } from "child_process";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -19,7 +18,6 @@ const ROOT = path.join(__dirname, "..");
 // ── Paths ─────────────────────────────────────────────────────────────────────
 const ARCHIVE_DIR = "/Users/bspuds/Downloads/archive";
 const DIR_2023 = "/Users/bspuds/Downloads/2023";
-const XLSX_2025 = "/Users/bspuds/Downloads/2025 NFL Combine Dataset.xlsx";
 const COMBINE_DATA_TS = path.join(ROOT, "src/lib/combine-data.ts");
 const OUT_HISTORICAL = path.join(ROOT, "src/lib/historical-combine.json");
 const OUT_MATCHES = path.join(ROOT, "src/lib/combine-matches.json");
@@ -88,23 +86,6 @@ function parseHeight2023(h) {
     const ft = parseInt(s[0]);
     const inch = parseInt(s.slice(1, 3));
     return ft * 12 + inch;
-  }
-  return null;
-}
-
-// Format 3 (2025 xlsx): "6-2" or "6-6 2/8" — already handled in Python extraction
-// But we re-handle here for completeness
-function parseHeight2025(h) {
-  if (!h) return null;
-  h = String(h).trim().replace(/\u00a0/g, "").trim();
-  if (!h || h === "--") return null;
-  // Try "6-2" or "6-6 2/8" or "6-4 5/8"
-  const m = h.match(/^(\d+)-(\d+)(?:\s+(\d+)\/(\d+))?$/);
-  if (m) {
-    const ft = parseInt(m[1]);
-    const inch = parseInt(m[2]);
-    const frac = m[3] ? parseInt(m[3]) / parseInt(m[4]) : 0;
-    return ft * 12 + inch + frac;
   }
   return null;
 }
@@ -478,7 +459,7 @@ async function main() {
   let noData = 0;
   let noGroup = 0;
 
-  for (const [id, name, pos, school] of prospectsRaw) {
+  for (const [id, name, pos] of prospectsRaw) {
     // Look up combine data by normalized name
     const key = name.toLowerCase()
       .replace(/\bj[rR]\b\.?/g, "")

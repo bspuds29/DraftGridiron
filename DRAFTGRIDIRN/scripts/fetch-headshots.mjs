@@ -3,7 +3,7 @@
  * Fetches ESPN player IDs from CFBD for each prospect, builds a headshot map.
  * ESPN CDN: https://a.espncdn.com/i/headshots/college-football/players/full/{id}.png
  *
- * Run: node scripts/fetch-headshots.mjs
+ * Run: node --env-file=.env.local scripts/fetch-headshots.mjs
  */
 
 import fs from "fs";
@@ -12,9 +12,11 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const API_KEY =
-  process.env.CFBD_API_KEY ||
-  "o6kqaOUiXK3eDN80Vt3Ku2JNC5UB7H+Ag/iLXjTONaIbL+lFvLA3XoU5z4YbkTwF";
+const API_KEY = process.env.CFBD_API_KEY;
+if (!API_KEY) {
+  console.error("CFBD_API_KEY is not set. Add it to .env.local (see README).");
+  process.exit(1);
+}
 const BASE = "https://api.collegefootballdata.com";
 const OUT = path.join(__dirname, "../src/lib/cfbd-headshots.json");
 const RATE_MS = 120; // ms between API calls

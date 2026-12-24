@@ -1,10 +1,10 @@
 import { Position } from "@/types";
 
-export function getPositionColor(position: Position): {
+export function getPositionColor(position: string): {
   color: string;
   bg: string;
 } {
-  const map: Record<Position, { color: string; bg: string }> = {
+  const map: Record<string, { color: string; bg: string }> = {
     QB:   { color: "#ff6b35", bg: "rgba(255,107,53,0.15)" },
     WR:   { color: "#00e5ff", bg: "rgba(0,229,255,0.1)" },
     TE:   { color: "#ffd700", bg: "rgba(255,215,0,0.1)" },
@@ -42,6 +42,11 @@ export function formatMeasurement(raw?: number): string {
   return `${base} ${eighths}/8"`;
 }
 
+export function formatBroadJump(inches?: number | null): string {
+  if (!inches) return "—";
+  return `${Math.floor(inches / 12)}'${Math.round(inches % 12)}"`;
+}
+
 export function formatForty(time?: number): string {
   if (!time) return "—";
   return time.toFixed(2);
@@ -50,14 +55,6 @@ export function formatForty(time?: number): string {
 export function formatRAS(ras?: number): string {
   if (!ras) return "—";
   return ras.toFixed(2);
-}
-
-export function getPercentileClass(pct: number): string {
-  if (pct >= 90) return "pct-elite";
-  if (pct >= 75) return "pct-great";
-  if (pct >= 60) return "pct-good";
-  if (pct >= 40) return "pct-average";
-  return "pct-below";
 }
 
 export function getPercentileColor(pct: number): string {
@@ -84,17 +81,6 @@ export function slugify(name: string): string {
     .replace(/-+/g, "-");
 }
 
-export function getRoundColor(round?: string): string {
-  switch (round) {
-    case "R1":   return "#7fff00";
-    case "R2":   return "#00e5ff";
-    case "R3":   return "#ffd700";
-    case "R4-7": return "#ffa500";
-    case "UDFA": return "#8fa3bf";
-    default:     return "#8fa3bf";
-  }
-}
-
 export function getPositionMetrics(position: Position): string[] {
   const metricMap: Record<Position, string[]> = {
     QB:   ["Arm Talent", "Accuracy", "Mobility", "Pocket Poise", "Vision", "Leadership"],
@@ -115,9 +101,34 @@ export function getPositionMetrics(position: Position): string[] {
   return metricMap[position] || ["Athleticism", "Technique", "Production", "Upside", "Motor", "Intangibles"];
 }
 
-export function daysUntilDraft(draftDate = "2026-04-23"): number {
-  const now = new Date();
-  const draft = new Date(draftDate);
-  const diff = draft.getTime() - now.getTime();
-  return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
+/** Translucent version of any CSS color, including var(--token) colors. */
+export function alpha(color: string, percent: number): string {
+  return `color-mix(in srgb, ${color} ${percent}%, transparent)`;
+}
+
+/** Downloads rows as a CSV file, quoting every field. */
+export function downloadCsv(filename: string, rows: (string | number)[][]) {
+  const csv = rows
+    .map((row) => row.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","))
+    .join("\n");
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+/** Props that make a non-button element clickable and keyboard operable. */
+export function pressable(onPress: () => void) {
+  return {
+    role: "button",
+    tabIndex: 0,
+    onClick: onPress,
+    onKeyDown: (e: React.KeyboardEvent) => {
+      if (e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return;
+      e.preventDefault();
+      onPress();
+    },
+  };
 }

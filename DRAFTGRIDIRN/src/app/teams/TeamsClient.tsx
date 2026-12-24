@@ -1,79 +1,24 @@
 "use client";
 
 import { useState } from "react";
+import { TeamLogo } from "@/components/ui/Logos";
+import { CloseIcon } from "@/components/ui/icons";
+import { DRAFT_YEAR } from "@/lib/site";
+import { AFC_DIVS, NFC_DIVS, TEAMS, type Team } from "@/lib/teams";
+import { alpha, getPositionColor } from "@/lib/utils";
 
-const TEAMS_DATA = [
-  { abbr: "ARI", name: "Arizona Cardinals",    conf: "NFC West",  hashtag: "#BirdGang",        needs: [{ pos: "OT", tier: 1 }, { pos: "EDGE", tier: 1 }, { pos: "QB", tier: 1 }, { pos: "LB", tier: 1 }, { pos: "DL", tier: 2 }, { pos: "RB", tier: 2 }, { pos: "CB", tier: 2 }] },
-  { abbr: "ATL", name: "Atlanta Falcons",      conf: "NFC South", hashtag: "#RiseUp",          needs: [{ pos: "WR", tier: 1 }, { pos: "CB", tier: 1 }, { pos: "DL", tier: 1 }, { pos: "EDGE", tier: 1 }, { pos: "OT", tier: 2 }, { pos: "LB", tier: 2 }, { pos: "IOL", tier: 2 }] },
-  { abbr: "BAL", name: "Baltimore Ravens",     conf: "AFC North", hashtag: "#RavensFlock",     needs: [{ pos: "IOL", tier: 1 }, { pos: "WR", tier: 1 }, { pos: "OT", tier: 1 }, { pos: "TE", tier: 1 }, { pos: "CB", tier: 2 }, { pos: "EDGE", tier: 2 }, { pos: "DL", tier: 2 }] },
-  { abbr: "BUF", name: "Buffalo Bills",        conf: "AFC East",  hashtag: "#BillsMafia",      needs: [{ pos: "EDGE", tier: 1 }, { pos: "WR", tier: 1 }, { pos: "LB", tier: 1 }, { pos: "DL", tier: 1 }, { pos: "S", tier: 2 }, { pos: "CB", tier: 2 }, { pos: "IOL", tier: 2 }] },
-  { abbr: "CAR", name: "Carolina Panthers",    conf: "NFC South", hashtag: "#KeepPounding",    needs: [{ pos: "TE", tier: 1 }, { pos: "WR", tier: 1 }, { pos: "OT", tier: 1 }, { pos: "CB", tier: 1 }, { pos: "DL", tier: 2 }, { pos: "S", tier: 2 }, { pos: "IOL", tier: 2 }] },
-  { abbr: "CHI", name: "Chicago Bears",        conf: "NFC North", hashtag: "#DaBears",         needs: [{ pos: "DL", tier: 1 }, { pos: "EDGE", tier: 1 }, { pos: "S", tier: 1 }, { pos: "WR", tier: 1 }, { pos: "IOL", tier: 2 }, { pos: "LB", tier: 2 }, { pos: "OT", tier: 2 }] },
-  { abbr: "CIN", name: "Cincinnati Bengals",   conf: "AFC North", hashtag: "#RuleTheJungle",   needs: [{ pos: "S", tier: 1 }, { pos: "CB", tier: 1 }, { pos: "LB", tier: 1 }, { pos: "EDGE", tier: 1 }, { pos: "DL", tier: 2 }, { pos: "OT", tier: 2 }, { pos: "IOL", tier: 2 }] },
-  { abbr: "CLE", name: "Cleveland Browns",     conf: "AFC North", hashtag: "#DawgPound",       needs: [{ pos: "OT", tier: 1 }, { pos: "WR", tier: 1 }, { pos: "CB", tier: 1 }, { pos: "EDGE", tier: 1 }, { pos: "QB", tier: 2 }, { pos: "TE", tier: 2 }, { pos: "IOL", tier: 2 }] },
-  { abbr: "DAL", name: "Dallas Cowboys",       conf: "NFC East",  hashtag: "#DallasCowboys",   needs: [{ pos: "CB", tier: 1 }, { pos: "EDGE", tier: 1 }, { pos: "LB", tier: 1 }, { pos: "S", tier: 1 }, { pos: "WR", tier: 2 }, { pos: "OT", tier: 2 }, { pos: "DL", tier: 2 }] },
-  { abbr: "DEN", name: "Denver Broncos",       conf: "AFC West",  hashtag: "#BroncosCountry",  needs: [{ pos: "TE", tier: 1 }, { pos: "LB", tier: 1 }, { pos: "DL", tier: 1 }, { pos: "EDGE", tier: 1 }, { pos: "RB", tier: 2 }, { pos: "WR", tier: 2 }, { pos: "CB", tier: 2 }] },
-  { abbr: "DET", name: "Detroit Lions",        conf: "NFC North", hashtag: "#OnePride",        needs: [{ pos: "OT", tier: 1 }, { pos: "EDGE", tier: 1 }, { pos: "DL", tier: 1 }, { pos: "CB", tier: 1 }, { pos: "LB", tier: 2 }, { pos: "IOL", tier: 2 }, { pos: "S", tier: 2 }] },
-  { abbr: "GB",  name: "Green Bay Packers",    conf: "NFC North", hashtag: "#GoPackGo",        needs: [{ pos: "CB", tier: 1 }, { pos: "DL", tier: 1 }, { pos: "EDGE", tier: 1 }, { pos: "OT", tier: 1 }, { pos: "LB", tier: 2 }, { pos: "IOL", tier: 2 }, { pos: "WR", tier: 2 }] },
-  { abbr: "HOU", name: "Houston Texans",       conf: "AFC South", hashtag: "#HtownMade",       needs: [{ pos: "DL", tier: 1 }, { pos: "OT", tier: 1 }, { pos: "IOL", tier: 1 }, { pos: "LB", tier: 1 }, { pos: "RB", tier: 2 }, { pos: "CB", tier: 2 }, { pos: "EDGE", tier: 2 }] },
-  { abbr: "IND", name: "Indianapolis Colts",   conf: "AFC South", hashtag: "#ForTheShoe",      needs: [{ pos: "LB", tier: 1 }, { pos: "EDGE", tier: 1 }, { pos: "WR", tier: 1 }, { pos: "DL", tier: 1 }, { pos: "S", tier: 2 }, { pos: "OT", tier: 2 }, { pos: "CB", tier: 2 }] },
-  { abbr: "JAX", name: "Jacksonville Jaguars", conf: "AFC South", hashtag: "#DUUUVAL",         needs: [{ pos: "LB", tier: 1 }, { pos: "DL", tier: 1 }, { pos: "RB", tier: 1 }, { pos: "S", tier: 1 }, { pos: "CB", tier: 2 }, { pos: "WR", tier: 2 }, { pos: "EDGE", tier: 2 }] },
-  { abbr: "KC",  name: "Kansas City Chiefs",   conf: "AFC West",  hashtag: "#ChiefsKingdom",   needs: [{ pos: "CB", tier: 1 }, { pos: "EDGE", tier: 1 }, { pos: "WR", tier: 1 }, { pos: "OT", tier: 1 }, { pos: "TE", tier: 2 }, { pos: "S", tier: 2 }, { pos: "DL", tier: 2 }] },
-  { abbr: "LAC", name: "Los Angeles Chargers", conf: "AFC West",  hashtag: "#BoltUp",          needs: [{ pos: "EDGE", tier: 1 }, { pos: "IOL", tier: 1 }, { pos: "DL", tier: 1 }, { pos: "OT", tier: 1 }, { pos: "S", tier: 2 }, { pos: "CB", tier: 2 }, { pos: "WR", tier: 2 }] },
-  { abbr: "LAR", name: "Los Angeles Rams",     conf: "NFC West",  hashtag: "#RamsHouse",       needs: [{ pos: "WR", tier: 1 }, { pos: "OT", tier: 1 }, { pos: "TE", tier: 1 }, { pos: "CB", tier: 1 }, { pos: "LB", tier: 2 }, { pos: "EDGE", tier: 2 }, { pos: "S", tier: 2 }] },
-  { abbr: "LV",  name: "Las Vegas Raiders",    conf: "AFC West",  hashtag: "#RaiderNation",    needs: [{ pos: "QB", tier: 1 }, { pos: "WR", tier: 1 }, { pos: "OT", tier: 1 }, { pos: "DL", tier: 1 }, { pos: "CB", tier: 2 }, { pos: "EDGE", tier: 2 }, { pos: "S", tier: 2 }] },
-  { abbr: "MIA", name: "Miami Dolphins",       conf: "AFC East",  hashtag: "#GoFins",          needs: [{ pos: "CB", tier: 1 }, { pos: "WR", tier: 1 }, { pos: "EDGE", tier: 1 }, { pos: "OT", tier: 1 }, { pos: "S", tier: 2 }, { pos: "TE", tier: 2 }, { pos: "IOL", tier: 2 }] },
-  { abbr: "MIN", name: "Minnesota Vikings",    conf: "NFC North", hashtag: "#Skol",            needs: [{ pos: "S", tier: 1 }, { pos: "CB", tier: 1 }, { pos: "DL", tier: 1 }, { pos: "RB", tier: 1 }, { pos: "WR", tier: 2 }, { pos: "IOL", tier: 2 }, { pos: "EDGE", tier: 2 }] },
-  { abbr: "NE",  name: "New England Patriots", conf: "AFC East",  hashtag: "#NEPats",          needs: [{ pos: "EDGE", tier: 1 }, { pos: "OT", tier: 1 }, { pos: "WR", tier: 1 }, { pos: "DL", tier: 1 }, { pos: "LB", tier: 2 }, { pos: "TE", tier: 2 }, { pos: "S", tier: 2 }] },
-  { abbr: "NO",  name: "New Orleans Saints",   conf: "NFC South", hashtag: "#Saints",          needs: [{ pos: "WR", tier: 1 }, { pos: "EDGE", tier: 1 }, { pos: "CB", tier: 1 }, { pos: "S", tier: 1 }, { pos: "DL", tier: 2 }, { pos: "LB", tier: 2 }, { pos: "TE", tier: 2 }] },
-  { abbr: "NYG", name: "New York Giants",      conf: "NFC East",  hashtag: "#Giants100",       needs: [{ pos: "LB", tier: 1 }, { pos: "WR", tier: 1 }, { pos: "S", tier: 1 }, { pos: "RB", tier: 1 }, { pos: "CB", tier: 2 }, { pos: "IOL", tier: 2 }, { pos: "DL", tier: 2 }] },
-  { abbr: "NYJ", name: "New York Jets",        conf: "AFC East",  hashtag: "#JetUp",           needs: [{ pos: "LB", tier: 1 }, { pos: "WR", tier: 1 }, { pos: "CB", tier: 1 }, { pos: "EDGE", tier: 1 }, { pos: "QB", tier: 2 }, { pos: "DL", tier: 2 }, { pos: "IOL", tier: 2 }] },
-  { abbr: "PHI", name: "Philadelphia Eagles",  conf: "NFC East",  hashtag: "#FlyEaglesFly",    needs: [{ pos: "OT", tier: 1 }, { pos: "EDGE", tier: 1 }, { pos: "WR", tier: 1 }, { pos: "TE", tier: 1 }, { pos: "S", tier: 2 }, { pos: "IOL", tier: 2 }, { pos: "CB", tier: 2 }] },
-  { abbr: "PIT", name: "Pittsburgh Steelers",  conf: "AFC North", hashtag: "#HereWeGo",        needs: [{ pos: "OT", tier: 1 }, { pos: "WR", tier: 1 }, { pos: "IOL", tier: 1 }, { pos: "QB", tier: 1 }, { pos: "CB", tier: 2 }, { pos: "S", tier: 2 }, { pos: "DL", tier: 2 }] },
-  { abbr: "SEA", name: "Seattle Seahawks",     conf: "NFC West",  hashtag: "#Seahawks",        needs: [{ pos: "CB", tier: 1 }, { pos: "RB", tier: 1 }, { pos: "EDGE", tier: 1 }, { pos: "IOL", tier: 1 }, { pos: "WR", tier: 2 }, { pos: "S", tier: 2 }, { pos: "DL", tier: 2 }] },
-  { abbr: "SF",  name: "San Francisco 49ers",  conf: "NFC West",  hashtag: "#FTTB",            needs: [{ pos: "OT", tier: 1 }, { pos: "EDGE", tier: 1 }, { pos: "WR", tier: 1 }, { pos: "TE", tier: 1 }, { pos: "CB", tier: 2 }, { pos: "S", tier: 2 }, { pos: "IOL", tier: 2 }] },
-  { abbr: "TB",  name: "Tampa Bay Buccaneers", conf: "NFC South", hashtag: "#WeAreTheKrewe",   needs: [{ pos: "EDGE", tier: 1 }, { pos: "LB", tier: 1 }, { pos: "TE", tier: 1 }, { pos: "CB", tier: 1 }, { pos: "IOL", tier: 2 }, { pos: "WR", tier: 2 }, { pos: "DL", tier: 2 }] },
-  { abbr: "TEN", name: "Tennessee Titans",     conf: "AFC South", hashtag: "#TitanUp",         needs: [{ pos: "RB", tier: 1 }, { pos: "EDGE", tier: 1 }, { pos: "LB", tier: 1 }, { pos: "WR", tier: 1 }, { pos: "IOL", tier: 2 }, { pos: "OT", tier: 2 }, { pos: "CB", tier: 2 }] },
-  { abbr: "WAS", name: "Washington Commanders",conf: "NFC East",  hashtag: "#RaiseHail",       needs: [{ pos: "WR", tier: 1 }, { pos: "RB", tier: 1 }, { pos: "S", tier: 1 }, { pos: "EDGE", tier: 1 }, { pos: "LB", tier: 2 }, { pos: "CB", tier: 2 }, { pos: "IOL", tier: 2 }] },
-];
+const TIERS = {
+  1: { label: "Critical", color: "var(--accent2)" },
+  2: { label: "High", color: "var(--gold)" },
+} as const;
 
-const POS_COLORS: Record<string, { color: string; bg: string }> = {
-  QB: { color: "#ff6b35", bg: "rgba(255,107,53,0.15)" },
-  WR: { color: "#00e5ff", bg: "rgba(0,229,255,0.1)" },
-  TE: { color: "#ffd700", bg: "rgba(255,215,0,0.1)" },
-  OT: { color: "#a855f7", bg: "rgba(168,85,247,0.1)" },
-  IOL: { color: "#a855f7", bg: "rgba(168,85,247,0.1)" },
-  EDGE: { color: "#ff3d57", bg: "rgba(255,61,87,0.1)" },
-  DL: { color: "#ff8c00", bg: "rgba(255,140,0,0.1)" },
-  LB: { color: "#ffa500", bg: "rgba(255,165,0,0.1)" },
-  CB: { color: "#7fff00", bg: "rgba(127,255,0,0.1)" },
-  S: { color: "#00c882", bg: "rgba(0,200,130,0.1)" },
-  RB: { color: "#ff69b4", bg: "rgba(255,105,180,0.1)" },
-};
+const DIVISIONS = { AFC: AFC_DIVS.map((d) => d.div), NFC: NFC_DIVS.map((d) => d.div) };
 
-const TIER_COLORS = {
-  1: "var(--accent2)",
-  2: "var(--gold)",
-  3: "var(--text3)",
-};
-
-const DIVISIONS: Record<string, string[]> = {
-  AFC: ["AFC East", "AFC North", "AFC South", "AFC West"],
-  NFC: ["NFC East", "NFC North", "NFC South", "NFC West"],
-};
-
-/* eslint-disable @next/next/no-img-element */
-function TeamLogo({ abbr, size = 48 }: { abbr: string; size?: number }) {
-  return (
-    <img
-      src={`https://a.espncdn.com/i/teamlogos/nfl/500/${abbr.toLowerCase()}.png`}
-      alt={abbr}
-      width={size}
-      height={size}
-      style={{ objectFit: "contain" }}
-      onError={(e) => { (e.target as HTMLImageElement).style.opacity = "0.2"; }}
-    />
-  );
+function needsOf(team: Team): { pos: string; tier: keyof typeof TIERS }[] {
+  return [
+    ...team.critical.map((pos) => ({ pos, tier: 1 as const })),
+    ...team.high.map((pos) => ({ pos, tier: 2 as const })),
+  ];
 }
 
 export default function TeamsPage() {
@@ -81,12 +26,12 @@ export default function TeamsPage() {
   const [confFilter, setConfFilter] = useState<"ALL" | "AFC" | "NFC">("ALL");
   const [divFilter, setDivFilter] = useState<string | null>(null);
 
-  const selected = TEAMS_DATA.find((t) => t.abbr === selectedTeam);
+  const selected = TEAMS.find((t) => t.abbr === selectedTeam);
 
-  const visibleTeams = TEAMS_DATA.filter((t) => {
+  const visibleTeams = TEAMS.filter((t) => {
     if (confFilter === "ALL") return true;
-    if (divFilter) return t.conf === divFilter;
-    return t.conf.startsWith(confFilter);
+    if (divFilter) return t.division === divFilter;
+    return t.division.startsWith(confFilter);
   });
 
   const handleConfFilter = (c: "ALL" | "AFC" | "NFC") => {
@@ -101,14 +46,10 @@ export default function TeamsPage() {
         className="px-4 md:px-8 py-5 border-b"
         style={{
           borderColor: "var(--border)",
-          background: "linear-gradient(180deg, rgba(255,215,0,0.04) 0%, transparent 100%)",
         }}
       >
-        <div className="text-[10px] uppercase tracking-widest mb-1" style={{ color: "var(--gold)", letterSpacing: "0.15em" }}>
-          2026 NFL Draft
-        </div>
         <h1 className="text-2xl md:text-3xl font-black" style={{ fontFamily: "var(--font-orbitron, monospace)", color: "var(--text)" }}>
-          Team <span style={{ color: "var(--gold)" }}>Needs</span> Matrix
+          {DRAFT_YEAR} Team <span style={{ color: "var(--gold)" }}>Needs</span>
         </h1>
       </div>
 
@@ -123,7 +64,7 @@ export default function TeamsPage() {
             <button
               key={c}
               onClick={() => handleConfFilter(c)}
-              className="px-3 py-1.5 rounded text-[10px] font-bold uppercase tracking-wider transition-all flex-shrink-0"
+              className="px-3 py-1.5 rounded text-[11px] font-bold uppercase tracking-wider transition flex-shrink-0"
               style={{
                 background: active
                   ? isAFC ? "rgba(220,40,40,0.15)" : isNFC ? "rgba(30,60,200,0.15)" : "rgba(0,229,255,0.12)"
@@ -153,7 +94,7 @@ export default function TeamsPage() {
                 <button
                   key={div}
                   onClick={() => setDivFilter(active ? null : div)}
-                  className="px-3 py-1.5 rounded text-[10px] font-bold uppercase tracking-wider transition-all"
+                  className="px-3 py-1.5 rounded text-[11px] font-bold uppercase tracking-wider transition"
                   style={{
                     background: active
                       ? isAFC ? "rgba(220,40,40,0.1)" : "rgba(30,60,200,0.1)"
@@ -174,7 +115,7 @@ export default function TeamsPage() {
           </>
         )}
 
-        <span className="ml-auto text-[10px]" style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
+        <span className="ml-auto text-[11px]" style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
           {visibleTeams.length} team{visibleTeams.length !== 1 ? "s" : ""}
         </span>
       </div>
@@ -192,25 +133,25 @@ export default function TeamsPage() {
               <div>
                 <div className="font-black text-lg" style={{ fontFamily: "var(--font-orbitron, monospace)", color: "var(--accent)" }}>{selected.abbr}</div>
                 <div className="text-xs" style={{ color: "var(--text2)" }}>{selected.name}</div>
-                <div className="text-[10px]" style={{ color: "var(--text3)" }}>{selected.conf}</div>
+                <div className="text-[11px]" style={{ color: "var(--text3)" }}>{selected.division}</div>
               </div>
               <button
                 onClick={() => setSelectedTeam(null)}
-                className="ml-auto text-xs px-2 py-1 rounded"
+                aria-label="Close"
+                className="ml-auto p-2.5 rounded"
                 style={{ background: "var(--panel)", border: "1px solid var(--border)", color: "var(--text3)" }}
               >
-                ✕
+                <CloseIcon />
               </button>
             </div>
             <div className="flex flex-wrap gap-2">
-              {selected.needs.map(({ pos, tier }) => {
-                const posC = POS_COLORS[pos] || { color: "#8fa3bf", bg: "rgba(143,163,191,0.1)" };
-                const tierLabel = tier === 1 ? "Critical" : tier === 2 ? "High" : "Moderate";
-                const tierColor = TIER_COLORS[tier as keyof typeof TIER_COLORS];
+              {needsOf(selected).map(({ pos, tier }) => {
+                const posC = getPositionColor(pos);
+                const { label: tierLabel, color: tierColor } = TIERS[tier];
                 return (
-                  <div key={pos} className="flex items-center gap-1.5 px-2.5 py-1.5 rounded" style={{ background: posC.bg, border: `1px solid ${posC.color}25` }}>
+                  <div key={pos} className="flex items-center gap-1.5 px-2.5 py-1.5 rounded" style={{ background: posC.bg, border: `1px solid ${alpha(posC.color, 15)}` }}>
                     <span className="text-xs font-bold" style={{ color: posC.color, fontFamily: "var(--font-orbitron, monospace)" }}>{pos}</span>
-                    <span className="text-[9px]" style={{ color: tierColor }}>{tierLabel}</span>
+                    <span className="text-[11px]" style={{ color: tierColor }}>{tierLabel}</span>
                   </div>
                 );
               })}
@@ -230,18 +171,17 @@ export default function TeamsPage() {
               const logoSize = isDivView ? 60 : isConfView ? 40 : 28;
               const abbrSize = isDivView ? "20px" : isConfView ? "15px" : "13px";
               const badgePad = isDivView ? "4px 8px" : isConfView ? "3px 7px" : "2px 6px";
-              const badgeFontSize = isDivView ? "11px" : isConfView ? "10px" : "9px";
 
               return (
-                <div
+                <button
                   key={team.abbr}
                   onClick={() => setSelectedTeam(isSelected ? null : team.abbr)}
-                  className="rounded-xl cursor-pointer transition-all duration-150 hover:translate-y-[-2px] flex flex-col"
+                  aria-pressed={isSelected}
+                  className="team-card rounded-xl text-left transition flex flex-col"
                   style={{
                     background: isSelected ? "rgba(0,229,255,0.08)" : "var(--panel)",
                     border: `1px solid ${isSelected ? "rgba(0,229,255,0.3)" : "var(--border)"}`,
                     padding: isDivView ? "24px" : isConfView ? "18px" : "14px",
-                    boxShadow: isSelected ? "0 0 20px rgba(0,229,255,0.08)" : "none",
                   }}
                 >
                   {/* Header: logo + name block + conf */}
@@ -263,38 +203,38 @@ export default function TeamsPage() {
                       {(isDivView || isConfView) && (
                         <div
                           className="truncate mt-0.5"
-                          style={{ color: "var(--text3)", fontSize: isDivView ? "12px" : "10px" }}
+                          style={{ color: "var(--text3)", fontSize: 12 }}
                         >
                           {team.name}
                         </div>
                       )}
                     </div>
-                    <span className="text-[9px] uppercase flex-shrink-0" style={{ color: "var(--text3)" }}>
-                      {isDivView ? team.conf.split(" ")[1] : team.conf}
+                    <span className="text-[11px] uppercase flex-shrink-0" style={{ color: "var(--text3)" }}>
+                      {isDivView ? team.division.split(" ")[1] : team.division}
                     </span>
                   </div>
 
                   {/* Team name for compact view */}
                   {!isDivView && !isConfView && (
-                    <div className="text-[10px] mb-2.5" style={{ color: "var(--text3)" }}>
+                    <div className="text-[11px] mb-2.5" style={{ color: "var(--text3)" }}>
                       {team.name}
                     </div>
                   )}
 
                   {/* Need badges */}
                   <div className="flex flex-wrap gap-1.5 flex-1">
-                    {team.needs.map(({ pos, tier }) => {
-                      const posC = POS_COLORS[pos] || { color: "#8fa3bf", bg: "rgba(143,163,191,0.1)" };
+                    {needsOf(team).map(({ pos, tier }) => {
+                      const posC = getPositionColor(pos);
                       return (
                         <span
                           key={pos}
                           className="rounded font-medium"
                           style={{
-                            color: tier === 1 ? posC.color : `${posC.color}80`,
-                            background: tier === 1 ? posC.bg : `${posC.bg.replace("0.1", "0.04")}`,
-                            border: `1px solid ${tier === 1 ? `${posC.color}35` : `${posC.color}12`}`,
+                            color: tier === 1 ? posC.color : "var(--text2)",
+                            background: tier === 1 ? posC.bg : "transparent",
+                            border: `1px solid ${tier === 1 ? alpha(posC.color, 21) : "var(--border)"}`,
                             fontFamily: "var(--font-orbitron, monospace)",
-                            fontSize: badgeFontSize,
+                            fontSize: 11,
                             padding: badgePad,
                             letterSpacing: "0.05em",
                           }}
@@ -312,7 +252,6 @@ export default function TeamsPage() {
                         color: "var(--text3)",
                         fontFamily: "var(--font-barlow, sans-serif)",
                         letterSpacing: "0.02em",
-                        opacity: 0.6,
                         fontSize: isDivView ? "15px" : "12px",
                         fontWeight: 600,
                       }}
@@ -320,7 +259,7 @@ export default function TeamsPage() {
                       {team.hashtag}
                     </span>
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>
@@ -343,24 +282,23 @@ export default function TeamsPage() {
                 {selected.name}
               </div>
               <div className="text-xs mt-0.5" style={{ color: "var(--text3)" }}>
-                {selected.conf}
+                {selected.division}
               </div>
             </div>
 
             <div className="p-5 flex-1">
-              <div className="text-[9px] uppercase tracking-widest mb-3" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>
+              <div className="text-[11px] uppercase tracking-widest mb-3" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>
                 Positional Needs
               </div>
               <div className="space-y-3">
-                {selected.needs.map(({ pos, tier }) => {
-                  const posC = POS_COLORS[pos] || { color: "#8fa3bf", bg: "rgba(143,163,191,0.1)" };
-                  const tierLabel = tier === 1 ? "Critical" : tier === 2 ? "High" : "Moderate";
-                  const tierColor = TIER_COLORS[tier as keyof typeof TIER_COLORS];
+                {needsOf(selected).map(({ pos, tier }) => {
+                  const posC = getPositionColor(pos);
+                  const { label: tierLabel, color: tierColor } = TIERS[tier];
                   return (
                     <div
                       key={pos}
                       className="flex items-center justify-between p-3 rounded"
-                      style={{ background: posC.bg, border: `1px solid ${posC.color}20` }}
+                      style={{ background: posC.bg, border: `1px solid ${alpha(posC.color, 13)}` }}
                     >
                       <span
                         className="font-bold text-sm"
@@ -369,10 +307,10 @@ export default function TeamsPage() {
                         {pos}
                       </span>
                       <span
-                        className="text-[10px] px-2 py-0.5 rounded"
+                        className="text-[11px] px-2 py-0.5 rounded"
                         style={{
                           color: tierColor,
-                          background: `${tierColor}15`,
+                          background: alpha(tierColor, 10),
                           fontFamily: "var(--font-barlow, sans-serif)",
                           letterSpacing: "0.05em",
                         }}
@@ -385,17 +323,13 @@ export default function TeamsPage() {
               </div>
 
               <div className="mt-4 pt-4 border-t" style={{ borderColor: "var(--border)" }}>
-                <div className="text-[9px] uppercase tracking-widest mb-2" style={{ color: "var(--text3)" }}>
+                <div className="text-[11px] uppercase tracking-widest mb-2" style={{ color: "var(--text3)" }}>
                   Legend
                 </div>
-                {[
-                  { tier: 1, label: "Critical Need", color: "var(--accent2)" },
-                  { tier: 2, label: "High Need", color: "var(--gold)" },
-                  { tier: 3, label: "Moderate Need", color: "var(--text3)" },
-                ].map(({ tier, label, color }) => (
-                  <div key={tier} className="flex items-center gap-2 mb-1.5">
+                {Object.values(TIERS).map(({ label, color }) => (
+                  <div key={label} className="flex items-center gap-2 mb-1.5">
                     <div className="w-2 h-2 rounded-full" style={{ background: color }} />
-                    <span className="text-xs" style={{ color: "var(--text2)" }}>{label}</span>
+                    <span className="text-xs" style={{ color: "var(--text2)" }}>{label} Need</span>
                   </div>
                 ))}
               </div>

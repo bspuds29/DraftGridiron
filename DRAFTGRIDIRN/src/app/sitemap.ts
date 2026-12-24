@@ -1,16 +1,21 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { SEED_PROSPECTS } from "@/lib/prospects-data";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base =
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://draftgridiron.vercel.app";
-  const now = new Date();
-  return [
-    { url: base,                    lastModified: now, changeFrequency: "daily",   priority: 1.0 },
-    { url: `${base}/players`,       lastModified: now, changeFrequency: "daily",   priority: 0.9 },
-    { url: `${base}/mock`,          lastModified: now, changeFrequency: "weekly",  priority: 0.9 },
-    { url: `${base}/teams`,         lastModified: now, changeFrequency: "weekly",  priority: 0.8 },
-    { url: `${base}/compare`,       lastModified: now, changeFrequency: "weekly",  priority: 0.8 },
-    { url: `${base}/analytics`,     lastModified: now, changeFrequency: "weekly",  priority: 0.7 },
-    { url: `${base}/redraft`,       lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+  const pages: MetadataRoute.Sitemap = [
+    { url: SITE_URL, changeFrequency: "daily", priority: 1.0 },
+    { url: `${SITE_URL}/players`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${SITE_URL}/mock`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/teams`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/compare`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/analytics`, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${SITE_URL}/redraft`, changeFrequency: "monthly", priority: 0.6 },
   ];
+  const players: MetadataRoute.Sitemap = SEED_PROSPECTS.map((p) => ({
+    url: `${SITE_URL}/players/${p.slug}`,
+    changeFrequency: "weekly",
+    priority: 0.5,
+  }));
+  return [...pages, ...players];
 }

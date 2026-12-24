@@ -1,11 +1,10 @@
 "use client";
 
-import combineMatchesRaw from "@/lib/combine-matches.json";
-import { Prospect } from "@/types";
+import { formatBroadJump, alpha } from "@/lib/utils";
+import type { Prospect } from "@/types";
+import { DRAFT_YEAR } from "@/lib/site";
 
-const combineMatches = combineMatchesRaw as Record<string, HistoricalMatch[]>;
-
-interface HistoricalMatch {
+export interface HistoricalMatch {
   name: string;
   pos: string;
   school: string;
@@ -23,6 +22,7 @@ interface HistoricalMatch {
 
 interface Props {
   prospect: Prospect;
+  matches: HistoricalMatch[];
   posColor: string;
 }
 
@@ -43,9 +43,7 @@ function fmtIn(val: number | null | undefined): string {
   return `${val % 1 === 0 ? String(Math.round(val)) : val.toFixed(1)}"`;
 }
 
-export default function PastDraftComparisons({ prospect, posColor }: Props) {
-  const matches: HistoricalMatch[] = combineMatches[prospect.id] || [];
-
+export default function PastDraftComparisons({ prospect, matches, posColor }: Props) {
   if (matches.length === 0) {
     return (
       <div
@@ -74,7 +72,7 @@ export default function PastDraftComparisons({ prospect, posColor }: Props) {
     higherIsBetter: boolean;
   }
 
-  const rows: MeasRow[] = [
+  const allRows: MeasRow[] = [
     {
       label: "Height",
       prospectVal: prospect.height_in,
@@ -107,7 +105,7 @@ export default function PastDraftComparisons({ prospect, posColor }: Props) {
       label: "Broad Jump",
       prospectVal: prospect.broad_jump_in,
       matchVals: matches.map((m) => m.broad),
-      format: fmtIn,
+      format: formatBroadJump,
       higherIsBetter: true,
     },
     {
@@ -131,7 +129,8 @@ export default function PastDraftComparisons({ prospect, posColor }: Props) {
       format: (v) => (v == null ? "—" : `${fmtDec(v, 2)}s`),
       higherIsBetter: false,
     },
-  ].filter((row) => {
+  ];
+  const rows = allRows.filter((row) => {
     const allVals = [row.prospectVal ?? null, ...row.matchVals];
     return allVals.filter((v) => v != null).length >= 2;
   });
@@ -140,7 +139,7 @@ export default function PastDraftComparisons({ prospect, posColor }: Props) {
     <div className="space-y-6">
       {/* Section label */}
       <div
-        className="text-[10px] uppercase tracking-widest font-semibold"
+        className="text-[11px] uppercase tracking-widest font-semibold"
         style={{ color: "var(--text3)", letterSpacing: "0.12em" }}
       >
         Historical Combine Comparisons
@@ -155,15 +154,15 @@ export default function PastDraftComparisons({ prospect, posColor }: Props) {
         <div
           className="rounded-lg p-4 text-center"
           style={{
-            background: `${posColor}12`,
-            border: `2px solid ${posColor}40`,
+            background: alpha(posColor, 7),
+            border: `2px solid ${alpha(posColor, 25)}`,
           }}
         >
           <div
-            className="text-[9px] uppercase tracking-widest mb-1.5"
+            className="text-[11px] uppercase tracking-widest mb-1.5"
             style={{ color: posColor, letterSpacing: "0.1em" }}
           >
-            2026 Draft
+            {DRAFT_YEAR} Draft
           </div>
           <div
             className="text-sm font-bold leading-tight"
@@ -171,12 +170,12 @@ export default function PastDraftComparisons({ prospect, posColor }: Props) {
           >
             {prospect.name}
           </div>
-          <div className="text-[10px] mt-1" style={{ color: "var(--text3)" }}>
+          <div className="text-[11px] mt-1" style={{ color: "var(--text3)" }}>
             {prospect.position} · {prospect.school}
           </div>
           {prospect.overall_rank && (
             <div
-              className="text-[10px] mt-1.5 font-semibold"
+              className="text-[11px] mt-1.5 font-semibold"
               style={{ color: posColor }}
             >
               #{prospect.overall_rank} Overall
@@ -192,7 +191,7 @@ export default function PastDraftComparisons({ prospect, posColor }: Props) {
             style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
           >
             <div
-              className="text-[9px] uppercase tracking-widest mb-1.5"
+              className="text-[11px] uppercase tracking-widest mb-1.5"
               style={{ color: "var(--text3)", letterSpacing: "0.1em" }}
             >
               {match.year} Draft
@@ -203,11 +202,11 @@ export default function PastDraftComparisons({ prospect, posColor }: Props) {
             >
               {match.name}
             </div>
-            <div className="text-[10px] mt-1" style={{ color: "var(--text3)" }}>
+            <div className="text-[11px] mt-1" style={{ color: "var(--text3)" }}>
               {match.pos} · {match.school}
             </div>
             <div
-              className="inline-block text-[10px] mt-1.5 px-2 py-0.5 rounded font-semibold"
+              className="inline-block text-[11px] mt-1.5 px-2 py-0.5 rounded font-semibold"
               style={{
                 background: "rgba(0,200,100,0.1)",
                 border: "1px solid rgba(0,200,100,0.25)",
@@ -231,7 +230,7 @@ export default function PastDraftComparisons({ prospect, posColor }: Props) {
             style={{ borderColor: "var(--border)", background: "var(--bg2)" }}
           >
             <span
-              className="text-[10px] uppercase tracking-widest font-semibold"
+              className="text-[11px] uppercase tracking-widest font-semibold"
               style={{ color: posColor, letterSpacing: "0.12em" }}
             >
               Measurables
@@ -245,7 +244,7 @@ export default function PastDraftComparisons({ prospect, posColor }: Props) {
                   style={{
                     padding: "8px 20px",
                     textAlign: "left",
-                    fontSize: 10,
+                    fontSize: 11,
                     fontWeight: 600,
                     color: "var(--text3)",
                     textTransform: "uppercase",
@@ -260,7 +259,7 @@ export default function PastDraftComparisons({ prospect, posColor }: Props) {
                   style={{
                     padding: "8px 16px",
                     textAlign: "center",
-                    fontSize: 10,
+                    fontSize: 11,
                     fontWeight: 600,
                     color: posColor,
                     textTransform: "uppercase",
@@ -276,7 +275,7 @@ export default function PastDraftComparisons({ prospect, posColor }: Props) {
                     style={{
                       padding: "8px 16px",
                       textAlign: "center",
-                      fontSize: 10,
+                      fontSize: 11,
                       fontWeight: 600,
                       color: "var(--text3)",
                       textTransform: "uppercase",
@@ -308,7 +307,7 @@ export default function PastDraftComparisons({ prospect, posColor }: Props) {
                     style={{
                       borderBottom: "1px solid var(--border)",
                       background:
-                        ri % 2 === 0 ? "transparent" : "rgba(255,255,255,0.01)",
+                        ri % 2 === 0 ? "transparent" : "var(--tint)",
                     }}
                   >
                     <td

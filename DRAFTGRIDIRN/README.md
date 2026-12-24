@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Draft Gridiron
 
-## Getting Started
-xx
-First, run the development server:
+NFL draft big board, prospect profiles, mock draft simulator, team needs, analytics and historical redrafts.
+
+Built with Next.js (App Router), React, TypeScript, Tailwind CSS and Recharts. Every page is static. There is no database: prospect data lives in `src/lib`, and each visitor's notes, custom board and mock draft are saved in their own browser.
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Before pushing:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run typecheck && npm run lint && npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where things are
 
-## Learn More
+| Path | What it holds |
+| --- | --- |
+| `src/lib/site.ts` | Draft year, draft date, site name and URL. Start here for a new draft class. |
+| `src/lib/prospects-data.ts` | Prospect rankings, grades and measurables |
+| `src/lib/scouting-reports.ts` | Written reports, served one at a time from `/api/reports/[id]` |
+| `src/lib/teams.ts` | Teams, divisions and draft needs, shared by Teams, Mock Draft and Redraft |
+| `src/lib/historical-data.ts` | Past draft classes used by Redraft |
+| `src/lib/cfbd-*.json` | College stats and headshots written by the scripts below |
+| `src/app/mock/MockClient.tsx` | Mock draft, pick order and trade logic |
 
-To learn more about Next.js, take a look at the following resources:
+## Data scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The CollegeFootballData scripts need an API key. Put `CFBD_API_KEY=...` in `.env.local`, which git ignores, then run:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+node --env-file=.env.local scripts/fetch-cfbd-stats.mjs
+node --env-file=.env.local scripts/fetch-headshots.mjs
+```
 
-## Deploy on Vercel
+## Environment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`NEXT_PUBLIC_SITE_URL` (optional) sets the public address used in the sitemap and share links. Without it, the Vercel production address is used.

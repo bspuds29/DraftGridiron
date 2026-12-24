@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Orbitron, Barlow_Condensed, Space_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
-import AnimatedGrid from "@/components/layout/AnimatedGrid";
-import ScanlineOverlay from "@/components/layout/ScanlineOverlay";
-import ThemeProvider from "@/components/layout/ThemeProvider";
+import ThemeProvider, { THEME_SCRIPT } from "@/components/layout/ThemeProvider";
+import { SEED_PROSPECTS } from "@/lib/prospects-data";
+import { DRAFT_YEAR, OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const orbitron = Orbitron({
   subsets: ["latin"],
@@ -25,50 +25,22 @@ const spaceMono = Space_Mono({
   weight: ["400", "700"],
 });
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://draftgridiron.vercel.app";
-const OG_IMAGE = "https://i.ibb.co/5hkvXGZr/Modern-DG-logo-with-gradient-colors.png";
+const TITLE = `${SITE_NAME} | ${DRAFT_YEAR} NFL Draft Big Board & Analytics`;
+const DESCRIPTION = `${SITE_NAME}: ${DRAFT_YEAR} NFL Draft big board with ${SEED_PROSPECTS.length} ranked prospects, combine measurables, scouting reports, mock draft simulator, team needs, and advanced analytics.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: "Draft Gridiron | 2026 NFL Draft Big Board & Analytics",
-    template: "%s | Draft Gridiron",
-  },
-  description:
-    "Draft Gridiron — 2026 NFL Draft big board with 713 ranked prospects, combine measurables, scouting reports, mock draft simulator, team needs, and advanced analytics.",
-  keywords: [
-    "2026 NFL Draft",
-    "NFL Draft Big Board 2026",
-    "NFL Draft Prospects 2026",
-    "NFL Mock Draft 2026",
-    "NFL Draft Rankings",
-    "NFL Combine 2026",
-    "NFL Draft Scouting Reports",
-    "NFL Draft Team Needs",
-    "NFL Draft Analytics",
-    "Draft Gridiron",
-  ],
-  authors: [{ name: "Draft Gridiron" }],
-  robots: { index: true, follow: true },
-  alternates: { canonical: SITE_URL },
+  title: { default: TITLE, template: `%s | ${SITE_NAME}` },
+  description: DESCRIPTION,
+  authors: [{ name: SITE_NAME }],
   openGraph: {
     type: "website",
-    siteName: "Draft Gridiron",
-    url: SITE_URL,
-    title: "Draft Gridiron | 2026 NFL Draft Big Board & Analytics",
-    description:
-      "713 ranked prospects, combine measurables, mock draft simulator, team needs matrix, and advanced analytics for the 2026 NFL Draft.",
-    images: [{ url: OG_IMAGE, width: 512, height: 512, alt: "Draft Gridiron" }],
+    siteName: SITE_NAME,
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: OG_IMAGE, width: 512, height: 512, alt: SITE_NAME }],
   },
-  twitter: {
-    card: "summary",
-    site: "@DraftGridiron",
-    title: "Draft Gridiron | 2026 NFL Draft Big Board & Analytics",
-    description:
-      "713 ranked prospects, mock draft simulator, combine measurables, and team needs for the 2026 NFL Draft.",
-    images: [OG_IMAGE],
-  },
+  twitter: { card: "summary", site: "@DraftGridiron", title: TITLE, description: DESCRIPTION, images: [OG_IMAGE] },
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
@@ -77,6 +49,34 @@ export const metadata: Metadata = {
     apple: OG_IMAGE,
   },
 };
+
+export const viewport: Viewport = { themeColor: "#050810" };
+
+const STRUCTURED_DATA = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      description: DESCRIPTION,
+      potentialAction: {
+        "@type": "SearchAction",
+        target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/players?q={search_term_string}` },
+        "query-input": "required name=search_term_string",
+      },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: { "@type": "ImageObject", url: OG_IMAGE },
+      sameAs: ["https://x.com/DraftGridiron"],
+    },
+  ],
+});
 
 export default function RootLayout({
   children,
@@ -87,50 +87,15 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${orbitron.variable} ${barlowCondensed.variable} ${spaceMono.variable}`}
+      suppressHydrationWarning
     >
-      <body style={{ background: "var(--bg)", color: "var(--text)" }}>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@graph": [
-                {
-                  "@type": "WebSite",
-                  "@id": `${SITE_URL}/#website`,
-                  url: SITE_URL,
-                  name: "Draft Gridiron",
-                  description:
-                    "2026 NFL Draft big board, prospect profiles, mock draft simulator, team needs, and advanced analytics.",
-                  potentialAction: {
-                    "@type": "SearchAction",
-                    target: {
-                      "@type": "EntryPoint",
-                      urlTemplate: `${SITE_URL}/players?q={search_term_string}`,
-                    },
-                    "query-input": "required name=search_term_string",
-                  },
-                },
-                {
-                  "@type": "Organization",
-                  "@id": `${SITE_URL}/#organization`,
-                  name: "Draft Gridiron",
-                  url: SITE_URL,
-                  logo: {
-                    "@type": "ImageObject",
-                    url: OG_IMAGE,
-                  },
-                  sameAs: ["https://twitter.com/DraftGridiron"],
-                },
-              ],
-            }),
-          }}
-        />
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: STRUCTURED_DATA }} />
+        <a href="#main" className="skip-link">Skip to content</a>
         <ThemeProvider>
-          <AnimatedGrid />
-          <ScanlineOverlay />
           <Header />
-          <main className="relative z-10">{children}</main>
+          <main id="main">{children}</main>
         </ThemeProvider>
       </body>
     </html>

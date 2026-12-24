@@ -2,25 +2,16 @@
 
 import { useState, useMemo } from "react";
 import { SEED_PROSPECTS } from "@/lib/prospects-data";
-import { Position, POSITIONS, RoundProjection } from "@/types";
-import { getPositionColor, formatHeight, formatForty, formatRAS, formatMeasurement } from "@/lib/utils";
+import { Position, POSITIONS } from "@/types";
+import { formatBroadJump, alpha, getPositionColor, formatForty, formatRAS, formatMeasurement } from "@/lib/utils";
+import { DRAFT_YEAR } from "@/lib/site";
 import Link from "next/link";
 import {
   BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip,
-  ResponsiveContainer, ScatterChart, Scatter,
+  ResponsiveContainer,
 } from "recharts";
 
-// ─── Position accent colors ───────────────────────────────────────────────────
-function getPosAccent(pos: string): string {
-  const map: Record<string, string> = {
-    QB: "#ff6b35", RB: "#ff69b4", WR: "#00e5ff", TE: "#ffd700",
-    OT: "#a855f7", IOL: "#a855f7", EDGE: "#ff3d57", DL: "#ff8c00",
-    LB: "#ffa500", CB: "#7fff00", S: "#00c882", K: "#8fa3bf", P: "#8fa3bf", LS: "#6b7f9a",
-  };
-  return map[pos] || "#00e5ff";
-}
-
-const ROUND_ORDER: RoundProjection[] = ["R1", "R2", "R3", "R4-7", "UDFA"];
+const getPosAccent = (position: string) => getPositionColor(position).color;
 
 const MODULE_TABS = [
   { id: 1, label: "Class Summary" },
@@ -34,16 +25,16 @@ type ModuleId = 1 | 2 | 4 | 5;
 function StatCard({ label, value, sub, color }: { label: string; value: string | number; sub?: string; color?: string }) {
   return (
     <div className="rounded-lg p-4" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
-      <div className="text-[9px] uppercase tracking-widest mb-1" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>{label}</div>
+      <div className="text-[11px] uppercase tracking-widest mb-1" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>{label}</div>
       <div className="text-2xl font-black" style={{ color: color || "var(--accent)", fontFamily: "var(--font-orbitron, monospace)" }}>{value}</div>
-      {sub && <div className="text-[10px] mt-1" style={{ color: "var(--text3)" }}>{sub}</div>}
+      {sub && <div className="text-[11px] mt-1" style={{ color: "var(--text3)" }}>{sub}</div>}
     </div>
   );
 }
 
 function SectionLabel({ text, color }: { text: string; color?: string }) {
   return (
-    <div className="text-[10px] uppercase tracking-widest font-semibold mb-4" style={{ color: color || "var(--text3)", letterSpacing: "0.15em", fontFamily: "var(--font-orbitron, monospace)" }}>
+    <div className="text-[11px] uppercase tracking-widest font-semibold mb-4" style={{ color: color || "var(--text3)", letterSpacing: "0.15em", fontFamily: "var(--font-orbitron, monospace)" }}>
       {text}
     </div>
   );
@@ -70,7 +61,7 @@ function ClassSummary() {
       grouped[p.position].push(p);
     });
     return grouped;
-  }, []);
+  }, [prospects]);
 
   const posOrder: Position[] = ["QB", "RB", "WR", "TE", "OT", "IOL", "EDGE", "DL", "LB", "CB", "S", "K", "P"];
 
@@ -78,7 +69,7 @@ function ClassSummary() {
     <div className="space-y-8">
       {/* Stat cards */}
       <div>
-        <SectionLabel text="2026 Draft Class at a Glance" />
+        <SectionLabel text={`${DRAFT_YEAR} Draft Class at a Glance`} />
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
           <StatCard label="Total Prospects" value={prospects.length} sub="in database" />
           <StatCard label="Avg Grade" value={avgGrade} sub="out of 100" color="var(--gold)" />
@@ -99,18 +90,18 @@ function ClassSummary() {
             return (
               <div key={pos} className="rounded-lg overflow-hidden" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
                 <div className="px-4 py-2.5 border-b flex items-center justify-between" style={{ borderColor: "var(--border)", background: "var(--bg2)" }}>
-                  <span className="text-[10px] uppercase font-bold tracking-widest" style={{ color, letterSpacing: "0.12em" }}>{pos}</span>
-                  <span className="text-[9px]" style={{ color: "var(--text3)" }}>{byPosition[pos]?.length || 0} total</span>
+                  <span className="text-[11px] uppercase font-bold tracking-widest" style={{ color, letterSpacing: "0.12em" }}>{pos}</span>
+                  <span className="text-[11px]" style={{ color: "var(--text3)" }}>{byPosition[pos]?.length || 0} total</span>
                 </div>
                 {group.map((p, i) => (
-                  <Link key={p.id} href={`/players/${p.slug || p.id}`}
+                  <Link key={p.id} href={`/players/${p.slug}`}
                     className="flex items-center gap-3 px-4 py-2 border-b transition-colors hover:opacity-80"
-                    style={{ borderColor: "var(--border)", background: i % 2 === 0 ? "transparent" : "rgba(255,255,255,0.01)" }}>
-                    <span className="text-[10px] font-bold w-4 flex-shrink-0" style={{ color: i === 0 ? color : "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
+                    style={{ borderColor: "var(--border)", background: i % 2 === 0 ? "transparent" : "var(--tint)" }}>
+                    <span className="text-[11px] font-bold w-4 flex-shrink-0" style={{ color: i === 0 ? color : "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
                       {i + 1}
                     </span>
                     <span className="text-xs font-semibold flex-1 truncate" style={{ color: "var(--text)" }}>{p.name}</span>
-                    <span className="text-[10px] font-bold flex-shrink-0" style={{ color, fontFamily: "var(--font-space-mono, monospace)" }}>{p.composite_grade}</span>
+                    <span className="text-[11px] font-bold flex-shrink-0" style={{ color, fontFamily: "var(--font-space-mono, monospace)" }}>{p.composite_grade}</span>
                   </Link>
                 ))}
               </div>
@@ -183,7 +174,7 @@ function PositionScarcity() {
           <div className="flex gap-2">
             {(["r1", "count", "avgGrade"] as const).map(s => (
               <button key={s} onClick={() => setSortBy(s)}
-                className="px-3 py-1 rounded text-[9px] uppercase tracking-wider font-semibold transition-all"
+                className="px-3 py-1 rounded text-[11px] uppercase tracking-wider font-semibold transition"
                 style={{
                   background: sortBy === s ? "rgba(0,229,255,0.12)" : "transparent",
                   border: sortBy === s ? "1px solid rgba(0,229,255,0.3)" : "1px solid var(--border)",
@@ -200,7 +191,7 @@ function PositionScarcity() {
         <div className="rounded-lg p-6" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
           <ResponsiveContainer width="100%" height={340}>
             <BarChart data={barData} margin={{ top: 10, right: 20, bottom: 10, left: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--tint)" />
               <XAxis dataKey="pos" tick={{ fill: "#8fa3bf", fontSize: 11 }} axisLine={{ stroke: "var(--border)" }} tickLine={false} />
               <YAxis tick={{ fill: "#8fa3bf", fontSize: 11 }} axisLine={{ stroke: "var(--border)" }} tickLine={false} />
               <Tooltip contentStyle={{ background: "var(--panel)", border: "1px solid var(--border)", color: "var(--text)", fontSize: 12 }} />
@@ -214,7 +205,7 @@ function PositionScarcity() {
             {Object.entries(roundColors).map(([r, c]) => (
               <div key={r} className="flex items-center gap-1.5">
                 <div className="w-2.5 h-2.5 rounded-sm" style={{ background: c }} />
-                <span className="text-[10px]" style={{ color: "var(--text3)" }}>{r}</span>
+                <span className="text-[11px]" style={{ color: "var(--text3)" }}>{r}</span>
               </div>
             ))}
           </div>
@@ -229,13 +220,13 @@ function PositionScarcity() {
             <thead>
               <tr style={{ borderBottom: "1px solid var(--border)", background: "var(--bg2)" }}>
                 {["Position", "Total", "Avg Grade", "R1", "R2", "R3", "R4-7", "UDFA"].map(h => (
-                  <th key={h} style={{ padding: "8px 16px", textAlign: h === "Position" ? "left" : "center", fontSize: 10, fontWeight: 600, color: "var(--text3)", textTransform: "uppercase", letterSpacing: "0.08em" }}>{h}</th>
+                  <th key={h} style={{ padding: "8px 16px", textAlign: h === "Position" ? "left" : "center", fontSize: 11, fontWeight: 600, color: "var(--text3)", textTransform: "uppercase", letterSpacing: "0.08em" }}>{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {data.map((d, i) => (
-                <tr key={d.pos} style={{ borderBottom: "1px solid var(--border)", background: i % 2 === 0 ? "transparent" : "rgba(255,255,255,0.01)" }}>
+                <tr key={d.pos} style={{ borderBottom: "1px solid var(--border)", background: i % 2 === 0 ? "transparent" : "var(--tint)" }}>
                   <td style={{ padding: "9px 16px" }}>
                     <span className="text-xs font-bold" style={{ color: d.color, fontFamily: "var(--font-orbitron, monospace)" }}>{d.pos}</span>
                   </td>
@@ -248,116 +239,6 @@ function PositionScarcity() {
               ))}
             </tbody>
           </table>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ─── MODULE 3: Value vs. Draft Capital ───────────────────────────────────────
-function ValueVsProjection() {
-  const [posFilter, setPosFilter] = useState<Position | "ALL">("ALL");
-
-  const scatterData = useMemo(() => {
-    const roundVal: Record<string, number> = { R1: 5, R2: 4, R3: 3, "R4-7": 2, UDFA: 1 };
-    return SEED_PROSPECTS
-      .filter(p => p.round_projection && (posFilter === "ALL" || p.position === posFilter))
-      .map(p => ({
-        x: roundVal[p.round_projection!] + (Math.random() * 0.6 - 0.3),
-        y: p.composite_grade,
-        name: p.name,
-        pos: p.position,
-        proj: p.round_projection,
-        rank: p.overall_rank,
-        color: getPosAccent(p.position),
-      }));
-  }, [posFilter]);
-
-  // Over/undervalued: high grade in late round = value pick; low grade in early round = reach
-  const valuePicksR1 = SEED_PROSPECTS.filter(p => p.round_projection === "R1" && p.composite_grade >= 90)
-    .sort((a, b) => b.composite_grade - a.composite_grade).slice(0, 5);
-  const sleepers = SEED_PROSPECTS.filter(p => (p.round_projection === "R3" || p.round_projection === "R4-7") && p.composite_grade >= 82)
-    .sort((a, b) => b.composite_grade - a.composite_grade).slice(0, 5);
-
-  const CustomDot = (props: { cx?: number; cy?: number; payload?: { color: string; name: string } }) => {
-    const { cx, cy, payload } = props;
-    if (!cx || !cy || !payload) return null;
-    return <circle cx={cx} cy={cy} r={4} fill={payload.color} fillOpacity={0.75} stroke="none" />;
-  };
-
-  return (
-    <div className="space-y-8">
-      <div>
-        <div className="flex items-center justify-between mb-4">
-          <SectionLabel text="Grade vs. Round Projection" />
-          <select value={posFilter} onChange={e => setPosFilter(e.target.value as Position | "ALL")}
-            className="px-3 py-1.5 rounded text-xs outline-none"
-            style={{ background: "var(--panel)", border: "1px solid var(--border)", color: "var(--text)" }}>
-            <option value="ALL">All Positions</option>
-            {POSITIONS.map(p => <option key={p} value={p}>{p}</option>)}
-          </select>
-        </div>
-        <div className="rounded-lg p-6" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
-          <div className="text-[10px] uppercase tracking-widest mb-3" style={{ color: "var(--text3)", letterSpacing: "0.1em" }}>
-            Higher grade in a later round = value pick · Lower grade in R1 = potential reach
-          </div>
-          <ResponsiveContainer width="100%" height={380}>
-            <ScatterChart margin={{ top: 10, right: 30, bottom: 20, left: 10 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-              <XAxis dataKey="x" type="number" domain={[0.5, 5.5]}
-                ticks={[1, 2, 3, 4, 5]}
-                tickFormatter={v => ["", "UDFA", "R4-7", "R3", "R2", "R1"][Math.round(v)] || ""}
-                tick={{ fill: "#8fa3bf", fontSize: 11 }} axisLine={{ stroke: "var(--border)" }} tickLine={false} />
-              <YAxis dataKey="y" domain={[45, 102]} tick={{ fill: "#8fa3bf", fontSize: 11 }} axisLine={{ stroke: "var(--border)" }} tickLine={false} label={{ value: "Grade", angle: -90, position: "insideLeft", fill: "#8fa3bf", fontSize: 10 }} />
-              <Tooltip content={({ active, payload }) => {
-                if (!active || !payload?.length) return null;
-                const d = payload[0].payload;
-                return (
-                  <div className="px-3 py-2 rounded text-xs" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
-                    <div className="font-bold mb-1" style={{ color: d.color }}>{d.name}</div>
-                    <div style={{ color: "var(--text2)" }}>{d.pos} · #{d.rank}</div>
-                    <div style={{ color: "var(--text2)" }}>Grade: {d.y.toFixed(0)} · Proj: {d.proj}</div>
-                  </div>
-                );
-              }} />
-              <Scatter data={scatterData} shape={<CustomDot />} />
-            </ScatterChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
-
-      {/* Value picks & sleepers */}
-      <div className="grid grid-cols-2 gap-6">
-        <div>
-          <SectionLabel text="Top R1 Talent" color="#ffd700" />
-          <div className="rounded-lg overflow-hidden" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
-            {valuePicksR1.map((p, i) => (
-              <Link key={p.id} href={`/players/${p.slug || p.id}`}
-                className="flex items-center gap-3 px-4 py-3 border-b transition-colors hover:opacity-80"
-                style={{ borderColor: "var(--border)" }}>
-                <span className="text-[10px] font-bold w-4" style={{ color: "var(--gold)", fontFamily: "var(--font-space-mono, monospace)" }}>{i + 1}</span>
-                <span className="text-xs font-bold flex-shrink-0 px-1.5 py-0.5 rounded" style={{ color: getPosAccent(p.position), background: `${getPosAccent(p.position)}18`, border: `1px solid ${getPosAccent(p.position)}30`, fontFamily: "var(--font-orbitron, monospace)", fontSize: 9 }}>{p.position}</span>
-                <span className="text-xs font-semibold flex-1 truncate" style={{ color: "var(--text)" }}>{p.name}</span>
-                <span className="text-xs font-bold" style={{ color: "var(--gold)", fontFamily: "var(--font-space-mono, monospace)" }}>{p.composite_grade}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-        <div>
-          <SectionLabel text="Day 3 Value Picks" color="#7fff00" />
-          <div className="rounded-lg overflow-hidden" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
-            {sleepers.map((p, i) => (
-              <Link key={p.id} href={`/players/${p.slug || p.id}`}
-                className="flex items-center gap-3 px-4 py-3 border-b transition-colors hover:opacity-80"
-                style={{ borderColor: "var(--border)" }}>
-                <span className="text-[10px] font-bold w-4" style={{ color: "var(--accent3)", fontFamily: "var(--font-space-mono, monospace)" }}>{i + 1}</span>
-                <span className="text-xs font-bold flex-shrink-0 px-1.5 py-0.5 rounded" style={{ color: getPosAccent(p.position), background: `${getPosAccent(p.position)}18`, border: `1px solid ${getPosAccent(p.position)}30`, fontFamily: "var(--font-orbitron, monospace)", fontSize: 9 }}>{p.position}</span>
-                <span className="text-xs font-semibold flex-1 truncate" style={{ color: "var(--text)" }}>{p.name}</span>
-                <span className="text-[9px] font-bold px-1.5 py-0.5 rounded" style={{ color: "var(--accent3)", background: "rgba(127,255,0,0.1)", border: "1px solid rgba(127,255,0,0.25)" }}>{p.round_projection}</span>
-                <span className="text-xs font-bold ml-1" style={{ color: "var(--accent3)", fontFamily: "var(--font-space-mono, monospace)" }}>{p.composite_grade}</span>
-              </Link>
-            ))}
-          </div>
         </div>
       </div>
     </div>
@@ -398,11 +279,11 @@ function AthleticFreaks() {
         <div className="rounded-lg p-6" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={barData} margin={{ top: 5, right: 20, bottom: 5, left: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--tint)" />
               <XAxis dataKey="pos" tick={{ fill: "#8fa3bf", fontSize: 11 }} axisLine={{ stroke: "var(--border)" }} tickLine={false} />
               <YAxis domain={[4, 10]} tick={{ fill: "#8fa3bf", fontSize: 11 }} axisLine={{ stroke: "var(--border)" }} tickLine={false} />
               <Tooltip contentStyle={{ background: "var(--panel)", border: "1px solid var(--border)", fontSize: 12 }}
-                formatter={(val: number, name: string) => [val.toFixed(2), name === "avg" ? "Avg RAS" : "Peak RAS"]} />
+                formatter={(val, name) => [Number(val).toFixed(2), name === "avg" ? "Avg RAS" : "Peak RAS"]} />
               <Bar dataKey="avg" name="avg" radius={[3, 3, 0, 0]}>
                 {barData.map((d, i) => <Cell key={i} fill={d.color} fillOpacity={0.8} />)}
               </Bar>
@@ -419,10 +300,10 @@ function AthleticFreaks() {
         <div className="flex items-center gap-4 mb-4">
           <SectionLabel text={`Athletic Leaderboard (${filtered.length} prospects)`} />
           <div className="flex gap-2 ml-auto items-center">
-            <span className="text-[10px] uppercase tracking-wider" style={{ color: "var(--text3)" }}>RAS Min:</span>
+            <span className="text-[11px] uppercase tracking-wider" style={{ color: "var(--text3)" }}>RAS Min:</span>
             {[7.0, 8.0, 9.0, 9.5].map(v => (
               <button key={v} onClick={() => setRasMin(v)}
-                className="px-2.5 py-1 rounded text-[9px] font-bold uppercase tracking-wider transition-all"
+                className="px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wider transition"
                 style={{
                   background: rasMin === v ? "rgba(0,229,255,0.12)" : "transparent",
                   border: rasMin === v ? "1px solid rgba(0,229,255,0.3)" : "1px solid var(--border)",
@@ -431,8 +312,8 @@ function AthleticFreaks() {
                 {v.toFixed(1)}+
               </button>
             ))}
-            <select value={posFilter} onChange={e => setPosFilter(e.target.value as Position | "ALL")}
-              className="px-3 py-1.5 rounded text-xs outline-none ml-2"
+            <select aria-label="Position" value={posFilter} onChange={e => setPosFilter(e.target.value as Position | "ALL")}
+              className="px-3 py-1.5 rounded text-xs ml-2"
               style={{ background: "var(--panel)", border: "1px solid var(--border)", color: "var(--text)" }}>
               <option value="ALL">All Positions</option>
               {POSITIONS.map(p => <option key={p} value={p}>{p}</option>)}
@@ -445,7 +326,7 @@ function AthleticFreaks() {
             <thead>
               <tr style={{ borderBottom: "1px solid var(--border)", background: "var(--bg2)" }}>
                 {["Rk", "Prospect", "Pos", "School", "RAS", "40-yd", "Vertical", "Broad Jump", "Grade"].map(h => (
-                  <th key={h} style={{ padding: "8px 14px", textAlign: h === "Prospect" || h === "School" ? "left" : "center", fontSize: 10, fontWeight: 600, color: "var(--text3)", textTransform: "uppercase", letterSpacing: "0.08em" }}>{h}</th>
+                  <th key={h} style={{ padding: "8px 14px", textAlign: h === "Prospect" || h === "School" ? "left" : "center", fontSize: 11, fontWeight: 600, color: "var(--text3)", textTransform: "uppercase", letterSpacing: "0.08em" }}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -453,19 +334,19 @@ function AthleticFreaks() {
               {filtered.map((p, i) => {
                 const color = getPosAccent(p.position);
                 return (
-                  <tr key={p.id} style={{ borderBottom: "1px solid var(--border)", background: i % 2 === 0 ? "transparent" : "rgba(255,255,255,0.01)" }}>
+                  <tr key={p.id} style={{ borderBottom: "1px solid var(--border)", background: i % 2 === 0 ? "transparent" : "var(--tint)" }}>
                     <td style={{ padding: "9px 14px", textAlign: "center", fontSize: 11, color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>{i + 1}</td>
                     <td style={{ padding: "9px 14px" }}>
-                      <Link href={`/players/${p.slug || p.id}`} className="text-xs font-semibold hover:opacity-80" style={{ color: "var(--text)" }}>{p.name}</Link>
+                      <Link href={`/players/${p.slug}`} className="text-xs font-semibold hover:opacity-80" style={{ color: "var(--text)" }}>{p.name}</Link>
                     </td>
                     <td style={{ padding: "9px 14px", textAlign: "center" }}>
-                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded" style={{ color, background: `${color}18`, border: `1px solid ${color}30`, fontFamily: "var(--font-orbitron, monospace)" }}>{p.position}</span>
+                      <span className="text-[11px] font-bold px-1.5 py-0.5 rounded" style={{ color, background: alpha(color, 9), border: `1px solid ${alpha(color, 19)}`, fontFamily: "var(--font-orbitron, monospace)" }}>{p.position}</span>
                     </td>
                     <td style={{ padding: "9px 14px", fontSize: 11, color: "var(--text3)" }}>{p.school}</td>
                     <td style={{ padding: "9px 14px", textAlign: "center", fontSize: 12, fontWeight: 700, color: "var(--accent)", fontFamily: "var(--font-space-mono, monospace)" }}>{formatRAS(p.ras_score)}</td>
                     <td style={{ padding: "9px 14px", textAlign: "center", fontSize: 11, color: "var(--text2)", fontFamily: "var(--font-space-mono, monospace)" }}>{p.forty_time ? `${formatForty(p.forty_time)}s` : "—"}</td>
                     <td style={{ padding: "9px 14px", textAlign: "center", fontSize: 11, color: "var(--text2)", fontFamily: "var(--font-space-mono, monospace)" }}>{p.vertical_in ? `${p.vertical_in}"` : "—"}</td>
-                    <td style={{ padding: "9px 14px", textAlign: "center", fontSize: 11, color: "var(--text2)", fontFamily: "var(--font-space-mono, monospace)" }}>{p.broad_jump_in ? `${p.broad_jump_in}"` : "—"}</td>
+                    <td style={{ padding: "9px 14px", textAlign: "center", fontSize: 11, color: "var(--text2)", fontFamily: "var(--font-space-mono, monospace)" }}>{formatBroadJump(p.broad_jump_in)}</td>
                     <td style={{ padding: "9px 14px", textAlign: "center", fontSize: 12, fontWeight: 600, color: "var(--gold)", fontFamily: "var(--font-space-mono, monospace)" }}>{p.composite_grade}</td>
                   </tr>
                 );
@@ -488,7 +369,7 @@ function CombineLeaders() {
   const METRICS: { key: CombineMetric; label: string; unit: string; lowerIsBetter?: boolean; noChart?: boolean; format?: (v: number) => string }[] = [
     { key: "forty_time", label: "40-Yard Dash", unit: "s", lowerIsBetter: true, format: v => `${formatForty(v)}s` },
     { key: "vertical_in", label: "Vertical Jump", unit: '"', format: v => `${v}"` },
-    { key: "broad_jump_in", label: "Broad Jump", unit: '"', format: v => `${v}"` },
+    { key: "broad_jump_in", label: "Broad Jump", unit: "", format: v => formatBroadJump(v) },
     { key: "three_cone", label: "3-Cone Drill", unit: "s", lowerIsBetter: true, format: v => `${v.toFixed(2)}s` },
     { key: "shuttle", label: "Shuttle", unit: "s", lowerIsBetter: true, format: v => `${v.toFixed(2)}s` },
     { key: "hand_size_raw", label: "Hand Size", unit: '"', format: v => formatMeasurement(v) },
@@ -535,7 +416,7 @@ function CombineLeaders() {
       <div className="flex flex-wrap gap-2">
         {METRICS.map(m => (
           <button key={m.key} onClick={() => setActiveMetric(m.key)}
-            className="px-3 py-1.5 rounded text-[10px] uppercase tracking-wider font-semibold transition-all"
+            className="px-3 py-1.5 rounded text-[11px] uppercase tracking-wider font-semibold transition"
             style={{
               background: activeMetric === m.key ? "rgba(0,229,255,0.12)" : "transparent",
               border: activeMetric === m.key ? "1px solid rgba(0,229,255,0.3)" : "1px solid var(--border)",
@@ -545,8 +426,8 @@ function CombineLeaders() {
             {m.label}
           </button>
         ))}
-        <select value={posFilter} onChange={e => setPosFilter(e.target.value as Position | "ALL")}
-          className="px-3 py-1.5 rounded text-xs outline-none ml-auto"
+        <select aria-label="Position" value={posFilter} onChange={e => setPosFilter(e.target.value as Position | "ALL")}
+          className="px-3 py-1.5 rounded text-xs ml-auto"
           style={{ background: "var(--panel)", border: "1px solid var(--border)", color: "var(--text)" }}>
           <option value="ALL">All Positions</option>
           {POSITIONS.map(p => <option key={p} value={p}>{p}</option>)}
@@ -559,12 +440,12 @@ function CombineLeaders() {
           <SectionLabel text={`Top ${barData.length} — ${metric.label}`} />
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={barData} margin={{ top: 5, right: 20, bottom: 20, left: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-              <XAxis dataKey="name" tick={{ fill: "#8fa3bf", fontSize: 10 }} axisLine={{ stroke: "var(--border)" }} tickLine={false} interval={0} angle={-30} textAnchor="end" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--tint)" />
+              <XAxis dataKey="name" tick={{ fill: "#8fa3bf", fontSize: 11 }} axisLine={{ stroke: "var(--border)" }} tickLine={false} interval={0} angle={-30} textAnchor="end" />
               <YAxis domain={barDomain} tick={{ fill: "#8fa3bf", fontSize: 11 }} axisLine={{ stroke: "var(--border)" }} tickLine={false}
                 tickFormatter={(v: number) => metric.format ? metric.format(v) : String(v)} />
               <Tooltip contentStyle={{ background: "var(--panel)", border: "1px solid var(--border)", fontSize: 12 }}
-                formatter={(val: number) => [metric.format ? metric.format(val) : val, metric.label]} />
+                formatter={(val) => [metric.format ? metric.format(Number(val)) : String(val), metric.label]} />
               <Bar dataKey="value" radius={[3, 3, 0, 0]}>
                 {barData.map((d, i) => <Cell key={i} fill={d.color} fillOpacity={i === 0 ? 1 : 0.6} />)}
               </Bar>
@@ -579,7 +460,7 @@ function CombineLeaders() {
           <thead>
             <tr style={{ borderBottom: "1px solid var(--border)", background: "var(--bg2)" }}>
               {["Rk", "Prospect", "Pos", "School", metric.label, "Overall Rank", "Grade"].map(h => (
-                <th key={h} style={{ padding: "8px 14px", textAlign: h === "Prospect" || h === "School" ? "left" : "center", fontSize: 10, fontWeight: 600, color: "var(--text3)", textTransform: "uppercase", letterSpacing: "0.08em" }}>{h}</th>
+                <th key={h} style={{ padding: "8px 14px", textAlign: h === "Prospect" || h === "School" ? "left" : "center", fontSize: 11, fontWeight: 600, color: "var(--text3)", textTransform: "uppercase", letterSpacing: "0.08em" }}>{h}</th>
               ))}
             </tr>
           </thead>
@@ -588,13 +469,13 @@ function CombineLeaders() {
               const color = getPosAccent(p.position);
               const val = p[activeMetric] as number;
               return (
-                <tr key={p.id} style={{ borderBottom: "1px solid var(--border)", background: i % 2 === 0 ? "transparent" : "rgba(255,255,255,0.01)" }}>
+                <tr key={p.id} style={{ borderBottom: "1px solid var(--border)", background: i % 2 === 0 ? "transparent" : "var(--tint)" }}>
                   <td style={{ padding: "9px 14px", textAlign: "center", fontSize: 11, color: i < 3 ? "var(--gold)" : "var(--text3)", fontFamily: "var(--font-space-mono, monospace)", fontWeight: i < 3 ? 700 : 400 }}>{i + 1}</td>
                   <td style={{ padding: "9px 14px" }}>
-                    <Link href={`/players/${p.slug || p.id}`} className="text-xs font-semibold hover:opacity-80" style={{ color: "var(--text)" }}>{p.name}</Link>
+                    <Link href={`/players/${p.slug}`} className="text-xs font-semibold hover:opacity-80" style={{ color: "var(--text)" }}>{p.name}</Link>
                   </td>
                   <td style={{ padding: "9px 14px", textAlign: "center" }}>
-                    <span className="text-[9px] font-bold px-1.5 py-0.5 rounded" style={{ color, background: `${color}18`, border: `1px solid ${color}30`, fontFamily: "var(--font-orbitron, monospace)" }}>{p.position}</span>
+                    <span className="text-[11px] font-bold px-1.5 py-0.5 rounded" style={{ color, background: alpha(color, 9), border: `1px solid ${alpha(color, 19)}`, fontFamily: "var(--font-orbitron, monospace)" }}>{p.position}</span>
                   </td>
                   <td style={{ padding: "9px 14px", fontSize: 11, color: "var(--text3)" }}>{p.school}</td>
                   <td style={{ padding: "9px 14px", textAlign: "center", fontSize: 13, fontWeight: 700, color: i === 0 ? "var(--accent)" : "var(--text)", fontFamily: "var(--font-space-mono, monospace)" }}>
@@ -619,17 +500,16 @@ export default function AnalyticsPage() {
   return (
     <div className="min-h-screen" style={{ fontFamily: "var(--font-barlow, sans-serif)" }}>
       {/* Header */}
-      <div className="px-4 md:px-8 py-5 border-b" style={{ borderColor: "var(--border)", background: "linear-gradient(180deg, rgba(0,229,255,0.04) 0%, transparent 100%)" }}>
-        <div className="text-[10px] uppercase tracking-widest mb-1" style={{ color: "var(--accent)", letterSpacing: "0.15em" }}>Deep Dive</div>
+      <div className="px-4 md:px-8 py-5 border-b" style={{ borderColor: "var(--border)" }}>
         <h1 className="text-2xl md:text-3xl font-black" style={{ fontFamily: "var(--font-orbitron, monospace)", color: "var(--text)" }}>
           Analytics <span style={{ color: "var(--accent)" }}>Lab</span>
         </h1>
         <div className="flex gap-1 mt-4 overflow-x-auto pb-1" style={{ scrollbarWidth: "none" }}>
           {MODULE_TABS.map(({ id, label }) => (
             <button key={id} onClick={() => setActiveModule(id as ModuleId)}
-              className="px-3 md:px-4 py-2 rounded text-xs uppercase tracking-wider font-medium transition-all flex-shrink-0"
+              className="px-3 md:px-4 py-2 rounded text-xs uppercase tracking-wider font-medium transition flex-shrink-0"
               style={{
-                background: activeModule === id ? "rgba(0,229,255,0.12)" : "rgba(255,255,255,0.03)",
+                background: activeModule === id ? "rgba(0,229,255,0.12)" : "var(--tint)",
                 border: activeModule === id ? "1px solid rgba(0,229,255,0.3)" : "1px solid var(--border)",
                 color: activeModule === id ? "var(--accent)" : "var(--text3)",
                 letterSpacing: "0.08em",

@@ -1,15 +1,21 @@
 "use client";
 
-import cfbdStats from "@/lib/cfbd-stats.json";
-import { Position } from "@/types";
+import type { Position } from "@/types";
+import { alpha, getPositionColor } from "@/lib/utils";
 
 interface StatsTabProps {
-  prospectId: string;
+  stats: PlayerStats | null;
   position: Position;
   name: string;
 }
 
 type StatEntry = Record<string, number | null | string>;
+
+export interface PlayerStats {
+  statsByYear: Record<string, StatEntry>;
+  career: StatEntry;
+  mostRecentYear: number;
+}
 
 interface ColConfig {
   key: string;
@@ -164,7 +170,7 @@ function StatTable({
         style={{ borderColor: "var(--border)", background: "var(--bg2)" }}
       >
         <span
-          className="text-[10px] uppercase tracking-widest font-semibold"
+          className="text-[11px] uppercase tracking-widest font-semibold"
           style={{ color: posColor, letterSpacing: "0.12em" }}
         >
           {label}
@@ -178,7 +184,7 @@ function StatTable({
               style={{
                 padding: "8px 20px",
                 textAlign: "left",
-                fontSize: 10,
+                fontSize: 11,
                 fontWeight: 600,
                 color: "var(--text3)",
                 letterSpacing: "0.08em",
@@ -193,7 +199,7 @@ function StatTable({
                 style={{
                   padding: "8px 16px",
                   textAlign: "right",
-                  fontSize: 10,
+                  fontSize: 11,
                   fontWeight: 600,
                   color: col.highlight ? "var(--text2)" : "var(--text3)",
                   letterSpacing: "0.08em",
@@ -211,7 +217,7 @@ function StatTable({
               key={year}
               style={{
                 borderBottom: "1px solid var(--border)",
-                background: i % 2 === 0 ? "transparent" : "rgba(255,255,255,0.01)",
+                background: i % 2 === 0 ? "transparent" : "var(--tint)",
               }}
             >
               <td
@@ -247,8 +253,8 @@ function StatTable({
           {yearRows.length > 1 && (
             <tr
               style={{
-                background: `${posColor}10`,
-                borderTop: `1px solid ${posColor}30`,
+                background: alpha(posColor, 6),
+                borderTop: `1px solid ${alpha(posColor, 19)}`,
               }}
             >
               <td
@@ -289,8 +295,8 @@ function StatTable({
 
 // ── Main component ────────────────────────────────────────────────────
 
-export default function StatsTab({ prospectId, position, name }: StatsTabProps) {
-  const posColor = getPositionAccent(position);
+export default function StatsTab({ stats, position, name }: StatsTabProps) {
+  const posColor = getPositionColor(position).color;
   const groups = getPositionGroups(position);
 
   // OL positions — no stats tracked
@@ -316,14 +322,7 @@ export default function StatsTab({ prospectId, position, name }: StatsTabProps) 
     );
   }
 
-  // Look up stats
-  const statsData = (cfbdStats as unknown as Record<string, {
-    statsByYear: Record<string, StatEntry>;
-    career: StatEntry;
-    mostRecentYear: number;
-  }>)[prospectId];
-
-  if (!statsData) {
+  if (!stats) {
     return (
       <div
         className="rounded-lg p-8 text-center"
@@ -343,15 +342,13 @@ export default function StatsTab({ prospectId, position, name }: StatsTabProps) 
     );
   }
 
-  const { statsByYear, career, mostRecentYear } = statsData;
+  const { statsByYear, career } = stats;
 
   // Sort years ascending, filter out OL placeholder rows
-  const allYearRows = Object.entries(statsByYear)
+  const yearRows = Object.entries(statsByYear)
     .sort(([a], [b]) => Number(a) - Number(b))
     .map(([year, data]) => ({ year, data }))
     .filter(({ data }) => !data.note);
-
-  const yearRows = allYearRows;
 
   if (yearRows.length === 0) {
     return (
@@ -372,21 +369,21 @@ export default function StatsTab({ prospectId, position, name }: StatsTabProps) 
       {/* Header */}
       <div className="flex items-center gap-3">
         <div
-          className="text-[10px] uppercase tracking-widest font-semibold"
+          className="text-[11px] uppercase tracking-widest font-semibold"
           style={{ color: "var(--text3)", letterSpacing: "0.12em" }}
         >
           Collegiate Stats
         </div>
         <div
-          className="text-[10px] px-2 py-0.5 rounded"
+          className="text-[11px] px-2 py-0.5 rounded"
           style={{
-            background: `${posColor}15`,
-            border: `1px solid ${posColor}30`,
+            background: alpha(posColor, 8),
+            border: `1px solid ${alpha(posColor, 19)}`,
             color: posColor,
             letterSpacing: "0.06em",
           }}
         >
-          {allYearRows.length} Season{allYearRows.length !== 1 ? "s" : ""}
+          {yearRows.length} Season{yearRows.length !== 1 ? "s" : ""}
         </div>
       </div>
 
@@ -403,26 +400,4 @@ export default function StatsTab({ prospectId, position, name }: StatsTabProps) 
       ))}
     </div>
   );
-}
-
-// ── Position color helper ─────────────────────────────────────────────
-
-function getPositionAccent(pos: Position): string {
-  const map: Partial<Record<Position, string>> = {
-    QB: "#00e5ff",
-    RB: "#7fff00",
-    WR: "#ff9d00",
-    TE: "#b47aff",
-    OT: "#4fc3f7",
-    IOL: "#4fc3f7",
-    EDGE: "#ff3d57",
-    DL: "#ff6b35",
-    LB: "#ffcc00",
-    CB: "#00e676",
-    S: "#00b0ff",
-    K: "#e0e0e0",
-    P: "#e0e0e0",
-    LS: "#e0e0e0",
-  };
-  return map[pos] || "var(--accent)";
 }

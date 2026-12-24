@@ -14,7 +14,7 @@ export default function RadarChart({
   const count = metrics.length;
   const cx = size / 2;
   const cy = size / 2;
-  const radius = size * 0.38;
+  const radius = size * 0.34;
   const rings = [20, 40, 60, 80, 100];
 
   function getPoint(index: number, value: number) {
@@ -36,7 +36,7 @@ export default function RadarChart({
 
   function getLabelPos(index: number) {
     const angle = (Math.PI * 2 * index) / count - Math.PI / 2;
-    const r = radius + 18;
+    const r = radius + 14;
     return {
       x: cx + r * Math.cos(angle),
       y: cy + r * Math.sin(angle),
@@ -61,21 +61,21 @@ export default function RadarChart({
     .join(" ");
 
   return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-      <defs>
-        <radialGradient id="radarFill" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor={color} stopOpacity="0.3" />
-          <stop offset="100%" stopColor={color} stopOpacity="0.05" />
-        </radialGradient>
-      </defs>
-
+    <svg
+      width={size}
+      height={size}
+      viewBox={`0 0 ${size} ${size}`}
+      role="img"
+      aria-label={metrics.map((m) => `${m.label} ${m.value}`).join(", ")}
+      style={{ overflow: "visible" }}
+    >
       {/* Background rings */}
       {rings.map((pct) => (
         <polygon
           key={pct}
           points={getRingPoints(pct)}
           fill="none"
-          stroke="rgba(255,255,255,0.06)"
+          stroke="var(--border2)"
           strokeWidth="1"
         />
       ))}
@@ -90,7 +90,7 @@ export default function RadarChart({
             y1={cy}
             x2={end.x}
             y2={end.y}
-            stroke="rgba(255,255,255,0.08)"
+            stroke="var(--border2)"
             strokeWidth="1"
           />
         );
@@ -99,7 +99,8 @@ export default function RadarChart({
       {/* Data polygon fill */}
       <polygon
         points={dataPoints}
-        fill="url(#radarFill)"
+        fill={color}
+        fillOpacity="0.15"
         stroke="none"
       />
 
@@ -110,7 +111,6 @@ export default function RadarChart({
         stroke={color}
         strokeWidth="1.5"
         strokeLinejoin="round"
-        style={{ filter: `drop-shadow(0 0 4px ${color}80)` }}
       />
 
       {/* Data points */}
@@ -123,7 +123,6 @@ export default function RadarChart({
             cy={p.y}
             r="3"
             fill={color}
-            style={{ filter: `drop-shadow(0 0 4px ${color})` }}
           />
         );
       })}
@@ -136,10 +135,10 @@ export default function RadarChart({
             key={i}
             x={lp.x}
             y={lp.y}
-            textAnchor="middle"
+            textAnchor={Math.abs(lp.x - cx) < 1 ? "middle" : lp.x > cx ? "start" : "end"}
             dominantBaseline="middle"
-            fill="rgba(143,163,191,0.9)"
-            fontSize="8"
+            fill="var(--text2)"
+            fontSize="11"
             fontFamily="var(--font-barlow, sans-serif)"
             style={{ letterSpacing: "0.05em", textTransform: "uppercase" }}
           >

@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: dark;
   --bg: #050810;
   --bg2: #080d1a;
   --panel: #0f1929;
@@ -13,174 +14,167 @@
   --accent3: #7fff00;
   --gold: #ffd700;
   --text: #e8edf5;
-  --text2: #8fa3bf;
-  --text3: #4a6080;
-  --header-bg: rgba(8,13,26,0.95);
-
-  /* Position colors */
-  --pos-qb: #ff6b35;
-  --pos-wr: #00e5ff;
-  --pos-te: #ffd700;
-  --pos-ot: #a855f7;
-  --pos-iol: #a855f7;
-  --pos-edge: #ff3d57;
-  --pos-idl: #ff8c00;
-  --pos-lb: #ffa500;
-  --pos-cb: #7fff00;
-  --pos-s: #00c882;
-  --pos-rb: #ff69b4;
+  --text2: #a3b4cc;
+  /* Quietest text color. Keeps at least 4.5:1 on --bg, --bg2 and --panel. */
+  --text3: #7b91ae;
+  --header-bg: rgba(8, 13, 26, 0.97);
+  --track-bg: #1a2638;
+  --row-hover: rgba(0, 153, 187, 0.07);
+  --row-selected: rgba(0, 153, 187, 0.12);
+  --tint: rgba(255, 255, 255, 0.05);
+  --grid-line: rgba(0, 229, 255, 0.03);
 }
 
 [data-theme="light"] {
+  color-scheme: light;
   --bg: #f4f7fb;
   --bg2: #eaeff7;
   --panel: #ffffff;
   --border: #d6e2ef;
   --border2: #bfcfdf;
-  --accent: #0077aa;
+  --accent: #006c9c;
   --accent2: #cc1a32;
   --accent3: #2d7800;
-  --gold: #8a6d00;
+  --gold: #7d6300;
   --text: #0e1c2d;
   --text2: #2a4560;
-  --text3: #7890a8;
-  --header-bg: rgba(244,247,251,0.96);
+  --text3: #546a82;
+  --header-bg: rgba(244, 247, 251, 0.98);
   --track-bg: #dde8f0;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
+  --row-hover: rgba(0, 100, 180, 0.06);
+  --row-selected: rgba(0, 100, 180, 0.1);
+  --tint: rgba(14, 28, 45, 0.05);
+  --grid-line: transparent;
 }
 
 body {
   background-color: var(--bg);
-  color: var(--text);
-  font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-/* Animated CSS grid background */
-.grid-bg {
-  position: fixed;
-  inset: 0;
   background-image:
-    linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 50px 50px;
-  pointer-events: none;
-  z-index: 0;
+  color: var(--text);
+  font-family: var(--font-barlow), "Arial Narrow", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  min-height: 100vh;
 }
 
-/* Scanline overlay */
-.scanline-overlay {
-  position: fixed;
-  inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.15) 2px,
-    rgba(0, 0, 0, 0.15) 4px
-  );
-  pointer-events: none;
-  z-index: 9999;
-  animation: scanlines 10s linear infinite;
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
-[data-theme="light"] .scanline-overlay,
-[data-theme="light"] .grid-bg {
-  display: none;
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
 }
 
-/* College logos pop in dark mode with white outline */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border2);
+  border-radius: 3px;
+}
+
+@layer components {
+  .skip-link {
+    @apply fixed left-3 top-3 z-[100] rounded px-4 py-2 text-sm font-semibold -translate-y-20 focus:translate-y-0;
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .site-header {
+    background: var(--header-bg);
+    border-color: var(--border);
+  }
+
+  .nav-link {
+    @apply rounded px-3 py-2 text-xs font-medium uppercase transition-colors;
+    color: var(--text2);
+    letter-spacing: 0.08em;
+  }
+  .nav-link:hover {
+    color: var(--text);
+  }
+  .nav-link[aria-current="page"] {
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+
+  .mobile-nav-link {
+    @apply px-6 py-3 text-sm font-semibold uppercase;
+    color: var(--text2);
+    letter-spacing: 0.1em;
+  }
+  .mobile-nav-link[aria-current="page"] {
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 7%, transparent);
+  }
+
+  .icon-button {
+    @apply h-9 w-9 items-center justify-center rounded transition-colors;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text2);
+  }
+  .icon-button:hover {
+    color: var(--text);
+    border-color: var(--border2);
+  }
+
+  .support-link {
+    @apply h-9 items-center gap-1.5 rounded px-3 text-[11px] font-bold uppercase transition-colors;
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+  .support-link:hover {
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+
+  .note-button {
+    @apply rounded px-2.5 py-1 text-xs font-medium transition-colors;
+    background: rgba(255, 215, 0, 0.08);
+    border: 1px solid rgba(255, 215, 0, 0.25);
+    color: var(--gold);
+  }
+  .note-button:hover {
+    background: rgba(255, 215, 0, 0.16);
+  }
+}
+
+/* A white outline keeps dark college logos visible on the dark theme. */
 .college-logo {
-  filter: drop-shadow(0 0 0px rgba(255,255,255,0.9)) drop-shadow(0 0 1px rgba(255,255,255,0.9));
+  filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0.9)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.9));
 }
 [data-theme="light"] .college-logo {
   filter: none;
 }
 
-@keyframes scanlines {
-  0% { background-position: 0 0; }
-  100% { background-position: 0 100px; }
-}
-
-/* Fade in up animation for table rows */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.fade-in-up {
-  animation: fadeInUp 0.4s ease forwards;
-}
-
-/* Stagger delays */
-.stagger-1 { animation-delay: 0.05s; }
-.stagger-2 { animation-delay: 0.1s; }
-.stagger-3 { animation-delay: 0.15s; }
-.stagger-4 { animation-delay: 0.2s; }
-.stagger-5 { animation-delay: 0.25s; }
-.stagger-6 { animation-delay: 0.3s; }
-.stagger-7 { animation-delay: 0.35s; }
-.stagger-8 { animation-delay: 0.4s; }
-.stagger-9 { animation-delay: 0.45s; }
-.stagger-10 { animation-delay: 0.5s; }
-
-/* Panel styles */
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-
-.panel-header {
-  background: var(--bg2);
-  border-bottom: 1px solid var(--border);
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-/* Grade bar animation */
-@keyframes barFill {
-  from { width: 0%; }
-  to { width: var(--target-width); }
-}
-
-.grade-bar-fill {
-  animation: barFill 0.6s ease forwards;
-}
-
-/* Glow effects */
-.glow-accent {
-  text-shadow: 0 0 10px var(--accent), 0 0 20px rgba(0, 229, 255, 0.4);
-}
-
-.glow-gold {
-  text-shadow: 0 0 10px var(--gold), 0 0 20px rgba(255, 215, 0, 0.4);
-}
-
-/* Table styles */
 .prospect-table th {
   background: var(--bg2);
   color: var(--text3);
-  font-size: 10px;
-  letter-spacing: 0.1em;
+  font-size: 11px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 600;
   padding: 10px 12px;
@@ -197,71 +191,23 @@ body {
   vertical-align: middle;
 }
 
-.prospect-table tr {
-  transition: background 0.15s ease;
+.prospect-table tbody tr {
   cursor: pointer;
 }
-
-.prospect-table tr:hover td {
-  background: rgba(0, 153, 187, 0.06);
+.prospect-table tbody tr:hover td {
+  background: var(--row-hover);
+}
+.prospect-table tbody tr.selected td {
+  background: var(--row-selected);
 }
 
-.prospect-table tr.selected td {
-  background: rgba(0, 153, 187, 0.1);
-}
-
-[data-theme="light"] .prospect-table tr:hover td {
-  background: rgba(0, 100, 180, 0.06);
-}
-
-[data-theme="light"] .prospect-table tr.selected td {
-  background: rgba(0, 100, 180, 0.1);
-}
-
-/* Scrollbar styles */
-::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg2);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--border2);
-  border-radius: 2px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
-}
-
-/* Font utility classes */
-.font-orbitron {
-  font-family: 'Orbitron', monospace;
-}
-
-.font-barlow {
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-}
-
-.font-mono-data {
-  font-family: 'Space Mono', 'Courier New', monospace;
-}
-
-/* Trend arrows */
-.trend-up { color: var(--accent3); }
-.trend-dn { color: var(--accent2); }
-.trend-neutral { color: var(--text3); }
-
-/* Percentile bar colors */
-.pct-elite { background: var(--accent3); }
-.pct-great { background: var(--accent); }
-.pct-good { background: var(--gold); }
-.pct-average { background: var(--text3); }
-.pct-below { background: var(--accent2); }
-
-@layer utilities {
-  .text-balance { text-wrap: balance; }
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

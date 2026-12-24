@@ -1,71 +1,21 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
+import { PauseIcon, PlayIcon, RestartIcon } from "@/components/ui/icons";
 import { HISTORICAL_BOARDS, HistoricalProspect } from "@/lib/redraft-boards";
 import { teamNeedsByYear, draftOrderByYear } from "@/lib/historical-data";
-import { getCollegeLogo } from "@/lib/college-logos";
-
-/* eslint-disable @next/next/no-img-element */
-
-const TEAM_NAMES: Record<string, string> = {
-  ARI: "Arizona Cardinals",   ATL: "Atlanta Falcons",
-  BAL: "Baltimore Ravens",    BUF: "Buffalo Bills",
-  CAR: "Carolina Panthers",   CHI: "Chicago Bears",
-  CIN: "Cincinnati Bengals",  CLE: "Cleveland Browns",
-  DAL: "Dallas Cowboys",      DEN: "Denver Broncos",
-  DET: "Detroit Lions",       GB:  "Green Bay Packers",
-  HOU: "Houston Texans",      IND: "Indianapolis Colts",
-  JAX: "Jacksonville Jaguars",KC:  "Kansas City Chiefs",
-  LAC: "Los Angeles Chargers",LAR: "Los Angeles Rams",
-  LV:  "Las Vegas Raiders",   MIA: "Miami Dolphins",
-  MIN: "Minnesota Vikings",   NE:  "New England Patriots",
-  NO:  "New Orleans Saints",  NYG: "New York Giants",
-  NYJ: "New York Jets",       PHI: "Philadelphia Eagles",
-  PIT: "Pittsburgh Steelers", SEA: "Seattle Seahawks",
-  SF:  "San Francisco 49ers", TB:  "Tampa Bay Buccaneers",
-  TEN: "Tennessee Titans",    WSH: "Washington Commanders",
-};
-
-const AFC_DIVS = [
-  { div: "AFC East",  teams: ["BUF","MIA","NE","NYJ"] },
-  { div: "AFC North", teams: ["BAL","CIN","CLE","PIT"] },
-  { div: "AFC South", teams: ["HOU","IND","JAX","TEN"] },
-  { div: "AFC West",  teams: ["DEN","KC","LAC","LV"] },
-];
-const NFC_DIVS = [
-  { div: "NFC East",  teams: ["DAL","NYG","PHI","WSH"] },
-  { div: "NFC North", teams: ["CHI","DET","GB","MIN"] },
-  { div: "NFC South", teams: ["ATL","CAR","NO","TB"] },
-  { div: "NFC West",  teams: ["ARI","LAR","SEA","SF"] },
-];
-
-const POS_COLORS: Record<string, string> = {
-  QB: "#e05050", RB: "#3ab2b2", WR: "#7fff00", TE: "#ff8c00",
-  OT: "#5080e0", IOL: "#6080e0", EDGE: "#e0b830", DL: "#e07830",
-  LB: "#c050d0", CB: "#50d0c0", S: "#30b0e0", K: "#909090", P: "#a0a0a0",
-};
-
-function TeamLogo({ abbr, size = 36 }: { abbr: string; size?: number }) {
-  return (
-    <img
-      src={`https://a.espncdn.com/i/teamlogos/nfl/500/${abbr.toLowerCase()}.png`}
-      alt={abbr}
-      width={size}
-      height={size}
-      style={{ objectFit: "contain" }}
-      onError={(e) => { (e.target as HTMLImageElement).style.opacity = "0.3"; }}
-    />
-  );
-}
+import { AFC_DIVS, NFC_DIVS, TEAM_NAMES } from "@/lib/teams";
+import { alpha, getPositionColor, pressable } from "@/lib/utils";
+import { CollegeLogo, TeamLogo } from "@/components/ui/Logos";
 
 function PosBadge({ pos }: { pos: string }) {
-  const color = POS_COLORS[pos] || "#808080";
+  const color = getPositionColor(pos).color;
   return (
     <span
-      className="text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded flex-shrink-0"
+      className="text-[11px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded flex-shrink-0"
       style={{
-        background: `${color}22`,
-        border: `1px solid ${color}55`,
+        background: alpha(color, 13),
+        border: `1px solid ${alpha(color, 33)}`,
         color,
         fontFamily: "var(--font-barlow, sans-serif)",
         letterSpacing: "0.06em",
@@ -136,10 +86,10 @@ function SliderInput({
     <div>
       <div className="flex justify-between items-center mb-1.5">
         <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--text2)", letterSpacing: "0.1em" }}>{label}</span>
-        <span className="text-[10px] font-bold" style={{ color, fontFamily: "var(--font-space-mono, monospace)" }}>{value}</span>
+        <span className="text-[11px] font-bold" style={{ color, fontFamily: "var(--font-space-mono, monospace)" }}>{value}</span>
       </div>
       <input
-        type="range" min={0} max={100} value={value}
+        type="range" aria-label={label} min={0} max={100} value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         className="w-full h-1.5 rounded-full appearance-none cursor-pointer"
         style={{
@@ -148,8 +98,8 @@ function SliderInput({
         }}
       />
       <div className="flex justify-between mt-1">
-        <span className="text-[9px] uppercase tracking-wider" style={{ color: "var(--text3)" }}>{leftLabel}</span>
-        <span className="text-[9px] uppercase tracking-wider" style={{ color: "var(--text3)" }}>{rightLabel}</span>
+        <span className="text-[11px] uppercase tracking-wider" style={{ color: "var(--text3)" }}>{leftLabel}</span>
+        <span className="text-[11px] uppercase tracking-wider" style={{ color: "var(--text3)" }}>{rightLabel}</span>
       </div>
     </div>
   );
@@ -178,11 +128,6 @@ export default function RedraftPage() {
   const [boardTab, setBoardTab] = useState<"board" | "mypicks">("board");
   const [showRecap, setShowRecap] = useState(false);
   const [mobileDraftTab, setMobileDraftTab] = useState<"board" | "pick">("board");
-
-  const slotsRef = useRef<DraftSlot[]>([]);
-  const availableRef = useRef<HistoricalProspect[]>([]);
-  slotsRef.current = slots;
-  availableRef.current = available;
 
   const OFFENSE_POS = ["QB", "RB", "WR", "TE", "OT", "IOL"];
   const DEFENSE_POS = ["EDGE", "DL", "LB", "CB", "S"];
@@ -230,21 +175,33 @@ export default function RedraftPage() {
 
   // CPU auto-sim
   useEffect(() => {
-    if (phase !== "draft" || isDraftComplete || isUserTurn || currentSlotIdx === -1 || paused) return;
+    if (phase !== "draft" || year === null || isDraftComplete || isUserTurn || currentSlotIdx === -1 || paused) return;
 
     const delay = speed === "slow" ? 1200 : speed === "normal" ? 300 : speed === "fast" ? 50 : 8;
     const timer = setTimeout(() => {
-      const avail = availableRef.current;
-      const idx = slotsRef.current.findIndex((s) => s.prospect === null);
-      if (idx === -1 || avail.length === 0) return;
-      const slot = slotsRef.current[idx];
-      const chosen = simulateCpuPick(slot.teamAbbr, avail, year, teamNeedsSlider, randomness);
-      if (chosen) makePickForSlot(idx, chosen);
+      if (available.length === 0) return;
+      const chosen = simulateCpuPick(slots[currentSlotIdx].teamAbbr, available, year, teamNeedsSlider, randomness);
+      if (chosen) makePickForSlot(currentSlotIdx, chosen);
     }, delay);
 
     return () => clearTimeout(timer);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentSlotIdx, phase, isDraftComplete, isUserTurn, speed, paused, year, teamNeedsSlider, randomness]);
+  }, [slots, available, phase, speed, paused, year, teamNeedsSlider, randomness]);
+
+  // Simulate every CPU pick up to the user's next turn at once.
+  const skipToMyPick = () => {
+    if (year === null) return;
+    let avail = [...available];
+    const next = [...slots];
+    for (let i = currentSlotIdx; i !== -1 && i < next.length && next[i].teamAbbr !== userTeam; i++) {
+      const chosen = simulateCpuPick(next[i].teamAbbr, avail, year, teamNeedsSlider, randomness);
+      if (!chosen) break;
+      next[i] = { ...next[i], prospect: chosen };
+      avail = avail.filter((p) => !(p.rank === chosen.rank && p.name === chosen.name));
+    }
+    setSlots(next);
+    setAvailable(avail);
+  };
 
   const enterDraft = () => {
     if (!year || !rounds) return;
@@ -278,9 +235,9 @@ export default function RedraftPage() {
         {/* Header */}
         <div
           className="px-4 md:px-8 py-5 border-b"
-          style={{ borderColor: "var(--border)", background: "linear-gradient(180deg, rgba(255,61,87,0.04) 0%, transparent 100%)" }}
+          style={{ borderColor: "var(--border)" }}
         >
-          <div className="text-[10px] uppercase tracking-widest mb-1" style={{ color: "var(--accent2)", letterSpacing: "0.15em" }}>
+          <div className="text-[11px] uppercase tracking-widest mb-1" style={{ color: "var(--accent2)", letterSpacing: "0.15em" }}>
             Hindsight · Historical Simulator
           </div>
           <h1 className="text-3xl font-black" style={{ fontFamily: "var(--font-orbitron, monospace)", color: "var(--text)" }}>
@@ -298,7 +255,7 @@ export default function RedraftPage() {
               Select Draft Class
             </div>
             {!year && (
-              <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded"
+              <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded"
                 style={{ background: "rgba(255,61,87,0.12)", color: "var(--accent2)", border: "1px solid rgba(255,61,87,0.3)" }}>
                 Required
               </span>
@@ -314,7 +271,7 @@ export default function RedraftPage() {
               <button
                 key={y}
                 onClick={() => setYear(y)}
-                className="px-5 py-2.5 rounded-lg text-base font-black transition-all"
+                className="px-5 py-2.5 rounded-lg text-base font-black transition"
                 style={{
                   background: year === y ? "rgba(255,61,87,0.18)" : "var(--panel)",
                   border: `1px solid ${year === y ? "rgba(255,61,87,0.55)" : "var(--border)"}`,
@@ -337,26 +294,26 @@ export default function RedraftPage() {
                 <div className="text-xs uppercase tracking-widest font-semibold mb-1" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>
                   Pick Your Team
                 </div>
-                <div className="text-[10px]" style={{ color: "var(--text3)" }}>
+                <div className="text-[11px]" style={{ color: "var(--text3)" }}>
                   {allMode ? "All 32 teams — you pick for everyone" : userTeam ? `${userTeam} — ${TEAM_NAMES[userTeam]}` : "No team selected — CPU controls all picks"}
                 </div>
               </div>
               <button
                 onClick={() => { setAllMode((m) => !m); setUserTeam(null); }}
-                className="flex items-center gap-2 px-3 py-1.5 rounded text-xs font-semibold uppercase tracking-wider transition-all flex-shrink-0"
+                className="flex items-center gap-2 px-3 py-1.5 rounded text-xs font-semibold uppercase tracking-wider transition flex-shrink-0"
                 style={{
-                  background: allMode ? "rgba(255,61,87,0.15)" : "rgba(255,255,255,0.04)",
+                  background: allMode ? "rgba(255,61,87,0.15)" : "var(--tint)",
                   border: `1px solid ${allMode ? "rgba(255,61,87,0.4)" : "var(--border)"}`,
                   color: allMode ? "var(--accent2)" : "var(--text3)",
                   letterSpacing: "0.1em",
                 }}
               >
                 <span
-                  className="w-8 h-4 rounded-full relative transition-all inline-block flex-shrink-0"
+                  className="w-8 h-4 rounded-full relative transition inline-block flex-shrink-0"
                   style={{ background: allMode ? "var(--accent2)" : "var(--border2)" }}
                 >
                   <span
-                    className="absolute top-0.5 w-3 h-3 rounded-full transition-all"
+                    className="absolute top-0.5 w-3 h-3 rounded-full transition"
                     style={{ background: "#fff", left: allMode ? "calc(100% - 14px)" : "2px" }}
                   />
                 </span>
@@ -376,7 +333,7 @@ export default function RedraftPage() {
                 <div className="space-y-4">
                   {AFC_DIVS.map(({ div, teams }) => (
                     <div key={div}>
-                      <div className="text-[9px] uppercase tracking-widest mb-1.5 px-1" style={{ color: "var(--text3)" }}>{div}</div>
+                      <div className="text-[11px] uppercase tracking-widest mb-1.5 px-1" style={{ color: "var(--text3)" }}>{div}</div>
                       <div className="grid grid-cols-4 gap-1.5">
                         {teams.map((abbr) => {
                           const active = userTeam === abbr;
@@ -385,11 +342,10 @@ export default function RedraftPage() {
                               key={abbr}
                               onClick={() => setUserTeam(active ? null : abbr)}
                               title={TEAM_NAMES[abbr]}
-                              className="flex flex-col items-center justify-center p-2 rounded-lg transition-all duration-150"
+                              className="flex flex-col items-center justify-center p-2 rounded-lg transition duration-150"
                               style={{
                                 background: active ? "rgba(255,61,87,0.12)" : "var(--panel)",
                                 border: `2px solid ${active ? "rgba(255,61,87,0.5)" : "var(--border)"}`,
-                                boxShadow: active ? "0 0 8px rgba(255,61,87,0.15)" : "none",
                                 minHeight: 52,
                               }}
                             >
@@ -414,7 +370,7 @@ export default function RedraftPage() {
                 <div className="space-y-4">
                   {NFC_DIVS.map(({ div, teams }) => (
                     <div key={div}>
-                      <div className="text-[9px] uppercase tracking-widest mb-1.5 px-1" style={{ color: "var(--text3)" }}>{div}</div>
+                      <div className="text-[11px] uppercase tracking-widest mb-1.5 px-1" style={{ color: "var(--text3)" }}>{div}</div>
                       <div className="grid grid-cols-4 gap-1.5">
                         {teams.map((abbr) => {
                           const active = userTeam === abbr;
@@ -423,11 +379,10 @@ export default function RedraftPage() {
                               key={abbr}
                               onClick={() => setUserTeam(active ? null : abbr)}
                               title={TEAM_NAMES[abbr]}
-                              className="flex flex-col items-center justify-center p-2 rounded-lg transition-all duration-150"
+                              className="flex flex-col items-center justify-center p-2 rounded-lg transition duration-150"
                               style={{
                                 background: active ? "rgba(255,61,87,0.12)" : "var(--panel)",
                                 border: `2px solid ${active ? "rgba(255,61,87,0.5)" : "var(--border)"}`,
-                                boxShadow: active ? "0 0 8px rgba(255,61,87,0.15)" : "none",
                                 minHeight: 52,
                               }}
                             >
@@ -457,7 +412,7 @@ export default function RedraftPage() {
                     <button
                       key={r}
                       onClick={() => setRounds(r)}
-                      className="flex-1 h-9 rounded-lg text-sm font-bold transition-all"
+                      className="flex-1 h-9 rounded-lg text-sm font-bold transition"
                       style={{
                         background: rounds === r ? "var(--accent2)" : "var(--bg2)",
                         border: `1px solid ${rounds === r ? "var(--accent2)" : "var(--border)"}`,
@@ -483,7 +438,7 @@ export default function RedraftPage() {
                     <button
                       key={s}
                       onClick={() => setSpeed(s)}
-                      className="flex-1 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all capitalize"
+                      className="flex-auto px-1.5 py-2 rounded-lg text-xs font-semibold capitalize transition"
                       style={{
                         background: speed === s ? (s === "lightspeed" ? "rgba(255,215,0,0.12)" : "rgba(0,229,255,0.12)") : "var(--bg2)",
                         border: `1px solid ${speed === s ? (s === "lightspeed" ? "rgba(255,215,0,0.5)" : "rgba(0,229,255,0.4)") : "var(--border)"}`,
@@ -524,7 +479,7 @@ export default function RedraftPage() {
                   { label: "Your Team", value: allMode ? "All 32" : userTeam || "CPU All" },
                 ].map(({ label, value }) => (
                   <div key={label} className="flex justify-between items-center">
-                    <span className="text-[10px] uppercase tracking-wider" style={{ color: "var(--text3)" }}>{label}</span>
+                    <span className="text-[11px] uppercase tracking-wider" style={{ color: "var(--text3)" }}>{label}</span>
                     <span className="text-[11px] font-bold" style={{ color: "var(--text2)", fontFamily: "var(--font-space-mono, monospace)" }}>{value}</span>
                   </div>
                 ))}
@@ -534,15 +489,14 @@ export default function RedraftPage() {
               <button
                 onClick={enterDraft}
                 disabled={!canEnter}
-                className="w-full py-3 rounded-xl font-black uppercase tracking-widest transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="w-full py-3 rounded-xl font-black uppercase tracking-widest transition duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
                 style={{
-                  background: canEnter ? "linear-gradient(135deg, var(--accent2), rgba(255,61,87,0.7))" : "var(--bg2)",
+                  background: canEnter ? "var(--accent2)" : "var(--bg2)",
                   border: `1px solid ${canEnter ? "var(--accent2)" : "var(--border)"}`,
                   color: canEnter ? "#fff" : "var(--text3)",
                   fontFamily: "var(--font-orbitron, monospace)",
                   fontSize: "12px",
                   letterSpacing: "0.12em",
-                  boxShadow: canEnter ? "0 0 24px rgba(255,61,87,0.2)" : "none",
                 }}
               >
                 {!year ? "Select a Year" : (!allMode && !userTeam) ? "Select a Team" : "Start Redraft"}
@@ -573,7 +527,7 @@ export default function RedraftPage() {
         style={{ borderColor: "var(--border)", background: "var(--bg2)" }}
       >
         <span
-          className="text-[10px] uppercase tracking-widest font-bold flex-shrink-0"
+          className="text-[11px] uppercase tracking-widest font-bold flex-shrink-0"
           style={{ color: "var(--accent2)", fontFamily: "var(--font-orbitron, monospace)", letterSpacing: "0.12em" }}
         >
           {year} Redraft
@@ -584,17 +538,17 @@ export default function RedraftPage() {
           <div className="flex items-center gap-2 flex-shrink-0">
             <TeamLogo abbr={currentSlot.teamAbbr} size={22} />
             <span
-              className="text-[10px] font-bold"
+              className="text-[11px] font-bold"
               style={{ color: isUserTurn ? "var(--accent2)" : "var(--text2)", fontFamily: "var(--font-orbitron, monospace)" }}
             >
               {currentSlot.teamAbbr}
             </span>
-            <span className="text-[9px]" style={{ color: "var(--text3)" }}>
+            <span className="text-[11px]" style={{ color: "var(--text3)" }}>
               · Pick {currentSlot.pick}
             </span>
             {isUserTurn && (
               <span
-                className="text-[9px] font-bold px-2 py-0.5 rounded"
+                className="text-[11px] font-bold px-2 py-0.5 rounded"
                 style={{ background: "rgba(255,61,87,0.12)", color: "var(--accent2)", border: "1px solid rgba(255,61,87,0.3)" }}
               >
                 YOUR PICK
@@ -605,7 +559,7 @@ export default function RedraftPage() {
         {isDraftComplete && (
           <button
             onClick={() => setShowRecap((v) => !v)}
-            className="px-3 py-1.5 rounded text-xs font-bold uppercase tracking-wider transition-all flex-shrink-0"
+            className="px-3 py-1.5 rounded text-xs font-bold uppercase tracking-wider transition flex-shrink-0"
             style={{
               background: showRecap ? "rgba(127,255,0,0.12)" : "rgba(127,255,0,0.07)",
               border: `1px solid ${showRecap ? "rgba(127,255,0,0.4)" : "rgba(127,255,0,0.2)"}`,
@@ -613,7 +567,7 @@ export default function RedraftPage() {
               letterSpacing: "0.08em",
             }}
           >
-            {showRecap ? "◀ Back to Board" : "📋 View Recap"}
+            {showRecap ? "Back to Board" : "View Recap"}
           </button>
         )}
 
@@ -621,17 +575,17 @@ export default function RedraftPage() {
         <div className="flex-1">
           <div className="h-1.5 rounded-full overflow-hidden" style={{ background: "var(--border)" }}>
             <div
-              className="h-full rounded-full transition-all duration-300"
+              className="h-full rounded-full transition duration-300"
               style={{
                 width: `${totalPicks > 0 ? (completedCount / totalPicks) * 100 : 0}%`,
-                background: "linear-gradient(90deg, var(--accent2), var(--accent))",
+                background: "var(--accent2)",
               }}
             />
           </div>
         </div>
 
         <span
-          className="text-[10px] flex-shrink-0"
+          className="text-[11px] flex-shrink-0"
           style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}
         >
           {isDraftComplete ? "Done" : `${completedCount + 1} / ${totalPicks}`}
@@ -641,51 +595,36 @@ export default function RedraftPage() {
         {!isDraftComplete && (
           <button
             onClick={() => setPaused((p) => !p)}
-            className="px-3 py-1.5 rounded text-xs font-bold uppercase tracking-wider transition-all flex-shrink-0"
+            className="px-3 py-1.5 rounded text-xs font-bold uppercase tracking-wider transition flex-shrink-0"
             style={{
-              background: paused ? "rgba(255,61,87,0.12)" : "rgba(255,255,255,0.05)",
-              border: `1px solid ${paused ? "rgba(255,61,87,0.35)" : "rgba(255,255,255,0.1)"}`,
+              background: paused ? "rgba(255,61,87,0.12)" : "var(--tint)",
+              border: `1px solid ${paused ? "rgba(255,61,87,0.35)" : "var(--tint)"}`,
               color: paused ? "var(--accent2)" : "var(--text3)",
               letterSpacing: "0.08em",
             }}
           >
-            {paused ? "▶ Resume" : "⏸ Pause"}
+            {paused ? "Resume" : "Pause"}
           </button>
         )}
 
         {/* Skip to my pick */}
         {!isDraftComplete && !isUserTurn && userTeam && !allMode && (
           <button
-            onClick={() => {
-              setSlots((prevSlots) => {
-                let avail = [...availableRef.current];
-                const next = [...prevSlots];
-                let idx = next.findIndex((s) => s.prospect === null);
-                while (idx !== -1 && next[idx].teamAbbr !== userTeam) {
-                  const chosen = simulateCpuPick(next[idx].teamAbbr, avail, year, teamNeedsSlider, randomness);
-                  if (!chosen || avail.length === 0) break;
-                  next[idx] = { ...next[idx], prospect: chosen };
-                  avail = avail.filter((p) => !(p.rank === chosen.rank && p.name === chosen.name));
-                  idx = next.findIndex((s) => s.prospect === null);
-                }
-                setAvailable(avail);
-                return next;
-              });
-            }}
-            className="px-3 py-1.5 rounded text-xs font-bold uppercase tracking-wider transition-all flex-shrink-0"
+            onClick={skipToMyPick}
+            className="px-3 py-1.5 rounded text-xs font-bold uppercase tracking-wider transition flex-shrink-0"
             style={{ background: "rgba(127,255,0,0.07)", border: "1px solid rgba(127,255,0,0.2)", color: "var(--accent3)", letterSpacing: "0.08em" }}
           >
-            ⏭ Skip to Mine
+            Skip to Mine
           </button>
         )}
 
         {/* Restart */}
         <button
           onClick={resetDraft}
-          className="px-3 py-1.5 rounded text-xs font-bold uppercase tracking-wider transition-all flex-shrink-0"
+          className="px-3 py-1.5 rounded text-xs font-bold uppercase tracking-wider transition flex-shrink-0"
           style={{ background: "rgba(255,61,87,0.07)", border: "1px solid rgba(255,61,87,0.2)", color: "var(--accent2)", letterSpacing: "0.08em" }}
         >
-          ↩ Restart
+          Restart
         </button>
       </div>
 
@@ -708,7 +647,7 @@ export default function RedraftPage() {
                 if (roundSlots.length === 0) return null;
                 return (
                   <div key={round}>
-                    <div className="px-5 py-2 text-[9px] uppercase tracking-widest font-bold flex items-center gap-2 sticky top-0"
+                    <div className="px-5 py-2 text-[11px] uppercase tracking-widest font-bold flex items-center gap-2 sticky top-0"
                       style={{ background: "var(--bg)", borderBottom: "1px solid var(--border)", color: "var(--text3)", letterSpacing: "0.12em" }}>
                       <div className="w-1 h-3 rounded-full" style={{ background: "var(--accent2)" }} />
                       Round {round}
@@ -720,11 +659,11 @@ export default function RedraftPage() {
                           className="flex items-center gap-3 px-5 py-2.5 border-b"
                           style={{
                             borderColor: "var(--border)",
-                            background: isUser && !allMode ? "rgba(255,61,87,0.03)" : i % 2 === 0 ? "rgba(255,255,255,0.01)" : "transparent",
+                            background: isUser && !allMode ? "rgba(255,61,87,0.03)" : i % 2 === 0 ? "var(--tint)" : "transparent",
                             borderLeft: isUser && !allMode ? "2px solid rgba(255,61,87,0.3)" : "2px solid transparent",
                           }}>
                           {/* Pick # */}
-                          <span className="w-6 text-[10px] font-bold text-center flex-shrink-0"
+                          <span className="w-6 text-[11px] font-bold text-center flex-shrink-0"
                             style={{ color: slot.pick <= 10 ? "var(--gold)" : "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
                             {slot.pick}
                           </span>
@@ -734,14 +673,12 @@ export default function RedraftPage() {
                             <div className="text-xs font-semibold truncate" style={{ color: isUser && !allMode ? "var(--accent2)" : "var(--text)" }}>
                               {slot.prospect!.name}
                             </div>
-                            <div className="flex items-center gap-1 text-[9px]" style={{ color: "var(--text3)" }}>
-                              {getCollegeLogo(slot.prospect!.college) && (
-                                <img src={getCollegeLogo(slot.prospect!.college)!} alt="" width={11} height={11} className="college-logo" style={{ objectFit: "contain", flexShrink: 0 }} />
-                              )}
+                            <div className="flex items-center gap-1 text-[11px]" style={{ color: "var(--text3)" }}>
+                              <CollegeLogo school={slot.prospect!.college} size={11} />
                               {slot.prospect!.college}
                             </div>
                           </div>
-                          <span className="text-[9px] flex-shrink-0" style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
+                          <span className="text-[11px] flex-shrink-0" style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
                             #{slot.prospect!.rank}
                           </span>
                         </div>
@@ -762,10 +699,10 @@ export default function RedraftPage() {
           <div className="flex border-b flex-shrink-0" style={{ borderColor: "var(--border)", background: "var(--bg2)" }}>
             {([
               { key: "board", label: "Draft Board" },
-              { key: "pick",  label: isUserTurn ? "⚡ Make Pick" : "Available" },
+              { key: "pick",  label: isUserTurn ? "Make Pick" : "Available" },
             ] as const).map(({ key, label }) => (
               <button key={key} onClick={() => setMobileDraftTab(key)}
-                className="flex-1 py-3 text-xs font-bold uppercase tracking-wider transition-all"
+                className="flex-1 py-3 text-xs font-bold uppercase tracking-wider transition"
                 style={{
                   color: mobileDraftTab === key ? (key === "pick" && isUserTurn ? "var(--accent2)" : "var(--accent2)") : "var(--text3)",
                   borderBottom: mobileDraftTab === key ? `2px solid var(--accent2)` : "2px solid transparent",
@@ -783,7 +720,7 @@ export default function RedraftPage() {
               <div className="flex border-b flex-shrink-0" style={{ borderColor: "var(--border)" }}>
                 {(["board", "mypicks"] as const).map((tab) => (
                   <button key={tab} onClick={() => setBoardTab(tab)}
-                    className="flex-1 py-2.5 text-xs font-semibold uppercase tracking-wider transition-all"
+                    className="flex-1 py-2.5 text-xs font-semibold uppercase tracking-wider transition"
                     style={{
                       color: boardTab === tab ? "var(--accent2)" : "var(--text3)",
                       borderBottom: boardTab === tab ? "2px solid var(--accent2)" : "2px solid transparent",
@@ -799,17 +736,17 @@ export default function RedraftPage() {
                   style={{ borderColor: "var(--border)", background: isUserTurn ? "rgba(255,61,87,0.06)" : "var(--bg)" }}>
                   <TeamLogo abbr={currentSlot.teamAbbr} size={28} />
                   <div className="flex-1 min-w-0">
-                    <div className="text-[9px] uppercase tracking-wider" style={{ color: "var(--text3)" }}>On the Clock</div>
+                    <div className="text-[11px] uppercase tracking-wider" style={{ color: "var(--text3)" }}>On the Clock</div>
                     <div className="text-xs font-bold truncate" style={{ color: isUserTurn ? "var(--accent2)" : "var(--text)" }}>
                       {isUserTurn ? "Your Pick!" : (TEAM_NAMES[currentSlot.teamAbbr] || currentSlot.teamAbbr)}
                     </div>
                   </div>
-                  <span className="text-[9px] font-bold" style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
+                  <span className="text-[11px] font-bold" style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
                     #{currentSlot.pick}
                   </span>
                   {isUserTurn && (
                     <button onClick={() => setMobileDraftTab("pick")}
-                      className="px-3 py-1.5 rounded text-[10px] font-bold uppercase tracking-wider"
+                      className="px-3 py-1.5 rounded text-[11px] font-bold uppercase tracking-wider"
                       style={{ background: "rgba(255,61,87,0.15)", border: "1px solid rgba(255,61,87,0.4)", color: "var(--accent2)", letterSpacing: "0.06em" }}>
                       Pick →
                     </button>
@@ -823,7 +760,7 @@ export default function RedraftPage() {
                     if (roundSlots.length === 0) return null;
                     return (
                       <div key={round}>
-                        <div className="px-4 py-2 text-[9px] uppercase tracking-widest font-bold flex items-center gap-2"
+                        <div className="px-4 py-2 text-[11px] uppercase tracking-widest font-bold flex items-center gap-2"
                           style={{ color: "var(--text3)", background: "var(--bg)", borderBottom: "1px solid var(--border)", letterSpacing: "0.12em" }}>
                           <div className="w-1 h-3 rounded-full" style={{ background: "var(--accent2)" }} />
                           Round {round}
@@ -833,13 +770,13 @@ export default function RedraftPage() {
                           const isCurrent = idx === currentSlotIdx && !isDraftComplete;
                           const isUser = slot.teamAbbr === userTeam;
                           return (
-                            <div key={slot.pick} className="flex items-center gap-2 px-3 py-2.5 border-b transition-all"
+                            <div key={slot.pick} className="flex items-center gap-2 px-3 py-2.5 border-b transition"
                               style={{
                                 borderColor: "var(--border)",
-                                background: isCurrent ? (isUserTurn ? "rgba(255,61,87,0.07)" : "rgba(255,255,255,0.02)") : "transparent",
+                                background: isCurrent ? (isUserTurn ? "rgba(255,61,87,0.07)" : "var(--tint)") : "transparent",
                                 borderLeft: isCurrent ? `2px solid ${isUserTurn ? "var(--accent2)" : "var(--border2)"}` : "2px solid transparent",
                               }}>
-                              <span className="w-6 text-[10px] font-bold text-center flex-shrink-0"
+                              <span className="w-6 text-[11px] font-bold text-center flex-shrink-0"
                                 style={{ color: round === 1 && slot.pick <= 10 ? "var(--gold)" : "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
                                 {slot.pick}
                               </span>
@@ -855,11 +792,11 @@ export default function RedraftPage() {
                                     </span>
                                   </div>
                                 ) : isCurrent && isUserTurn ? (
-                                  <span className="text-[10px] italic" style={{ color: "var(--accent2)" }}>Your pick…</span>
+                                  <span className="text-[11px] italic" style={{ color: "var(--accent2)" }}>Your pick…</span>
                                 ) : isCurrent ? (
-                                  <span className="text-[10px] italic" style={{ color: "var(--text3)" }}>Simulating…</span>
+                                  <span className="text-[11px] italic" style={{ color: "var(--text3)" }}>Simulating…</span>
                                 ) : (
-                                  <span className="text-[10px] truncate block" style={{ color: "var(--text3)" }}>{TEAM_NAMES[slot.teamAbbr] || slot.teamAbbr}</span>
+                                  <span className="text-[11px] truncate block" style={{ color: "var(--text3)" }}>{TEAM_NAMES[slot.teamAbbr] || slot.teamAbbr}</span>
                                 )}
                               </div>
                             </div>
@@ -876,7 +813,7 @@ export default function RedraftPage() {
                   ) : (
                     myPicks.map((slot) => (
                       <div key={slot.pick} className="flex items-center gap-2 px-3 py-3 border-b" style={{ borderColor: "var(--border)" }}>
-                        <span className="text-[10px] font-bold w-6 text-center flex-shrink-0" style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>{slot.pick}</span>
+                        <span className="text-[11px] font-bold w-6 text-center flex-shrink-0" style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>{slot.pick}</span>
                         <TeamLogo abbr={slot.teamAbbr} size={18} />
                         {slot.prospect && (
                           <div className="flex-1 min-w-0">
@@ -884,7 +821,7 @@ export default function RedraftPage() {
                               <PosBadge pos={slot.prospect.position} />
                               <span className="text-xs font-semibold truncate" style={{ color: "var(--text)" }}>{slot.prospect.name}</span>
                             </div>
-                            <div className="text-[10px] mt-0.5 truncate" style={{ color: "var(--text3)" }}>{slot.prospect.college}</div>
+                            <div className="text-[11px] mt-0.5 truncate" style={{ color: "var(--text3)" }}>{slot.prospect.college}</div>
                           </div>
                         )}
                       </div>
@@ -895,38 +832,23 @@ export default function RedraftPage() {
               {/* Mobile action bar */}
               <div className="flex gap-2 px-3 py-2.5 border-t flex-shrink-0" style={{ borderColor: "var(--border)", background: "var(--bg)" }}>
                 {!isDraftComplete && (
-                  <button onClick={() => setPaused((p) => !p)}
-                    className="flex-1 py-2 rounded text-[10px] font-bold uppercase tracking-wider"
-                    style={{ background: paused ? "rgba(255,61,87,0.12)" : "rgba(255,255,255,0.05)", border: `1px solid ${paused ? "rgba(255,61,87,0.35)" : "rgba(255,255,255,0.1)"}`, color: paused ? "var(--accent2)" : "var(--text3)", letterSpacing: "0.06em" }}>
-                    {paused ? "▶" : "⏸"}
+                  <button onClick={() => setPaused((p) => !p)} aria-label={paused ? "Resume" : "Pause"}
+                    className="flex flex-1 items-center justify-center py-2 rounded text-[11px] font-bold uppercase tracking-wider"
+                    style={{ background: paused ? "rgba(255,61,87,0.12)" : "var(--tint)", border: `1px solid ${paused ? "rgba(255,61,87,0.35)" : "var(--tint)"}`, color: paused ? "var(--accent2)" : "var(--text3)", letterSpacing: "0.06em" }}>
+                    {paused ? <PlayIcon /> : <PauseIcon />}
                   </button>
                 )}
                 {!isDraftComplete && !isUserTurn && userTeam && !allMode && (
-                  <button onClick={() => {
-                    setSlots((prevSlots) => {
-                      let avail = [...availableRef.current];
-                      const next = [...prevSlots];
-                      let idx = next.findIndex((s) => s.prospect === null);
-                      while (idx !== -1 && next[idx].teamAbbr !== userTeam) {
-                        const chosen = simulateCpuPick(next[idx].teamAbbr, avail, year, teamNeedsSlider, randomness);
-                        if (!chosen || avail.length === 0) break;
-                        next[idx] = { ...next[idx], prospect: chosen };
-                        avail = avail.filter((p) => !(p.rank === chosen.rank && p.name === chosen.name));
-                        idx = next.findIndex((s) => s.prospect === null);
-                      }
-                      setAvailable(avail);
-                      return next;
-                    });
-                  }}
-                    className="flex-1 py-2 rounded text-[10px] font-bold uppercase tracking-wider"
+                  <button onClick={skipToMyPick}
+                    className="flex-1 py-2 rounded text-[11px] font-bold uppercase tracking-wider"
                     style={{ background: "rgba(127,255,0,0.08)", border: "1px solid rgba(127,255,0,0.2)", color: "var(--accent3)", letterSpacing: "0.06em" }}>
-                    ⏭ Skip
+                    Skip
                   </button>
                 )}
                 <button onClick={resetDraft}
-                  className="py-2 px-3 rounded text-[10px] font-bold uppercase tracking-wider"
+                  className="py-2 px-3 rounded text-[11px] font-bold uppercase tracking-wider"
                   style={{ background: "rgba(255,61,87,0.07)", border: "1px solid rgba(255,61,87,0.2)", color: "var(--accent2)", letterSpacing: "0.06em" }}>
-                  ↩
+                  <RestartIcon />
                 </button>
               </div>
             </div>
@@ -940,7 +862,7 @@ export default function RedraftPage() {
                     { key: "def", label: "Def" }, { key: "spec", label: "Spec" },
                   ] as { key: "all"|"off"|"def"|"spec"; label: string }[]).map(({ key, label }) => (
                     <button key={key} onClick={() => { setPosFilter(key); setPosSubFilter(null); }}
-                      className="px-3 py-3 text-xs font-bold uppercase tracking-wider transition-all"
+                      className="px-3 py-3 text-xs font-bold uppercase tracking-wider transition"
                       style={{
                         color: posFilter === key && !posSubFilter ? "var(--accent2)" : "var(--text3)",
                         borderBottom: posFilter === key && !posSubFilter ? "2px solid var(--accent2)" : "2px solid transparent",
@@ -950,7 +872,7 @@ export default function RedraftPage() {
                     </button>
                   ))}
                   <div className="flex-1" />
-                  <span className="pr-3 text-[10px]" style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
+                  <span className="pr-3 text-[11px]" style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
                     {filteredAvailable.length} left
                   </span>
                 </div>
@@ -958,12 +880,12 @@ export default function RedraftPage() {
                   <div className="flex flex-wrap gap-1.5 px-3 pb-2 pt-1">
                     {(posFilter === "off" ? OFFENSE_POS : posFilter === "def" ? DEFENSE_POS : SPEC_POS).map((pos) => {
                       const active = posSubFilter === pos;
-                      const color = POS_COLORS[pos] || "#808080";
+                      const color = getPositionColor(pos).color;
                       return (
                         <button key={pos} onClick={() => setPosSubFilter(active ? null : pos)}
-                          className="px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider transition-all"
+                          className="px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wider transition"
                           style={{
-                            background: active ? `${color}22` : "var(--bg)",
+                            background: active ? alpha(color, 13) : "var(--bg)",
                             border: `1px solid ${active ? color : "var(--border)"}`,
                             color: active ? color : "var(--text3)", letterSpacing: "0.08em",
                           }}>
@@ -977,11 +899,11 @@ export default function RedraftPage() {
               <div className="px-3 py-2 border-b flex-shrink-0" style={{ borderColor: "var(--border)" }}>
                 <input type="text" placeholder="Search name, position, college…"
                   value={searchQ} onChange={(e) => setSearchQ(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg text-xs outline-none"
+                  className="w-full px-3 py-2 rounded-lg text-xs"
                   style={{ background: "var(--panel)", border: "1px solid var(--border)", color: "var(--text)" }} />
               </div>
               {isUserTurn && (
-                <div className="px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-center flex-shrink-0"
+                <div className="px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-center flex-shrink-0"
                   style={{ background: "rgba(255,61,87,0.08)", borderBottom: "1px solid rgba(255,61,87,0.2)", color: "var(--accent2)", letterSpacing: "0.1em" }}>
                   Tap any player to draft them
                 </div>
@@ -995,18 +917,18 @@ export default function RedraftPage() {
                         setMobileDraftTab("board");
                       }
                     }}
-                    className="flex items-center gap-3 px-3 py-3 border-b transition-all"
+                    className="flex items-center gap-3 px-3 py-3 border-b transition"
                     style={{ borderColor: "var(--border)", cursor: isUserTurn ? "pointer" : "default" }}
                     onTouchStart={(e) => { if (isUserTurn) (e.currentTarget as HTMLDivElement).style.background = "rgba(255,61,87,0.08)"; }}
                     onTouchEnd={(e) => { (e.currentTarget as HTMLDivElement).style.background = "transparent"; }}>
-                    <span className="w-6 text-[10px] font-bold text-right flex-shrink-0"
+                    <span className="w-6 text-[11px] font-bold text-right flex-shrink-0"
                       style={{ color: i < 3 ? "var(--gold)" : "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
                       {p.rank}.
                     </span>
                     <PosBadge pos={p.position} />
                     <div className="flex-1 min-w-0">
                       <div className="text-sm font-semibold truncate" style={{ color: "var(--text)" }}>{p.name}</div>
-                      <div className="text-[10px]" style={{ color: "var(--text3)" }}>{p.college}</div>
+                      <div className="text-[11px]" style={{ color: "var(--text3)" }}>{p.college}</div>
                     </div>
                   </div>
                 ))}
@@ -1030,7 +952,7 @@ export default function RedraftPage() {
               <button
                 key={tab}
                 onClick={() => setBoardTab(tab)}
-                className="flex-1 py-3 text-xs font-bold uppercase tracking-wider transition-all"
+                className="flex-1 py-3 text-xs font-bold uppercase tracking-wider transition"
                 style={{
                   color: boardTab === tab ? "var(--accent2)" : "var(--text3)",
                   borderBottom: boardTab === tab ? "2px solid var(--accent2)" : "2px solid transparent",
@@ -1052,7 +974,7 @@ export default function RedraftPage() {
                 return (
                   <div key={round}>
                     <div
-                      className="px-4 py-2 text-[9px] uppercase tracking-widest font-bold flex items-center gap-2 sticky top-0 z-10"
+                      className="px-4 py-2 text-[11px] uppercase tracking-widest font-bold flex items-center gap-2 sticky top-0 z-10"
                       style={{ color: "var(--text3)", background: "var(--bg)", borderBottom: "1px solid var(--border)", letterSpacing: "0.12em" }}
                     >
                       <div className="w-1 h-3 rounded-full" style={{ background: "var(--accent2)" }} />
@@ -1065,11 +987,11 @@ export default function RedraftPage() {
                       return (
                         <div
                           key={slot.pick}
-                          className="flex items-center gap-2 px-3 py-2 border-b transition-all"
+                          className="flex items-center gap-2 px-3 py-2 border-b transition"
                           style={{
                             borderColor: "var(--border)",
                             background: isCurrent
-                              ? isUserTurn ? "rgba(255,61,87,0.07)" : "rgba(255,255,255,0.02)"
+                              ? isUserTurn ? "rgba(255,61,87,0.07)" : "var(--tint)"
                               : "transparent",
                             borderLeft: isCurrent
                               ? `2px solid ${isUserTurn ? "var(--accent2)" : "var(--border2)"}`
@@ -1077,7 +999,7 @@ export default function RedraftPage() {
                           }}
                         >
                           <span
-                            className="w-7 text-[10px] font-bold text-center flex-shrink-0"
+                            className="w-7 text-[11px] font-bold text-center flex-shrink-0"
                             style={{
                               color: round === 1 && slot.pick <= 10 ? "var(--gold)" : "var(--text3)",
                               fontFamily: "var(--font-space-mono, monospace)",
@@ -1100,11 +1022,11 @@ export default function RedraftPage() {
                                 </span>
                               </div>
                             ) : isCurrent && isUserTurn ? (
-                              <span className="text-[10px] italic" style={{ color: "var(--accent2)" }}>Your pick…</span>
+                              <span className="text-[11px] italic" style={{ color: "var(--accent2)" }}>Your pick…</span>
                             ) : isCurrent ? (
-                              <span className="text-[10px] italic" style={{ color: "var(--text3)" }}>Simulating…</span>
+                              <span className="text-[11px] italic" style={{ color: "var(--text3)" }}>Simulating…</span>
                             ) : (
-                              <span className="text-[10px] truncate block" style={{ color: "var(--text3)" }}>
+                              <span className="text-[11px] truncate block" style={{ color: "var(--text3)" }}>
                                 {TEAM_NAMES[slot.teamAbbr] || slot.teamAbbr}
                               </span>
                             )}
@@ -1120,14 +1042,14 @@ export default function RedraftPage() {
                 <div className="flex flex-col items-center justify-center h-32 gap-2">
                   <span className="text-xs italic" style={{ color: "var(--text3)" }}>No picks yet</span>
                   {!userTeam && (
-                    <span className="text-[10px]" style={{ color: "var(--text3)" }}>Select a team to track your picks</span>
+                    <span className="text-[11px]" style={{ color: "var(--text3)" }}>Select a team to track your picks</span>
                   )}
                 </div>
               ) : (
                 myPicks.map((slot) => (
                   <div key={slot.pick} className="flex items-center gap-2 px-3 py-3 border-b" style={{ borderColor: "var(--border)" }}>
                     <span
-                      className="text-[10px] font-bold w-7 text-center flex-shrink-0"
+                      className="text-[11px] font-bold w-7 text-center flex-shrink-0"
                       style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}
                     >
                       {slot.pick}
@@ -1141,8 +1063,8 @@ export default function RedraftPage() {
                             {slot.prospect.name}
                           </span>
                         </div>
-                        <div className="flex items-center gap-1 text-[10px] mt-0.5" style={{ color: "var(--text3)" }}>
-                          {getCollegeLogo(slot.prospect.college) && <img src={getCollegeLogo(slot.prospect.college)!} alt="" width={12} height={12} className="college-logo" style={{ objectFit: "contain", flexShrink: 0 }} />}
+                        <div className="flex items-center gap-1 text-[11px] mt-0.5" style={{ color: "var(--text3)" }}>
+                          <CollegeLogo school={slot.prospect!.college} size={12} />
                           {slot.prospect.college}
                         </div>
                       </div>
@@ -1168,7 +1090,7 @@ export default function RedraftPage() {
                 <button
                   key={key}
                   onClick={() => { setPosFilter(key); setPosSubFilter(null); }}
-                  className="px-4 py-3 text-xs font-bold uppercase tracking-wider transition-all"
+                  className="px-4 py-3 text-xs font-bold uppercase tracking-wider transition"
                   style={{
                     color: posFilter === key && !posSubFilter ? "var(--accent2)" : "var(--text3)",
                     borderBottom: posFilter === key && !posSubFilter ? "2px solid var(--accent2)" : "2px solid transparent",
@@ -1181,7 +1103,7 @@ export default function RedraftPage() {
                 </button>
               ))}
               <div className="flex-1" />
-              <span className="pr-4 text-[10px]" style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
+              <span className="pr-4 text-[11px]" style={{ color: "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}>
                 {filteredAvailable.length} left
               </span>
             </div>
@@ -1191,15 +1113,15 @@ export default function RedraftPage() {
               <div className="flex flex-wrap gap-1.5 px-4 pb-2.5 pt-1">
                 {(posFilter === "off" ? OFFENSE_POS : posFilter === "def" ? DEFENSE_POS : SPEC_POS).map((pos) => {
                   const active = posSubFilter === pos;
-                  const color = POS_COLORS[pos] || "#808080";
+                  const color = getPositionColor(pos).color;
                   const label = pos === "K" ? "Kicker" : pos === "P" ? "Punter" : pos;
                   return (
                     <button
                       key={pos}
                       onClick={() => setPosSubFilter(active ? null : pos)}
-                      className="px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider transition-all"
+                      className="px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wider transition"
                       style={{
-                        background: active ? `${color}22` : "var(--bg)",
+                        background: active ? alpha(color, 13) : "var(--bg)",
                         border: `1px solid ${active ? color : "var(--border)"}`,
                         color: active ? color : "var(--text3)",
                         letterSpacing: "0.08em",
@@ -1220,7 +1142,7 @@ export default function RedraftPage() {
               placeholder="Search name, position, college…"
               value={searchQ}
               onChange={(e) => setSearchQ(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg text-xs outline-none"
+              className="w-full px-3 py-2 rounded-lg text-xs"
               style={{
                 background: "var(--panel)",
                 border: "1px solid var(--border)",
@@ -1234,7 +1156,7 @@ export default function RedraftPage() {
           <div className="flex-1 overflow-y-auto" style={{ scrollbarWidth: "thin" }}>
             {isUserTurn && (
               <div
-                className="px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-center flex-shrink-0"
+                className="px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-center flex-shrink-0"
                 style={{ background: "rgba(255,61,87,0.08)", borderBottom: "1px solid rgba(255,61,87,0.2)", color: "var(--accent2)", letterSpacing: "0.1em" }}
               >
                 Click any player to draft them
@@ -1243,22 +1165,20 @@ export default function RedraftPage() {
             {filteredAvailable.slice(0, 150).map((p, i) => (
               <div
                 key={`${p.name}-${p.rank}`}
-                onClick={() => {
-                  if (isUserTurn && currentSlotIdx !== -1) makePickForSlot(currentSlotIdx, p);
-                }}
-                className="flex items-center gap-3 px-4 py-3 border-b transition-all"
+                {...(isUserTurn && currentSlotIdx !== -1 ? pressable(() => makePickForSlot(currentSlotIdx, p)) : {})}
+                className="flex items-center gap-3 px-4 py-3 border-b transition"
                 style={{
                   borderColor: "var(--border)",
                   cursor: isUserTurn ? "pointer" : "default",
                 }}
                 onMouseEnter={(e) => {
                   if (isUserTurn) (e.currentTarget as HTMLDivElement).style.background = "rgba(255,61,87,0.08)";
-                  else (e.currentTarget as HTMLDivElement).style.background = "rgba(255,255,255,0.02)";
+                  else (e.currentTarget as HTMLDivElement).style.background = "var(--tint)";
                 }}
                 onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.background = "transparent"; }}
               >
                 <span
-                  className="w-7 text-[10px] font-bold text-right flex-shrink-0"
+                  className="w-7 text-[11px] font-bold text-right flex-shrink-0"
                   style={{ color: i < 3 ? "var(--gold)" : "var(--text3)", fontFamily: "var(--font-space-mono, monospace)" }}
                 >
                   {p.rank}.
@@ -1268,8 +1188,8 @@ export default function RedraftPage() {
                   <div className="text-sm font-semibold truncate" style={{ color: "var(--text)", fontFamily: "var(--font-barlow, sans-serif)" }}>
                     {p.name}
                   </div>
-                  <div className="flex items-center gap-1 text-[10px]" style={{ color: "var(--text3)" }}>
-                    {getCollegeLogo(p.college) && <img src={getCollegeLogo(p.college)!} alt="" width={12} height={12} className="college-logo" style={{ objectFit: "contain", flexShrink: 0 }} />}
+                  <div className="flex items-center gap-1 text-[11px]" style={{ color: "var(--text3)" }}>
+                    <CollegeLogo school={p.college} size={12} />
                     {p.college}
                   </div>
                 </div>

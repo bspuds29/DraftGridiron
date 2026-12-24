@@ -1,22 +1,19 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { Position, POSITIONS } from "@/types";
+import { useState, useMemo, useEffect } from "react";
+import { Position, POSITIONS, OFFENSE_POSITIONS, DEFENSE_POSITIONS, SPECIAL_POSITIONS } from "@/types";
 import { SEED_PROSPECTS } from "@/lib/prospects-data";
-import { formatHeight, formatForty, formatRAS, getPositionColor } from "@/lib/utils";
+import { DRAFT_YEAR } from "@/lib/site";
+import { alpha, downloadCsv, formatHeight, formatForty, formatRAS, getPositionColor } from "@/lib/utils";
 import PositionBadge from "@/components/ui/PositionBadge";
 import GradeBar from "@/components/ui/GradeBar";
+import { CollegeLogo } from "@/components/ui/Logos";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { getCollegeLogo } from "@/lib/college-logos";
 import headshotMap from "@/lib/cfbd-headshots.json";
 
 type ViewMode = "table" | "grid";
 type SideGroup = "ALL" | "OFFENSE" | "DEFENSE" | "SPECIAL";
-
-const OFFENSE_POSITIONS: Position[] = ["QB", "RB", "WR", "TE", "OT", "IOL"];
-const DEFENSE_POSITIONS: Position[] = ["EDGE", "DL", "LB", "CB", "S"];
-const SPECIAL_POSITIONS: Position[] = ["K", "P"];
 
 export default function ProspectsPage() {
   const router = useRouter();
@@ -24,7 +21,12 @@ export default function ProspectsPage() {
   const [sideGroup, setSideGroup] = useState<SideGroup>("ALL");
   const [posFilter, setPosFilter] = useState<Position | "">("");
   const [viewMode, setViewMode] = useState<ViewMode>("table");
-  const [confFilter] = useState("");
+
+  // Supports links and search engines that open /players?q=name.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("q");
+    if (q) setSearch(q);
+  }, []);
 
   const exportCsv = () => {
     const headers = [
@@ -58,17 +60,7 @@ export default function ProspectsPage() {
       (p.team_fits ?? []).join("|"),
     ]);
 
-    const csv = [headers, ...rows]
-      .map((row) => row.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","))
-      .join("\n");
-
-    const blob = new Blob([csv], { type: "text/csv" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `iknowball_prospects_${new Date().toISOString().slice(0, 10)}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+    downloadCsv(`draft-gridiron-prospects-${DRAFT_YEAR}.csv`, [headers, ...rows]);
   };
 
   const handleSideGroup = (g: SideGroup) => {
@@ -76,30 +68,18 @@ export default function ProspectsPage() {
     setPosFilter("");
   };
 
-  const visiblePositions = useMemo(() => {
+  const visiblePositions = useMemo((): Position[] | null => {
     if (sideGroup === "OFFENSE") return OFFENSE_POSITIONS;
     if (sideGroup === "DEFENSE") return DEFENSE_POSITIONS;
     if (sideGroup === "SPECIAL") return SPECIAL_POSITIONS;
     return null; // ALL — show every position pill
   }, [sideGroup]);
 
-  const filtered = useMemo(() => {
-    let list = [...SEED_PROSPECTS];
-    if (posFilter) list = list.filter((p) => p.position === posFilter);
-    else if (sideGroup === "OFFENSE") list = list.filter((p) => OFFENSE_POSITIONS.includes(p.position));
-    else if (sideGroup === "DEFENSE") list = list.filter((p) => DEFENSE_POSITIONS.includes(p.position));
-    else if (sideGroup === "SPECIAL") list = list.filter((p) => SPECIAL_POSITIONS.includes(p.position));
-    if (confFilter) list = list.filter((p) => p.conference === confFilter);
-    if (search) {
-      const q = search.toLowerCase();
-      list = list.filter(
-        (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.school.toLowerCase().includes(q)
-      );
-    }
-    return list;
-  }, [search, posFilter, sideGroup, confFilter]);
+  const query = search.trim().toLowerCase();
+  const filtered = SEED_PROSPECTS.filter((p) => {
+    if (posFilter ? p.position !== posFilter : visiblePositions && !visiblePositions.includes(p.position)) return false;
+    return !query || p.name.toLowerCase().includes(query) || p.school.toLowerCase().includes(query);
+  });
 
   return (
     <div className="min-h-screen" style={{ fontFamily: "var(--font-barlow, sans-serif)" }}>
@@ -108,23 +88,16 @@ export default function ProspectsPage() {
         className="px-4 md:px-8 py-5 border-b"
         style={{
           borderColor: "var(--border)",
-          background: "linear-gradient(180deg, rgba(0,229,255,0.04) 0%, transparent 100%)",
         }}
       >
         {/* Title row */}
         <div className="flex items-start justify-between gap-3">
           <div>
-            <div
-              className="text-[10px] uppercase tracking-widest mb-1"
-              style={{ color: "var(--accent)", letterSpacing: "0.15em" }}
-            >
-              2026 NFL Draft
-            </div>
             <h1
               className="text-2xl md:text-3xl font-black tracking-tight"
               style={{ fontFamily: "var(--font-orbitron, monospace)", color: "var(--text)" }}
             >
-              Prospect <span style={{ color: "var(--accent)" }}>Database</span>
+              {DRAFT_YEAR} Prospect <span style={{ color: "var(--accent)" }}>Database</span>
             </h1>
           </div>
 
@@ -133,8 +106,10 @@ export default function ProspectsPage() {
             {(["table", "grid"] as ViewMode[]).map((v) => (
               <button
                 key={v}
+                aria-pressed={viewMode === v}
+                aria-label={`${v} view`}
                 onClick={() => setViewMode(v)}
-                className="px-3 py-2 text-xs uppercase tracking-wider transition-all"
+                className="px-3 py-2 text-xs uppercase tracking-wider transition"
                 style={{
                   background: viewMode === v ? "rgba(0,229,255,0.12)" : "transparent",
                   color: viewMode === v ? "var(--accent)" : "var(--text3)",
@@ -153,16 +128,15 @@ export default function ProspectsPage() {
         <div className="mt-4">
           <input
             type="text"
-            placeholder="Search name, school..."
+            placeholder="Search name, school…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full px-4 py-2.5 rounded-lg text-sm outline-none"
+            className="w-full px-4 py-2.5 rounded-lg text-sm"
             style={{
-              background: "rgba(255,255,255,0.05)",
+              background: "var(--tint)",
               border: `1px solid ${search ? "rgba(0,229,255,0.4)" : "var(--border)"}`,
               color: "var(--text)",
               fontFamily: "var(--font-barlow, sans-serif)",
-              boxShadow: search ? "0 0 0 2px rgba(0,229,255,0.08)" : "none",
             }}
           />
         </div>
@@ -173,10 +147,10 @@ export default function ProspectsPage() {
             <button
               key={g}
               onClick={() => handleSideGroup(g)}
-              className="text-[10px] px-3 py-1.5 rounded transition-all uppercase tracking-wider font-semibold flex-shrink-0"
+              className="text-[11px] px-3 py-1.5 rounded transition uppercase tracking-wider font-semibold flex-shrink-0"
               style={{
-                background: sideGroup === g ? "rgba(0,229,255,0.12)" : "rgba(255,255,255,0.04)",
-                border: `1px solid ${sideGroup === g ? "rgba(0,229,255,0.3)" : "rgba(255,255,255,0.06)"}`,
+                background: sideGroup === g ? "rgba(0,229,255,0.12)" : "var(--tint)",
+                border: `1px solid ${sideGroup === g ? "rgba(0,229,255,0.3)" : "var(--tint)"}`,
                 color: sideGroup === g ? "var(--accent)" : "var(--text3)",
                 fontFamily: "var(--font-barlow, sans-serif)",
                 letterSpacing: "0.08em",
@@ -197,10 +171,10 @@ export default function ProspectsPage() {
               <button
                 key={pos}
                 onClick={() => setPosFilter(active ? "" : pos)}
-                className="text-[10px] px-2.5 py-1 rounded transition-all uppercase tracking-wider font-medium"
+                className="text-[11px] px-2.5 py-1 rounded transition uppercase tracking-wider font-medium"
                 style={{
-                  background: active ? `${color}18` : "rgba(255,255,255,0.04)",
-                  border: `1px solid ${active ? `${color}50` : "rgba(255,255,255,0.06)"}`,
+                  background: active ? alpha(color, 9) : "var(--tint)",
+                  border: `1px solid ${active ? alpha(color, 31) : "var(--border)"}`,
                   color: active ? color : "var(--text3)",
                   fontFamily: "var(--font-barlow, sans-serif)",
                 }}
@@ -225,7 +199,7 @@ export default function ProspectsPage() {
         </span>
         <button
           onClick={exportCsv}
-          className="text-[10px] px-3 py-1 rounded uppercase tracking-wider transition-opacity hover:opacity-80"
+          className="text-[11px] px-3 py-1 rounded uppercase tracking-wider transition-opacity hover:opacity-80"
           style={{
             background: "rgba(0,229,255,0.08)",
             border: "1px solid rgba(0,229,255,0.2)",
@@ -259,11 +233,10 @@ export default function ProspectsPage() {
                 </tr>
               </thead>
               <tbody>
-                {filtered.map((p, idx) => (
+                {filtered.map((p) => (
                   <tr
                     key={p.id}
-                    className={`fade-in-up ${idx < 10 ? `stagger-${idx + 1}` : ""}`}
-                    onClick={() => router.push(`/players/${p.slug || p.name.toLowerCase().replace(/\s+/g, "-")}`)}
+                    onClick={() => router.push(`/players/${p.slug}`)}
                     style={{ cursor: "pointer" }}
                   >
                     <td className="text-center">
@@ -283,7 +256,9 @@ export default function ProspectsPage() {
                       </span>
                     </td>
                     <td>
-                      <span
+                      <Link
+                        href={`/players/${p.slug}`}
+                        onClick={(e) => e.stopPropagation()}
                         className="font-semibold"
                         style={{
                           color: "var(--text)",
@@ -292,23 +267,14 @@ export default function ProspectsPage() {
                         }}
                       >
                         {p.name}
-                      </span>
+                      </Link>
                     </td>
                     <td className="text-center">
                       <PositionBadge position={p.position} size="sm" />
                     </td>
                     <td>
                       <div className="flex items-center gap-1.5">
-                        {getCollegeLogo(p.school) && (
-                          <img
-                            src={getCollegeLogo(p.school)!}
-                            alt={p.school}
-                            width={15}
-                            height={15}
-                            className="college-logo"
-                            style={{ objectFit: "contain", flexShrink: 0 }}
-                          />
-                        )}
+                        <CollegeLogo school={p.school} size={15} />
                         <span style={{ color: "var(--text2)", fontSize: "12px" }}>{p.school}</span>
                       </div>
                     </td>
@@ -362,7 +328,7 @@ export default function ProspectsPage() {
                             color: p.round_projection === "R1" ? "var(--accent3)" : "var(--text3)",
                             background: p.round_projection === "R1" ? "rgba(127,255,0,0.1)" : "rgba(74,96,128,0.1)",
                             fontFamily: "var(--font-space-mono, monospace)",
-                            fontSize: "10px",
+                            fontSize: "11px",
                           }}
                         >
                           {p.round_projection}
@@ -381,8 +347,8 @@ export default function ProspectsPage() {
               return (
                 <Link
                   key={p.id}
-                  href={`/players/${p.slug || p.name.toLowerCase().replace(/\s+/g, "-")}`}
-                  className="block rounded-lg p-4 transition-all duration-200 hover:translate-y-[-2px]"
+                  href={`/players/${p.slug}`}
+                  className="block rounded-lg p-4 transition duration-200 hover:translate-y-[-2px]"
                   style={{
                     background: "var(--panel)",
                     border: `1px solid var(--border)`,
@@ -392,8 +358,8 @@ export default function ProspectsPage() {
                   <div
                     className="w-full aspect-square rounded-lg mb-3 flex items-center justify-center overflow-hidden"
                     style={{
-                      background: `${posColor}10`,
-                      border: `1px solid ${posColor}25`,
+                      background: alpha(posColor, 6),
+                      border: `1px solid ${alpha(posColor, 15)}`,
                     }}
                   >
                     {(headshotMap as Record<string, string>)[p.id] ? (
@@ -430,9 +396,7 @@ export default function ProspectsPage() {
                     <PositionBadge position={p.position} size="sm" />
                   </div>
                   <div className="flex items-center gap-1 text-xs mb-2" style={{ color: "var(--text3)" }}>
-                    {getCollegeLogo(p.school) && (
-                      <img src={getCollegeLogo(p.school)!} alt={p.school} width={13} height={13} className="college-logo" style={{ objectFit: "contain", flexShrink: 0 }} />
-                    )}
+                    <CollegeLogo school={p.school} size={15} />
                     {p.school}
                   </div>
                   <GradeBar grade={p.composite_grade} height={3} />

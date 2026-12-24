@@ -100,7 +100,7 @@ export const COLLEGE_LOGO_IDS: Record<string, number> = {
 
   // CUSA
   UTSA: 2636,
-  "Western Kentucky": 2713,
+  "Western Kentucky": 98,
   "Jacksonville State": 55,
   "Sam Houston State": 2534,
   Charlotte: 2429,
@@ -136,7 +136,7 @@ export const COLLEGE_LOGO_IDS: Record<string, number> = {
   // FCS
   "North Dakota State": 2449,
   "South Dakota State": 2571,
-  "Youngstown State": 2727,
+  "Youngstown State": 2754,
   "North Dakota": 2447,
   "Western Illinois": 2710,
   "Stephen F. Austin": 2625,
@@ -146,7 +146,7 @@ export const COLLEGE_LOGO_IDS: Record<string, number> = {
   "Rhode Island": 2507,
   Montana: 2534,
   "Sacramento State": 2541,
-  Dartmouth: 334,
+  Dartmouth: 159,
   "Florida A&M": 50,
   "East Tennessee State": 2193,
 };
@@ -156,8 +156,9 @@ const LOGO_OVERRIDES: Record<string, string> = {
   "LSU": "https://i.imgur.com/LV2WaUs.png",
 };
 
-export function getCollegeLogo(school: string): string | null {
+/** College logo URL. `px` is the pixel size to request. */
+export function getCollegeLogo(school: string, px = 80): string | null {
   if (LOGO_OVERRIDES[school]) return LOGO_OVERRIDES[school];
   const id = COLLEGE_LOGO_IDS[school];
-  return id ? `https://a.espncdn.com/i/teamlogos/ncaa/500/${id}.png` : null;
+  return id ? `https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/${id}.png&w=${px}&h=${px}` : null;
 }

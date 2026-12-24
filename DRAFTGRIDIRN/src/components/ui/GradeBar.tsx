@@ -35,16 +35,15 @@ export default function GradeBar({
       <div
         className="flex-1 rounded-full overflow-hidden"
         style={{
-          background: "rgba(255,255,255,0.07)",
+          background: "var(--track-bg)",
           height: `${height}px`,
         }}
       >
         <div
-          className="h-full rounded-full transition-all duration-700"
+          className="h-full rounded-full transition-[width] duration-500"
           style={{
             width: `${pct}%`,
-            background: `linear-gradient(90deg, ${color}80, ${color})`,
-            boxShadow: `0 0 6px ${color}60`,
+            background: color,
           }}
         />
       </div>

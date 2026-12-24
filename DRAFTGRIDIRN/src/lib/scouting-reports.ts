@@ -4,12 +4,9 @@
  * Hand-edited entries are preserved verbatim on subsequent runs.
  * Keyed by overall rank, which equals the prospect id in SEED_PROSPECTS.
  */
-export const SCOUTING: Record<string, {
-  summary: string;
-  offensive_summary?: string;
-  defensive_summary?: string;
-  risk_factors: string;
-}> = {
+import type { ScoutingReport } from "@/types";
+
+export const SCOUTING: Record<string, ScoutingReport> = {
 
   "1": { // Fernando Mendoza · QB · Indiana
     summary:

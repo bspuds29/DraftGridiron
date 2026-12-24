@@ -1,40 +1,19 @@
-import { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
+import { DRAFT_YEAR } from "@/lib/site";
 import AnalyticsClient from "./AnalyticsClient";
 
-export const metadata: Metadata = {
-  title: "2026 NFL Draft Analytics",
+export const metadata = pageMetadata({
+  title: `${DRAFT_YEAR} NFL Draft Analytics`,
   description:
-    "Advanced 2026 NFL Draft analytics — positional scarcity heat maps, athletic testing rankings, combine leaders, and class-wide insights.",
+    `Advanced ${DRAFT_YEAR} NFL Draft analytics — positional scarcity heat maps, athletic testing rankings, combine leaders, and class-wide insights.`,
+  path: "/analytics",
   keywords: [
-    "NFL Draft Analytics 2026",
+    `NFL Draft Analytics ${DRAFT_YEAR}`,
     "NFL Draft Positional Scarcity",
-    "NFL Combine Leaders 2026",
+    `NFL Combine Leaders ${DRAFT_YEAR}`,
     "NFL Draft Class Analysis",
   ],
-  openGraph: {
-    title: "2026 NFL Draft Analytics | Draft Gridiron",
-    description:
-      "Positional scarcity, athletic rankings, combine leaders, and class-wide insights for the 2026 NFL Draft.",
-    type: "website",
-    images: [
-      {
-        url: "https://i.ibb.co/5hkvXGZr/Modern-DG-logo-with-gradient-colors.png",
-        width: 512,
-        height: 512,
-        alt: "Draft Gridiron",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary",
-    title: "2026 NFL Draft Analytics | Draft Gridiron",
-    description:
-      "Positional scarcity, athletic rankings, and combine leaders for the 2026 NFL Draft.",
-    images: [
-      "https://i.ibb.co/5hkvXGZr/Modern-DG-logo-with-gradient-colors.png",
-    ],
-  },
-};
+});
 
 export default function Page() {
   return <AnalyticsClient />;

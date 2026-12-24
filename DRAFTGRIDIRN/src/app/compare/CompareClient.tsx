@@ -6,36 +6,17 @@ import Link from "next/link";
 import { Prospect, Position } from "@/types";
 import { SEED_PROSPECTS } from "@/lib/prospects-data";
 import headshotMap from "@/lib/cfbd-headshots.json";
-import cfbdStats from "@/lib/cfbd-stats.json";
-import { getCollegeLogo } from "@/lib/college-logos";
+import { CollegeLogo } from "@/components/ui/Logos";
 import {
-  formatHeight,
+  formatBroadJump, alpha, formatHeight,
   formatForty,
   formatRAS,
   formatMeasurement,
+  getPositionColor,
 } from "@/lib/utils";
 import PositionBadge from "@/components/ui/PositionBadge";
 
-// ─── Position color helper ───────────────────────────────────────────────────
-function getPosColor(pos: string): string {
-  const map: Record<string, string> = {
-    QB: "#ff6b35",
-    RB: "#ff69b4",
-    WR: "#00e5ff",
-    TE: "#ffd700",
-    OT: "#a855f7",
-    IOL: "#a855f7",
-    EDGE: "#ff3d57",
-    DL: "#ff8c00",
-    LB: "#ffa500",
-    CB: "#7fff00",
-    S: "#00c882",
-    K: "#8fa3bf",
-    P: "#8fa3bf",
-    LS: "#6b7f9a",
-  };
-  return map[pos] || "#00e5ff";
-}
+const getPosColor = (position: string) => getPositionColor(position).color;
 
 const headshotData = headshotMap as Record<string, string>;
 
@@ -46,7 +27,14 @@ interface PlayerStatsEntry {
   career?: StatRecord;
   mostRecentYear?: number;
 }
-const statsData = cfbdStats as unknown as Record<string, PlayerStatsEntry>;
+type StatsById = Record<string, PlayerStatsEntry>;
+
+// The season stats file is large, so it loads once two players are being compared.
+let statsPromise: Promise<StatsById> | null = null;
+function loadStats() {
+  statsPromise ??= import("@/lib/cfbd-stats.json").then((m) => m.default as unknown as StatsById);
+  return statsPromise;
+}
 
 type PosGroup = "QB" | "RB" | "WR_TE" | "DEF" | "K" | "OTHER";
 
@@ -170,7 +158,7 @@ const MEASURABLE_ROWS: MeasurableRow[] = [
   { label: "Weight", getValue: (p) => p.weight_lbs, format: (p) => (p.weight_lbs ? `${p.weight_lbs} lbs` : "—") },
   { label: "40-Yard Dash", getValue: (p) => p.forty_time, format: (p) => (p.forty_time ? `${formatForty(p.forty_time)}s` : "—"), lowerIsBetter: true },
   { label: "Vertical", getValue: (p) => p.vertical_in, format: (p) => (p.vertical_in ? `${p.vertical_in}"` : "—") },
-  { label: "Broad Jump", getValue: (p) => p.broad_jump_in, format: (p) => (p.broad_jump_in ? `${p.broad_jump_in}"` : "—") },
+  { label: "Broad Jump", getValue: (p) => p.broad_jump_in, format: (p) => formatBroadJump(p.broad_jump_in) },
   { label: "3-Cone", getValue: (p) => p.three_cone, format: (p) => (p.three_cone ? `${p.three_cone}s` : "—"), lowerIsBetter: true },
   { label: "Shuttle", getValue: (p) => p.shuttle, format: (p) => (p.shuttle ? `${p.shuttle}s` : "—"), lowerIsBetter: true },
   { label: "Hand Size", getValue: (p) => p.hand_size_raw, format: (p) => formatMeasurement(p.hand_size_raw) },
@@ -193,8 +181,8 @@ function getWinnerIndices(values: (number | null | undefined)[], lowerIsBetter =
 }
 
 // ─── Player Cell (data row) ───────────────────────────────────────────────────
-function PlayerCell({ value, isWinner, align, flex }: {
-  value: string; isWinner: boolean; align: "left" | "right" | "center"; flex?: boolean;
+function PlayerCell({ value, isWinner, align }: {
+  value: string; isWinner: boolean; align: "left" | "right" | "center";
 }) {
   const isDash = value === "—";
   const win = isWinner && !isDash;
@@ -228,7 +216,6 @@ function SlotHeaderCell({
   slot,
   player,
   align,
-  flex,
   onSelect,
   onClear,
   allProspects,
@@ -236,7 +223,6 @@ function SlotHeaderCell({
   slot: number;
   player: Prospect | null;
   align: "left" | "right" | "center";
-  flex?: boolean;
   onSelect: (p: Prospect) => void;
   onClear: () => void;
   allProspects: Prospect[];
@@ -272,7 +258,6 @@ function SlotHeaderCell({
 
   const posColor = player ? getPosColor(player.position) : "var(--accent)";
   const headshot = player ? headshotData[player.id] : null;
-  const logo = player ? getCollegeLogo(player.school) : null;
 
   const inner = player && !editing ? (
     // ── Filled player card ──
@@ -280,8 +265,8 @@ function SlotHeaderCell({
       {/* Headshot */}
       <div className="rounded-lg overflow-hidden flex-shrink-0" style={{
         width: 60, height: 75,
-        background: `linear-gradient(135deg, ${posColor}18 0%, var(--bg2) 100%)`,
-        border: `2px solid ${posColor}30`,
+        background: "var(--bg2)",
+        border: `2px solid ${alpha(posColor, 19)}`,
       }}>
         {headshot ? (
           <img src={headshot} alt={player.name}
@@ -301,7 +286,7 @@ function SlotHeaderCell({
       </div>
       <PositionBadge position={player.position} size="sm" />
       <div className="flex items-center gap-1 text-xs" style={{ color: "var(--text3)" }}>
-        {logo && <img src={logo} alt={player.school} width={12} height={12} style={{ objectFit: "contain" }} />}
+        <CollegeLogo school={player.school} size={12} />
         <span className="truncate max-w-[120px]">{player.school}</span>
       </div>
       <div className="flex items-center gap-1.5 flex-wrap justify-center">
@@ -310,7 +295,7 @@ function SlotHeaderCell({
         </span>
         {player.positional_rank && (
           <>
-            <span style={{ color: "var(--text3)", fontSize: 10 }}>·</span>
+            <span style={{ color: "var(--text3)", fontSize: 11 }}>·</span>
             <span className="text-xs font-semibold" style={{ color: "var(--text3)", fontFamily: "var(--font-orbitron, monospace)" }}>
               #{player.positional_rank} {player.position}
             </span>
@@ -322,15 +307,15 @@ function SlotHeaderCell({
       <div className="flex gap-2 mt-1">
         <button
           onClick={(e) => { e.stopPropagation(); setEditing(true); setOpen(true); }}
-          className="px-3 py-1 rounded text-[9px] uppercase tracking-wider font-semibold transition-all hover:opacity-90"
-          style={{ background: `${posColor}15`, border: `1px solid ${posColor}30`, color: posColor, letterSpacing: "0.08em" }}
+          className="px-3 py-1 rounded text-[11px] uppercase tracking-wider font-semibold transition hover:opacity-90"
+          style={{ background: alpha(posColor, 8), border: `1px solid ${alpha(posColor, 19)}`, color: posColor, letterSpacing: "0.08em" }}
         >
           Change
         </button>
         <button
           onClick={(e) => { e.stopPropagation(); onClear(); }}
-          className="px-3 py-1 rounded text-[9px] uppercase tracking-wider font-semibold transition-all hover:opacity-90"
-          style={{ background: "rgba(255,255,255,0.05)", border: "1px solid var(--border)", color: "var(--text3)", letterSpacing: "0.08em" }}
+          className="px-3 py-1 rounded text-[11px] uppercase tracking-wider font-semibold transition hover:opacity-90"
+          style={{ background: "var(--tint)", border: "1px solid var(--border)", color: "var(--text3)", letterSpacing: "0.08em" }}
         >
           Remove
         </button>
@@ -339,17 +324,17 @@ function SlotHeaderCell({
   ) : (
     // ── Empty / searching ──
     <div className="flex flex-col items-center justify-center py-4 px-2 gap-2 w-full">
-      <div className="text-[9px] uppercase tracking-widest" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>
+      <div className="text-[11px] uppercase tracking-widest" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>
         {player ? "Change Player" : `Player ${slot + 1}`}
       </div>
       <input
         ref={inputRef}
         type="text"
         value={query}
-        placeholder="Search prospects..."
+        placeholder="Search prospects…"
         onChange={(e) => { setQuery(e.target.value); setOpen(true); }}
         onFocus={() => setOpen(true)}
-        className="w-full rounded px-3 py-2 text-sm outline-none"
+        className="w-full rounded px-3 py-2 text-sm"
         style={{
           background: "var(--bg2)",
           border: "1px solid var(--border)",
@@ -360,7 +345,7 @@ function SlotHeaderCell({
       {editing && player && (
         <button
           onClick={() => { setEditing(false); setQuery(""); setOpen(false); }}
-          className="text-[9px] uppercase tracking-wider"
+          className="text-[11px] uppercase tracking-wider"
           style={{ color: "var(--text3)" }}
         >
           Cancel
@@ -403,23 +388,20 @@ function SlotHeaderCell({
         >
           {filtered.map((p) => {
             const pc = getPosColor(p.position);
-            const lg = getCollegeLogo(p.school);
             return (
               <button
                 key={p.id}
-                className="w-full flex items-center gap-2 px-3 py-2 text-left transition-colors"
+                className="w-full flex items-center gap-2 px-3 py-2 text-left transition-colors hover:bg-white/5"
                 style={{ borderBottom: "1px solid var(--border)" }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "var(--bg2)"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = ""; }}
                 onClick={() => { onSelect(p); setQuery(""); setOpen(false); setEditing(false); }}
               >
-                <span className="text-[9px] font-bold rounded px-1.5 py-0.5 flex-shrink-0"
-                  style={{ color: pc, background: `${pc}18`, border: `1px solid ${pc}35`, fontFamily: "var(--font-orbitron, monospace)" }}>
+                <span className="text-[11px] font-bold rounded px-1.5 py-0.5 flex-shrink-0"
+                  style={{ color: pc, background: alpha(pc, 9), border: `1px solid ${alpha(pc, 21)}`, fontFamily: "var(--font-orbitron, monospace)" }}>
                   {p.position}
                 </span>
                 <span className="text-sm font-medium flex-1 truncate" style={{ color: "var(--text)" }}>{p.name}</span>
                 <span className="flex items-center gap-1 flex-shrink-0" style={{ color: "var(--text3)" }}>
-                  {lg && <img src={lg} alt={p.school} width={12} height={12} style={{ objectFit: "contain" }} />}
+                  <CollegeLogo school={p.school} size={12} />
                   <span className="text-xs truncate max-w-[80px]">{p.school}</span>
                 </span>
               </button>
@@ -446,6 +428,16 @@ function ComparePanel({
   allProspects: Prospect[];
 }) {
   const filledPlayers = slots.filter((p): p is Prospect => p !== null);
+  const canCompare = filledPlayers.length >= 2;
+  const [statsData, setStatsData] = useState<StatsById>({});
+
+  useEffect(() => {
+    if (!canCompare) return;
+    let active = true;
+    loadStats().then((data) => { if (active) setStatsData(data); });
+    return () => { active = false; };
+  }, [canCompare]);
+
   const is2 = slots.length === 2;
   const sharedGroup = getSharedGroup(filledPlayers);
   const allSkill = filledPlayers.length >= 2 && filledPlayers.every((p) => ["WR", "RB", "TE"].includes(p.position));
@@ -471,24 +463,24 @@ function ComparePanel({
         className="flex items-stretch"
         style={{
           borderBottom: isLast ? undefined : "1px solid var(--border)",
-          background: rowIdx % 2 === 0 ? "transparent" : "rgba(255,255,255,0.02)",
+          background: rowIdx % 2 === 0 ? "transparent" : "var(--tint)",
         }}
       >
         {is2 ? (
           <>
-            <PlayerCell value={values[0]} isWinner={!isNoWinner && winnerIndices.includes(0)} posColor={getPosColor(slots[0]?.position || "QB")} align="right" />
+            <PlayerCell value={values[0]} isWinner={!isNoWinner && winnerIndices.includes(0)} align="right" />
             <div className="flex items-center justify-center text-center py-3 px-1" style={{ minWidth: 70, maxWidth: 100 }}>
-              <span className="text-[9px] uppercase font-bold tracking-widest" style={{ color: "var(--text3)", letterSpacing: "0.1em" }}>{label}</span>
+              <span className="text-[11px] uppercase font-bold tracking-widest" style={{ color: "var(--text3)", letterSpacing: "0.1em" }}>{label}</span>
             </div>
-            <PlayerCell value={values[1]} isWinner={!isNoWinner && winnerIndices.includes(1)} posColor={getPosColor(slots[1]?.position || "QB")} align="left" />
+            <PlayerCell value={values[1]} isWinner={!isNoWinner && winnerIndices.includes(1)} align="left" />
           </>
         ) : (
           <>
             <div className="flex items-center py-3 px-2" style={{ minWidth: 80, position: "sticky", left: 0, background: "inherit", zIndex: 2 }}>
-              <span className="text-[9px] uppercase font-bold tracking-widest" style={{ color: "var(--text3)", letterSpacing: "0.1em" }}>{label}</span>
+              <span className="text-[11px] uppercase font-bold tracking-widest" style={{ color: "var(--text3)", letterSpacing: "0.1em" }}>{label}</span>
             </div>
             {filledPlayers.map((p, idx) => (
-              <PlayerCell key={p.id} value={values[idx]} isWinner={!isNoWinner && winnerIndices.includes(idx)} posColor={getPosColor(p.position)} align="center" flex />
+              <PlayerCell key={p.id} value={values[idx]} isWinner={!isNoWinner && winnerIndices.includes(idx)} align="center" />
             ))}
           </>
         )}
@@ -496,19 +488,16 @@ function ComparePanel({
     );
   }
 
-  // Section header label inside the panel
-  function SectionLabel({ text }: { text: string }) {
-    return (
+  const sectionLabel = (text: string) => (
       <div
         className="px-3 py-2.5 border-b"
         style={{ borderColor: "var(--border)", background: "var(--bg2)", position: !is2 ? "sticky" : undefined, left: !is2 ? 0 : undefined, zIndex: !is2 ? 2 : undefined, width: !is2 ? "100%" : undefined }}
       >
-        <span className="text-[9px] uppercase font-bold tracking-widest" style={{ color: "var(--text3)", letterSpacing: "0.15em", fontFamily: "var(--font-orbitron, monospace)" }}>
+        <span className="text-[11px] uppercase font-bold tracking-widest" style={{ color: "var(--text3)", letterSpacing: "0.15em", fontFamily: "var(--font-orbitron, monospace)" }}>
           {text}
         </span>
       </div>
-    );
-  }
+  );
 
   // For 3+ players, wrap in horizontal scroll so it doesn't crush on mobile
   const minPanelWidth = !is2 ? `${80 + slots.length * 120}px` : undefined;
@@ -530,17 +519,17 @@ function ComparePanel({
             {/* Center: vs or add button */}
             <div className="flex flex-col items-center justify-center gap-2 py-4" style={{ minWidth: 56, maxWidth: 80 }}>
               {filledPlayers.length >= 2 && (
-                <span className="text-[9px] uppercase tracking-widest" style={{ color: "var(--text3)", letterSpacing: "0.15em" }}>vs</span>
+                <span className="text-[11px] uppercase tracking-widest" style={{ color: "var(--text3)", letterSpacing: "0.15em" }}>vs</span>
               )}
               {slots.length < 5 && (
                 <button
                   onClick={onAdd}
                   className="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded transition-opacity hover:opacity-80"
                   style={{ background: "var(--bg2)", border: "1px dashed var(--border)", color: "var(--text3)" }}
-                  title="Add player"
+                  aria-label="Add player"
                 >
                   <span className="text-base font-light leading-none">+</span>
-                  <span className="text-[8px] uppercase tracking-widest" style={{ letterSpacing: "0.1em" }}>Add</span>
+                  <span className="text-[11px] uppercase tracking-widest" style={{ letterSpacing: "0.1em" }}>Add</span>
                 </button>
               )}
             </div>
@@ -550,7 +539,7 @@ function ComparePanel({
           <>
             <div style={{ minWidth: 80, flexShrink: 0 }} />
             {slots.map((player, idx) => (
-              <SlotHeaderCell key={idx} slot={idx} player={player} align="center" flex onSelect={(p) => onSelect(idx, p)} onClear={() => onClear(idx)} allProspects={allProspects} />
+              <SlotHeaderCell key={idx} slot={idx} player={player} align="center" onSelect={(p) => onSelect(idx, p)} onClear={() => onClear(idx)} allProspects={allProspects} />
             ))}
             {/* Add button */}
             {slots.length < 5 && (
@@ -559,10 +548,10 @@ function ComparePanel({
                   onClick={onAdd}
                   className="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded transition-opacity hover:opacity-80"
                   style={{ background: "var(--bg2)", border: "1px dashed var(--border)", color: "var(--text3)" }}
-                  title="Add player"
+                  aria-label="Add player"
                 >
                   <span className="text-base font-light leading-none">+</span>
-                  <span className="text-[8px] uppercase tracking-widest" style={{ letterSpacing: "0.1em" }}>Add</span>
+                  <span className="text-[11px] uppercase tracking-widest" style={{ letterSpacing: "0.1em" }}>Add</span>
                 </button>
               </div>
             )}
@@ -594,7 +583,7 @@ function ComparePanel({
             if (filtered.length === 0) return null;
             return (
               <div>
-                <SectionLabel text={statLabel} />
+                {sectionLabel(statLabel)}
                 {filtered.map((row, rowIdx) => {
                   const rawValues = (is2 ? slots : filledPlayers).map((p) => {
                     if (!p) return null;
@@ -617,7 +606,7 @@ function ComparePanel({
             if (filteredMeas.length === 0) return null;
             return (
               <div>
-                <SectionLabel text="Combine Measurables" />
+                {sectionLabel("Combine Measurables")}
                 {filteredMeas.map((row, rowIdx) => {
                   const values = (is2 ? slots : filledPlayers).map((p) => p ? row.format(p) : "—");
                   const numericVals = (is2 ? slots : filledPlayers).map((p) => p ? row.getValue(p) : null);
@@ -682,7 +671,7 @@ function ComparePage() {
           style={{ fontFamily: "var(--font-orbitron, monospace)", color: "var(--text)", letterSpacing: "-0.01em" }}>
           Prospect Comparison
         </h1>
-        <div style={{ width: 100 }} />
+        <div className="hidden sm:block" style={{ width: 100 }} />
       </div>
 
       {/* Single unified panel */}

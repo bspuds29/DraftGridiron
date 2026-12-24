@@ -3,7 +3,7 @@
  * Fetches individual collegiate stats from the College Football Data API
  * for every prospect in the database, then writes src/lib/cfbd-stats.json
  *
- * Run: node scripts/fetch-cfbd-stats.mjs
+ * Run: node --env-file=.env.local scripts/fetch-cfbd-stats.mjs
  */
 
 import fs from "fs";
@@ -13,9 +13,11 @@ import { fileURLToPath } from "url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // ── Config ────────────────────────────────────────────────────────────────────
-const API_KEY =
-  process.env.CFBD_API_KEY ||
-  "o6kqaOUiXK3eDN80Vt3Ku2JNC5UB7H+Ag/iLXjTONaIbL+lFvLA3XoU5z4YbkTwF";
+const API_KEY = process.env.CFBD_API_KEY;
+if (!API_KEY) {
+  console.error("CFBD_API_KEY is not set. Add it to .env.local (see README).");
+  process.exit(1);
+}
 const BASE = "https://api.collegefootballdata.com";
 const YEARS = [2021, 2022, 2023, 2024, 2025]; // seasons to pull
 const OUT = path.join(__dirname, "../src/lib/cfbd-stats.json");
@@ -222,7 +224,7 @@ async function main() {
         // Take most recent year with data
         const latestYear = YEARS.slice().reverse().find((y) => fuzzyStats[y]);
         if (latestYear) {
-          results[String(rank)] = buildProspectStats(fuzzyStats, fuzzyUsage, pos, name, school);
+          results[String(rank)] = buildProspectStats(fuzzyStats, fuzzyUsage, pos);
           console.log(`  ~ fuzzy match: ${name} → ${fuzzyKey.split("|")[0]} (${school})`);
           matched++;
           continue;
@@ -238,7 +240,7 @@ async function main() {
         const fallbackUsage = usageIndex[lastNameOnlyKey];
         const latestYear = YEARS.slice().reverse().find((y) => fallbackStats[y]);
         if (latestYear) {
-          results[String(rank)] = buildProspectStats(fallbackStats, fallbackUsage, pos, name, school);
+          results[String(rank)] = buildProspectStats(fallbackStats, fallbackUsage, pos);
           console.log(`  ~ last-name fallback: ${name} → ${lastNameOnlyKey.split("|")[0]} (${school})`);
           matched++;
           continue;
@@ -250,7 +252,7 @@ async function main() {
       continue;
     }
 
-    results[String(rank)] = buildProspectStats(yearStats, yearUsage, pos, name, school);
+    results[String(rank)] = buildProspectStats(yearStats, yearUsage, pos);
     matched++;
   }
 
@@ -262,7 +264,7 @@ async function main() {
   console.log(`   ${Object.keys(results).length} prospects with stats`);
 }
 
-function buildProspectStats(yearStats, yearUsage, pos, name, school) {
+function buildProspectStats(yearStats, yearUsage, pos) {
   // Take all years available, most recent first
   const years = YEARS.slice()
     .reverse()
@@ -278,7 +280,7 @@ function buildProspectStats(yearStats, yearUsage, pos, name, school) {
   }
 
   // Career totals (sum across years)
-  const career = sumCareer(statsByYear, pos);
+  const career = sumCareer(statsByYear);
 
   return { statsByYear, career, mostRecentYear: years[0] };
 }
@@ -288,10 +290,6 @@ function parseStats(s, usage, pos) {
     const v = s[cat]?.[type];
     return v !== undefined ? Number(v) : null;
   };
-
-  const off = { ...s.passing, ...s.rushing, ...s.receiving };
-  const def = { ...s.defensive };
-  const kit = { ...s.kicking, ...s.punting };
 
   switch (pos) {
     case "QB":
@@ -379,7 +377,7 @@ function parseStats(s, usage, pos) {
   }
 }
 
-function sumCareer(statsByYear, pos) {
+function sumCareer(statsByYear) {
   const years = Object.keys(statsByYear);
   if (years.length === 0) return null;
 

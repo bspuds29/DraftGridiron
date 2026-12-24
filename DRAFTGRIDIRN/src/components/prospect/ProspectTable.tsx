@@ -5,7 +5,7 @@ import PositionBadge from "@/components/ui/PositionBadge";
 import GradeBar from "@/components/ui/GradeBar";
 import { formatHeight, formatForty, formatRAS } from "@/lib/utils";
 import Link from "next/link";
-import { getCollegeLogo } from "@/lib/college-logos";
+import { CollegeLogo, TeamLogo } from "@/components/ui/Logos";
 
 interface ProspectTableProps {
   prospects: Prospect[];
@@ -16,45 +16,29 @@ interface ProspectTableProps {
 }
 
 
-const SortHeader = ({
-  field,
-  label,
-  current,
-  onSort,
-}: {
+function SortHeader({ field, label, current, onSort }: {
   field: SortField;
   label: string;
   current?: SortField;
-  onSort?: (f: SortField) => void;
-}) => (
-  <span
-    className="cursor-pointer select-none hover:text-accent transition-colors inline-block"
-    onClick={() => onSort?.(field)}
-    style={{ color: current === field ? "var(--accent)" : undefined }}
-  >
-    {label} {current === field ? "▼" : ""}
-  </span>
-);
+  onSort?: (field: SortField) => void;
+}) {
+  const active = current === field;
+  return (
+    <button
+      onClick={() => onSort?.(field)}
+      className="uppercase hover:text-accent transition-colors"
+      style={{ color: active ? "var(--accent)" : undefined, letterSpacing: "inherit" }}
+    >
+      {label}{active && <span aria-hidden="true"> ▼</span>}
+    </button>
+  );
+}
 
-/* eslint-disable @next/next/no-img-element */
 function TeamFits({ fits }: { fits?: string[] }) {
-  if (!fits || fits.length === 0) return <span style={{ color: "var(--text3)", fontSize: 11 }}>—</span>;
+  if (!fits?.length) return <span style={{ color: "var(--text3)" }}>—</span>;
   return (
     <div className="flex items-center gap-1">
-      {fits.map((abbr) => (
-        <img
-          key={abbr}
-          src={`https://a.espncdn.com/i/teamlogos/nfl/500/${abbr.toLowerCase()}.png`}
-          alt={abbr}
-          title={abbr}
-          width={20}
-          height={20}
-          style={{ borderRadius: 3, background: "rgba(255,255,255,0.06)" }}
-          onError={(e) => {
-            (e.target as HTMLImageElement).style.display = "none";
-          }}
-        />
-      ))}
+      {fits.map((abbr) => <TeamLogo key={abbr} abbr={abbr} size={20} />)}
     </div>
   );
 }
@@ -67,7 +51,7 @@ export default function ProspectTable({
   onSort,
 }: ProspectTableProps) {
   return (
-    <div className="overflow-auto" style={{ maxHeight: "calc(100vh - 260px)" }}>
+    <div className="h-full overflow-auto">
       <table className="w-full prospect-table text-sm" style={{ borderCollapse: "collapse" }}>
         <thead>
           <tr>
@@ -89,12 +73,10 @@ export default function ProspectTable({
           </tr>
         </thead>
         <tbody>
-          {prospects.map((p, idx) => (
+          {prospects.map((p) => (
             <tr
               key={p.id}
-              className={`fade-in-up ${idx < 10 ? `stagger-${idx + 1}` : ""} ${
-                selectedId === p.id ? "selected" : ""
-              }`}
+              className={selectedId === p.id ? "selected" : undefined}
               onClick={() => onSelect?.(p)}
             >
               {/* Rank */}
@@ -102,7 +84,7 @@ export default function ProspectTable({
                 <span
                   className="text-xs font-bold"
                   style={{
-                    color: idx < 3 ? "var(--gold)" : idx < 10 ? "var(--accent)" : "var(--text3)",
+                    color: p.overall_rank <= 3 ? "var(--gold)" : p.overall_rank <= 10 ? "var(--accent)" : "var(--text3)",
                     fontFamily: "var(--font-space-mono, monospace)",
                   }}
                 >
@@ -113,7 +95,7 @@ export default function ProspectTable({
               {/* Name */}
               <td>
                 <Link
-                  href={`/players/${p.slug || p.name.toLowerCase().replace(/\s+/g, "-")}`}
+                  href={`/players/${p.slug}`}
                   className="font-semibold hover:text-accent transition-colors"
                   style={{
                     color: "var(--text)",
@@ -128,7 +110,7 @@ export default function ProspectTable({
                 {p.conference && (
                   <div
                     className="text-xs"
-                    style={{ color: "var(--text3)", fontSize: "10px", letterSpacing: "0.05em" }}
+                    style={{ color: "var(--text3)", fontSize: "11px", letterSpacing: "0.05em" }}
                   >
                     {p.conference}
                   </div>
@@ -143,9 +125,7 @@ export default function ProspectTable({
               {/* School */}
               <td className="hidden sm:table-cell">
                 <div className="flex items-center gap-1.5">
-                  {getCollegeLogo(p.school) && (
-                    <img src={getCollegeLogo(p.school)!} alt={p.school} width={15} height={15} className="college-logo" style={{ objectFit: "contain", flexShrink: 0 }} />
-                  )}
+                  <CollegeLogo school={p.school} size={15} />
                   <span style={{ color: "var(--text2)", fontSize: "12px", fontFamily: "var(--font-barlow, sans-serif)" }}>
                     {p.school}
                   </span>
@@ -217,7 +197,7 @@ export default function ProspectTable({
                     fontStyle: "italic",
                   }}
                 >
-                  {p.player_comp || "---"}
+                  {p.player_comp || "—"}
                 </span>
               </td>
 
@@ -238,9 +218,9 @@ export default function ProspectTable({
                           ? "rgba(127,255,0,0.1)"
                           : p.round_projection === "R2"
                           ? "rgba(0,229,255,0.08)"
-                          : "rgba(74,96,128,0.1)",
+                          : "var(--track-bg)",
                       fontFamily: "var(--font-space-mono, monospace)",
-                      fontSize: "10px",
+                      fontSize: "11px",
                     }}
                   >
                     {p.round_projection}
