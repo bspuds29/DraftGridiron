@@ -35,6 +35,7 @@
 @media (max-width: 1080px) {
   .page .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .logo { width: 260px; height: 260px; }
+  .facts.facts { gap: 16px 24px; }
   .fit { grid-template-columns: 110px minmax(0, 1fr); }
 }
 

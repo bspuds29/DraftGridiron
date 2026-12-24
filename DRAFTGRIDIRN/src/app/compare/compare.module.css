@@ -1,0 +1,140 @@
+.page { padding-bottom: 80px; font-size: 17px; font-weight: 500; line-height: 1.45; }
+.inner { max-width: 1304px; margin: 0 auto; padding: 0 32px; }
+.top { display: flex; align-items: center; justify-content: space-between; min-height: 104px; }
+.top h1 { font: 900 48px/1.05 var(--font-orbitron), sans-serif; letter-spacing: -0.02em; }
+.top button { min-height: 48px; font-weight: 600; color: var(--text2); }
+.top button:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+.loading { min-height: 100vh; }
+
+/* The players and every row under them share the same columns. */
+.columns { --gutter: max(32px, calc((100vw - 1304px) / 2 + 32px)); }
+.band, .controls, .row { display: grid; grid-template-columns: repeat(var(--players), minmax(0, 1fr)); }
+
+/* Text on a school's color is large and bold, which needs less contrast. */
+.side {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between;
+  container-type: inline-size; background: #1e2f4a; color: #fff;
+}
+.light { color: #0b1220; }
+.who { position: relative; padding: 28px 24px 0; }
+.who h2 { font: 900 38px/1.05 var(--font-orbitron), sans-serif; letter-spacing: -0.02em; overflow-wrap: break-word; }
+.who a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.who p { margin-top: 10px; font-size: 22px; font-weight: 700; line-height: 1.2; }
+.mark { position: absolute; right: 24px; top: 24px; width: 120px; height: 120px; object-fit: contain; mix-blend-mode: luminosity; opacity: 0.35; }
+.side .face { display: block; width: 100%; max-width: 460px; aspect-ratio: 440 / 319; margin: 16px auto 0; object-fit: cover; object-position: top; }
+.side .initials { margin: auto; padding: 60px 0; font: 900 110px/1 var(--font-orbitron), sans-serif; text-align: center; }
+.who h2, .who p { max-width: calc(100% - 140px); }
+@container (max-width: 430px) {
+  .mark { display: none; }
+  .who h2, .who p { max-width: none; }
+  .who h2 { font-size: 28px; }
+  .who p { font-size: 20px; }
+}
+@container (max-width: 280px) {
+  /* The narrow text face keeps long names in one piece. */
+  .who h2 { font: 700 27px/1.05 var(--font-barlow), sans-serif; letter-spacing: 0; }
+}
+
+.empty { display: flex; align-items: center; min-height: 200px; padding: 28px 24px; background: var(--panel); }
+.empty + .empty { border-left: 1px solid var(--border); }
+.search { position: relative; width: 100%; max-width: 420px; margin: 0 auto; }
+.search label { display: block; margin-bottom: 8px; font-size: 20px; font-weight: 700; color: var(--text); }
+.search input {
+  width: 100%; min-height: 50px; padding: 0 16px; border: 1px solid var(--border); border-radius: 8px;
+  font-size: 18px; background: var(--bg); color: var(--text);
+}
+.search ul {
+  position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; width: max(100%, 260px); overflow: hidden; border-radius: 8px;
+  background: var(--panel); border: 1px solid var(--border); box-shadow: 0 12px 32px rgb(0 0 0 / 0.4);
+}
+.search li { padding: 9px 16px; line-height: 1.25; cursor: pointer; }
+.search li b { display: block; font-size: 18px; font-weight: 700; color: var(--text); }
+.search li span { color: var(--text2); }
+.search li[aria-selected="true"] { background: var(--border); }
+.search .none { cursor: default; color: var(--text2); }
+
+.controls > div { display: flex; gap: 20px; min-height: 52px; padding: 0 24px; }
+.controls .search { margin: 12px 0; }
+.controls button { min-height: 48px; font-weight: 600; color: var(--text2); }
+.controls button:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+
+.section { padding-top: 40px; }
+.section h2, .matchups h2 { font: 900 26px/1.15 var(--font-orbitron), sans-serif; letter-spacing: -0.01em; }
+.section h2, .note { position: sticky; left: 24px; width: fit-content; max-width: min(100%, calc(100vw - 48px)); margin-left: 24px; }
+.note { margin-top: 6px; color: var(--text2); }
+.row { padding: 12px 0; }
+.section h2 + div, .note + div { margin-top: 10px; }
+.row:nth-child(even) { background: var(--panel); }
+.label { grid-column: 1 / -1; padding: 0 24px; color: var(--text2); }
+.label > span { position: sticky; left: 24px; }
+.value { padding: 0 24px; font-size: 26px; line-height: 1.2; color: var(--text2); }
+.best { font-weight: 700; color: var(--text); }
+.missing { font-size: 17px; }
+.bar { display: block; height: 8px; margin-top: 8px; border-radius: 4px; background: var(--track-bg); }
+.bar i { display: block; height: 100%; border-radius: 4px; background: var(--text3); }
+.best .bar i { background: var(--accent); }
+
+/* Two players: their names and logos line up with the edges of the page. */
+.pair .side:first-child .who, .pair .controls > div:first-child { padding-left: var(--gutter); }
+.pair .side:nth-child(2) .mark { right: var(--gutter); }
+
+/* The label sits between their numbers, and bars grow outward from it. */
+.pair .section h2, .pair .note { position: static; margin-left: auto; margin-right: auto; text-align: center; }
+.pair .row { grid-template-columns: minmax(0, 1fr) 210px minmax(0, 1fr); align-items: center; padding: 13px var(--gutter); }
+.pair .label { grid-column: 2; grid-row: 1; padding: 0 8px; text-align: center; font-size: 18px; line-height: 1.2; }
+.pair .label > span { position: static; }
+.pair .value { grid-row: 1; padding: 0; font-size: 32px; }
+.pair .value:nth-child(2) { grid-column: 1; text-align: right; }
+.pair .value:nth-child(3) { grid-column: 3; }
+.pair .value:nth-child(2) .bar i { margin-left: auto; }
+
+.after { display: flex; justify-content: center; margin-top: 28px; }
+.after button { min-height: 48px; padding: 0 20px; border: 1px solid var(--border); border-radius: 8px; font-size: 18px; font-weight: 700; color: var(--text); }
+.after button:hover { background: var(--panel); }
+
+.matchups { margin-top: 48px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.matchup { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border-radius: 10px; background: var(--panel); transition: transform 0.18s ease-out; }
+.half { display: flex; flex-direction: column; min-width: 0; }
+.stage { display: flex; align-items: flex-end; justify-content: center; height: 156px; overflow: hidden; background: #1e2f4a; color: #fff; }
+.stage.light { color: #0b1220; }
+.stage .face { width: 196px; height: 142px; max-width: none; object-fit: cover; object-position: top; }
+.stage .initials { margin: auto; font: 900 56px/1 var(--font-orbitron), sans-serif; }
+.plate { padding: 11px 14px 14px; line-height: 1.25; color: var(--text2); }
+.plate b { display: block; font-size: 20px; font-weight: 700; color: var(--text); }
+@media (hover: hover) { .matchup:hover { transform: translateY(-4px); } }
+
+@media (max-width: 1080px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .page { padding-bottom: 64px; }
+  .inner { padding: 0 16px; }
+  .top { min-height: 72px; }
+  .top h1 { font-size: 34px; }
+  .columns { --gutter: 16px; }
+  .empty { min-height: 0; padding: 20px 16px; }
+  /* Nothing chosen yet: one search above the other. */
+  .empty:first-child, .empty:first-child + .empty { grid-column: 1 / -1; border-left: 0; }
+  .search input { padding: 0 12px; }
+  .search label { font-size: 18px; }
+  .who { padding: 18px 16px 0; }
+  .controls > div { gap: 16px; padding: 0 16px; }
+  .section { padding-top: 32px; }
+  .section h2, .matchups h2 { font-size: 22px; }
+  .pair .row { grid-template-columns: minmax(0, 1fr) 104px minmax(0, 1fr); }
+  .pair .label { padding: 0 6px; font-size: 16px; }
+  .pair .value { font-size: 25px; }
+  .pair .missing { font-size: 16px; }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .stage { height: 136px; }
+  .stage .face { width: 176px; height: 128px; }
+
+  /* Three or more players scroll sideways together with their numbers. */
+  .wide { overflow-x: auto; }
+  .wide .columns { width: max(100%, calc(var(--players) * 156px)); }
+  .value, .label { padding: 0 16px; }
+  .label > span { left: 16px; }
+  .section h2, .note { left: 16px; margin-left: 16px; }
+}
