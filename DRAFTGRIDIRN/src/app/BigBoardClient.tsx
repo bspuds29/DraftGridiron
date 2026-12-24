@@ -7,12 +7,16 @@ import {
 } from "@/types";
 import { BOARD_SOURCES, SEED_PROSPECTS } from "@/lib/prospects-data";
 import { DRAFT_YEAR } from "@/lib/site";
-import { alpha, downloadCsv, formatDay, getPositionColor, ink, getGradeColor } from "@/lib/utils";
+import { alpha, downloadCsv, formatDay, getPositionColor, ink, isoToday, getGradeColor } from "@/lib/utils";
 import { useDaysUntilDraft } from "@/hooks/useDaysUntilDraft";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
 import Headshot from "@/components/ui/Headshot";
 import BoardExplainer from "@/components/prospect/BoardExplainer";
 import { PhoneFilters, PhoneMenu } from "@/components/prospect/PhoneBoardTools";
+import MyTeamBar from "@/components/team/MyTeamBar";
+import MyTeamPicker from "@/components/team/MyTeamPicker";
+import { useMyTeam } from "@/hooks/useMyTeam";
+import type { MyTeamInfo } from "@/lib/team-pages";
 import SharePicture, { type PictureChoice } from "@/components/ui/SharePicture";
 import PhoneMyBoardRow from "@/components/prospect/PhoneMyBoardRow";
 import ProspectTable from "@/components/prospect/ProspectTable";
@@ -65,7 +69,7 @@ const HAS_RAS = SEED_PROSPECTS.some((p) => p.ras_score);
 const BOARD_KEY = `dg_myboard_${DRAFT_YEAR}`;
 const UPDATED = formatDay(BOARD_SOURCES.refreshed);
 
-export default function BigBoard() {
+export default function BigBoard({ teams }: { teams: MyTeamInfo[] }) {
   const [sideGroup, setSideGroup] = useState<SideGroup>("ALL");
   const [posFilter, setPosFilter] = useState<Position | null>(null);
   const [search, setSearch] = useState("");
@@ -85,19 +89,27 @@ export default function BigBoard() {
 
   // Persist my board to localStorage
   useEffect(() => {
+    let saved = false;
     try {
-      const saved = localStorage.getItem(BOARD_KEY);
-      if (saved) {
-        const { scope, ids } = JSON.parse(saved) as { scope: BoardScope; ids: string[] };
+      const stored = localStorage.getItem(BOARD_KEY);
+      if (stored) {
+        const { scope, ids } = JSON.parse(stored) as { scope: BoardScope; ids: string[] };
         const rehydrated = ids
           .map((id) => SEED_PROSPECTS.find((p) => p.id === id))
           .filter(Boolean) as Prospect[];
         if (rehydrated.length > 0) {
           setMyBoard(rehydrated);
           setMyBoardScope(scope);
+          saved = true;
         }
       }
     } catch { /* ignore */ }
+    // The button on somebody else's board ends with this.
+    if (window.location.hash === "#my-board") {
+      if (saved) setMyBoardMode(true);
+      else setShowScopeModal(true);
+      window.history.replaceState(null, "", "/");
+    }
   }, []);
 
   useEffect(() => {
@@ -242,6 +254,8 @@ export default function BigBoard() {
     reader.readAsText(file);
   }
 
+  const myTeam = useMyTeam();
+  const team = teams.find((t) => t.abbr === myTeam);
   const days = useDaysUntilDraft();
   const stats = [
     { label: "Prospects", value: String(SEED_PROSPECTS.length), color: "var(--accent)" },
@@ -321,6 +335,12 @@ export default function BigBoard() {
     }),
   }));
   const boardMessage = `My ${DRAFT_YEAR} NFL Draft big board, made on Draft Gridiron.`;
+
+  const boardLink = async () => {
+    const { encodeBoard } = await import("@/lib/board-link");
+    const code = encodeBoard(myBoard, isoToday());
+    return code && `${window.location.origin}/board/${code}`;
+  };
 
   /** On phones the list can be scrolled far down when a filter shortens it. */
   const backToTop = () => window.scrollTo({ top: 0 });
@@ -417,6 +437,7 @@ export default function BigBoard() {
                   <span className="hidden md:inline">Consensus of </span>{BOARD_SOURCES.boards} boards, updated {UPDATED}
                 </p>
                 <BoardExplainer />
+                {!team && <MyTeamPicker label="Pick your team" className="min-h-[44px] text-base font-semibold underline underline-offset-4 md:min-h-0" />}
                 {days !== null && <p className="md:hidden text-base" style={{ color: "var(--text2)" }}>{days} days to the draft</p>}
               </div>
             </div>
@@ -446,6 +467,8 @@ export default function BigBoard() {
               ))}
             </div>
           </div>
+
+          {team && !myBoardMode && <MyTeamBar team={team} />}
 
           {/* Group toggle + position pills — stacked on mobile, inline on desktop */}
           <div className="hidden md:flex flex-col gap-2 mb-2.5">
@@ -511,6 +534,8 @@ export default function BigBoard() {
             <SharePicture
               choices={boardPictures}
               message={boardMessage}
+              link={boardLink}
+              whole="board"
               className="flex h-11 flex-shrink-0 items-center gap-2 rounded-lg px-4 text-[17px] font-bold"
               style={{ background: "var(--accent)", color: "var(--bg)" }}
             />
@@ -650,6 +675,8 @@ export default function BigBoard() {
               <SharePicture
                 choices={boardPictures}
                 message={boardMessage}
+                link={boardLink}
+                whole="board"
                 className="flex items-center gap-1.5 rounded px-4 py-1.5 text-[15px] font-bold leading-tight"
                 style={{ background: "var(--accent)", color: "var(--bg)" }}
               />

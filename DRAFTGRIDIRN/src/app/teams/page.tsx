@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/metadata";
+import { ORDER_UPDATED } from "@/lib/pick-values";
 import { DRAFT_YEAR } from "@/lib/site";
-import { getTeamSummaries, ORDER_UPDATED } from "@/lib/team-pages";
+import { getTeamSummaries } from "@/lib/team-pages";
 import TeamsClient from "./TeamsClient";
 
 export const metadata = pageMetadata({

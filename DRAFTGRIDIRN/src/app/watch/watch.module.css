@@ -1,0 +1,41 @@
+.page { max-width: 1160px; margin: 0 auto; padding: 0 32px 80px; font-size: 17px; font-weight: 500; line-height: 1.4; }
+.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding-top: 40px; }
+.top h1 { font: 900 48px/1.05 var(--font-orbitron), sans-serif; letter-spacing: -0.02em; }
+.top p { max-width: 62ch; margin-top: 12px; font-size: 19px; color: var(--text2); text-wrap: pretty; }
+.note { margin-top: 14px; color: var(--text2); }
+.page section { margin-top: 48px; }
+.page h2 { font: 900 26px/1.15 var(--font-orbitron), sans-serif; letter-spacing: -0.01em; }
+
+.game { display: grid; grid-template-columns: 250px 1fr 1fr; gap: 24px 40px; padding: 26px 0; }
+.game + .game { border-top: 1px solid var(--border); }
+.when { color: var(--text2); }
+.when b { font-size: 24px; font-weight: 700; line-height: 1.2; color: var(--text); }
+.when h3 { margin-top: 8px; font-size: 19px; font-weight: 700; line-height: 1.25; color: var(--text); text-wrap: balance; }
+.when .count { margin-top: 8px; font-weight: 700; color: var(--accent); }
+
+.game h4 { display: flex; align-items: center; gap: 12px; min-height: 40px; margin-bottom: 8px; font-size: 24px; font-weight: 700; line-height: 1.1; }
+.none { color: var(--text2); }
+.player { display: flex; align-items: center; gap: 12px; margin: 0 -8px; padding: 5px 8px; border-radius: 8px; transition: background 0.15s; }
+.player:hover { background: var(--panel); }
+.player b { display: block; font-size: 19px; font-weight: 700; line-height: 1.15; }
+.player span span { font-size: 16px; line-height: 1.2; color: var(--text2); }
+.more { min-height: 44px; font-size: 17px; font-weight: 600; color: var(--accent); }
+.more:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 900px) {
+  .game { grid-template-columns: 1fr 1fr; gap: 18px 24px; }
+  .when { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .page { padding: 0 16px 64px; }
+  .top { display: block; padding-top: 28px; }
+  .top h1 { font-size: 34px; }
+  .top :global(.segmented) { margin-top: 18px; }
+  .page section { margin-top: 40px; }
+  .page h2 { font-size: 23px; }
+  .game { gap: 18px 16px; }
+  .game h4 { gap: 8px; font-size: 20px; }
+  .game h4 img { width: 32px; height: 32px; }
+  .player { gap: 10px; }
+  .player b { font-size: 17px; }
+}

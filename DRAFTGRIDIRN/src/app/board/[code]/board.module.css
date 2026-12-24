@@ -1,0 +1,21 @@
+.note { color: var(--text2); }
+.bold { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; margin: 20px 0 12px; }
+.bold li { display: flex; align-items: center; gap: 16px; min-width: 0; line-height: 1.25; color: var(--text2); }
+.bold h3 { font-size: 22px; font-weight: 700; line-height: 1.15; color: var(--text); }
+.bold a:hover, .row a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.higher, .lower { font-size: 19px; font-weight: 700; }
+.higher { color: var(--accent3); }
+.lower { color: var(--accent2); }
+
+.row { display: flex; align-items: center; gap: 14px; padding: 9px 0; line-height: 1.2; }
+.row + .row { border-top: 1px solid var(--border); }
+.place { flex-shrink: 0; width: 36px; font-size: 20px; font-weight: 700; text-align: center; color: var(--text2); }
+.row > span > b { display: block; font-size: 20px; }
+.meta { color: var(--text2); }
+.meta b { color: var(--text); }
+.more { width: 100%; min-height: 48px; margin: 16px 0; border: 1px solid var(--border2); border-radius: 8px; font-size: 18px; font-weight: 700; }
+.more:hover { background: var(--panel); }
+
+@media (max-width: 700px) {
+  .bold { grid-template-columns: 1fr; gap: 18px; }
+}

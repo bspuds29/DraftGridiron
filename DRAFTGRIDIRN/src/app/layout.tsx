@@ -3,6 +3,7 @@ import { Orbitron, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import ThemeProvider, { THEME_SCRIPT } from "@/components/layout/ThemeProvider";
+import BOWLS from "@/lib/classes/2027/bowls.json";
 import { SEED_PROSPECTS } from "@/lib/prospects-data";
 import { DRAFT_YEAR, OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -88,7 +89,7 @@ export default function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: STRUCTURED_DATA }} />
         <a href="#main" className="skip-link">Skip to content</a>
         <ThemeProvider>
-          <Header />
+          <Header bowlSeason={!BOWLS.over} />
           <main id="main">{children}</main>
         </ThemeProvider>
       </body>

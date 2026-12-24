@@ -9,9 +9,12 @@
 /* One team's page */
 .logo { justify-self: center; align-self: center; width: 340px; height: 340px; object-fit: contain; }
 .mock {
-  display: inline-flex; align-items: center; min-height: 48px; margin-top: 32px; padding: 0 22px; border-radius: 8px;
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px;
   font-size: 19px; font-weight: 700; background: #fff; color: #0b1220; transition: opacity 0.15s;
 }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.follow { min-height: 48px; padding: 0 22px; border: 2px solid currentColor; border-radius: 8px; font-size: 19px; font-weight: 700; }
+.follow:hover { opacity: 0.8; }
 .mock:hover { opacity: 0.88; }
 .light .mock { background: #0b1220; color: #fff; }
 

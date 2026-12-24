@@ -20,7 +20,10 @@ const NAV_ITEMS = [
 
 /** Behind "More" on a computer. Phones list every page. */
 const MORE_ITEMS = [
+  { href: "/watch", label: "Who to Watch" },
   { href: "/trends", label: "Trends" },
+  { href: "/trade", label: "Trade Calculator" },
+  { href: "/combine", label: "Is That a Good 40?" },
   { href: "/compare", label: "Compare" },
   { href: "/analytics", label: "Analytics" },
   { href: "/how-we-did", label: "How We Did" },
@@ -30,11 +33,13 @@ const MORE_ITEMS = [
 const X_URL = "https://x.com/DraftGridiron";
 const SUPPORT_URL = "https://ko-fi.com/bspuds";
 
-export default function Header() {
+/** `bowlSeason` is false once the last game has been played, and the page about them leaves the menu. */
+export default function Header({ bowlSeason }: { bowlSeason: boolean }) {
   const pathname = usePathname();
   const { theme, toggle } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
+  const moreItems = bowlSeason ? MORE_ITEMS : MORE_ITEMS.filter((item) => item.href !== "/watch");
   useEscapeKey(menuOpen, closeMenu);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
@@ -51,8 +56,8 @@ export default function Header() {
             className="object-contain"
           />
           <span
-            className="text-base font-black"
-            style={{ fontFamily: "var(--font-orbitron, monospace)", color: "var(--accent)", letterSpacing: "0.12em" }}
+            className="text-base font-black tracking-[0.12em] max-[359px]:text-[13px] max-[359px]:tracking-normal"
+            style={{ fontFamily: "var(--font-orbitron, monospace)", color: "var(--accent)" }}
           >
             DRAFT <span style={{ color: "var(--text)" }}>GRIDIRON</span>
           </span>
@@ -64,7 +69,7 @@ export default function Header() {
               {label}
             </Link>
           ))}
-          <MoreMenu items={MORE_ITEMS} isActive={isActive} />
+          <MoreMenu items={moreItems} isActive={isActive} />
         </nav>
 
         <div className="flex items-center gap-2">
@@ -102,7 +107,7 @@ export default function Header() {
       {menuOpen && (
         <div id="mobile-menu" className="lg:hidden border-t" style={{ background: "var(--bg)", borderColor: "var(--border)" }}>
           <nav aria-label="Main" className="flex flex-col py-2">
-            {[...NAV_ITEMS, ...MORE_ITEMS].map(({ href, label }) => (
+            {[...NAV_ITEMS, ...moreItems].map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}

@@ -4,24 +4,15 @@
  */
 import type { PlayerStats } from "@/app/players/[slug]/SeasonStats";
 import type { Prospect } from "@/types";
-import DRAFT_ORDER from "./classes/2027/draft-order.json";
 import PICK_TRADES from "./classes/2027/pick-trades.json";
 import { PROFILES, STATS } from "./college-stats";
 import { HEADSHOTS } from "./headshots";
+import { DRAFT_PICKS as ORDER, type TeamPick } from "./pick-values";
 import type { ProfileData } from "./percentiles";
 import { cardInfo, getSchoolColor } from "./prospect-cards";
 import { whiteContrast } from "./utils";
 import { SEED_PROSPECTS } from "./prospects-data";
 import { TEAMS, teamSlug, type Team } from "./teams";
-
-export interface TeamPick {
-  round: number;
-  /** Overall number, counting from the first pick of the draft. */
-  pick: number;
-  owner: string;
-  /** The team the pick came from. */
-  via?: string;
-}
 
 /** A team on the page that lists all of them. */
 export interface TeamSummary extends Pick<Team, "abbr" | "name" | "division" | "color" | "critical"> {
@@ -31,12 +22,6 @@ export interface TeamSummary extends Pick<Team, "abbr" | "name" | "division" | "
   first: TeamPick;
   picks: number;
 }
-
-export const ORDER_UPDATED = DRAFT_ORDER.updated;
-
-const ORDER: TeamPick[] = (DRAFT_ORDER.rounds as { abbr: string; via?: string }[][])
-  .flatMap((picks, i) => picks.map(({ abbr, via }) => ({ round: i + 1, owner: abbr, via })))
-  .map((pick, i) => ({ ...pick, pick: i + 1 }));
 
 function summarize(team: Team): TeamSummary {
   const { abbr, name, division, color, critical } = team;
@@ -65,6 +50,25 @@ function playersAround(pick: number, team: Team, used: Set<string>): Prospect[] 
   const chosen = [...best, ...pool.filter((p) => !best.includes(p))].slice(0, FIT_SIZE);
   return chosen.sort((a, b) => a.overall_rank - b.overall_rank);
 }
+
+/** What the bar for the visitor's own team shows on the Big Board. */
+export interface MyTeamInfo extends Pick<Team, "abbr" | "name" | "color" | "critical"> {
+  slug: string;
+  light: boolean;
+  picks: number[];
+  /** Players who fit the team's first pick. */
+  fits: Pick<Prospect, "id" | "slug" | "name" | "position" | "overall_rank">[];
+}
+
+export const getMyTeamInfo = (): MyTeamInfo[] => TEAMS.map((team) => {
+  const { abbr, name, color, critical, slug, light, first } = summarize(team);
+  return {
+    abbr, name, color, critical, slug, light,
+    picks: ORDER.filter((p) => p.owner === abbr).map((p) => p.pick),
+    fits: playersAround(first.pick, team, new Set()).slice(0, 3)
+      .map(({ id, slug: player, name: who, position, overall_rank }) => ({ id, slug: player, name: who, position, overall_rank })),
+  };
+});
 
 export function getTeamPage(slug: string) {
   const team = TEAMS.find((t) => teamSlug(t) === slug);

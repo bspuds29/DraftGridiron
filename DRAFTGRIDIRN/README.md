@@ -28,6 +28,8 @@ npm run typecheck && npm run lint && npm run build
 | `src/lib/percentiles.ts` | The player graph and percentiles, worked out from each class's `stats.json`, `profile.json` and combine results |
 | `src/lib/teams.ts` | Teams, divisions and draft needs, shared by Teams, Mock Draft and Redraft |
 | `src/lib/classes/<year>/pick-trades.json` | Who owns each traded pick, kept by hand. `draft-order.json` beside it is written by `refresh-order.mjs` |
+| `src/lib/pick-values.ts` | What picks are worth in a trade, for the mock draft and the trade calculator |
+| `src/lib/combine-history/` | Past combine results by position. After each draft, run `node scripts/build-combine-history.mjs` |
 | `src/lib/historical-data.ts` | Past draft classes used by Redraft |
 | `src/app/mock/MockClient.tsx` | Mock draft and trade logic |
 
@@ -39,6 +41,7 @@ The player data script needs an API key. Put `CFBD_API_KEY=...` in `.env.local`,
 node scripts/refresh-class.mjs                                 # board, decisions, combine
 node scripts/refresh-order.mjs                                 # draft order from the current standings
 node --env-file=.env.local scripts/fetch-player-data.mjs       # stats, player profiles, headshots, size, conference
+node --env-file=.env.local scripts/refresh-bowls.mjs           # bowl and playoff games left
 ```
 
 Run the player data script last. Compensatory picks are not in the order until the NFL awards them in March. `fetch-cfbd-stats.mjs`, `fetch-headshots.mjs`, `generate-reports.mjs` and `build-historical-matches.mjs` hold the 2026 player list and only apply to that class.

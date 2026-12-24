@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProspectCard from "@/components/prospect/ProspectCard";
+import FollowTeam from "@/components/team/FollowTeam";
 import Facts, { type Fact } from "@/components/ui/Facts";
 import { TeamMark } from "@/components/ui/Logos";
 import ShareButton from "@/components/ui/ShareButton";
@@ -9,7 +10,8 @@ import TeamCard from "@/components/ui/TeamCard";
 import { pageMetadata } from "@/lib/metadata";
 import { GROUP_NAMES } from "@/lib/percentiles";
 import { DRAFT_YEAR } from "@/lib/site";
-import { getTeamPage, ORDER_UPDATED, type TeamPick } from "@/lib/team-pages";
+import { ORDER_UPDATED, type TeamPick } from "@/lib/pick-values";
+import { getTeamPage } from "@/lib/team-pages";
 import { NEEDS_UPDATED, splitTeamName, TEAM_NAMES, TEAMS, teamSlug } from "@/lib/teams";
 import { formatDay } from "@/lib/utils";
 import page from "@/styles/profile.module.css";
@@ -84,7 +86,10 @@ export default async function TeamPage({ params }: Props) {
             <h1><span>{city}</span> {nick}</h1>
             <p>{team.division}, {team.hashtag}</p>
             <Facts items={facts} className={`${page.facts} ${styles.facts}`} />
-            <Link href={`/mock?team=${team.abbr}`} className={styles.mock}>Mock draft as the {nick}</Link>
+            <div className={styles.actions}>
+              <Link href={`/mock?team=${team.abbr}`} className={styles.mock}>Mock draft as the {nick}</Link>
+              <FollowTeam abbr={team.abbr} className={styles.follow} />
+            </div>
           </div>
           <TeamMark abbr={team.abbr} size={340} className={styles.logo} />
         </div>

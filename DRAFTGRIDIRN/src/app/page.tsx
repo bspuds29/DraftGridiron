@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/metadata";
 import { SEED_PROSPECTS } from "@/lib/prospects-data";
 import { DRAFT_YEAR } from "@/lib/site";
+import { getMyTeamInfo } from "@/lib/team-pages";
 import BigBoardClient from "./BigBoardClient";
 
 export const metadata = pageMetadata({
@@ -18,5 +19,5 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
-  return <BigBoardClient />;
+  return <BigBoardClient teams={getMyTeamInfo()} />;
 }

@@ -1,0 +1,73 @@
+.page { max-width: 1160px; margin: 0 auto; padding: 0 32px 80px; font-size: 17px; font-weight: 500; line-height: 1.4; }
+.top { padding-top: 40px; }
+.top h1 { font: 900 48px/1.05 var(--font-orbitron), sans-serif; letter-spacing: -0.02em; }
+.top p { margin-top: 12px; font-size: 19px; color: var(--text2); }
+
+/* Stays in view while picks are tapped. */
+.verdict {
+  position: sticky; top: 56px; z-index: 5; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px;
+  margin-top: 28px; padding: 22px 26px; border: 1px solid var(--border2); border-radius: 14px; background: var(--panel);
+}
+.answer { font-size: 32px; font-weight: 700; line-height: 1.1; }
+.answer + p { margin-top: 6px; font-size: 19px; color: var(--text2); }
+.actions { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: flex-end; gap: 8px; }
+.button, .fix { min-height: 46px; padding: 0 18px; border-radius: 8px; font-size: 17px; font-weight: 700; }
+.button { border: 1px solid var(--border2); }
+.button:hover { background: var(--border); }
+.fix { background: var(--accent); color: var(--bg); }
+.fix:hover { opacity: 0.88; }
+.totals { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.totals div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+.totals dt { color: var(--text2); }
+.totals dd { font-size: 24px; font-weight: 700; }
+.totals div > span { grid-column: 1 / -1; height: 10px; margin-top: 4px; border-radius: 5px; background: var(--border); overflow: hidden; }
+.totals i { display: block; height: 100%; border-radius: 5px; background: var(--accent); transition: width 0.25s ease-out; }
+.heavy i { background: var(--accent2); }
+
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 32px; }
+.team { display: flex; align-items: center; gap: 14px; }
+.team select {
+  min-width: 0; flex: 1; min-height: 52px; padding: 0 14px; border: 1px solid var(--border2); border-radius: 8px;
+  font-size: 21px; font-weight: 700; background: var(--panel); color: var(--text);
+}
+.page h2 { margin: 22px 0 12px; font-size: 22px; font-weight: 700; }
+.picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.later { margin-top: 24px; }
+.picks li { display: flex; }
+.picks button {
+  display: flex; flex-direction: column; width: 100%; min-height: 48px; padding: 11px 13px; border: 2px solid transparent; border-radius: 10px;
+  font-size: 16px; line-height: 1.25; text-align: left; background: var(--panel); transition: background 0.15s, border-color 0.15s;
+}
+.picks button:hover { background: var(--border); }
+.picks button[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--panel)); }
+.picks b { margin-bottom: 3px; font-size: 26px; line-height: 1; }
+.later b { font-size: 19px; line-height: 1.1; }
+.picks span { color: var(--text2); }
+.more { min-height: 48px; margin-top: 10px; font-size: 18px; font-weight: 600; color: var(--accent); }
+.more:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.how { max-width: 78ch; margin-top: 56px; color: var(--text2); }
+.how h2 { color: var(--text); }
+.how p + p { margin-top: 12px; }
+
+@media (max-width: 900px) {
+  .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .page { padding: 0 16px 64px; }
+  .top { padding-top: 28px; }
+  .top h1 { font-size: 34px; }
+  .verdict { grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 20px -16px 0; padding: 14px 16px; border-width: 0 0 1px; border-radius: 0; }
+  .answer { font-size: 25px; }
+  .answer + p { margin-top: 3px; font-size: 17px; }
+  .actions { justify-content: flex-start; order: 3; }
+  .button, .fix { min-height: 44px; padding: 0 14px; font-size: 16px; }
+  .totals { gap: 0 18px; }
+  .totals dt { font-size: 16px; line-height: 1.2; }
+  .sides { gap: 14px; margin-top: 22px; }
+  .team { flex-direction: column; align-items: stretch; gap: 8px; }
+  .team select { width: 100%; flex: none; min-height: 48px; padding: 0 8px; font-size: 17px; }
+  .page h2 { margin: 16px 0 10px; font-size: 19px; }
+  .picks { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .how { margin-top: 40px; }
+}

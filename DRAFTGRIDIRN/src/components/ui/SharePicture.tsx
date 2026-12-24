@@ -16,9 +16,16 @@ interface Props {
   message: string;
   /** Prepares an address that opens the whole thing. Null when there is none. */
   link?: () => Promise<string | null>;
+  /** What the link opens. */
+  whole?: keyof typeof WHOLE;
   className?: string;
   style?: React.CSSProperties;
 }
+
+const WHOLE = {
+  draft: "The link opens every pick.",
+  board: "The link opens your list and your boldest picks.",
+};
 
 type Result = { file: File; url: string };
 
@@ -32,7 +39,7 @@ function canShareFile(file: File) {
 }
 
 /** A button that turns a mock draft or a board into a picture to post. */
-export default function SharePicture({ choices, message, link, className, style }: Props) {
+export default function SharePicture({ choices, message, link, whole = "draft", className, style }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   /** Counts requests, so a slow picture cannot replace the one chosen after it. */
   const request = useRef(0);
@@ -124,7 +131,7 @@ export default function SharePicture({ choices, message, link, className, style 
       >
         <div className="p-4">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-2xl font-bold">{link ? "Share your draft" : "Share a picture"}</h2>
+            <h2 className="text-2xl font-bold">{link ? `Share your ${whole}` : "Share a picture"}</h2>
             <button type="button" onClick={close} aria-label="Close" className="icon-button flex !h-11 !w-11"><CloseIcon size={16} /></button>
           </div>
 
@@ -194,8 +201,8 @@ export default function SharePicture({ choices, message, link, className, style 
           {address && (
             <div className="mt-4 flex items-center gap-4 border-t pt-4" style={{ borderColor: "var(--border)" }}>
               <p className="min-w-0 flex-1 text-[17px] leading-snug" style={{ color: "var(--text2)" }}>
-                <b className="block text-lg" style={{ color: "var(--text)" }}>Send the whole draft</b>
-                <span role="status">{linkNote || "The link opens every pick."}</span>
+                <b className="block text-lg" style={{ color: "var(--text)" }}>Send the whole {whole}</b>
+                <span role="status">{linkNote || WHOLE[whole]}</span>
               </p>
               <button type="button" onClick={() => shareLink(address)} className="min-h-[48px] flex-shrink-0 rounded-lg px-5 text-lg font-bold" style={secondary}>
                 {isPhone() ? "Share link" : "Copy link"}

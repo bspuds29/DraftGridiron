@@ -1,0 +1,474 @@
+{
+ "over": false,
+ "games": [
+  {
+   "id": 401874415,
+   "start": "2026-12-24T19:30:00.000Z",
+   "name": "Isleta New Mexico Bowl",
+   "tv": [
+    "ESPN"
+   ],
+   "teams": [
+    {
+     "school": "Wyoming",
+     "id": 2751
+    },
+    {
+     "school": "Tulane",
+     "id": 2655
+    }
+   ]
+  },
+  {
+   "id": 401874416,
+   "start": "2026-12-25T00:00:00.000Z",
+   "name": "Sheraton Hawaiʻi Bowl",
+   "tv": [
+    "ESPN"
+   ],
+   "teams": [
+    {
+     "school": "San Diego State",
+     "id": 21
+    },
+    {
+     "school": "UNLV",
+     "id": 2439
+    }
+   ]
+  },
+  {
+   "id": 401874417,
+   "start": "2026-12-26T17:00:00.000Z",
+   "name": "Bad Boy Mowers Pinstripe Bowl",
+   "tv": [
+    "ABC"
+   ],
+   "teams": [
+    {
+     "school": "Virginia",
+     "id": 258
+    },
+    {
+     "school": "Northwestern",
+     "id": 77
+    }
+   ]
+  },
+  {
+   "id": 401874418,
+   "start": "2026-12-26T19:00:00.000Z",
+   "name": "Wasabi Fenway Bowl",
+   "tv": [
+    "ESPN"
+   ],
+   "teams": [
+    {
+     "school": "James Madison",
+     "id": 256
+    },
+    {
+     "school": "Pittsburgh",
+     "id": 221
+    }
+   ]
+  },
+  {
+   "id": 401874419,
+   "start": "2026-12-26T20:30:00.000Z",
+   "name": "Duke's Mayo Bowl",
+   "tv": [
+    "ABC"
+   ],
+   "teams": [
+    {
+     "school": "Illinois",
+     "id": 356
+    },
+    {
+     "school": "North Carolina",
+     "id": 153
+    }
+   ]
+  },
+  {
+   "id": 401874420,
+   "start": "2026-12-26T22:30:00.000Z",
+   "name": "68 Ventures Bowl",
+   "tv": [
+    "ESPN"
+   ],
+   "teams": [
+    {
+     "school": "Marshall",
+     "id": 276
+    },
+    {
+     "school": "Central Michigan",
+     "id": 2117
+    }
+   ]
+  },
+  {
+   "id": 401874422,
+   "start": "2026-12-27T00:30:00.000Z",
+   "name": "Cactus Bowl",
+   "tv": [
+    "ABC"
+   ],
+   "teams": [
+    {
+     "school": "Minnesota",
+     "id": 135
+    },
+    {
+     "school": "UCF",
+     "id": 2116
+    }
+   ]
+  },
+  {
+   "id": 401874423,
+   "start": "2026-12-28T19:00:00.000Z",
+   "name": "Freedom Mortgage Military Bowl",
+   "tv": [
+    "ESPN"
+   ],
+   "teams": [
+    {
+     "school": "Army",
+     "id": 349
+    },
+    {
+     "school": "Virginia Tech",
+     "id": 259
+    }
+   ]
+  },
+  {
+   "id": 401915453,
+   "start": "2026-12-28T22:00:00.000Z",
+   "name": "The Onion Holiday Bowl",
+   "tv": [
+    "CW"
+   ],
+   "teams": [
+    {
+     "school": "Duke",
+     "id": 150
+    },
+    {
+     "school": "Arizona",
+     "id": 12
+    }
+   ]
+  },
+  {
+   "id": 401874424,
+   "start": "2026-12-29T19:00:00.000Z",
+   "name": "JLab Birmingham Bowl",
+   "tv": [
+    "ESPN"
+   ],
+   "teams": [
+    {
+     "school": "East Carolina",
+     "id": 151
+    },
+    {
+     "school": "South Carolina",
+     "id": 2579
+    }
+   ]
+  },
+  {
+   "id": 401874425,
+   "start": "2026-12-29T22:30:00.000Z",
+   "name": "Pop-Tarts Bowl",
+   "tv": [
+    "ESPN"
+   ],
+   "teams": [
+    {
+     "school": "Oklahoma State",
+     "id": 197
+    },
+    {
+     "school": "Clemson",
+     "id": 228
+    }
+   ]
+  },
+  {
+   "id": 401874426,
+   "start": "2026-12-30T02:00:00.000Z",
+   "name": "Valero Alamo Bowl",
+   "tv": [
+    "ESPN"
+   ],
+   "teams": [
+    {
+     "school": "Houston",
+     "id": 248
+    },
+    {
+     "school": "Oregon",
+     "id": 2483
+    }
+   ]
+  },
+  {
+   "id": 401874427,
+   "start": "2026-12-30T16:30:00.000Z",
+   "name": "TaxSlayer Gator Bowl",
+   "tv": [
+    "ESPN"
+   ],
+   "teams": [
+    {
+     "school": "Louisville",
+     "id": 97
+    },
+    {
+     "school": "Auburn",
+     "id": 2
+    }
+   ]
+  },
+  {
+   "id": 401874428,
+   "start": "2026-12-30T20:00:00.000Z",
+   "name": "Liberty Mutual Music City Bowl",
+   "tv": [
+    "ESPN"
+   ],
+   "teams": [
+    {
+     "school": "Penn State",
+     "id": 213
+    },
+    {
+     "school": "Kentucky",
+     "id": 96
+    }
+   ]
+  },
+  {
+   "id": 401874299,
+   "start": "2026-12-31T00:30:00.000Z",
+   "name": "Playoff quarterfinal, Vrbo Fiesta Bowl",
+   "tv": [
+    "TNT"
+   ],
+   "teams": [
+    {
+     "school": "Miami (FL)",
+     "id": 2390
+    },
+    {
+     "school": "Utah",
+     "id": 254
+    }
+   ]
+  },
+  {
+   "id": 401874429,
+   "start": "2026-12-31T17:00:00.000Z",
+   "name": "ReliaQuest Bowl",
+   "tv": [
+    "ESPN"
+   ],
+   "teams": [
+    {
+     "school": "Florida",
+     "id": 57
+    },
+    {
+     "school": "Nebraska",
+     "id": 158
+    }
+   ]
+  },
+  {
+   "id": 401874396,
+   "start": "2026-12-31T19:00:00.000Z",
+   "name": "Old El Paso Sun Bowl",
+   "tv": [
+    "CBS"
+   ],
+   "teams": [
+    {
+     "school": "SMU",
+     "id": 2567
+    },
+    {
+     "school": "UCLA",
+     "id": 26
+    }
+   ]
+  },
+  {
+   "id": 401874430,
+   "start": "2026-12-31T20:45:00.000Z",
+   "name": "Las Vegas Bowl",
+   "tv": [
+    "ESPN"
+   ],
+   "teams": [
+    {
+     "school": "USC",
+     "id": 30
+    },
+    {
+     "school": "Mississippi",
+     "id": 145
+    }
+   ]
+  },
+  {
+   "id": 401874431,
+   "start": "2027-01-01T00:30:00.000Z",
+   "name": "Kinder's Texas Bowl",
+   "tv": [
+    "ESPN"
+   ],
+   "teams": [
+    {
+     "school": "Baylor",
+     "id": 239
+    },
+    {
+     "school": "Missouri",
+     "id": 142
+    }
+   ]
+  },
+  {
+   "id": 401874320,
+   "start": "2027-01-01T17:00:00.000Z",
+   "name": "Playoff quarterfinal, Goodyear Cotton Bowl Classic",
+   "tv": [
+    "TNT"
+   ],
+   "teams": [
+    {
+     "school": "Iowa",
+     "id": 2294
+    },
+    {
+     "school": "Notre Dame",
+     "id": 87
+    }
+   ]
+  },
+  {
+   "id": 401874342,
+   "start": "2027-01-01T21:00:00.000Z",
+   "name": "Playoff quarterfinal, Chick-fil-A Peach Bowl",
+   "tv": [
+    "ABC",
+    "ESPN"
+   ],
+   "teams": [
+    {
+     "school": "BYU",
+     "id": 252
+    },
+    {
+     "school": "Georgia",
+     "id": 61
+    }
+   ]
+  },
+  {
+   "id": 401874321,
+   "start": "2027-01-02T01:00:00.000Z",
+   "name": "Playoff quarterfinal, Rose Bowl",
+   "tv": [
+    "ESPN"
+   ],
+   "teams": [
+    {
+     "school": "Texas",
+     "id": 251
+    },
+    {
+     "school": "Wake Forest",
+     "id": 154
+    }
+   ]
+  },
+  {
+   "id": 401874432,
+   "start": "2027-01-02T17:00:00.000Z",
+   "name": "Ethos Citrus Bowl",
+   "tv": [
+    "ABC"
+   ],
+   "teams": [
+    {
+     "school": "Oklahoma",
+     "id": 201
+    },
+    {
+     "school": "Wisconsin",
+     "id": 275
+    }
+   ]
+  },
+  {
+   "id": 401874433,
+   "start": "2027-01-02T20:30:00.000Z",
+   "name": "SERVPRO First Responder Bowl",
+   "tv": [
+    "ABC"
+   ],
+   "teams": [
+    {
+     "school": "Memphis",
+     "id": 235
+    },
+    {
+     "school": "Louisiana Tech",
+     "id": 2348
+    }
+   ]
+  },
+  {
+   "id": 401923399,
+   "start": "2027-01-02T21:30:00.000Z",
+   "name": "Snoop Dogg Arizona Bowl",
+   "tv": [
+    "CW"
+   ],
+   "teams": [
+    {
+     "school": "Ohio",
+     "id": 195
+    },
+    {
+     "school": "North Dakota State",
+     "id": 2449
+    }
+   ]
+  },
+  {
+   "id": 401874395,
+   "start": "2027-01-03T00:30:00.000Z",
+   "name": "AutoZone Liberty Bowl",
+   "tv": [
+    "ABC"
+   ],
+   "teams": [
+    {
+     "school": "Iowa State",
+     "id": 66
+    },
+    {
+     "school": "LSU",
+     "id": 99
+    }
+   ]
+  }
+ ]
+}

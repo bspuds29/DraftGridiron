@@ -29,7 +29,7 @@ export interface SharedDraft {
 
 const BOARD = new Map(SEED_PROSPECTS.map((p) => [p.id, p]));
 
-function sharedPlayer(slug: string): SharedPlayer {
+export function sharedPlayer(slug: string): SharedPlayer {
   const now = BOARD.get(slug);
   if (now) {
     const { id, name, position, school, overall_rank, composite_grade } = now;

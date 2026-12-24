@@ -3,12 +3,13 @@
 import { useState, useEffect, useRef } from "react";
 import { Prospect } from "@/types";
 import DRAFT_ORDER from "@/lib/classes/2027/draft-order.json";
-import PICK_TRADES from "@/lib/classes/2027/pick-trades.json";
 import { HEADSHOTS } from "@/lib/headshots";
 import { COMBINE_NOTE, SEED_PROSPECTS } from "@/lib/prospects-data";
 import { AFC_DIVS, NFC_DIVS, TEAMS, TEAM_ABBRS as ALL_ABBRS, TEAM_NAMES } from "@/lib/teams";
 import { DRAFT_YEAR, REPORTS_READY } from "@/lib/site";
+import { FUTURE_PICKS, futurePickValue, pickValue, type FuturePick } from "@/lib/pick-values";
 import { gradeColor } from "@/lib/draft-grades";
+import { getMyTeam } from "@/hooks/useMyTeam";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
 import { useScoutingReport } from "@/hooks/useScoutingReport";
 import { usePlayerPercentiles } from "@/hooks/usePlayerPercentiles";
@@ -39,6 +40,30 @@ const PHONE_SIDES = { all: "ALL", off: "OFFENSE", def: "DEFENSE", spec: "SPECIAL
 
 /** Where a draft in progress is saved in the browser. */
 const LS_KEY = `dg_mock_${DRAFT_YEAR}`;
+/** When the person last had that draft open. Coming back later than this starts a new one. */
+const LS_SEEN_KEY = `${LS_KEY}_seen`;
+const KEEP_MS = 15 * 60 * 1000;
+
+function markSeen() {
+  try { localStorage.setItem(LS_SEEN_KEY, String(Date.now())); } catch {}
+}
+
+/** The saved draft, or null when there is none or it is too old, which also deletes it. */
+function readSaved(): string | null {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw && Date.now() - Number(localStorage.getItem(LS_SEEN_KEY)) < KEEP_MS) return raw;
+    forgetSaved();
+  } catch {}
+  return null;
+}
+
+function forgetSaved() {
+  try {
+    localStorage.removeItem(LS_KEY);
+    localStorage.removeItem(LS_SEEN_KEY);
+  } catch {}
+}
 
 /** Every pick of all seven rounds. `via` is the team the pick came from. */
 const DRAFT_ORDER_BY_ROUND: { abbr: string; via?: string }[][] = DRAFT_ORDER.rounds;
@@ -226,13 +251,6 @@ function SliderInput({
 
 /** All tunable constants in one place */
 const TRADE_CFG = {
-  curve:         { base: 3000, exp: 0.55 },
-  // Projected pick positions per tier/round (used for future picks)
-  tierPositions: {
-    bad:     [8,  40, 72,  104, 136, 168, 200],
-    average: [16, 48, 80,  112, 144, 176, 208],
-    good:    [26, 58, 90,  122, 154, 186, 218],
-  },
   // CPU acceptance thresholds (fairness% needed for CPU to accept)
   thresholds: {
     neutral:    103,
@@ -241,20 +259,13 @@ const TRADE_CFG = {
     contender:  101,
     contenderDefend: 108,  // rises when giving top-50
   },
-  // Extra required % for QB trades
-  qbBonus: { top10: 10, top5: 15 },
   // Extra required % when CPU gets only futures
   futureRisk: { allFuture: 5, mixed: 2 },
-  // Top pick value premiums (added to required threshold)
-  topPickPremium: { top5: 8, top10: 5 },
+  // Extra required % for a top-10 pick, which is what real teams have paid since 2006.
+  topTenPremium: 5,
 };
 
-/** Value of any pick number using the smooth declining curve */
-function pickValue(pickNum: number): number {
-  return Math.round(TRADE_CFG.curve.base / Math.pow(pickNum, TRADE_CFG.curve.exp));
-}
-
-type Tier = keyof typeof TRADE_CFG.tierPositions;
+type Tier = "bad" | "average" | "good";
 
 /** Tier of a team, from where its own record puts it in the draft. Drives CPU acceptance behavior. */
 const TEAM_TIERS: Record<string, Tier> = Object.fromEntries(
@@ -264,48 +275,12 @@ function getTeamTier(abbr: string): Tier {
   return TEAM_TIERS[abbr] ?? "average";
 }
 
-// ─── FUTURE PICKS ─────────────────────────────────────────────────────────────
-
-interface FuturePick {
-  id: string;
-  teamAbbr: string;        // who currently holds this pick
-  originalTeam?: string;   // source team if acquired via trade
-  year: number;
-  round: number;
-  note?: string;
-}
-
-/** Projected value of a future pick: estimate position by team tier, then apply time discount */
-function futurePickValue(pick: FuturePick): number {
-  const tier = getTeamTier(pick.originalTeam ?? pick.teamAbbr);
-  const projectedPos = TRADE_CFG.tierPositions[tier][pick.round - 1]; // round 1→idx 0
-  const base = pickValue(projectedPos);
-  const yearsOut = pick.year - DRAFT_YEAR;
-  const discount = yearsOut === 1 ? 0.85 : yearsOut === 2 ? 0.70 : 0.55; // 3yr extrapolated
-  return Math.round(base * discount);
-}
-
-/** Every team's picks in rounds 1–3 of the next three drafts, with known trades applied. */
-const FUTURE_PICKS: FuturePick[] = [1, 2, 3].flatMap((yearsOut) =>
-  [1, 2, 3].flatMap((round) =>
-    ALL_ABBRS.map((team) => {
-      const year = DRAFT_YEAR + yearsOut;
-      const id = `${team}-${year}-${round}`;
-      const trade = PICK_TRADES.future.find((t) => t.year === year && t.round === round && t.from === team);
-      return trade
-        ? { id, teamAbbr: trade.to, originalTeam: team, year, round, note: `via ${team} (${trade.note})` }
-        : { id, teamAbbr: team, year, round };
-    }),
-  ),
-);
-
 /** Minimum fairness% the CPU will accept */
 function cpuMinAccept(
   cpuTeam: string,
   cpuGainingPicks: boolean,
   cpuGivingTop50: boolean,
   userInTop10: boolean,
-  userInTop5: boolean,
   cpuOnlyGettingFutures: boolean,
   cpuGettingMixedFutures: boolean,
 ): number {
@@ -318,9 +293,7 @@ function cpuMinAccept(
     min = cpuGivingTop50 ? TRADE_CFG.thresholds.contenderDefend : TRADE_CFG.thresholds.contender;
   }
 
-  // QB trade-up premium raises required threshold
-  if (userInTop5)       min += TRADE_CFG.topPickPremium.top5 + TRADE_CFG.qbBonus.top5;
-  else if (userInTop10) min += TRADE_CFG.topPickPremium.top10 + TRADE_CFG.qbBonus.top10;
+  if (userInTop10) min += TRADE_CFG.topTenPremium;
 
   // Future pick risk
   if (cpuOnlyGettingFutures)   min += TRADE_CFG.futureRisk.allFuture;
@@ -390,10 +363,9 @@ function TradeModal({ picks, allPicks, futures, userTeams, defaultCpuTeam, onClo
 
   const cpuGivingTop50 = cpuGiving.some(n => n <= 50);
   const userInTop10    = cpuGiving.some(n => n <= 10);
-  const userInTop5     = cpuGiving.some(n => n <= 5);
   const cpuGainsPicks  = (userGiving.length + userFutures.length) > (cpuGiving.length + cpuFutures.length);
 
-  const minAccept = cpuMinAccept(tradeTeam, cpuGainsPicks, cpuGivingTop50, userInTop10, userInTop5, cpuGettingOnlyFutures, cpuGettingMixed);
+  const minAccept = cpuMinAccept(tradeTeam, cpuGainsPicks, cpuGivingTop50, userInTop10, cpuGettingOnlyFutures, cpuGettingMixed);
   const totalUserSide = userGiving.length + userFutures.length;
   const totalCpuSide  = cpuGiving.length + cpuFutures.length;
   const barPct    = Math.min(100, userVal > 0 && cpuVal > 0 ? (fairness / minAccept) * 100 : 0);
@@ -836,7 +808,7 @@ export default function MockDraftPage() {
   /** Opens the draft saved in this browser. */
   function restoreDraft() {
     try {
-      const raw = localStorage.getItem(LS_KEY);
+      const raw = readSaved();
       if (!raw) return;
       const data = JSON.parse(raw) as {
         picks: DraftPick[];
@@ -863,15 +835,24 @@ export default function MockDraftPage() {
     } catch {}
   }
 
+  /** Sets up a draft for one team, with enough rounds to reach its first pick. */
+  function startWith(team: string) {
+    setSelectedTeams([team]);
+    setRounds(DRAFT_ORDER_BY_ROUND.findIndex((round) => round.some((p) => p.abbr === team)) + 1);
+  }
+
   // A link from a team's page (/mock?team=MIA) opens the setup with that team picked, and a
   // saved draft stays until a new one starts. Otherwise carry on with the saved draft.
   useEffect(() => {
     const team = new URLSearchParams(window.location.search).get("team");
-    if (!team || !ALL_ABBRS.includes(team)) return restoreDraft();
-    setSelectedTeams([team]);
-    // Enough rounds to reach the team's first pick.
-    setRounds(DRAFT_ORDER_BY_ROUND.findIndex((round) => round.some((p) => p.abbr === team)) + 1);
-    try { setHasSaved(localStorage.getItem(LS_KEY) !== null); } catch {}
+    if (!team || !ALL_ABBRS.includes(team)) {
+      if (readSaved() !== null) return restoreDraft();
+      const mine = getMyTeam();
+      if (mine) startWith(mine);
+      return;
+    }
+    startWith(team);
+    setHasSaved(readSaved() !== null);
   }, []);
 
   /** Once a draft is open, a reload should bring that draft back. */
@@ -883,7 +864,29 @@ export default function MockDraftPage() {
     try {
       localStorage.setItem(LS_KEY, JSON.stringify({ picks, selectedTeams, allMode, rounds, futures, laterOwners }));
     } catch {}
+    markSeen();
   }, [picks, phase, selectedTeams, allMode, rounds, futures, laterOwners]);
+
+  // The 15 minutes start when they leave, not at their last pick.
+  useEffect(() => {
+    if (phase !== "draft") return;
+    const onVisibility = () => {
+      // Phones keep the page in memory, so it can come back hours later without loading again.
+      if (document.visibilityState === "visible" && readSaved() === null) {
+        setPhase("setup");
+        setPicks([]);
+        setShowResults(false);
+        setPaused(false);
+      } else markSeen();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", markSeen);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", markSeen);
+      markSeen();
+    };
+  }, [phase]);
 
   // Auto-show results when draft completes
   useEffect(() => {
@@ -937,7 +940,7 @@ export default function MockDraftPage() {
   };
 
   const resetDraft = () => {
-    try { localStorage.removeItem(LS_KEY); } catch {}
+    forgetSaved();
     setPhase("setup");
     setPicks([]);
     setAvailable([]);
@@ -1377,6 +1380,7 @@ export default function MockDraftPage() {
             <SharePicture
               choices={pictures}
               link={draftLink}
+              whole="draft"
               message={`My ${DRAFT_YEAR} ${onlyTeam ? `${onlyTeam.name} ` : ""}mock draft, made on Draft Gridiron.`}
               className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg px-5 text-lg font-bold md:flex-none"
               style={{ background: "var(--accent)", color: "var(--bg)" }}
