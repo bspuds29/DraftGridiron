@@ -37,6 +37,12 @@ export const ChevronDownIcon = (p: IconProps) => <Stroke {...p}><path d="M6 9l6 
 export const CloseIcon = (p: IconProps) => <Stroke {...p}><path d="M18 6L6 18M6 6l12 12" /></Stroke>;
 export const MenuIcon = (p: IconProps) => <Stroke {...p}><path d="M4 7h16M4 12h16M4 17h16" /></Stroke>;
 
+export const MoreIcon = ({ size = 14 }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" />
+  </svg>
+);
+
 export const GripIcon = ({ size = 14 }: IconProps) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <circle cx="9" cy="6" r="1.6" /><circle cx="15" cy="6" r="1.6" />

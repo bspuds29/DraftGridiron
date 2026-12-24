@@ -23,7 +23,7 @@ export default function BoardExplainer() {
       <button
         type="button"
         onClick={() => dialog.current?.showModal()}
-        className="text-xs font-semibold underline underline-offset-4 py-1.5"
+        className="text-base md:text-xs font-semibold underline underline-offset-4 py-1.5"
         style={{ color: "var(--accent)" }}
       >
         How this board was built

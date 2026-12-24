@@ -12,6 +12,8 @@ import { useDaysUntilDraft } from "@/hooks/useDaysUntilDraft";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
 import Headshot from "@/components/ui/Headshot";
 import BoardExplainer from "@/components/prospect/BoardExplainer";
+import { PhoneFilters, PhoneMenu } from "@/components/prospect/PhoneBoardTools";
+import PhoneMyBoardRow from "@/components/prospect/PhoneMyBoardRow";
 import ProspectTable from "@/components/prospect/ProspectTable";
 import RightPanel from "@/components/prospect/RightPanel";
 import { ChevronDownIcon, ChevronUpIcon, CloseIcon, DownloadIcon, GripIcon, PencilIcon, UploadIcon } from "@/components/ui/icons";
@@ -138,6 +140,14 @@ export default function BigBoard() {
     setMyBoard(next);
   }
 
+  /** Puts a player at a place, starting at 1, and shifts the others. */
+  function moveTo(i: number, place: number) {
+    const next = [...myBoard];
+    const [moved] = next.splice(i, 1);
+    next.splice(place - 1, 0, moved);
+    setMyBoard(next);
+  }
+
   function handleDragStart(i: number) {
     dragSrc.current = i;
   }
@@ -238,6 +248,13 @@ export default function BigBoard() {
   useEscapeKey(showScopeModal, () => setShowScopeModal(false));
   useEscapeKey(showMobilePanel, () => setShowMobilePanel(false));
 
+  // The page itself scrolls on phones, so it is held still behind the open details.
+  useEffect(() => {
+    if (!showMobilePanel) return;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = ""; };
+  }, [showMobilePanel]);
+
   // Which positions are shown in the pill row based on offense/defense toggle
   const visiblePositions = useMemo(() => {
     if (sideGroup === "OFFENSE") return OFFENSE_POSITIONS;
@@ -291,8 +308,18 @@ export default function BigBoard() {
     setPosFilter(posFilter === pos ? null : pos);
   };
 
+  /** On phones the list can be scrolled far down when a filter shortens it. */
+  const backToTop = () => window.scrollTo({ top: 0 });
+
+  const handlePhoneShow = (value: string) => {
+    const isGroup = value === "ALL" || value === "OFFENSE" || value === "DEFENSE" || value === "SPECIAL";
+    setSideGroup(isGroup ? value : "ALL");
+    setPosFilter(isGroup ? null : value as Position);
+    backToTop();
+  };
+
   return (
-    <div className="flex flex-col md:flex-row h-[calc(100vh-56px)]" style={{ fontFamily: "var(--font-barlow, sans-serif)" }}>
+    <div className="flex flex-col md:flex-row md:h-[calc(100vh-56px)]" style={{ fontFamily: "var(--font-barlow, sans-serif)" }}>
 
       {/* ── SCOPE PICKER MODAL ──────────────────────────────────── */}
       {showScopeModal && (
@@ -314,10 +341,10 @@ export default function BigBoard() {
                 MY BIG BOARD
               </span>
             </div>
-            <p className="text-[11px] mb-5" style={{ color: "var(--text2)" }}>
-              Choose a scope to start editing. You can drag players to reorder, then export your board as CSV.
+            <p className="text-base md:text-[13px] leading-snug mb-5" style={{ color: "var(--text2)" }}>
+              Pick how many players to start with, then put them in your own order. It saves in this browser.
               {myBoard.length > 0 && (
-                <span style={{ color: "var(--gold)" }}> You have a saved board — selecting a scope will replace it.</span>
+                <span style={{ color: "var(--gold)" }}> This replaces the board you have saved.</span>
               )}
             </p>
             <div className="space-y-2">
@@ -338,10 +365,10 @@ export default function BigBoard() {
             {myBoard.length > 0 && (
               <button
                 onClick={() => { setMyBoardMode(true); setShowScopeModal(false); }}
-                className="w-full mt-3 py-2 rounded text-xs font-semibold transition"
+                className="w-full mt-3 min-h-[44px] rounded text-base md:text-xs font-semibold transition"
                 style={{ background: "transparent", border: "1px solid var(--border)", color: "var(--text3)" }}
               >
-                Continue Editing Saved Board
+                Keep my saved board
               </button>
             )}
           </div>
@@ -349,29 +376,50 @@ export default function BigBoard() {
       )}
 
       {/* MAIN CONTENT */}
-      <div className="flex-1 flex flex-col overflow-hidden min-w-0">
+      <div className="flex-1 flex flex-col md:overflow-hidden min-w-0">
 
         {/* ── TOP HERO + FILTERS ─────────────────────────────── */}
         <div
-          className="px-6 pt-4 pb-3 flex-shrink-0 border-b"
+          className="relative px-4 md:px-6 pt-4 pb-1.5 md:pb-3 flex-shrink-0 md:border-b"
           style={{
             borderColor: "var(--border)",
           }}
         >
           {/* Title row */}
-          <div className="flex items-start justify-between mb-3">
+          <div className="flex items-start justify-between gap-3 md:mb-3">
             <div>
-              <h1 className="text-2xl font-black tracking-tight leading-none" style={{ fontFamily: "var(--font-orbitron, monospace)", color: "var(--text)" }}>
-                {DRAFT_YEAR} NFL Draft <span style={{ color: "var(--accent)" }}>Big Board</span>
+              <h1 className="text-2xl max-[359px]:text-lg font-black tracking-tight leading-none" style={{ fontFamily: "var(--font-orbitron, monospace)", color: "var(--text)" }}>
+                {myBoardMode && <span className="md:hidden">My </span>}
+                <span className={myBoardMode ? "hidden md:inline" : undefined}>{DRAFT_YEAR} </span>
+                <span className="hidden md:inline">NFL Draft </span><span style={{ color: "var(--accent)" }}>Big Board</span>
               </h1>
-              <div className="flex flex-wrap items-center gap-x-3 mt-1">
-                <p className="text-xs" style={{ color: "var(--text3)" }}>
-                  Consensus of {BOARD_SOURCES.boards} boards, updated {UPDATED}
+              {myBoardMode && (
+                <p className="md:hidden mt-2 pb-2 text-base leading-tight" style={{ color: "var(--text2)" }}>
+                  {myBoard.length} players, saved in this browser
+                </p>
+              )}
+              <div className={`${myBoardMode ? "hidden md:flex" : "flex"} flex-wrap items-center gap-x-3 mt-1`}>
+                <p className="w-full md:w-auto mt-1 md:mt-0 text-base leading-tight md:text-xs md:leading-4 text-[var(--text2)] md:text-[var(--text3)]">
+                  <span className="hidden md:inline">Consensus of </span>{BOARD_SOURCES.boards} boards, updated {UPDATED}
                 </p>
                 <BoardExplainer />
+                {days !== null && <p className="md:hidden text-base" style={{ color: "var(--text2)" }}>{days} days to the draft</p>}
               </div>
             </div>
-            <div className="flex gap-5">
+            <button
+              type="button"
+              onClick={() => {
+                if (myBoardMode) exitMyBoard();
+                else if (myBoard.length > 0) setMyBoardMode(true);
+                else setShowScopeModal(true);
+                backToTop();
+              }}
+              className="md:hidden absolute right-4 top-2.5 min-h-[44px] rounded-lg px-3.5 text-[17px] font-bold"
+              style={{ background: "color-mix(in srgb, var(--gold) 12%, transparent)", color: "var(--gold)" }}
+            >
+              {myBoardMode ? "Done" : "My board"}
+            </button>
+            <div className="hidden md:flex gap-5">
               {stats.map(({ label, value, color }) => (
                 <div key={label} className="text-center">
                   <div className="text-xl font-bold" style={{ color, fontFamily: "var(--font-orbitron, monospace)" }}>
@@ -386,7 +434,7 @@ export default function BigBoard() {
           </div>
 
           {/* Group toggle + position pills — stacked on mobile, inline on desktop */}
-          <div className="flex flex-col gap-2 mb-2.5">
+          <div className="hidden md:flex flex-col gap-2 mb-2.5">
             {/* Row 1: group buttons */}
             <div className="flex items-center gap-2">
               {(["ALL", "OFFENSE", "DEFENSE", "SPECIAL"] as SideGroup[]).map((g) => (
@@ -433,10 +481,32 @@ export default function BigBoard() {
 
         </div>
 
+        {/* ── PHONE: one row that stays on screen ───────────── */}
+        <div
+          className="md:hidden sticky top-14 z-20 flex items-center gap-2 border-b px-4 py-2"
+          style={{ borderColor: "var(--border)", background: "var(--bg2)" }}
+        >
+          {myBoardMode
+            ? <p className="flex-1 text-[17px] leading-tight" style={{ color: "var(--text2)" }}>Tap a number to move a player, or use the arrows.</p>
+            : (
+              <PhoneFilters
+                search={search}
+                onSearch={(text) => { setSearch(text); backToTop(); }}
+                show={posFilter ?? sideGroup}
+                onShow={handlePhoneShow}
+              />
+            )}
+          <PhoneMenu
+            onStartOver={myBoardMode ? () => setShowScopeModal(true) : undefined}
+            onUpload={() => importRef.current?.click()}
+            onDownload={myBoardMode ? exportCSV : exportProspects}
+          />
+        </div>
+
         {/* ── CONTROLS BAR ──────────────────────────────────── */}
         {!myBoardMode && (
           <div
-            className="px-4 md:px-6 py-2 border-b flex flex-wrap items-center justify-between gap-x-4 gap-y-2 flex-shrink-0"
+            className="px-4 md:px-6 py-2 border-b hidden md:flex flex-wrap items-center justify-between gap-x-4 gap-y-2 flex-shrink-0"
             style={{ borderColor: "var(--border)", background: "var(--bg2)" }}
           >
             <div className="flex items-center gap-2">
@@ -537,7 +607,7 @@ export default function BigBoard() {
         {/* ── MY BOARD MODE TOOLBAR ──────────────────────────── */}
         {myBoardMode && (
           <div
-            className="border-b flex-shrink-0"
+            className="hidden md:block border-b flex-shrink-0"
             style={{ borderColor: "rgba(255,215,0,0.25)", background: "rgba(255,215,0,0.04)" }}
           >
           <div className="px-4 md:px-6 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -622,7 +692,7 @@ export default function BigBoard() {
         {importStatus && (
           <div
             role="status"
-            className="px-6 py-1.5 flex items-center justify-between text-[11px]"
+            className="px-4 md:px-6 py-2 md:py-1.5 flex items-center justify-between text-base md:text-[11px]"
             style={{
               background: importStatus.type === "error"
                 ? "rgba(255,60,60,0.08)"
@@ -651,11 +721,25 @@ export default function BigBoard() {
         )}
 
         {/* ── TAB CONTENT ────────────────────────────────────── */}
-        <div className="flex-1 overflow-hidden">
+        <div className="flex-1 md:overflow-hidden">
 
           {/* MY BOARD DRAG LIST */}
           {myBoardMode && (
-            <div className="h-full overflow-y-auto">
+            <div className="md:hidden">
+              {myBoard.map((p, i) => (
+                <PhoneMyBoardRow
+                  key={p.id}
+                  prospect={p}
+                  place={i + 1}
+                  last={myBoard.length}
+                  onMove={(place) => moveTo(i, place)}
+                  onOpen={() => { setSelectedProspect(p); setShowMobilePanel(true); }}
+                />
+              ))}
+            </div>
+          )}
+          {myBoardMode && (
+            <div className="hidden md:block h-full overflow-y-auto">
               {/* Column headers */}
               <div
                 className="sticky top-0 z-10 flex items-center gap-3 px-4 py-2 border-b text-[11px] uppercase tracking-widest select-none"
@@ -785,7 +869,7 @@ export default function BigBoard() {
         </div>
 
         {/* ── BOTTOM ANALYTICS STRIP ─────────────────────────── */}
-        <div className="px-6 py-2 border-t flex items-center gap-8 flex-shrink-0" style={{ borderColor: "var(--border)", background: "var(--bg2)" }}>
+        <div className="px-6 py-2 border-t hidden md:flex items-center gap-8 flex-shrink-0" style={{ borderColor: "var(--border)", background: "var(--bg2)" }}>
           {[
             { label: "Prospects", value: String(SEED_PROSPECTS.length), color: "var(--accent)" },
             { label: "Consensus #1", value: SEED_PROSPECTS[0]?.name.split(" ").slice(-1)[0] || "—", color: "var(--accent3)" },

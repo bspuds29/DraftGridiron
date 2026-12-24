@@ -227,6 +227,31 @@ a,
   background: var(--row-selected);
 }
 
+/* Phones show a list: rank, photo, name with position and school, and round. */
+@media (max-width: 767px) {
+  .prospect-table td {
+    padding: 9px 6px;
+  }
+  .prospect-table td:first-child {
+    width: 46px;
+    padding-left: 10px;
+  }
+  .prospect-table td:last-child,
+  .prospect-table td:nth-last-child(2) {
+    padding-right: 16px;
+  }
+  .prospect-table .prospect-rank {
+    font: 700 21px/1 var(--font-barlow), sans-serif !important;
+  }
+  .prospect-table tbody tr.selected td,
+  .prospect-table tbody tr:hover td {
+    background: none;
+  }
+  .prospect-table tbody tr:active td {
+    background: var(--row-selected);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

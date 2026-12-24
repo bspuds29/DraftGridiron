@@ -1,6 +1,6 @@
 "use client";
 
-import { Prospect, SortField } from "@/types";
+import { Prospect, SortField, type RoundProjection } from "@/types";
 import PositionBadge from "@/components/ui/PositionBadge";
 import GradeBar from "@/components/ui/GradeBar";
 import Headshot from "@/components/ui/Headshot";
@@ -11,6 +11,10 @@ import { SEED_PROSPECTS } from "@/lib/prospects-data";
 
 // These columns appear once anyone in the class has a value for them.
 const HAS_FITS = SEED_PROSPECTS.some((p) => p.team_fits?.length);
+/** Written out where there is room for it, on phones. */
+const ROUNDS: Record<RoundProjection, string> = {
+  R1: "Round 1", R2: "Round 2", R3: "Round 3", "R4-7": "Rounds 4-7", UDFA: "Undrafted",
+};
 const HAS_COMPS = SEED_PROSPECTS.some((p) => p.player_comp);
 
 interface ProspectTableProps {
@@ -56,16 +60,19 @@ export default function ProspectTable({
   sortField,
   onSort,
 }: ProspectTableProps) {
+  if (!prospects.length) {
+    return <p className="px-4 md:px-6 py-10 text-[17px]" style={{ color: "var(--text2)" }}>No players match. Try another name, school or position.</p>;
+  }
   return (
-    <div className="h-full overflow-auto">
+    <div className="md:h-full md:overflow-auto">
       <table className="w-full prospect-table text-sm" style={{ borderCollapse: "collapse" }}>
-        <thead>
+        <thead className="hidden md:table-header-group">
           <tr>
             <th style={{ width: 44 }}>RK</th>
             <th style={{ textAlign: "left", minWidth: 160 }}>PROSPECT</th>
             <th>POS</th>
-            <th className="hidden sm:table-cell" style={{ textAlign: "left", minWidth: 100 }}>SCHOOL</th>
-            <th className="hidden sm:table-cell" style={{ minWidth: 120, textAlign: "left" }}>
+            <th className="hidden md:table-cell" style={{ textAlign: "left", minWidth: 100 }}>SCHOOL</th>
+            <th className="hidden md:table-cell" style={{ minWidth: 120, textAlign: "left" }}>
               <SortHeader field="composite_grade" label="GRADE" current={sortField} onSort={onSort} />
             </th>
             <th className="hidden md:table-cell">
@@ -88,7 +95,7 @@ export default function ProspectTable({
               {/* Rank */}
               <td className="text-center">
                 <span
-                  className="text-xs font-bold"
+                  className="prospect-rank text-xs font-bold"
                   style={{
                     color: p.overall_rank <= 3 ? "var(--gold)" : p.overall_rank <= 10 ? "var(--accent)" : "var(--text3)",
                     fontFamily: "var(--font-space-mono, monospace)",
@@ -100,25 +107,23 @@ export default function ProspectTable({
 
               {/* Name */}
               <td>
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-3 md:gap-2.5">
                   <Headshot prospect={p} />
                   <div className="min-w-0">
                     <Link
                       href={`/players/${p.slug}`}
-                      className="font-semibold hover:text-accent transition-colors"
-                      style={{
-                        color: "var(--text)",
-                        fontFamily: "var(--font-barlow, sans-serif)",
-                        fontSize: "14px",
-                        letterSpacing: "0.02em",
-                      }}
+                      className="text-xl leading-tight font-bold md:text-sm md:font-semibold md:tracking-[0.02em] hover:text-accent transition-colors"
+                      style={{ color: "var(--text)", fontFamily: "var(--font-barlow, sans-serif)" }}
                       onClick={(e) => e.stopPropagation()}
                     >
                       {p.name}
                     </Link>
+                    <div className="md:hidden text-base leading-tight" style={{ color: "var(--text2)" }}>
+                      <b style={{ color: "var(--text)" }}>{p.position}</b> {p.school}
+                    </div>
                     {p.conference && (
                       <div
-                        className="text-xs"
+                        className="hidden md:block text-xs"
                         style={{ color: "var(--text3)", fontSize: "11px", letterSpacing: "0.05em" }}
                       >
                         {p.conference}
@@ -129,12 +134,12 @@ export default function ProspectTable({
               </td>
 
               {/* Position */}
-              <td className="text-center">
+              <td className="hidden md:table-cell text-center">
                 <PositionBadge position={p.position} size="sm" />
               </td>
 
               {/* School */}
-              <td className="hidden sm:table-cell">
+              <td className="hidden md:table-cell">
                 <div className="flex items-center gap-1.5">
                   <CollegeLogo school={p.school} size={15} />
                   <span style={{ color: "var(--text2)", fontSize: "12px", fontFamily: "var(--font-barlow, sans-serif)" }}>
@@ -144,7 +149,7 @@ export default function ProspectTable({
               </td>
 
               {/* Grade bar */}
-              <td className="hidden sm:table-cell" style={{ minWidth: 120 }}>
+              <td className="hidden md:table-cell" style={{ minWidth: 120 }}>
                 <GradeBar grade={p.composite_grade} />
               </td>
 
@@ -215,7 +220,10 @@ export default function ProspectTable({
               </td>}
 
               {/* Projection */}
-              <td className="text-center">
+              <td className="md:hidden whitespace-nowrap text-right text-base" style={{ color: "var(--text2)" }}>
+                {p.round_projection && ROUNDS[p.round_projection]}
+              </td>
+              <td className="hidden md:table-cell text-center">
                 {p.round_projection && (
                   <span
                     className="text-xs px-1.5 py-0.5 rounded"
