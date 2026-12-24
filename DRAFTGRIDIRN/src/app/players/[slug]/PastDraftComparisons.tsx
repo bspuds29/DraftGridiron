@@ -1,6 +1,6 @@
 import { formatBroadJump, formatForty, formatHeight } from "@/lib/utils";
 import type { Prospect } from "@/types";
-import styles from "./profile.module.css";
+import styles from "@/styles/profile.module.css";
 
 export interface HistoricalMatch {
   name: string;

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { getLogoMark } from "@/lib/college-logos";
-import styles from "./profile.module.css";
+import styles from "@/styles/profile.module.css";
 
 /** The player beside a faded school logo, or initials when there is no photo. */
 export default function HeroPhoto({ name, school, photo }: { name: string; school: string; photo: string | null }) {

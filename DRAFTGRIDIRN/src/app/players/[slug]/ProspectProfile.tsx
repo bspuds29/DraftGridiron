@@ -2,6 +2,8 @@ import Link from "next/link";
 import RadarChart from "@/components/charts/RadarChart";
 import ProspectNotes from "@/components/prospect/ProspectNotes";
 import RankRange, { RankRangeKey } from "@/components/prospect/RankRange";
+import Facts, { type Fact } from "@/components/ui/Facts";
+import ShareButton from "@/components/ui/ShareButton";
 import { GROUP_NAMES, type Percentile } from "@/lib/percentiles";
 import type { getPlayerPage } from "@/lib/player-pages";
 import { DRAFT_YEAR } from "@/lib/site";
@@ -11,10 +13,7 @@ import type { Prospect, RoundProjection } from "@/types";
 import HeroPhoto from "./HeroPhoto";
 import PastDraftComparisons from "./PastDraftComparisons";
 import SeasonStats from "./SeasonStats";
-import ShareButton from "./ShareButton";
-import styles from "./profile.module.css";
-
-type Fact = [value: string, label: string];
+import styles from "@/styles/profile.module.css";
 
 const PROJECTIONS: Record<RoundProjection, Fact> = {
   R1: ["Round 1", "projected"],
@@ -45,14 +44,6 @@ function measurements(p: Prospect): Fact[] {
     [p.ras_score && formatRAS(p.ras_score), "athletic score out of 10"],
   ];
   return all.flatMap(([value, label]): Fact[] => (value ? [[String(value), label]] : []));
-}
-
-function Facts({ items, className }: { items: Fact[]; className: string }) {
-  return (
-    <dl className={className}>
-      {items.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-    </dl>
-  );
 }
 
 function Bars({ items }: { items: Percentile[] }) {

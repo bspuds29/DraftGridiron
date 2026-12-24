@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { PLAYER_SLUGS } from "@/lib/player-pages";
 import { SITE_URL } from "@/lib/site";
+import { TEAMS, teamSlug } from "@/lib/teams";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [
@@ -18,5 +19,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "weekly",
     priority: 0.5,
   }));
-  return [...pages, ...players];
+  const teams: MetadataRoute.Sitemap = TEAMS.map((team) => ({
+    url: `${SITE_URL}/teams/${teamSlug(team)}`,
+    changeFrequency: "weekly",
+    priority: 0.7,
+  }));
+  return [...pages, ...teams, ...players];
 }

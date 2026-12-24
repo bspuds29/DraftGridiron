@@ -784,6 +784,8 @@ function TradeModal({ picks, allPicks, futures, userTeams, defaultCpuTeam, onClo
 
 export default function MockDraftPage() {
   const [phase, setPhase] = useState<Phase>("setup");
+  /** There is a saved draft that starting a new one would replace. */
+  const [hasSaved, setHasSaved] = useState(false);
   const [selectedTeams, setSelectedTeams] = useState<string[]>([]);
   const [allMode, setAllMode] = useState(false);
   const [rounds, setRounds] = useState(1);
@@ -856,8 +858,8 @@ export default function MockDraftPage() {
 
   // ── localStorage persistence ──────────────────────────────────────────────
 
-  // Restore saved draft on mount
-  useEffect(() => {
+  /** Opens the draft saved in this browser. */
+  function restoreDraft() {
     try {
       const raw = localStorage.getItem(LS_KEY);
       if (!raw) return;
@@ -884,7 +886,21 @@ export default function MockDraftPage() {
       if (data.laterOwners) setLaterOwners(data.laterOwners);
       setPhase("draft");
     } catch {}
+  }
+
+  // A link from a team's page (/mock?team=MIA) opens the setup with that team picked, and a
+  // saved draft stays until a new one starts. Otherwise carry on with the saved draft.
+  useEffect(() => {
+    const team = new URLSearchParams(window.location.search).get("team");
+    if (!team || !ALL_ABBRS.includes(team)) return restoreDraft();
+    setSelectedTeams([team]);
+    // Enough rounds to reach the team's first pick.
+    setRounds(DRAFT_ORDER_BY_ROUND.findIndex((round) => round.some((p) => p.abbr === team)) + 1);
+    try { setHasSaved(localStorage.getItem(LS_KEY) !== null); } catch {}
   }, []);
+
+  /** Once a draft is open, a reload should bring that draft back. */
+  const clearTeamLink = () => window.history.replaceState(null, "", window.location.pathname);
 
   // Save whenever picks change during a draft
   useEffect(() => {
@@ -927,6 +943,8 @@ export default function MockDraftPage() {
   }, [isUserTurn, currentPickIdx]);
 
   const enterDraft = () => {
+    clearTeamLink();
+    setHasSaved(false);
     setPicks(buildPicks(rounds));
     setFutures(FUTURE_PICKS);
     setLaterOwners({});
@@ -1255,6 +1273,20 @@ export default function MockDraftPage() {
                   </div>
                 ))}
               </div>
+
+              {hasSaved && (
+                <p className="text-sm" style={{ color: "var(--text2)" }}>
+                  You have a saved draft. Starting a new one replaces it.{" "}
+                  <button
+                    type="button"
+                    onClick={() => { clearTeamLink(); setHasSaved(false); restoreDraft(); }}
+                    className="font-semibold underline underline-offset-4"
+                    style={{ color: "var(--accent)" }}
+                  >
+                    Open the saved draft
+                  </button>
+                </p>
+              )}
 
               {/* Enter button */}
               <button

@@ -1,0 +1,13 @@
+.card {
+  position: relative; display: flex; flex-direction: column; min-height: 190px; padding: 16px 18px; border-radius: 10px;
+  color: #fff; font-weight: 700; line-height: 1.2; transition: transform 0.18s ease-out;
+}
+.light { color: #0b1220; }
+.mark { position: absolute; right: 14px; top: 14px; object-fit: contain; }
+.name { padding-right: 104px; font-size: 26px; line-height: 1.05; }
+.name span { display: block; font-size: 19px; }
+.pick { margin-top: auto; padding-top: 18px; font-size: 19px; }
+.pick b { font-size: 34px; line-height: 1; }
+.needs { margin-top: 4px; font-size: 19px; }
+
+@media (hover: hover) { .card:hover { transform: translateY(-4px); } }

@@ -23,6 +23,20 @@ export function TeamLogo({ abbr, size = 36 }: { abbr: string; size?: number }) {
   );
 }
 
+/** NFL team logo for a field of the team's color. Decorative: the name is always printed next to it. */
+export function TeamMark({ abbr, size, className }: { abbr: string; size: number; className?: string }) {
+  return (
+    <img
+      src={`https://a.espncdn.com/combiner/i?img=/i/teamlogos/nfl/500-dark/${abbr.toLowerCase()}.png&w=${size * 2}&h=${size * 2}`}
+      alt=""
+      width={size}
+      height={size}
+      className={className}
+      onError={hideOnError}
+    />
+  );
+}
+
 /** College logo. Decorative: the school name is always printed next to it. */
 export function CollegeLogo({ school, size = 14 }: { school: string; size?: number }) {
   const src = getCollegeLogo(school, size * 2);

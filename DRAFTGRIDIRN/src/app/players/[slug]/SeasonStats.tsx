@@ -1,5 +1,5 @@
 import type { Position } from "@/types";
-import styles from "./profile.module.css";
+import styles from "@/styles/profile.module.css";
 
 type StatEntry = Record<string, number | null | string>;
 
