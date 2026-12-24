@@ -286,7 +286,7 @@
   }
  },
  "austin-brawley": {
-  "opponents": -6.75
+  "opponents": -4.94
  },
  "austin-romaine": {
   "opponents": 3.46,
@@ -802,7 +802,7 @@
   }
  },
  "darren-agu": {
-  "opponents": -6.75,
+  "opponents": -4.94,
   "recruit": {
    "rating": 0.8837,
    "stars": 3
@@ -1740,7 +1740,7 @@
   }
  },
  "jay-green": {
-  "opponents": 3.17,
+  "opponents": 3.5,
   "recruit": {
    "rating": 0.8422,
    "stars": 3
@@ -2500,7 +2500,7 @@
   "opponents": 3.46
  },
  "matt-rose": {
-  "opponents": 3.17,
+  "opponents": 3.5,
   "recruit": {
    "rating": 0.8437,
    "stars": 3
@@ -2551,8 +2551,8 @@
   "opponents": 12.74
  },
  "micah-ford": {
-  "efficiency": 0.186,
-  "opponents": 3.17,
+  "efficiency": 0.17,
+  "opponents": 3.5,
   "recruit": {
    "rating": 0.8719,
    "stars": 3
@@ -2665,7 +2665,7 @@
   "opponents": 7.48
  },
  "niki-prongos": {
-  "opponents": 3.17
+  "opponents": 3.5
  },
  "noah-fifita": {
   "efficiency": 0.329,
@@ -3556,7 +3556,7 @@
   }
  },
  "zach-rowell": {
-  "opponents": 3.17,
+  "opponents": 3.5,
   "recruit": {
    "rating": 0.8719,
    "stars": 3

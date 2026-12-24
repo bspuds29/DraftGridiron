@@ -1940,8 +1940,8 @@
    },
    "2026": {
     "team": "New Mexico",
-    "tackles": 53,
-    "solo": 28,
+    "tackles": 64,
+    "solo": 33,
     "tfl": 5,
     "sacks": 0.5,
     "pbu": 4,
@@ -1952,8 +1952,8 @@
   },
   "career": {
    "seasons": 5,
-   "tackles": 177,
-   "solo": 87,
+   "tackles": 188,
+   "solo": 92,
    "tfl": 11.5,
    "sacks": 2.5,
    "pbu": 11,
@@ -5371,25 +5371,25 @@
    },
    "2026": {
     "team": "New Mexico",
-    "tackles": 45,
-    "solo": 22,
-    "tfl": 17.5,
-    "sacks": 7.5,
+    "tackles": 48,
+    "solo": 24,
+    "tfl": 18.5,
+    "sacks": 8.5,
     "pbu": 1,
     "td": 0,
-    "qb_hurries": 7,
+    "qb_hurries": 9,
     "ints": 0
    }
   },
   "career": {
    "seasons": 4,
-   "tackles": 105,
-   "solo": 49,
-   "tfl": 23,
-   "sacks": 11,
+   "tackles": 108,
+   "solo": 51,
+   "tfl": 24,
+   "sacks": 12,
    "pbu": 5,
    "td": 0,
-   "qb_hurries": 12,
+   "qb_hurries": 14,
    "ints": 0
   },
   "mostRecentYear": 2026
@@ -17697,27 +17697,27 @@
    },
    "2026": {
     "team": "Stanford",
-    "carries": 226,
-    "rush_yds": 1142,
-    "rush_tds": 14,
-    "rush_avg": 5.1,
+    "carries": 249,
+    "rush_yds": 1231,
+    "rush_tds": 16,
+    "rush_avg": 4.9,
     "long": 81,
-    "receptions": 32,
-    "rec_yds": 263,
-    "rec_tds": 1
+    "receptions": 35,
+    "rec_yds": 310,
+    "rec_tds": 2
    }
   },
   "career": {
    "seasons": 3,
-   "carries": 447,
-   "rush_yds": 2094,
-   "rush_tds": 18,
+   "carries": 470,
+   "rush_yds": 2183,
+   "rush_tds": 20,
    "long": 81,
-   "receptions": 58,
-   "rec_yds": 466,
-   "rec_tds": 1,
-   "rush_avg": 4.685,
-   "rec_avg": 8.034
+   "receptions": 61,
+   "rec_yds": 513,
+   "rec_tds": 2,
+   "rush_avg": 4.645,
+   "rec_avg": 8.41
   },
   "mostRecentYear": 2026
  },
@@ -24912,8 +24912,8 @@
    },
    "2026": {
     "team": "Stanford",
-    "tackles": 23,
-    "solo": 10,
+    "tackles": 25,
+    "solo": 12,
     "tfl": 2.5,
     "sacks": 0,
     "pbu": 0,
@@ -24924,8 +24924,8 @@
   },
   "career": {
    "seasons": 4,
-   "tackles": 56,
-   "solo": 20,
+   "tackles": 58,
+   "solo": 22,
    "tfl": 5.5,
    "sacks": 1.5,
    "pbu": 1,
