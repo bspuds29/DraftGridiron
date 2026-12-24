@@ -43,5 +43,5 @@ export const PROSPECTS: Prospect[] = consensus.prospects.map(({ rank, slug, name
   };
 });
 
-/** Where the ranking comes from, for the Big Board heading. */
-export const BOARD_SOURCES = { boards: consensus.sources.length, refreshed: consensus.refreshed };
+/** Where the ranking comes from, for the Big Board heading and its explainer. */
+export const BOARD_SOURCES = { boards: consensus.sources.length, refreshed: consensus.refreshed, list: consensus.sources };

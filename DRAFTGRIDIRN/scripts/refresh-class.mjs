@@ -23,6 +23,7 @@ const CLASS_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), `../sr
 const DRY_RUN = args.includes("--dry-run");
 const REVIEW_FILE = option("--review");
 
+// The Big Board explains these rules to visitors: keep src/components/prospect/BoardExplainer.tsx in step.
 const MAX_AGE_DAYS = 45;
 const HALF_LIFE_DAYS = 21; // a board this old counts half as much as one from today
 const MIN_BOARDS = 5;

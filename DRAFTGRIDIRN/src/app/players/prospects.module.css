@@ -1,11 +1,11 @@
 .page { font-size: 16px; font-weight: 500; line-height: 1.4; padding-bottom: 72px; }
 
 .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding: 40px 32px 28px; }
-.top h1 { font: 900 48px/1 var(--font-orbitron), sans-serif; letter-spacing: -0.02em; }
+.top h1 { font: 900 48px/1 var(--font-orbitron), sans-serif; letter-spacing: -0.02em; white-space: nowrap; }
 .top p { margin-top: 12px; font-size: 19px; color: var(--text2); }
-.tools { display: flex; align-items: center; gap: 20px; }
+.tools { display: flex; align-items: center; gap: 20px; min-width: 0; }
 .tools input {
-  width: 300px; height: 48px; padding: 0 16px; border-radius: 8px;
+  width: 300px; min-width: 0; height: 48px; padding: 0 16px; border-radius: 8px;
   border: 1px solid var(--border); background: var(--panel); color: var(--text); font-size: 17px;
 }
 .tools input::placeholder { color: var(--text3); opacity: 1; }

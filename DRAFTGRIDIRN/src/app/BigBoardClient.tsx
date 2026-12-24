@@ -11,6 +11,7 @@ import { alpha, downloadCsv, formatDay, getPositionColor, getGradeColor } from "
 import { useDaysUntilDraft } from "@/hooks/useDaysUntilDraft";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
 import Headshot from "@/components/ui/Headshot";
+import BoardExplainer from "@/components/prospect/BoardExplainer";
 import ProspectTable from "@/components/prospect/ProspectTable";
 import RightPanel from "@/components/prospect/RightPanel";
 import { ChevronDownIcon, ChevronUpIcon, CloseIcon, DownloadIcon, GripIcon, PencilIcon, UploadIcon } from "@/components/ui/icons";
@@ -363,9 +364,12 @@ export default function BigBoard() {
               <h1 className="text-2xl font-black tracking-tight leading-none" style={{ fontFamily: "var(--font-orbitron, monospace)", color: "var(--text)" }}>
                 {DRAFT_YEAR} NFL Draft <span style={{ color: "var(--accent)" }}>Big Board</span>
               </h1>
-              <p className="text-xs mt-1.5" style={{ color: "var(--text3)" }}>
-                Consensus of {BOARD_SOURCES.boards} boards, updated {UPDATED}
-              </p>
+              <div className="flex flex-wrap items-center gap-x-3 mt-1">
+                <p className="text-xs" style={{ color: "var(--text3)" }}>
+                  Consensus of {BOARD_SOURCES.boards} boards, updated {UPDATED}
+                </p>
+                <BoardExplainer />
+              </div>
             </div>
             <div className="flex gap-5">
               {stats.map(({ label, value, color }) => (
