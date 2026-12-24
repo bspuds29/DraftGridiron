@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 import { CloseIcon } from "@/components/ui/icons";
 import { BOARD_SOURCES } from "@/lib/prospects-data";
@@ -80,6 +81,12 @@ export default function BoardExplainer() {
           <h3 className="mt-6 text-lg font-bold">Grades and rounds</h3>
           <p className="mt-1" style={{ color: "var(--text2)" }}>
             The grade and projected round come straight from a player&apos;s rank here. They are not separate scouting grades.
+          </p>
+
+          <h3 className="mt-6 text-lg font-bold">How good was last year&apos;s?</h3>
+          <p className="mt-1" style={{ color: "var(--text2)" }}>
+            We checked our 2026 board against the real draft, misses included.{" "}
+            <Link href="/how-we-did" className="font-semibold underline underline-offset-4" style={{ color: "var(--accent)" }}>See how we did</Link>
           </p>
 
           <h3 className="mt-6 text-lg font-bold">Updates</h3>

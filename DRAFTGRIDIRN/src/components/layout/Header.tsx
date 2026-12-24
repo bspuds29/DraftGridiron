@@ -23,6 +23,7 @@ const MORE_ITEMS = [
   { href: "/trends", label: "Trends" },
   { href: "/compare", label: "Compare" },
   { href: "/analytics", label: "Analytics" },
+  { href: "/how-we-did", label: "How We Did" },
   { href: "/redraft", label: "Redraft" },
 ];
 

@@ -5,10 +5,17 @@ import { HEADSHOTS, resizedPhoto } from "@/lib/headshots";
 import { alpha, getPositionColor, ink } from "@/lib/utils";
 import type { Prospect } from "@/types";
 
+interface Props {
+  prospect: Pick<Prospect, "id" | "name" | "position">;
+  size?: number;
+  /** For a player from a past class, whose photo is not in this year's list. */
+  photo?: string | null;
+}
+
 /** A small square photo to sit beside a player's name, or their initials without one. */
-export default function Headshot({ prospect, size = 36 }: { prospect: Pick<Prospect, "id" | "name" | "position">; size?: number }) {
+export default function Headshot({ prospect, size = 36, photo }: Props) {
   const [failed, setFailed] = useState<string | null>(null);
-  const url = HEADSHOTS[prospect.id];
+  const url = photo === undefined ? HEADSHOTS[prospect.id] : photo;
   const { color } = getPositionColor(prospect.position);
   return (
     <div
