@@ -5,9 +5,9 @@ import {
   Prospect, SortField, Position, POSITIONS,
   OFFENSE_POSITIONS, DEFENSE_POSITIONS, SPECIAL_POSITIONS,
 } from "@/types";
-import { SEED_PROSPECTS } from "@/lib/prospects-data";
+import { BOARD_SOURCES, SEED_PROSPECTS } from "@/lib/prospects-data";
 import { DRAFT_YEAR } from "@/lib/site";
-import { alpha, downloadCsv, getPositionColor, getGradeColor } from "@/lib/utils";
+import { alpha, downloadCsv, formatDay, getPositionColor, getGradeColor } from "@/lib/utils";
 import { useDaysUntilDraft } from "@/hooks/useDaysUntilDraft";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
 import ProspectTable from "@/components/prospect/ProspectTable";
@@ -55,6 +55,9 @@ const SCOPE_LABELS: { key: BoardScope; label: string; limit: number | null }[] =
   { key: "TOP30",  label: "Top 30",       limit: 30   },
 ];
 
+const BOARD_KEY = `dg_myboard_${DRAFT_YEAR}`;
+const UPDATED = formatDay(BOARD_SOURCES.refreshed);
+
 export default function BigBoard() {
   const [sideGroup, setSideGroup] = useState<SideGroup>("ALL");
   const [posFilter, setPosFilter] = useState<Position | null>(null);
@@ -76,7 +79,7 @@ export default function BigBoard() {
   // Persist my board to localStorage
   useEffect(() => {
     try {
-      const saved = localStorage.getItem("dg_myboard");
+      const saved = localStorage.getItem(BOARD_KEY);
       if (saved) {
         const { scope, ids } = JSON.parse(saved) as { scope: BoardScope; ids: string[] };
         const rehydrated = ids
@@ -93,7 +96,7 @@ export default function BigBoard() {
   useEffect(() => {
     if (myBoard.length > 0) {
       try {
-        localStorage.setItem("dg_myboard", JSON.stringify({
+        localStorage.setItem(BOARD_KEY, JSON.stringify({
           scope: myBoardScope,
           ids: myBoard.map((p) => p.id),
         }));
@@ -342,6 +345,9 @@ export default function BigBoard() {
               <h1 className="text-2xl font-black tracking-tight leading-none" style={{ fontFamily: "var(--font-orbitron, monospace)", color: "var(--text)" }}>
                 {DRAFT_YEAR} NFL Draft <span style={{ color: "var(--accent)" }}>Big Board</span>
               </h1>
+              <p className="text-xs mt-1.5" style={{ color: "var(--text3)" }}>
+                Consensus of {BOARD_SOURCES.boards} boards, updated {UPDATED}
+              </p>
             </div>
             <div className="flex gap-5">
               {stats.map(({ label, value, color }) => (

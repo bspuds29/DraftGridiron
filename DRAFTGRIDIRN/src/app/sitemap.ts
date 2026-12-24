@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SEED_PROSPECTS } from "@/lib/prospects-data";
+import { PLAYER_SLUGS } from "@/lib/player-pages";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -12,8 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/analytics`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${SITE_URL}/redraft`, changeFrequency: "monthly", priority: 0.6 },
   ];
-  const players: MetadataRoute.Sitemap = SEED_PROSPECTS.map((p) => ({
-    url: `${SITE_URL}/players/${p.slug}`,
+  const players: MetadataRoute.Sitemap = PLAYER_SLUGS.map((slug) => ({
+    url: `${SITE_URL}/players/${slug}`,
     changeFrequency: "weekly",
     priority: 0.5,
   }));

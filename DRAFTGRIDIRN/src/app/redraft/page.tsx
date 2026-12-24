@@ -5,7 +5,7 @@ import RedraftClient from "./RedraftClient";
 export const metadata = pageMetadata({
   title: "Historical NFL Draft Redraft",
   description:
-    "Redraft NFL Draft classes from 2016 to 2025 using current player values. How would history look if teams picked with what we know today?",
+    "Redraft NFL Draft classes from 2016 to 2026 using current player values. How would history look if teams picked with what we know today?",
   path: "/redraft",
   keywords: [
     "NFL Draft Redraft",

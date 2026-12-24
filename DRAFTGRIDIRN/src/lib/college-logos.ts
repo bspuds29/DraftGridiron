@@ -1,4 +1,15 @@
 export const COLLEGE_LOGO_IDS: Record<string, number> = {
+  Temple: 218,
+  UAB: 5,
+  Ohio: 195,
+  USF: 58,
+  "South Dakota": 233,
+  "Idaho State": 304,
+  "Northern Arizona": 2464,
+  Army: 349,
+  "Austin Peay": 2046,
+  "UC Davis": 302,
+
   // SEC
   Alabama: 333,
   LSU: 99,

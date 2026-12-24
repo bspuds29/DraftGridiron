@@ -44,6 +44,18 @@ function SectionLabel({ text, color }: { text: string; color?: string }) {
 const SPECIAL_TEAMERS = ["K", "P", "LS"] as const;
 const isSkillPosition = (pos: string) => !SPECIAL_TEAMERS.includes(pos as typeof SPECIAL_TEAMERS[number]);
 
+const HAS_RAS = SEED_PROSPECTS.some((p) => isSkillPosition(p.position) && p.ras_score);
+const HAS_COMBINE = SEED_PROSPECTS.some((p) => p.forty_time || p.vertical_in || p.broad_jump_in);
+
+function BeforeCombine({ text }: { text: string }) {
+  return (
+    <div className="rounded-lg p-8 text-center" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
+      <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>Waiting for the {DRAFT_YEAR} NFL Combine</p>
+      <p className="text-sm mt-2" style={{ color: "var(--text2)" }}>{text}</p>
+    </div>
+  );
+}
+
 function ClassSummary() {
   const prospects = SEED_PROSPECTS;
 
@@ -51,7 +63,7 @@ function ClassSummary() {
   const r1Count = prospects.filter(p => p.round_projection === "R1").length;
   const eliteAthletes = prospects.filter(p => isSkillPosition(p.position) && (p.ras_score || 0) >= 9.0).length;
   const rasPool = prospects.filter(p => isSkillPosition(p.position) && p.ras_score);
-  const avgRAS = (rasPool.reduce((s, p) => s + (p.ras_score || 0), 0) / rasPool.length).toFixed(2);
+  const avgRAS = HAS_RAS ? (rasPool.reduce((s, p) => s + (p.ras_score || 0), 0) / rasPool.length).toFixed(2) : "—";
 
   // Top 5 per position
   const byPosition = useMemo(() => {
@@ -74,8 +86,8 @@ function ClassSummary() {
           <StatCard label="Total Prospects" value={prospects.length} sub="in database" />
           <StatCard label="Avg Grade" value={avgGrade} sub="out of 100" color="var(--gold)" />
           <StatCard label="1st Round Talent" value={r1Count} sub="projected R1 picks" color="#ff6b35" />
-          <StatCard label="Elite Athletes" value={eliteAthletes} sub="RAS ≥ 9.0" color="var(--accent3)" />
-          <StatCard label="Avg RAS" value={avgRAS} sub="across combine participants" color="var(--accent)" />
+          <StatCard label="Elite Athletes" value={HAS_RAS ? eliteAthletes : "—"} sub={HAS_RAS ? "RAS ≥ 9.0" : "after the combine"} color="var(--accent3)" />
+          <StatCard label="Avg RAS" value={avgRAS} sub={HAS_RAS ? "across combine participants" : "after the combine"} color="var(--accent)" />
         </div>
       </div>
 
@@ -523,8 +535,8 @@ export default function AnalyticsPage() {
       <div className="p-4 md:p-8">
         {activeModule === 1 && <ClassSummary />}
         {activeModule === 2 && <PositionScarcity />}
-        {activeModule === 4 && <AthleticFreaks />}
-        {activeModule === 5 && <CombineLeaders />}
+        {activeModule === 4 && (HAS_RAS ? <AthleticFreaks /> : <BeforeCombine text="Athletic scores are worked out from combine results." />)}
+        {activeModule === 5 && (HAS_COMBINE ? <CombineLeaders /> : <BeforeCombine text="Results appear here once they are published." />)}
       </div>
     </div>
   );

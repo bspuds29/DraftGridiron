@@ -1,0 +1,3344 @@
+{
+ "adam-trick": {
+  "id": "4819260",
+  "conference": "Big 12",
+  "height_in": 76,
+  "weight_lbs": 250
+ },
+ "addison-nichols": {
+  "id": "4685485",
+  "conference": "ACC",
+  "height_in": 77,
+  "weight_lbs": 320
+ },
+ "adepoju-adebawore": {
+  "id": "4899363",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 265
+ },
+ "adon-shuler": {
+  "id": "4880937",
+  "conference": "Ind.",
+  "height_in": 72,
+  "weight_lbs": 205
+ },
+ "ahmad-hardy": {
+  "id": "5197065",
+  "conference": "SEC",
+  "height_in": 70,
+  "weight_lbs": 210
+ },
+ "ahmad-moten-sr": {
+  "id": "4916996",
+  "conference": "ACC",
+  "height_in": 75,
+  "weight_lbs": 300
+ },
+ "aidan-laughery": {
+  "id": "4827047",
+  "conference": "Big Ten",
+  "height_in": 71,
+  "weight_lbs": 200
+ },
+ "aiden-flora": {
+  "id": "5219258",
+  "conference": "Big 12",
+  "height_in": 72,
+  "weight_lbs": 195
+ },
+ "aiden-gobaira": {
+  "id": "4703026",
+  "conference": "Big Ten",
+  "height_in": 76,
+  "weight_lbs": 261
+ },
+ "aj-green": {
+  "id": "4899477",
+  "conference": "ACC",
+  "height_in": 78,
+  "weight_lbs": 250
+ },
+ "aj-harris": {
+  "id": "4870721",
+  "conference": "Big Ten",
+  "height_in": 73,
+  "weight_lbs": 190
+ },
+ "aj-holmes-jr": {
+  "id": "4702828",
+  "conference": "Big 12",
+  "height_in": 75,
+  "weight_lbs": 300
+ },
+ "alani-noa": {
+  "id": "4921410",
+  "conference": "Big Ten",
+  "height_in": 75,
+  "weight_lbs": 315
+ },
+ "alex-honig": {
+  "id": "4569262",
+  "conference": "Big Ten",
+  "height_in": 78,
+  "weight_lbs": 275
+ },
+ "alvin-ebosele": {
+  "id": "4702819",
+  "conference": "Big 12",
+  "height_in": 78,
+  "weight_lbs": 312
+ },
+ "amare-campbell": {
+  "id": "5093333",
+  "conference": "SEC",
+  "height_in": 72,
+  "weight_lbs": 230
+ },
+ "amare-ferrell": {
+  "id": "4870711",
+  "conference": "Big Ten",
+  "height_in": 74,
+  "weight_lbs": 205
+ },
+ "amare-thomas": {
+  "id": "5077060",
+  "conference": "Big 12",
+  "height_in": 72,
+  "weight_lbs": 205
+ },
+ "amauri-washington": {
+  "id": "4899488",
+  "conference": "Big Ten",
+  "height_in": 75,
+  "weight_lbs": 325
+ },
+ "andrew-marshall": {
+  "id": "5165110",
+  "conference": "Big Ten",
+  "height_in": 72,
+  "weight_lbs": 195
+ },
+ "andrew-rappleyea": {
+  "id": "4899484",
+  "conference": "Big Ten",
+  "height_in": 76,
+  "weight_lbs": 242
+ },
+ "anthonie-knapp": {
+  "id": "5139001",
+  "conference": "Ind.",
+  "height_in": 77,
+  "weight_lbs": 305
+ },
+ "anthony-boswell": {
+  "id": "5219097",
+  "conference": "Big 12",
+  "height_in": 74,
+  "weight_lbs": 301
+ },
+ "anthony-donkoh": {
+  "id": "4916884",
+  "conference": "Big Ten",
+  "height_in": 77,
+  "weight_lbs": 334
+ },
+ "anthony-evans-iii": {
+  "id": "4907671",
+  "conference": "SEC",
+  "height_in": 71,
+  "weight_lbs": 190
+ },
+ "anthony-smith": {
+  "id": "4832823",
+  "conference": "Big Ten",
+  "height_in": 78,
+  "weight_lbs": 280
+ },
+ "anto-saka": {
+  "id": "4858848",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 255
+ },
+ "antonio-chadha": {
+  "id": "5092428",
+  "conference": "ACC",
+  "height_in": 69,
+  "weight_lbs": 200
+ },
+ "antonio-kite": {
+  "id": "4708488",
+  "conference": "SEC",
+  "height_in": 72,
+  "weight_lbs": 190
+ },
+ "antonio-watts": {
+  "id": "4838276",
+  "conference": "ACC",
+  "height_in": 74,
+  "weight_lbs": 225
+ },
+ "antwan-peek-jr": {
+  "id": "5091774",
+  "conference": "Big 12",
+  "height_in": 73,
+  "weight_lbs": 223
+ },
+ "antwan-raymond": {
+  "id": "5209945",
+  "conference": "Big Ten",
+  "height_in": 71,
+  "weight_lbs": 205
+ },
+ "arch-manning": {
+  "id": "4870906",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 222
+ },
+ "arion-carter": {
+  "id": "5081886",
+  "conference": "SEC",
+  "height_in": 73,
+  "weight_lbs": 238
+ },
+ "armel-mukam": {
+  "id": "5078062",
+  "conference": "Ind.",
+  "height_in": 75,
+  "weight_lbs": 300
+ },
+ "armondo-blount": {
+  "id": "5141370",
+  "conference": "ACC",
+  "height_in": 76,
+  "weight_lbs": 265
+ },
+ "ashlynd-barker": {
+  "id": "5150837",
+  "conference": "ACC",
+  "height_in": 75,
+  "weight_lbs": 217
+ },
+ "ashton-beers": {
+  "id": "4909948",
+  "conference": "Big Ten",
+  "height_in": 78,
+  "weight_lbs": 320
+ },
+ "ashton-craig": {
+  "id": "4831972",
+  "conference": "Ind.",
+  "height_in": 77,
+  "weight_lbs": 315
+ },
+ "ashton-hampton": {
+  "id": "5127738",
+  "conference": "ACC",
+  "height_in": 74,
+  "weight_lbs": 205
+ },
+ "ashton-stamps": {
+  "id": "5078918",
+  "conference": "Big 12",
+  "height_in": 72,
+  "weight_lbs": 190
+ },
+ "audavion-collins": {
+  "id": "4837460",
+  "conference": "Big Ten",
+  "height_in": 71,
+  "weight_lbs": 183
+ },
+ "austin-brawley": {
+  "id": "5083308",
+  "conference": "MWC",
+  "height_in": 70,
+  "weight_lbs": 180
+ },
+ "austin-romaine": {
+  "id": "5084891",
+  "conference": "Big 12",
+  "height_in": 74,
+  "weight_lbs": 240
+ },
+ "austin-siereveld": {
+  "id": "4917984",
+  "conference": "Big Ten",
+  "height_in": 77,
+  "weight_lbs": 327
+ },
+ "austin-simmons": {
+  "id": "5141684",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 220
+ },
+ "aycen-stevens": {
+  "id": "4920136",
+  "conference": "ACC",
+  "height_in": 77,
+  "weight_lbs": 264
+ },
+ "bear-alexander": {
+  "id": "4685244",
+  "conference": "Big Ten",
+  "height_in": 75,
+  "weight_lbs": 316
+ },
+ "beau-brungard": {
+  "id": "5109518",
+  "conference": "MVFC",
+  "height_in": 72,
+  "weight_lbs": 215
+ },
+ "beau-sparks": {
+  "id": "5152414",
+  "conference": "Pac-12",
+  "height_in": 71,
+  "weight_lbs": 181
+ },
+ "ben-murawski": {
+  "id": "4912045",
+  "conference": "Big Ten",
+  "height_in": 79,
+  "weight_lbs": 340
+ },
+ "ben-roberts": {
+  "id": "4833626",
+  "conference": "Big 12",
+  "height_in": 75,
+  "weight_lbs": 245
+ },
+ "ben-taylor-whitfield": {
+  "id": "5151167",
+  "conference": "Big 12",
+  "height_in": 78,
+  "weight_lbs": 320
+ },
+ "blake-frazier": {
+  "id": "5110462",
+  "conference": "Big Ten",
+  "height_in": 78,
+  "weight_lbs": 302
+ },
+ "bo-mascoe": {
+  "id": "5078162",
+  "conference": "SEC",
+  "height_in": 71,
+  "weight_lbs": 199
+ },
+ "boo-carter": {
+  "id": "5079381",
+  "conference": "Big 12",
+  "height_in": 71,
+  "weight_lbs": 200
+ },
+ "boubacar-traore": {
+  "id": "4871079",
+  "conference": "Ind.",
+  "height_in": 77,
+  "weight_lbs": 253
+ },
+ "braden-pegan": {
+  "id": "4869422",
+  "conference": "Big 12",
+  "height_in": 75,
+  "weight_lbs": 210
+ },
+ "braden-turner": {
+  "id": "4912163",
+  "conference": "Big Ten",
+  "height_in": 70,
+  "weight_lbs": 200
+ },
+ "brady-small": {
+  "id": "5150344",
+  "conference": "AAC",
+  "height_in": 72,
+  "weight_lbs": 318
+ },
+ "braelin-moore": {
+  "id": "4735845",
+  "conference": "SEC",
+  "height_in": 74,
+  "weight_lbs": 301
+ },
+ "brandon-baker": {
+  "id": "5079314",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 315
+ },
+ "brandon-inniss": {
+  "id": "4870835",
+  "conference": "Big Ten",
+  "height_in": 72,
+  "weight_lbs": 197
+ },
+ "bray-hubbard": {
+  "id": "5077638",
+  "conference": "SEC",
+  "height_in": 74,
+  "weight_lbs": 215
+ },
+ "braylon-staley": {
+  "id": "5132629",
+  "conference": "SEC",
+  "height_in": 72,
+  "weight_lbs": 190
+ },
+ "brendan-sorsby": {
+  "id": "4899046",
+  "conference": "Big 12",
+  "height_in": 75,
+  "weight_lbs": 235
+ },
+ "brett-norfleet": {
+  "id": "4870869",
+  "conference": "SEC",
+  "height_in": 78,
+  "weight_lbs": 255
+ },
+ "brice-pollock": {
+  "id": "5075540",
+  "conference": "Big 12",
+  "height_in": 72,
+  "weight_lbs": 195
+ },
+ "brody-foley": {
+  "id": "4819226",
+  "conference": "ACC",
+  "height_in": 78,
+  "weight_lbs": 260
+ },
+ "bruce-mitchell": {
+  "id": "5080702",
+  "conference": "Big 12",
+  "height_in": 76,
+  "weight_lbs": 305
+ },
+ "bryant-wesco-jr": {
+  "id": "5112674",
+  "conference": "ACC",
+  "height_in": 74,
+  "weight_lbs": 195
+ },
+ "bryce-thornton": {
+  "id": "4870995",
+  "conference": "SEC",
+  "height_in": 70,
+  "weight_lbs": 211
+ },
+ "byrum-brown": {
+  "id": "4880272",
+  "conference": "SEC",
+  "height_in": 75,
+  "weight_lbs": 235
+ },
+ "cade-uluave": {
+  "id": "4954453",
+  "conference": "Big 12",
+  "height_in": 73,
+  "weight_lbs": 230
+ },
+ "caleb-bacon": {
+  "id": "5081877",
+  "conference": "Big Ten",
+  "height_in": 76,
+  "weight_lbs": 242
+ },
+ "caleb-woodson": {
+  "id": "4954509",
+  "conference": "SEC",
+  "height_in": 75,
+  "weight_lbs": 240
+ },
+ "cam-calhoun": {
+  "id": "4923052",
+  "conference": "Big Ten",
+  "height_in": 72,
+  "weight_lbs": 176
+ },
+ "cam-coleman": {
+  "id": "5079376",
+  "conference": "SEC",
+  "height_in": 75,
+  "weight_lbs": 204
+ },
+ "cam-cook": {
+  "id": "4918103",
+  "conference": "Big 12",
+  "height_in": 69,
+  "weight_lbs": 203
+ },
+ "carlos-hernandez": {
+  "id": "5153074",
+  "conference": "ACC",
+  "height_in": 72,
+  "weight_lbs": 190
+ },
+ "carson-hinzman": {
+  "id": "4685384",
+  "conference": "Big Ten",
+  "height_in": 77,
+  "weight_lbs": 301
+ },
+ "carson-kent": {
+  "id": "5083135",
+  "conference": "ACC",
+  "height_in": 76,
+  "weight_lbs": 250
+ },
+ "carter-smith": {
+  "id": "4819239",
+  "conference": "Big Ten",
+  "height_in": 77,
+  "weight_lbs": 310
+ },
+ "cayden-green": {
+  "id": "4870727",
+  "conference": "SEC",
+  "height_in": 77,
+  "weight_lbs": 324
+ },
+ "cayden-lee": {
+  "id": "4870858",
+  "conference": "SEC",
+  "height_in": 71,
+  "weight_lbs": 180
+ },
+ "charles-jagusah": {
+  "id": "4899359",
+  "conference": "Ind.",
+  "height_in": 77,
+  "weight_lbs": 330
+ },
+ "charles-pierre-jr": {
+  "id": "5088421",
+  "conference": "MVFC",
+  "height_in": 70,
+  "weight_lbs": 210
+ },
+ "charlie-becker": {
+  "id": "5146735",
+  "conference": "Big Ten",
+  "height_in": 76,
+  "weight_lbs": 208
+ },
+ "chas-nimrod": {
+  "id": "5081367",
+  "conference": "SEC",
+  "height_in": 74,
+  "weight_lbs": 200
+ },
+ "chase-kennedy": {
+  "id": "4833600",
+  "conference": "Big 12",
+  "height_in": 75,
+  "weight_lbs": 235
+ },
+ "chase-sowell": {
+  "id": "4912067",
+  "conference": "Big Ten",
+  "height_in": 75,
+  "weight_lbs": 203
+ },
+ "chris-bracy": {
+  "id": "5078910",
+  "conference": "Big Ten",
+  "height_in": 73,
+  "weight_lbs": 200
+ },
+ "chris-cole": {
+  "id": "5145410",
+  "conference": "SEC",
+  "height_in": 75,
+  "weight_lbs": 235
+ },
+ "chris-corbo": {
+  "id": "5085509",
+  "conference": "ACC",
+  "height_in": 77,
+  "weight_lbs": 250
+ },
+ "chris-marshall": {
+  "id": "4717430",
+  "conference": "SEC",
+  "height_in": 75,
+  "weight_lbs": 213
+ },
+ "chris-peal": {
+  "id": "4870944",
+  "conference": "ACC",
+  "height_in": 73,
+  "weight_lbs": 200
+ },
+ "christian-alliegro": {
+  "id": "5120968",
+  "conference": "Big Ten",
+  "height_in": 76,
+  "weight_lbs": 245
+ },
+ "christian-gray": {
+  "id": "4870708",
+  "conference": "Ind.",
+  "height_in": 72,
+  "weight_lbs": 196
+ },
+ "cj-bailey": {
+  "id": "5079301",
+  "conference": "ACC",
+  "height_in": 78,
+  "weight_lbs": 218
+ },
+ "cj-baxter": {
+  "id": "4870609",
+  "conference": "SEC",
+  "height_in": 73,
+  "weight_lbs": 230
+ },
+ "cj-carr": {
+  "id": "5079369",
+  "conference": "Ind.",
+  "height_in": 74,
+  "weight_lbs": 215
+ },
+ "cj-heard": {
+  "id": "5079471",
+  "conference": "SEC",
+  "height_in": 71,
+  "weight_lbs": 210
+ },
+ "cj-hicks": {
+  "id": "4685372",
+  "conference": "AAC",
+  "height_in": 75,
+  "weight_lbs": 240
+ },
+ "clev-lubin": {
+  "id": "5082149",
+  "conference": "ACC",
+  "height_in": 75,
+  "weight_lbs": 260
+ },
+ "cody-sigler": {
+  "id": "5294521",
+  "conference": "SEC",
+  "height_in": 74,
+  "weight_lbs": 308
+ },
+ "cole-sullivan": {
+  "id": "5144965",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 230
+ },
+ "coleton-price": {
+  "id": "4720942",
+  "conference": "SEC",
+  "height_in": 75,
+  "weight_lbs": 308
+ },
+ "colin-simmons": {
+  "id": "5079689",
+  "conference": "SEC",
+  "height_in": 75,
+  "weight_lbs": 246
+ },
+ "collin-dixon": {
+  "id": "4923226",
+  "conference": "Big Ten",
+  "height_in": 73,
+  "weight_lbs": 215
+ },
+ "conner-weigman": {
+  "id": "4685574",
+  "conference": "Big 12",
+  "height_in": 75,
+  "weight_lbs": 210
+ },
+ "connor-robertson": {
+  "id": "4806290",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 316
+ },
+ "cooper-barkate": {
+  "id": "4804878",
+  "conference": "ACC",
+  "height_in": 73,
+  "weight_lbs": 195
+ },
+ "daevin-hobbs": {
+  "id": "4923283",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 290
+ },
+ "dallas-afalava": {
+  "id": "5165145",
+  "conference": "ACC",
+  "height_in": 74,
+  "weight_lbs": 295
+ },
+ "damon-wilson-ii": {
+  "id": "4871089",
+  "conference": "ACC",
+  "height_in": 76,
+  "weight_lbs": 250
+ },
+ "daniel-harris": {
+  "id": "4870753",
+  "conference": "ACC",
+  "height_in": 75,
+  "weight_lbs": 200
+ },
+ "daniel-sparks": {
+  "id": "4689896",
+  "conference": "ACC",
+  "height_in": 79,
+  "weight_lbs": 226
+ },
+ "dante-dowdell": {
+  "id": "4923252",
+  "conference": "SEC",
+  "height_in": 74,
+  "weight_lbs": 225
+ },
+ "dantre-robinson": {
+  "id": "5079696",
+  "conference": "Big Ten",
+  "height_in": 76,
+  "weight_lbs": 307
+ },
+ "darian-mensah": {
+  "id": "5121169",
+  "conference": "ACC",
+  "height_in": 75,
+  "weight_lbs": 205
+ },
+ "darren-agu": {
+  "id": "4807124",
+  "conference": "MWC",
+  "height_in": 78,
+  "weight_lbs": 252
+ },
+ "dashawn-spears": {
+  "id": "5218723",
+  "conference": "SEC",
+  "height_in": 75,
+  "weight_lbs": 209
+ },
+ "davaughn-patterson": {
+  "id": "5054378",
+  "conference": "ACC",
+  "height_in": 73,
+  "weight_lbs": 215
+ },
+ "david-oke": {
+  "id": "4833606",
+  "conference": "SEC",
+  "height_in": 74,
+  "weight_lbs": 298
+ },
+ "david-olano": {
+  "id": "5077223",
+  "conference": "SEC",
+  "height_in": 71,
+  "weight_lbs": 177
+ },
+ "david-stone": {
+  "id": "5079711",
+  "conference": "SEC",
+  "height_in": 75,
+  "weight_lbs": 312
+ },
+ "deandre-moore-jr": {
+  "id": "4870860",
+  "conference": "Big 12",
+  "height_in": 72,
+  "weight_lbs": 190
+ },
+ "decker-degraaf": {
+  "id": "5079373",
+  "conference": "Big Ten",
+  "height_in": 76,
+  "weight_lbs": 250
+ },
+ "dejuan-lane": {
+  "id": "5079483",
+  "conference": "SEC",
+  "height_in": 74,
+  "weight_lbs": 215
+ },
+ "derek-mcdonald": {
+  "id": "4683224",
+  "conference": "ACC",
+  "height_in": 76,
+  "weight_lbs": 240
+ },
+ "derek-williams-jr": {
+  "id": "4871044",
+  "conference": "SEC",
+  "height_in": 74,
+  "weight_lbs": 199
+ },
+ "desean-bishop": {
+  "id": "4921108",
+  "conference": "SEC",
+  "height_in": 70,
+  "weight_lbs": 215
+ },
+ "deshaun-lee": {
+  "id": "4831986",
+  "conference": "Big Ten",
+  "height_in": 70,
+  "weight_lbs": 189
+ },
+ "desmeal-leigh": {
+  "id": "5109537",
+  "conference": "MVFC",
+  "height_in": 79,
+  "weight_lbs": 325
+ },
+ "deuce-alexander": {
+  "id": "5152158",
+  "conference": "SEC",
+  "height_in": 72,
+  "weight_lbs": 180
+ },
+ "deuce-blades-ii": {
+  "id": "4701270",
+  "conference": "ACC",
+  "height_in": 70,
+  "weight_lbs": 185
+ },
+ "devan-thompkins": {
+  "id": "4905925",
+  "conference": "SEC",
+  "height_in": 77,
+  "weight_lbs": 300
+ },
+ "devin-mccuin": {
+  "id": "5076952",
+  "conference": "Big Ten",
+  "height_in": 72,
+  "weight_lbs": 195
+ },
+ "devon-jackson": {
+  "id": "4685399",
+  "conference": "Big Ten",
+  "height_in": 74,
+  "weight_lbs": 242
+ },
+ "devon-jordan": {
+  "id": "5147178",
+  "conference": "Big 12",
+  "height_in": 71,
+  "weight_lbs": 183
+ },
+ "dezz-ricks": {
+  "id": "5079656",
+  "conference": "SEC",
+  "height_in": 73,
+  "weight_lbs": 193
+ },
+ "dj-barksdale": {
+  "id": "5079055",
+  "conference": "Big Ten",
+  "height_in": 68,
+  "weight_lbs": 181
+ },
+ "dj-lagway": {
+  "id": "5079555",
+  "conference": "Big 12",
+  "height_in": 75,
+  "weight_lbs": 237
+ },
+ "dj-mckinney": {
+  "id": "4707184",
+  "conference": "Ind.",
+  "height_in": 73,
+  "weight_lbs": 190
+ },
+ "dom-nichols": {
+  "id": "5079636",
+  "conference": "Big Ten",
+  "height_in": 77,
+  "weight_lbs": 245
+ },
+ "dominick-giudice": {
+  "id": "4682698",
+  "conference": "SEC",
+  "height_in": 75,
+  "weight_lbs": 305
+ },
+ "dominick-mckinley": {
+  "id": "5127935",
+  "conference": "SEC",
+  "height_in": 78,
+  "weight_lbs": 297
+ },
+ "donovan-jones": {
+  "id": "5148418",
+  "conference": "Big Ten",
+  "height_in": 73,
+  "weight_lbs": 200
+ },
+ "dq-smith": {
+  "id": "5081211",
+  "conference": "ACC",
+  "height_in": 72,
+  "weight_lbs": 208
+ },
+ "drayk-bowen": {
+  "id": "4870622",
+  "conference": "Ind.",
+  "height_in": 74,
+  "weight_lbs": 234
+ },
+ "drew-azzopardi": {
+  "id": "4900754",
+  "conference": "Big Ten",
+  "height_in": 79,
+  "weight_lbs": 325
+ },
+ "drew-bobo": {
+  "id": "4896304",
+  "conference": "SEC",
+  "height_in": 77,
+  "weight_lbs": 305
+ },
+ "drew-evans": {
+  "id": "5089187",
+  "conference": "Big Ten",
+  "height_in": 76,
+  "weight_lbs": 310
+ },
+ "drew-mestemaker": {
+  "id": "5219834",
+  "conference": "Big 12",
+  "height_in": 75,
+  "weight_lbs": 215
+ },
+ "duce-robinson": {
+  "id": "4870922",
+  "conference": "ACC",
+  "height_in": 78,
+  "weight_lbs": 230
+ },
+ "dwight-phillips-jr": {
+  "id": "5079561",
+  "conference": "SEC",
+  "height_in": 70,
+  "weight_lbs": 185
+ },
+ "dylan-flowers": {
+  "id": "4602921",
+  "conference": "ACC",
+  "height_in": 70,
+  "weight_lbs": 185
+ },
+ "dylan-riley": {
+  "id": "5146712",
+  "conference": "Pac-12",
+  "height_in": 70,
+  "weight_lbs": 192
+ },
+ "dylan-stewart": {
+  "id": "5079709",
+  "conference": "SEC",
+  "height_in": 77,
+  "weight_lbs": 250
+ },
+ "dylan-wade": {
+  "id": "4922996",
+  "conference": "Big 12",
+  "height_in": 74,
+  "weight_lbs": 240
+ },
+ "earl-little-jr": {
+  "id": "4685437",
+  "conference": "Big Ten",
+  "height_in": 72,
+  "weight_lbs": 203
+ },
+ "earnest-greene-iii": {
+  "id": "4685360",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 320
+ },
+ "easton-messer": {
+  "id": "4914830",
+  "conference": "AAC",
+  "height_in": 69,
+  "weight_lbs": 190
+ },
+ "eddrick-houston": {
+  "id": "5079485",
+  "conference": "Big Ten",
+  "height_in": 75,
+  "weight_lbs": 304
+ },
+ "elhadj-fall": {
+  "id": "4917323",
+  "conference": "ACC",
+  "height_in": 75,
+  "weight_lbs": 308
+ },
+ "eli-bowen": {
+  "id": "5079337",
+  "conference": "SEC",
+  "height_in": 69,
+  "weight_lbs": 185
+ },
+ "eli-finley": {
+  "id": "5121453",
+  "conference": "Sun Belt",
+  "height_in": 78,
+  "weight_lbs": 246
+ },
+ "eli-gillman": {
+  "id": "5087687",
+  "conference": "Big Sky",
+  "height_in": 72,
+  "weight_lbs": 215
+ },
+ "elija-lofton": {
+  "id": "5079503",
+  "conference": "ACC",
+  "height_in": 75,
+  "weight_lbs": 242
+ },
+ "elijah-davis": {
+  "id": "4808760",
+  "conference": "Big 12",
+  "height_in": 72,
+  "weight_lbs": 185
+ },
+ "elijah-green": {
+  "id": "5157259",
+  "conference": "AAC",
+  "height_in": 74,
+  "weight_lbs": 195
+ },
+ "elijah-paige": {
+  "id": "4918438",
+  "conference": "Big Ten",
+  "height_in": 79,
+  "weight_lbs": 315
+ },
+ "elijah-pritchett": {
+  "id": "4685519",
+  "conference": "Big Ten",
+  "height_in": 78,
+  "weight_lbs": 330
+ },
+ "elijah-rushing": {
+  "id": "5079710",
+  "conference": "Big Ten",
+  "height_in": 78,
+  "weight_lbs": 290
+ },
+ "elliot-washington-ii": {
+  "id": "4871026",
+  "conference": "ACC",
+  "height_in": 71,
+  "weight_lbs": 200
+ },
+ "ellis-robinson-iv": {
+  "id": "5079698",
+  "conference": "SEC",
+  "height_in": 72,
+  "weight_lbs": 180
+ },
+ "emerson-mandell": {
+  "id": "5146771",
+  "conference": "Big Ten",
+  "height_in": 77,
+  "weight_lbs": 325
+ },
+ "emmanuel-karnley": {
+  "id": "4923299",
+  "conference": "Big Ten",
+  "height_in": 73,
+  "weight_lbs": 195
+ },
+ "emmanuel-kojo-poku": {
+  "id": "5095864",
+  "conference": "SEC",
+  "height_in": 77,
+  "weight_lbs": 320
+ },
+ "emmanuel-oyebadejo": {
+  "id": "5226569",
+  "conference": "SEC",
+  "height_in": 78,
+  "weight_lbs": 299
+ },
+ "emmett-mosley-v": {
+  "id": "5079613",
+  "conference": "SEC",
+  "height_in": 74,
+  "weight_lbs": 199
+ },
+ "enow-etta": {
+  "id": "4870704",
+  "conference": "Big Ten",
+  "height_in": 77,
+  "weight_lbs": 328
+ },
+ "eric-singleton-jr": {
+  "id": "5095360",
+  "conference": "SEC",
+  "height_in": 70,
+  "weight_lbs": 184
+ },
+ "ethan-moczulski": {
+  "id": "4870578",
+  "conference": "Big Ten",
+  "height_in": 71,
+  "weight_lbs": 195
+ },
+ "ethan-oconnor": {
+  "id": "4919038",
+  "conference": "ACC",
+  "height_in": 73,
+  "weight_lbs": 180
+ },
+ "ethan-wesloski": {
+  "id": "4912301",
+  "conference": "Big 12",
+  "height_in": 73,
+  "weight_lbs": 234
+ },
+ "eugene-wilson-iii": {
+  "id": "4921154",
+  "conference": "SEC",
+  "height_in": 71,
+  "weight_lbs": 190
+ },
+ "evan-johnson": {
+  "id": "4917351",
+  "conference": "Big 12",
+  "height_in": 72,
+  "weight_lbs": 185
+ },
+ "evan-link": {
+  "id": "4899479",
+  "conference": "Big Ten",
+  "height_in": 78,
+  "weight_lbs": 313
+ },
+ "evan-stewart": {
+  "id": "4685565",
+  "conference": "Big Ten",
+  "height_in": 72,
+  "weight_lbs": 178
+ },
+ "evan-tengesdahl": {
+  "id": "4910957",
+  "conference": "Big 12",
+  "height_in": 75,
+  "weight_lbs": 325
+ },
+ "ezra-christensen": {
+  "id": "5151421",
+  "conference": "Big 12",
+  "height_in": 74,
+  "weight_lbs": 260
+ },
+ "faletau-satuala": {
+  "id": "5147239",
+  "conference": "Big 12",
+  "height_in": 76,
+  "weight_lbs": 215
+ },
+ "fatutoa-henry": {
+  "id": "5293575",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 272
+ },
+ "francis-brewu": {
+  "id": "5136784",
+  "conference": "Ind.",
+  "height_in": 73,
+  "weight_lbs": 285
+ },
+ "fred-johnson": {
+  "id": "5147146",
+  "conference": "SEC",
+  "height_in": 75,
+  "weight_lbs": 241
+ },
+ "gabe-burkle": {
+  "id": "4869519",
+  "conference": "Big Ten",
+  "height_in": 78,
+  "weight_lbs": 247
+ },
+ "gabe-harris-jr": {
+  "id": "4870716",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 260
+ },
+ "gabe-panikowski": {
+  "id": "5083549",
+  "conference": "ACC",
+  "height_in": 69,
+  "weight_lbs": 206
+ },
+ "garrett-oakley": {
+  "id": "4804882",
+  "conference": "Big 12",
+  "height_in": 77,
+  "weight_lbs": 249
+ },
+ "gavin-freeman": {
+  "id": "4896289",
+  "conference": "Big 12",
+  "height_in": 69,
+  "weight_lbs": 181
+ },
+ "gideon-espn-lampron": {
+  "id": "5086986",
+  "conference": "Big 12",
+  "height_in": 72,
+  "weight_lbs": 220
+ },
+ "gio-lopez": {
+  "id": "4920227",
+  "conference": "ACC",
+  "height_in": 72,
+  "weight_lbs": 220
+ },
+ "grant-seagren": {
+  "id": "5152194",
+  "conference": "Big Ten",
+  "height_in": 79,
+  "weight_lbs": 320
+ },
+ "greg-johnson": {
+  "id": "5090565",
+  "conference": "Big Ten",
+  "height_in": 78,
+  "weight_lbs": 325
+ },
+ "griffin-empey": {
+  "id": "5157016",
+  "conference": "MWC",
+  "height_in": 75,
+  "weight_lbs": 302
+ },
+ "guerby-lambert": {
+  "id": "5079559",
+  "conference": "Ind.",
+  "height_in": 79,
+  "weight_lbs": 325
+ },
+ "gunner-stockton": {
+  "id": "4685578",
+  "conference": "SEC",
+  "height_in": 73,
+  "weight_lbs": 215
+ },
+ "hayden-hansen": {
+  "id": "4878109",
+  "conference": "SEC",
+  "height_in": 80,
+  "weight_lbs": 270
+ },
+ "hero-kanu": {
+  "id": "4868356",
+  "conference": "SEC",
+  "height_in": 77,
+  "weight_lbs": 309
+ },
+ "hollywood-smothers": {
+  "id": "4871053",
+  "conference": "SEC",
+  "height_in": 71,
+  "weight_lbs": 193
+ },
+ "horace-lockett": {
+  "id": "4875126",
+  "conference": "Big 12",
+  "height_in": 78,
+  "weight_lbs": 355
+ },
+ "howard-sampson": {
+  "id": "4917335",
+  "conference": "Big 12",
+  "height_in": 80,
+  "weight_lbs": 330
+ },
+ "hunter-green": {
+  "id": "5083238",
+  "conference": "Big Ten",
+  "height_in": 76,
+  "weight_lbs": 235
+ },
+ "hunter-tipton": {
+  "id": "5220352",
+  "conference": "AAC",
+  "height_in": 77,
+  "weight_lbs": 241
+ },
+ "ian-geffrard": {
+  "id": "4870759",
+  "conference": "SEC",
+  "height_in": 77,
+  "weight_lbs": 375
+ },
+ "ian-moore": {
+  "id": "5079606",
+  "conference": "Big Ten",
+  "height_in": 78,
+  "weight_lbs": 315
+ },
+ "ian-strong": {
+  "id": "5075390",
+  "conference": "ACC",
+  "height_in": 76,
+  "weight_lbs": 215
+ },
+ "iapani-laloulu": {
+  "id": "4870845",
+  "conference": "Big Ten",
+  "height_in": 74,
+  "weight_lbs": 325
+ },
+ "ify-obidegwu": {
+  "id": "5079551",
+  "conference": "Big Ten",
+  "height_in": 73,
+  "weight_lbs": 201
+ },
+ "ikenna-ezeogu": {
+  "id": "4826502",
+  "conference": "Big Ten",
+  "height_in": 77,
+  "weight_lbs": 273
+ },
+ "isaac-brown": {
+  "id": "5079349",
+  "conference": "ACC",
+  "height_in": 69,
+  "weight_lbs": 190
+ },
+ "isaiah-glasker": {
+  "id": "5080697",
+  "conference": "Big 12",
+  "height_in": 77,
+  "weight_lbs": 240
+ },
+ "isaiah-horton": {
+  "id": "4685383",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 215
+ },
+ "isaiah-jones": {
+  "id": "4819232",
+  "conference": "Big Ten",
+  "height_in": 74,
+  "weight_lbs": 227
+ },
+ "isaiah-reed": {
+  "id": "4876462",
+  "conference": "MAC",
+  "height_in": 72,
+  "weight_lbs": 180
+ },
+ "isaiah-sategna-iii": {
+  "id": "5080703",
+  "conference": "SEC",
+  "height_in": 70,
+  "weight_lbs": 185
+ },
+ "issa-ouattara": {
+  "id": "4911912",
+  "conference": "SEC",
+  "height_in": 79,
+  "weight_lbs": 315
+ },
+ "jabari-mack": {
+  "id": "4917353",
+  "conference": "ACC",
+  "height_in": 73,
+  "weight_lbs": 185
+ },
+ "jabril-rawls": {
+  "id": "5085388",
+  "conference": "ACC",
+  "height_in": 73,
+  "weight_lbs": 178
+ },
+ "jacarrius-peak": {
+  "id": "4911915",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 305
+ },
+ "jackson-arnold": {
+  "id": "4870607",
+  "conference": "MWC",
+  "height_in": 73,
+  "weight_lbs": 220
+ },
+ "jackson-bennee": {
+  "id": "5219991",
+  "conference": "Big 12",
+  "height_in": 74,
+  "weight_lbs": 190
+ },
+ "jackson-harris": {
+  "id": "5114311",
+  "conference": "SEC",
+  "height_in": 74,
+  "weight_lbs": 202
+ },
+ "jacob-ponton": {
+  "id": "5144440",
+  "conference": "Big 12",
+  "height_in": 80,
+  "weight_lbs": 315
+ },
+ "jadan-baugh": {
+  "id": "5079322",
+  "conference": "SEC",
+  "height_in": 73,
+  "weight_lbs": 225
+ },
+ "jaden-craig": {
+  "id": "5083569",
+  "conference": "Big 12",
+  "height_in": 75,
+  "weight_lbs": 225
+ },
+ "jaden-greathouse": {
+  "id": "4870768",
+  "conference": "Ind.",
+  "height_in": 73,
+  "weight_lbs": 212
+ },
+ "jaden-platt": {
+  "id": "4899360",
+  "conference": "SEC",
+  "height_in": 77,
+  "weight_lbs": 255
+ },
+ "jahiem-lawson": {
+  "id": "4832060",
+  "conference": "ACC",
+  "height_in": 74,
+  "weight_lbs": 250
+ },
+ "jahiem-white": {
+  "id": "4911971",
+  "conference": "AAC",
+  "height_in": 67,
+  "weight_lbs": 190
+ },
+ "jahlil-florence": {
+  "id": "4880351",
+  "conference": "SEC",
+  "height_in": 73,
+  "weight_lbs": 192
+ },
+ "jake-guarnera": {
+  "id": "5079452",
+  "conference": "Big Ten",
+  "height_in": 75,
+  "weight_lbs": 315
+ },
+ "jake-johnson": {
+  "id": "4685414",
+  "conference": "SEC",
+  "height_in": 78,
+  "weight_lbs": 245
+ },
+ "jake-maikkula": {
+  "id": "4816324",
+  "conference": "SEC",
+  "height_in": 78,
+  "weight_lbs": 305
+ },
+ "jaleel-johnson": {
+  "id": "4869314",
+  "conference": "Big 12",
+  "height_in": 76,
+  "weight_lbs": 270
+ },
+ "jaleel-skinner": {
+  "id": "4685560",
+  "conference": "ACC",
+  "height_in": 77,
+  "weight_lbs": 230
+ },
+ "jalen-buckley": {
+  "id": "5085006",
+  "conference": "MAC",
+  "height_in": 71,
+  "weight_lbs": 225
+ },
+ "jalen-mayo": {
+  "id": "5232344",
+  "conference": "Big 12",
+  "height_in": 74,
+  "weight_lbs": 190
+ },
+ "jalen-thompson": {
+  "id": "4870992",
+  "conference": "Big 12",
+  "height_in": 75,
+  "weight_lbs": 265
+ },
+ "jamal-roberts": {
+  "id": "4921116",
+  "conference": "SEC",
+  "height_in": 72,
+  "weight_lbs": 216
+ },
+ "jamare-glasker": {
+  "id": "4912140",
+  "conference": "Big Ten",
+  "height_in": 73,
+  "weight_lbs": 183
+ },
+ "jamari-johnson": {
+  "id": "4922988",
+  "conference": "Big Ten",
+  "height_in": 77,
+  "weight_lbs": 255
+ },
+ "jamari-sharpe": {
+  "id": "4881031",
+  "conference": "Big Ten",
+  "height_in": 73,
+  "weight_lbs": 190
+ },
+ "jamel-johnson": {
+  "id": "4870854",
+  "conference": "Big 12",
+  "height_in": 73,
+  "weight_lbs": 205
+ },
+ "james-jones": {
+  "id": "5220253",
+  "conference": "CUSA",
+  "height_in": 73,
+  "weight_lbs": 205
+ },
+ "james-smith": {
+  "id": "4870969",
+  "conference": "Big Ten",
+  "height_in": 75,
+  "weight_lbs": 306
+ },
+ "jaquez-white": {
+  "id": "5295858",
+  "conference": "ACC",
+  "height_in": 71,
+  "weight_lbs": 192
+ },
+ "jaray-bledsoe": {
+  "id": "4717429",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 315
+ },
+ "jason-moore": {
+  "id": "4870950",
+  "conference": "Big Ten",
+  "height_in": 78,
+  "weight_lbs": 316
+ },
+ "jason-onye": {
+  "id": "4594985",
+  "conference": "Ind.",
+  "height_in": 77,
+  "weight_lbs": 295
+ },
+ "javan-robinson": {
+  "id": "4896318",
+  "conference": "Big Ten",
+  "height_in": 71,
+  "weight_lbs": 184
+ },
+ "javon-tracy": {
+  "id": "4831976",
+  "conference": "Big Ten",
+  "height_in": 72,
+  "weight_lbs": 205
+ },
+ "jay-green": {
+  "id": "4917046",
+  "conference": "ACC",
+  "height_in": 75,
+  "weight_lbs": 215
+ },
+ "jayden-bellamy": {
+  "id": "4832028",
+  "conference": "Big 12",
+  "height_in": 73,
+  "weight_lbs": 190
+ },
+ "jayden-maiava": {
+  "id": "4685454",
+  "conference": "Big Ten",
+  "height_in": 76,
+  "weight_lbs": 230
+ },
+ "jayden-montgomery": {
+  "id": "4868407",
+  "conference": "Big Ten",
+  "height_in": 71,
+  "weight_lbs": 227
+ },
+ "jayden-virgin-morgan": {
+  "id": "5091748",
+  "conference": "Pac-12",
+  "height_in": 75,
+  "weight_lbs": 260
+ },
+ "jaylen-mcclain": {
+  "id": "5079518",
+  "conference": "Big Ten",
+  "height_in": 72,
+  "weight_lbs": 203
+ },
+ "jayvion-cole": {
+  "id": "5083142",
+  "conference": "Big 12",
+  "height_in": 70,
+  "weight_lbs": 190
+ },
+ "jelani-mcdonald": {
+  "id": "4922989",
+  "conference": "SEC",
+  "height_in": 74,
+  "weight_lbs": 201
+ },
+ "jelani-thurman": {
+  "id": "4871039",
+  "conference": "ACC",
+  "height_in": 78,
+  "weight_lbs": 245
+ },
+ "jeremiah-cooper": {
+  "id": "4833357",
+  "conference": "Big Ten",
+  "height_in": 72,
+  "weight_lbs": 188
+ },
+ "jeremiah-hasley": {
+  "id": "4869728",
+  "conference": "ACC",
+  "height_in": 75,
+  "weight_lbs": 250
+ },
+ "jeremiah-mcclellan": {
+  "id": "5079519",
+  "conference": "Big Ten",
+  "height_in": 72,
+  "weight_lbs": 190
+ },
+ "jeremiah-smith": {
+  "id": "5079720",
+  "conference": "Big Ten",
+  "height_in": 76,
+  "weight_lbs": 222
+ },
+ "jermaine-mathews-jr": {
+  "id": "5150710",
+  "conference": "Big Ten",
+  "height_in": 71,
+  "weight_lbs": 195
+ },
+ "jerry-mixon": {
+  "id": "5041962",
+  "conference": "Big Ten",
+  "height_in": 74,
+  "weight_lbs": 241
+ },
+ "jesse-perry": {
+  "id": "5140260",
+  "conference": "SEC",
+  "height_in": 78,
+  "weight_lbs": 320
+ },
+ "jett-jefferson": {
+  "id": "5294647",
+  "conference": "SEC",
+  "height_in": 73,
+  "weight_lbs": 200
+ },
+ "jide-abasiri": {
+  "id": "5138455",
+  "conference": "Big Ten",
+  "height_in": 77,
+  "weight_lbs": 280
+ },
+ "jimarion-mccrimon": {
+  "id": "5125334",
+  "conference": "ACC",
+  "height_in": 77,
+  "weight_lbs": 314
+ },
+ "jk-johnson": {
+  "id": "5081803",
+  "conference": "AAC",
+  "height_in": 72,
+  "weight_lbs": 185
+ },
+ "jkoby-williams": {
+  "id": "5086393",
+  "conference": "Big 12",
+  "height_in": 70,
+  "weight_lbs": 185
+ },
+ "jmond-tapp": {
+  "id": "4685575",
+  "conference": "AAC",
+  "height_in": 75,
+  "weight_lbs": 256
+ },
+ "joe-brunner": {
+  "id": "4685276",
+  "conference": "Big Ten",
+  "height_in": 79,
+  "weight_lbs": 320
+ },
+ "joe-cotton": {
+  "id": "5088429",
+  "conference": "Big 12",
+  "height_in": 78,
+  "weight_lbs": 320
+ },
+ "joe-hjelle": {
+  "id": "5219790",
+  "conference": "Big Ten",
+  "height_in": 75,
+  "weight_lbs": 305
+ },
+ "joe-otting": {
+  "id": "4921264",
+  "conference": "Ind.",
+  "height_in": 76,
+  "weight_lbs": 309
+ },
+ "joey-gerlach": {
+  "id": "4908813",
+  "conference": "Big Ten",
+  "height_in": 75,
+  "weight_lbs": 225
+ },
+ "john-curry": {
+  "id": "4908551",
+  "conference": "Big 12",
+  "height_in": 74,
+  "weight_lbs": 235
+ },
+ "john-henry-daley": {
+  "id": "5160962",
+  "conference": "Big Ten",
+  "height_in": 77,
+  "weight_lbs": 252
+ },
+ "john-mateer": {
+  "id": "4915980",
+  "conference": "SEC",
+  "height_in": 73,
+  "weight_lbs": 224
+ },
+ "john-nestor": {
+  "id": "4941011",
+  "conference": "Big Ten",
+  "height_in": 73,
+  "weight_lbs": 210
+ },
+ "john-pica": {
+  "id": "5301809",
+  "conference": "MVFC",
+  "height_in": 76,
+  "weight_lbs": 310
+ },
+ "jonathan-thompson": {
+  "id": "4880275",
+  "conference": "Big 12",
+  "height_in": 74,
+  "weight_lbs": 228
+ },
+ "jontez-williams": {
+  "id": "4913037",
+  "conference": "Big Ten",
+  "height_in": 70,
+  "weight_lbs": 200
+ },
+ "jordan-castell": {
+  "id": "4870660",
+  "conference": "SEC",
+  "height_in": 74,
+  "weight_lbs": 211
+ },
+ "jordan-cooke": {
+  "id": "5158746",
+  "conference": "Big Sky",
+  "height_in": 76,
+  "weight_lbs": 228
+ },
+ "jordan-dwyer": {
+  "id": "4832804",
+  "conference": "Big 12",
+  "height_in": 72,
+  "weight_lbs": 190
+ },
+ "jordan-faison": {
+  "id": "5150424",
+  "conference": "Ind.",
+  "height_in": 71,
+  "weight_lbs": 185
+ },
+ "jordan-hall": {
+  "id": "4870779",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 320
+ },
+ "jordan-marshall": {
+  "id": "5079574",
+  "conference": "Big Ten",
+  "height_in": 70,
+  "weight_lbs": 220
+ },
+ "jordan-norman": {
+  "id": "5122104",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 265
+ },
+ "jordan-ross": {
+  "id": "5112647",
+  "conference": "SEC",
+  "height_in": 77,
+  "weight_lbs": 246
+ },
+ "jordan-seaton": {
+  "id": "5079682",
+  "conference": "SEC",
+  "height_in": 77,
+  "weight_lbs": 307
+ },
+ "josh-hoover": {
+  "id": "4685401",
+  "conference": "Big Ten",
+  "height_in": 74,
+  "weight_lbs": 205
+ },
+ "joshua-sales-jr": {
+  "id": "4602390",
+  "conference": "UAC",
+  "height_in": 77,
+  "weight_lbs": 300
+ },
+ "josiah-freeman": {
+  "id": "5092483",
+  "conference": "Pac-12",
+  "height_in": 76,
+  "weight_lbs": 200
+ },
+ "judea-milon": {
+  "id": "5161688",
+  "conference": "Big 12",
+  "height_in": 76,
+  "weight_lbs": 300
+ },
+ "judge-collier": {
+  "id": "5077110",
+  "conference": "SEC",
+  "height_in": 74,
+  "weight_lbs": 206
+ },
+ "junior-sherrill": {
+  "id": "5078165",
+  "conference": "SEC",
+  "height_in": 71,
+  "weight_lbs": 200
+ },
+ "justice-haynes": {
+  "id": "4870760",
+  "conference": "ACC",
+  "height_in": 71,
+  "weight_lbs": 210
+ },
+ "justin-bowick": {
+  "id": "5083747",
+  "conference": "Big 12",
+  "height_in": 77,
+  "weight_lbs": 209
+ },
+ "justin-evans": {
+  "id": "4832033",
+  "conference": "Big Ten",
+  "height_in": 74,
+  "weight_lbs": 315
+ },
+ "justin-okoronkwo": {
+  "id": "5119869",
+  "conference": "SEC",
+  "height_in": 75,
+  "weight_lbs": 230
+ },
+ "justin-scott": {
+  "id": "5079678",
+  "conference": "ACC",
+  "height_in": 76,
+  "weight_lbs": 303
+ },
+ "jyaire-hill": {
+  "id": "4918449",
+  "conference": "Big Ten",
+  "height_in": 74,
+  "weight_lbs": 190
+ },
+ "kade-pieper": {
+  "id": "5112633",
+  "conference": "Big Ten",
+  "height_in": 75,
+  "weight_lbs": 298
+ },
+ "kam-franklin": {
+  "id": "5079400",
+  "conference": "SEC",
+  "height_in": 77,
+  "weight_lbs": 295
+ },
+ "kam-robinson": {
+  "id": "5078423",
+  "conference": "ACC",
+  "height_in": 74,
+  "weight_lbs": 239
+ },
+ "kameryn-crawford": {
+  "id": "5132218",
+  "conference": "Big Ten",
+  "height_in": 77,
+  "weight_lbs": 255
+ },
+ "kari-ashley": {
+  "id": "5391236",
+  "conference": "Big 12",
+  "height_in": 76,
+  "weight_lbs": 225
+ },
+ "katin-houser": {
+  "id": "4795295",
+  "conference": "Big Ten",
+  "height_in": 75,
+  "weight_lbs": 225
+ },
+ "kayin-lee": {
+  "id": "4870855",
+  "conference": "SEC",
+  "height_in": 71,
+  "weight_lbs": 190
+ },
+ "keanu-tanuvasa": {
+  "id": "4912270",
+  "conference": "Big 12",
+  "height_in": 76,
+  "weight_lbs": 300
+ },
+ "keaton-thomas": {
+  "id": "5102910",
+  "conference": "SEC",
+  "height_in": 73,
+  "weight_lbs": 240
+ },
+ "kelby-collins": {
+  "id": "4870667",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 285
+ },
+ "kelley-jones": {
+  "id": "5076950",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 205
+ },
+ "kemari-copeland": {
+  "id": "5082172",
+  "conference": "ACC",
+  "height_in": 74,
+  "weight_lbs": 305
+ },
+ "kendrick-raphael": {
+  "id": "4899368",
+  "conference": "ACC",
+  "height_in": 71,
+  "weight_lbs": 201
+ },
+ "kenny-johnson": {
+  "id": "4923295",
+  "conference": "Big 12",
+  "height_in": 73,
+  "weight_lbs": 200
+ },
+ "kenny-soares-jr": {
+  "id": "4832042",
+  "conference": "Big Ten",
+  "height_in": 74,
+  "weight_lbs": 234
+ },
+ "kenyatta-jackson-jr": {
+  "id": "5081821",
+  "conference": "Big Ten",
+  "height_in": 78,
+  "weight_lbs": 263
+ },
+ "keon-sabb": {
+  "id": "4685507",
+  "conference": "SEC",
+  "height_in": 73,
+  "weight_lbs": 205
+ },
+ "kevin-jennings": {
+  "id": "5084084",
+  "conference": "ACC",
+  "height_in": 72,
+  "weight_lbs": 195
+ },
+ "kewan-lacy": {
+  "id": "5086388",
+  "conference": "SEC",
+  "height_in": 71,
+  "weight_lbs": 205
+ },
+ "keyjuan-brown": {
+  "id": "4923046",
+  "conference": "ACC",
+  "height_in": 70,
+  "weight_lbs": 215
+ },
+ "khalil-barnes": {
+  "id": "5078250",
+  "conference": "SEC",
+  "height_in": 72,
+  "weight_lbs": 200
+ },
+ "king-mack": {
+  "id": "4870877",
+  "conference": "ACC",
+  "height_in": 70,
+  "weight_lbs": 195
+ },
+ "kingston-lopa": {
+  "id": "5087950",
+  "conference": "ACC",
+  "height_in": 77,
+  "weight_lbs": 210
+ },
+ "kip-lewis": {
+  "id": "4711065",
+  "conference": "SEC",
+  "height_in": 73,
+  "weight_lbs": 226
+ },
+ "kj-bolden": {
+  "id": "5079334",
+  "conference": "SEC",
+  "height_in": 72,
+  "weight_lbs": 195
+ },
+ "kj-duff": {
+  "id": "5084771",
+  "conference": "Big Ten",
+  "height_in": 78,
+  "weight_lbs": 225
+ },
+ "knijeah-harris": {
+  "id": "4870788",
+  "conference": "SEC",
+  "height_in": 75,
+  "weight_lbs": 308
+ },
+ "koi-perich": {
+  "id": "5142588",
+  "conference": "Big Ten",
+  "height_in": 73,
+  "weight_lbs": 202
+ },
+ "koron-hayward": {
+  "id": "5084770",
+  "conference": "Big 12",
+  "height_in": 77,
+  "weight_lbs": 245
+ },
+ "kp-price": {
+  "id": "4921446",
+  "conference": "ACC",
+  "height_in": 74,
+  "weight_lbs": 205
+ },
+ "kyngstonn-viliamu-asa": {
+  "id": "5079748",
+  "conference": "Ind.",
+  "height_in": 75,
+  "weight_lbs": 234
+ },
+ "lance-heard": {
+  "id": "5150410",
+  "conference": "SEC",
+  "height_in": 78,
+  "weight_lbs": 325
+ },
+ "langston-hardy": {
+  "id": "4683727",
+  "conference": "ACC",
+  "height_in": 76,
+  "weight_lbs": 245
+ },
+ "lavon-johnson": {
+  "id": "4832851",
+  "conference": "Big Ten",
+  "height_in": 74,
+  "weight_lbs": 320
+ },
+ "lawson-luckie": {
+  "id": "4870874",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 240
+ },
+ "lee-beebe-jr": {
+  "id": "5091725",
+  "conference": "Big Ten",
+  "height_in": 70,
+  "weight_lbs": 215
+ },
+ "leighton-jones": {
+  "id": "4923297",
+  "conference": "Big Ten",
+  "height_in": 74,
+  "weight_lbs": 288
+ },
+ "leon-bell": {
+  "id": "5152213",
+  "conference": "Big 12",
+  "height_in": 80,
+  "weight_lbs": 330
+ },
+ "leonard-moore": {
+  "id": "5079629",
+  "conference": "Ind.",
+  "height_in": 74,
+  "weight_lbs": 197
+ },
+ "lj-martin": {
+  "id": "4918126",
+  "conference": "Big 12",
+  "height_in": 74,
+  "weight_lbs": 225
+ },
+ "london-humphreys": {
+  "id": "5078453",
+  "conference": "SEC",
+  "height_in": 74,
+  "weight_lbs": 200
+ },
+ "louis-brown-iv": {
+  "id": "4896389",
+  "conference": "Big 12",
+  "height_in": 74,
+  "weight_lbs": 206
+ },
+ "lucas-carneiro": {
+  "id": "5092504",
+  "conference": "SEC",
+  "height_in": 71,
+  "weight_lbs": 195
+ },
+ "luke-drzewiecki": {
+  "id": "5082358",
+  "conference": "Big Ten",
+  "height_in": 72,
+  "weight_lbs": 186
+ },
+ "luke-lindenmeyer": {
+  "id": "5081107",
+  "conference": "Big Ten",
+  "height_in": 75,
+  "weight_lbs": 255
+ },
+ "luke-montgomery": {
+  "id": "4870946",
+  "conference": "Big Ten",
+  "height_in": 77,
+  "weight_lbs": 313
+ },
+ "luke-reynolds": {
+  "id": "5138451",
+  "conference": "ACC",
+  "height_in": 76,
+  "weight_lbs": 250
+ },
+ "luke-talich": {
+  "id": "5121819",
+  "conference": "Ind.",
+  "height_in": 76,
+  "weight_lbs": 222
+ },
+ "makhi-hughes": {
+  "id": "4816098",
+  "conference": "Big 12",
+  "height_in": 72,
+  "weight_lbs": 210
+ },
+ "makilan-thomas": {
+  "id": "4682999",
+  "conference": "ACC",
+  "height_in": 75,
+  "weight_lbs": 317
+ },
+ "malcolm-alcorn-crowder": {
+  "id": "5219393",
+  "conference": "ACC",
+  "height_in": 78,
+  "weight_lbs": 300
+ },
+ "maraad-watson": {
+  "id": "5189756",
+  "conference": "SEC",
+  "height_in": 75,
+  "weight_lbs": 333
+ },
+ "marcel-reed": {
+  "id": "4870971",
+  "conference": "SEC",
+  "height_in": 73,
+  "weight_lbs": 185
+ },
+ "marcus-neal-jr": {
+  "id": "5173604",
+  "conference": "Big Ten",
+  "height_in": 73,
+  "weight_lbs": 216
+ },
+ "marcus-ratcliffe": {
+  "id": "4950396",
+  "conference": "SEC",
+  "height_in": 75,
+  "weight_lbs": 211
+ },
+ "mario-landino": {
+  "id": "5149301",
+  "conference": "Big Ten",
+  "height_in": 76,
+  "weight_lbs": 290
+ },
+ "mark-fletcher-jr": {
+  "id": "4870736",
+  "conference": "ACC",
+  "height_in": 74,
+  "weight_lbs": 225
+ },
+ "mark-nabou-jr": {
+  "id": "4832816",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 307
+ },
+ "marlin-dean": {
+  "id": "5220652",
+  "conference": "AAC",
+  "height_in": 77,
+  "weight_lbs": 240
+ },
+ "marques-white": {
+  "id": "4571284",
+  "conference": "ACC",
+  "height_in": 74,
+  "weight_lbs": 250
+ },
+ "marquis-buchanan": {
+  "id": "5083393",
+  "conference": "Coastal Athletic",
+  "height_in": 76,
+  "weight_lbs": 190
+ },
+ "marquis-johnson": {
+  "id": "5076106",
+  "conference": "SEC",
+  "height_in": 71,
+  "weight_lbs": 190
+ },
+ "marquise-lightfoot": {
+  "id": "5126999",
+  "conference": "ACC",
+  "height_in": 77,
+  "weight_lbs": 230
+ },
+ "matayo-uiagalelei": {
+  "id": "4871052",
+  "conference": "Big Ten",
+  "height_in": 77,
+  "weight_lbs": 265
+ },
+ "mateen-ibirogba": {
+  "id": "5086180",
+  "conference": "Big 12",
+  "height_in": 76,
+  "weight_lbs": 300
+ },
+ "matt-rose": {
+  "id": "4819256",
+  "conference": "ACC",
+  "height_in": 74,
+  "weight_lbs": 230
+ },
+ "matthew-bailey": {
+  "id": "4915710",
+  "conference": "Big Ten",
+  "height_in": 74,
+  "weight_lbs": 225
+ },
+ "matthew-fobbs-white": {
+  "id": "4918427",
+  "conference": "ACC",
+  "height_in": 75,
+  "weight_lbs": 245
+ },
+ "matthew-jung": {
+  "id": "5260561",
+  "conference": "Big Ten",
+  "height_in": 75,
+  "weight_lbs": 213
+ },
+ "matthew-mccoy": {
+  "id": "4896339",
+  "conference": "ACC",
+  "height_in": 78,
+  "weight_lbs": 325
+ },
+ "maverick-baranowski": {
+  "id": "4837371",
+  "conference": "Big Ten",
+  "height_in": 74,
+  "weight_lbs": 230
+ },
+ "mckale-boley": {
+  "id": "4876608",
+  "conference": "ACC",
+  "height_in": 77,
+  "weight_lbs": 329
+ },
+ "melkart-abou-jaoude": {
+  "id": "5086966",
+  "conference": "ACC",
+  "height_in": 77,
+  "weight_lbs": 260
+ },
+ "melvin-siani": {
+  "id": "5121994",
+  "conference": "SEC",
+  "height_in": 78,
+  "weight_lbs": 317
+ },
+ "micah-ford": {
+  "id": "5143191",
+  "conference": "ACC",
+  "height_in": 72,
+  "weight_lbs": 220
+ },
+ "michael-molnar": {
+  "id": "5083312",
+  "conference": "MAC",
+  "height_in": 75,
+  "weight_lbs": 227
+ },
+ "miguel-mitchell": {
+  "id": "4870071",
+  "conference": "SEC",
+  "height_in": 73,
+  "weight_lbs": 219
+ },
+ "mike-matthews": {
+  "id": "5079580",
+  "conference": "SEC",
+  "height_in": 73,
+  "weight_lbs": 198
+ },
+ "miles-capers": {
+  "id": "4594336",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 249
+ },
+ "miquise-humphrey-grace": {
+  "id": "5088438",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 271
+ },
+ "mj-cannon": {
+  "id": "5087223",
+  "conference": "Big 12",
+  "height_in": 75,
+  "weight_lbs": 213
+ },
+ "monroe-mills": {
+  "id": "4684933",
+  "conference": "ACC",
+  "height_in": 79,
+  "weight_lbs": 322
+ },
+ "myles-bradley": {
+  "id": "5093334",
+  "conference": "MAC",
+  "height_in": 72,
+  "weight_lbs": 230
+ },
+ "myles-graham": {
+  "id": "5079480",
+  "conference": "SEC",
+  "height_in": 73,
+  "weight_lbs": 228
+ },
+ "nate-frazier": {
+  "id": "5084047",
+  "conference": "SEC",
+  "height_in": 70,
+  "weight_lbs": 205
+ },
+ "nathaniel-staehling": {
+  "id": "5087172",
+  "conference": "Big Ten",
+  "height_in": 75,
+  "weight_lbs": 241
+ },
+ "nic-anderson": {
+  "id": "4699866",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 208
+ },
+ "nicholas-rodriguez": {
+  "id": "5079582",
+  "conference": "SEC",
+  "height_in": 72,
+  "weight_lbs": 225
+ },
+ "nick-del-grande": {
+  "id": "4832848",
+  "conference": "ACC",
+  "height_in": 76,
+  "weight_lbs": 300
+ },
+ "nick-james": {
+  "id": "5081328",
+  "conference": "ACC",
+  "height_in": 74,
+  "weight_lbs": 295
+ },
+ "nick-marsh": {
+  "id": "5079600",
+  "conference": "Big Ten",
+  "height_in": 75,
+  "weight_lbs": 210
+ },
+ "nick-sharpe": {
+  "id": "4612838",
+  "conference": "Big Ten",
+  "height_in": 74,
+  "weight_lbs": 351
+ },
+ "nijhay-burt": {
+  "id": "5083730",
+  "conference": "Big Ten",
+  "height_in": 71,
+  "weight_lbs": 188
+ },
+ "niki-prongos": {
+  "id": "5086031",
+  "conference": "ACC",
+  "height_in": 79,
+  "weight_lbs": 315
+ },
+ "noah-fifita": {
+  "id": "4801717",
+  "conference": "Big 12",
+  "height_in": 70,
+  "weight_lbs": 190
+ },
+ "noah-josey": {
+  "id": "4589518",
+  "conference": "ACC",
+  "height_in": 77,
+  "weight_lbs": 315
+ },
+ "nyck-harbor": {
+  "id": "4870745",
+  "conference": "SEC",
+  "height_in": 77,
+  "weight_lbs": 239
+ },
+ "nyziah-hunter": {
+  "id": "5078312",
+  "conference": "Big Ten",
+  "height_in": 73,
+  "weight_lbs": 210
+ },
+ "owen-chambliss": {
+  "id": "4921290",
+  "conference": "Big Ten",
+  "height_in": 75,
+  "weight_lbs": 240
+ },
+ "owen-heinecke": {
+  "id": "5081928",
+  "conference": "SEC",
+  "height_in": 73,
+  "weight_lbs": 226
+ },
+ "palmer-williams": {
+  "id": "5078459",
+  "conference": "Big 12",
+  "height_in": 74,
+  "weight_lbs": 221
+ },
+ "patrick-kutas": {
+  "id": "4701945",
+  "conference": "SEC",
+  "height_in": 78,
+  "weight_lbs": 315
+ },
+ "patrick-overmyer": {
+  "id": "5120299",
+  "conference": "Big 12",
+  "height_in": 77,
+  "weight_lbs": 240
+ },
+ "payton-pierce": {
+  "id": "5079667",
+  "conference": "Big Ten",
+  "height_in": 73,
+  "weight_lbs": 232
+ },
+ "peter-clarke": {
+  "id": "5080547",
+  "conference": "AAC",
+  "height_in": 78,
+  "weight_lbs": 265
+ },
+ "peyton-bowen": {
+  "id": "4870625",
+  "conference": "SEC",
+  "height_in": 72,
+  "weight_lbs": 200
+ },
+ "peyton-williams": {
+  "id": "4833630",
+  "conference": "SEC",
+  "height_in": 72,
+  "weight_lbs": 214
+ },
+ "peyton-woodring": {
+  "id": "5077226",
+  "conference": "SEC",
+  "height_in": 70,
+  "weight_lbs": 190
+ },
+ "phillip-daniels": {
+  "id": "4923217",
+  "conference": "Big Ten",
+  "height_in": 77,
+  "weight_lbs": 312
+ },
+ "pj-williams": {
+  "id": "4685593",
+  "conference": "ACC",
+  "height_in": 77,
+  "weight_lbs": 306
+ },
+ "pj-woodland": {
+  "id": "5147354",
+  "conference": "SEC",
+  "height_in": 71,
+  "weight_lbs": 164
+ },
+ "preston-zachman": {
+  "id": "4605838",
+  "conference": "Big Ten",
+  "height_in": 74,
+  "weight_lbs": 212
+ },
+ "princewill-umanmielen": {
+  "id": "4917971",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 244
+ },
+ "prophet-brown": {
+  "id": "4683061",
+  "conference": "Big Ten",
+  "height_in": 71,
+  "weight_lbs": 190
+ },
+ "qua-moss": {
+  "id": "5224708",
+  "conference": "SEC",
+  "height_in": 70,
+  "weight_lbs": 188
+ },
+ "qua-russaw": {
+  "id": "5150251",
+  "conference": "Big Ten",
+  "height_in": 74,
+  "weight_lbs": 244
+ },
+ "quincy-rhodes-jr": {
+  "id": "4918136",
+  "conference": "SEC",
+  "height_in": 78,
+  "weight_lbs": 273
+ },
+ "quintavius-johnson": {
+  "id": "5146897",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 255
+ },
+ "quinten-christensen": {
+  "id": "5112714",
+  "conference": "MVFC",
+  "height_in": 77,
+  "weight_lbs": 310
+ },
+ "quinten-joyner": {
+  "id": "4917949",
+  "conference": "Big 12",
+  "height_in": 71,
+  "weight_lbs": 220
+ },
+ "quintrevion-wisner": {
+  "id": "4871076",
+  "conference": "ACC",
+  "height_in": 72,
+  "weight_lbs": 203
+ },
+ "rabbit-evans": {
+  "id": "5219993",
+  "conference": "Big 12",
+  "height_in": 73,
+  "weight_lbs": 205
+ },
+ "rahtrel-perry": {
+  "id": "5094098",
+  "conference": "Big Ten",
+  "height_in": 77,
+  "weight_lbs": 324
+ },
+ "raion-strader": {
+  "id": "5075797",
+  "conference": "ACC",
+  "height_in": 72,
+  "weight_lbs": 190
+ },
+ "raleek-brown": {
+  "id": "4685268",
+  "conference": "SEC",
+  "height_in": 69,
+  "weight_lbs": 193
+ },
+ "randon-fontenette": {
+  "id": "4922985",
+  "conference": "Big 12",
+  "height_in": 74,
+  "weight_lbs": 220
+ },
+ "rasheem-biles": {
+  "id": "4922981",
+  "conference": "SEC",
+  "height_in": 73,
+  "weight_lbs": 222
+ },
+ "raylen-wilson": {
+  "id": "4871074",
+  "conference": "SEC",
+  "height_in": 73,
+  "weight_lbs": 235
+ },
+ "rayshawn-pleasant": {
+  "id": "4868900",
+  "conference": "SEC",
+  "height_in": 71,
+  "weight_lbs": 200
+ },
+ "red-morgan": {
+  "id": "5136836",
+  "conference": "SEC",
+  "height_in": 72,
+  "weight_lbs": 191
+ },
+ "reed-harris": {
+  "id": "5031157",
+  "conference": "Big 12",
+  "height_in": 77,
+  "weight_lbs": 220
+ },
+ "robert-fitzgerald": {
+  "id": "4833594",
+  "conference": "Big Ten",
+  "height_in": 72,
+  "weight_lbs": 210
+ },
+ "robert-woodyard-jr": {
+  "id": "4685604",
+  "conference": "SEC",
+  "height_in": 72,
+  "weight_lbs": 233
+ },
+ "rocco-becht": {
+  "id": "4801299",
+  "conference": "Big Ten",
+  "height_in": 73,
+  "weight_lbs": 208
+ },
+ "rocky-beers": {
+  "id": "4907786",
+  "conference": "SEC",
+  "height_in": 77,
+  "weight_lbs": 240
+ },
+ "rod-moore": {
+  "id": "4603101",
+  "conference": "Big Ten",
+  "height_in": 71,
+  "weight_lbs": 190
+ },
+ "roger-carreon": {
+  "id": "4869311",
+  "conference": "Pac-12",
+  "height_in": 77,
+  "weight_lbs": 310
+ },
+ "rolijah-hardy": {
+  "id": "5212941",
+  "conference": "Big Ten",
+  "height_in": 71,
+  "weight_lbs": 228
+ },
+ "romanas-frederique-jr": {
+  "id": "5226976",
+  "conference": "ACC",
+  "height_in": 72,
+  "weight_lbs": 185
+ },
+ "ryan-baer": {
+  "id": "4819223",
+  "conference": "ACC",
+  "height_in": 79,
+  "weight_lbs": 325
+ },
+ "ryan-coleman-williams": {
+  "id": "5141711",
+  "conference": "SEC",
+  "height_in": 72,
+  "weight_lbs": 184
+ },
+ "ryan-rodriguez": {
+  "id": "4682510",
+  "conference": "ACC",
+  "height_in": 74,
+  "weight_lbs": 300
+ },
+ "ryan-wingo": {
+  "id": "5218633",
+  "conference": "SEC",
+  "height_in": 74,
+  "weight_lbs": 214
+ },
+ "sahir-west": {
+  "id": "5197086",
+  "conference": "Big Ten",
+  "height_in": 75,
+  "weight_lbs": 279
+ },
+ "sam-leavitt": {
+  "id": "5078810",
+  "conference": "SEC",
+  "height_in": 74,
+  "weight_lbs": 216
+ },
+ "sammy-brown": {
+  "id": "5079342",
+  "conference": "ACC",
+  "height_in": 74,
+  "weight_lbs": 235
+ },
+ "sammy-omosigho": {
+  "id": "4899483",
+  "conference": "Big Ten",
+  "height_in": 74,
+  "weight_lbs": 239
+ },
+ "samson-okunlola": {
+  "id": "4870875",
+  "conference": "ACC",
+  "height_in": 78,
+  "weight_lbs": 330
+ },
+ "samuel-gbatu-jr": {
+  "id": "5086505",
+  "conference": "Big Sky",
+  "height_in": 70,
+  "weight_lbs": 185
+ },
+ "santana-banner": {
+  "id": "5121688",
+  "conference": "SEC",
+  "height_in": 75,
+  "weight_lbs": 215
+ },
+ "santana-hopper": {
+  "id": "4698710",
+  "conference": "Big 12",
+  "height_in": 74,
+  "weight_lbs": 265
+ },
+ "sebastian-cheeks": {
+  "id": "4685314",
+  "conference": "Big Ten",
+  "height_in": 75,
+  "weight_lbs": 243
+ },
+ "shadre-hurst": {
+  "id": "4917302",
+  "conference": "Big 12",
+  "height_in": 74,
+  "weight_lbs": 304
+ },
+ "shelton-lewis": {
+  "id": "4921499",
+  "conference": "SEC",
+  "height_in": 71,
+  "weight_lbs": 190
+ },
+ "sheridan-wilson": {
+  "id": "4702905",
+  "conference": "Big 12",
+  "height_in": 77,
+  "weight_lbs": 300
+ },
+ "simeon-harris": {
+  "id": "4715346",
+  "conference": "Pac-12",
+  "height_in": 72,
+  "weight_lbs": 190
+ },
+ "sione-laulea": {
+  "id": "5221314",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 200
+ },
+ "smith-snowden": {
+  "id": "4918445",
+  "conference": "Big Ten",
+  "height_in": 70,
+  "weight_lbs": 188
+ },
+ "sonny-makasini": {
+  "id": "5080701",
+  "conference": "Big 12",
+  "height_in": 76,
+  "weight_lbs": 315
+ },
+ "stephen-daley": {
+  "id": "4912558",
+  "conference": "Big Ten",
+  "height_in": 73,
+  "weight_lbs": 273
+ },
+ "stephiylan-green": {
+  "id": "4899347",
+  "conference": "SEC",
+  "height_in": 75,
+  "weight_lbs": 296
+ },
+ "sterling-webb": {
+  "id": "4917053",
+  "conference": "SEC",
+  "height_in": 73,
+  "weight_lbs": 285
+ },
+ "stone-harrington": {
+  "id": "5103116",
+  "conference": "Big 12",
+  "height_in": 75,
+  "weight_lbs": 210
+ },
+ "sullivan-absher": {
+  "id": "4917976",
+  "conference": "Ind.",
+  "height_in": 79,
+  "weight_lbs": 320
+ },
+ "tae-johnson": {
+  "id": "5218506",
+  "conference": "Ind.",
+  "height_in": 74,
+  "weight_lbs": 200
+ },
+ "tamarcus-cooley": {
+  "id": "5078914",
+  "conference": "SEC",
+  "height_in": 72,
+  "weight_lbs": 206
+ },
+ "tao-johnson": {
+  "id": "4901131",
+  "conference": "Big Ten",
+  "height_in": 72,
+  "weight_lbs": 194
+ },
+ "taran-tyo": {
+  "id": "4869607",
+  "conference": "Big 12",
+  "height_in": 75,
+  "weight_lbs": 325
+ },
+ "tate-sandell": {
+  "id": "4900756",
+  "conference": "SEC",
+  "height_in": 69,
+  "weight_lbs": 178
+ },
+ "tavion-gadson": {
+  "id": "5065596",
+  "conference": "SEC",
+  "height_in": 77,
+  "weight_lbs": 303
+ },
+ "tawfiq-thomas": {
+  "id": "4812383",
+  "conference": "ACC",
+  "height_in": 76,
+  "weight_lbs": 315
+ },
+ "taylor-wein": {
+  "id": "5114314",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 270
+ },
+ "tayon-holloway": {
+  "id": "4685387",
+  "conference": "ACC",
+  "height_in": 73,
+  "weight_lbs": 190
+ },
+ "teague-andersen": {
+  "id": "5082623",
+  "conference": "ACC",
+  "height_in": 77,
+  "weight_lbs": 322
+ },
+ "tegra-tshabola": {
+  "id": "4685558",
+  "conference": "SEC",
+  "height_in": 75,
+  "weight_lbs": 329
+ },
+ "teitum-tuioti": {
+  "id": "4871005",
+  "conference": "Big Ten",
+  "height_in": 75,
+  "weight_lbs": 263
+ },
+ "tellek-lockette": {
+  "id": "4812378",
+  "conference": "Big Ten",
+  "height_in": 75,
+  "weight_lbs": 316
+ },
+ "terrance-carter-jr": {
+  "id": "4867887",
+  "conference": "Big 12",
+  "height_in": 74,
+  "weight_lbs": 245
+ },
+ "terrance-green": {
+  "id": "5158471",
+  "conference": "SEC",
+  "height_in": 77,
+  "weight_lbs": 313
+ },
+ "terry-moore": {
+  "id": "4869820",
+  "conference": "Big Ten",
+  "height_in": 72,
+  "weight_lbs": 200
+ },
+ "theo-melin-ohrstrom": {
+  "id": "4870843",
+  "conference": "ACC",
+  "height_in": 78,
+  "weight_lbs": 250
+ },
+ "thomas-castellanos": {
+  "id": "4773919",
+  "conference": "Big 12",
+  "height_in": 70,
+  "weight_lbs": 190
+ },
+ "timmy-hinspeter": {
+  "id": "5092433",
+  "conference": "MAC",
+  "height_in": 73,
+  "weight_lbs": 235
+ },
+ "tj-dottery": {
+  "id": "5229444",
+  "conference": "SEC",
+  "height_in": 74,
+  "weight_lbs": 225
+ },
+ "tj-moore": {
+  "id": "5218753",
+  "conference": "ACC",
+  "height_in": 75,
+  "weight_lbs": 200
+ },
+ "tj-searcy": {
+  "id": "4870990",
+  "conference": "SEC",
+  "height_in": 77,
+  "weight_lbs": 260
+ },
+ "tobi-osunsanmi": {
+  "id": "4857878",
+  "conference": "Big Ten",
+  "height_in": 74,
+  "weight_lbs": 250
+ },
+ "toby-anene": {
+  "id": "5087182",
+  "conference": "Big 12",
+  "height_in": 76,
+  "weight_lbs": 260
+ },
+ "tomiwa-durojaiye": {
+  "id": "4878232",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 291
+ },
+ "tony-rojas": {
+  "id": "4918098",
+  "conference": "Big Ten",
+  "height_in": 74,
+  "weight_lbs": 236
+ },
+ "trace-thaden": {
+  "id": "5087216",
+  "conference": "MVFC",
+  "height_in": 79,
+  "weight_lbs": 306
+ },
+ "traevon-mitchell": {
+  "id": "5296021",
+  "conference": "Big 12",
+  "height_in": 72,
+  "weight_lbs": 282
+ },
+ "tre-richardson": {
+  "id": "5294063",
+  "conference": "ACC",
+  "height_in": 70,
+  "weight_lbs": 175
+ },
+ "tree-babalade": {
+  "id": "5154344",
+  "conference": "Big Ten",
+  "height_in": 77,
+  "weight_lbs": 340
+ },
+ "trell-harris": {
+  "id": "4912130",
+  "conference": "SEC",
+  "height_in": 72,
+  "weight_lbs": 200
+ },
+ "trent-fraley": {
+  "id": "4880352",
+  "conference": "Big Ten",
+  "height_in": 73,
+  "weight_lbs": 306
+ },
+ "trequon-fegans": {
+  "id": "4685351",
+  "conference": "CUSA",
+  "height_in": 73,
+  "weight_lbs": 190
+ },
+ "trevor-goosby": {
+  "id": "4918430",
+  "conference": "SEC",
+  "height_in": 79,
+  "weight_lbs": 325
+ },
+ "trevor-lauck": {
+  "id": "4920139",
+  "conference": "Big Ten",
+  "height_in": 77,
+  "weight_lbs": 314
+ },
+ "trey-lathan": {
+  "id": "5082001",
+  "conference": "Big 12",
+  "height_in": 73,
+  "weight_lbs": 230
+ },
+ "trey-white": {
+  "id": "4898201",
+  "conference": "Big 12",
+  "height_in": 74,
+  "weight_lbs": 250
+ },
+ "treydez-green": {
+  "id": "5079420",
+  "conference": "SEC",
+  "height_in": 79,
+  "weight_lbs": 237
+ },
+ "trinidad-chambliss": {
+  "id": "4911529",
+  "conference": "SEC",
+  "height_in": 72,
+  "weight_lbs": 205
+ },
+ "turbo-richard": {
+  "id": "5146724",
+  "conference": "Big Ten",
+  "height_in": 69,
+  "weight_lbs": 207
+ },
+ "ty-benefield": {
+  "id": "5117455",
+  "conference": "SEC",
+  "height_in": 75,
+  "weight_lbs": 208
+ },
+ "ty-bryant": {
+  "id": "4966262",
+  "conference": "SEC",
+  "height_in": 72,
+  "weight_lbs": 196
+ },
+ "ty-pennington": {
+  "id": "5225414",
+  "conference": "Big Sky",
+  "height_in": 74,
+  "weight_lbs": 220
+ },
+ "tyler-ebel": {
+  "id": "5088418",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 252
+ },
+ "tyler-thompson": {
+  "id": "4921271",
+  "conference": "ACC",
+  "height_in": 77,
+  "weight_lbs": 245
+ },
+ "tymere-jackson": {
+  "id": "5220909",
+  "conference": "Pac-12",
+  "height_in": 77,
+  "weight_lbs": 245
+ },
+ "tyree-adams": {
+  "id": "4870586",
+  "conference": "SEC",
+  "height_in": 79,
+  "weight_lbs": 305
+ },
+ "tyree-weathersby": {
+  "id": "4954447",
+  "conference": "SEC",
+  "height_in": 77,
+  "weight_lbs": 268
+ },
+ "tyrique-tucker": {
+  "id": "4912358",
+  "conference": "Big Ten",
+  "height_in": 72,
+  "weight_lbs": 305
+ },
+ "umari-hatcher": {
+  "id": "4691315",
+  "conference": "ACC",
+  "height_in": 75,
+  "weight_lbs": 185
+ },
+ "vernon-glover-jr": {
+  "id": "4870705",
+  "conference": "Big 12",
+  "height_in": 73,
+  "weight_lbs": 195
+ },
+ "vicari-swain": {
+  "id": "4921117",
+  "conference": "SEC",
+  "height_in": 72,
+  "weight_lbs": 193
+ },
+ "walker-eget": {
+  "id": "4694149",
+  "conference": "ACC",
+  "height_in": 75,
+  "weight_lbs": 235
+ },
+ "walker-lyons": {
+  "id": "5221043",
+  "conference": "Big 12",
+  "height_in": 76,
+  "weight_lbs": 245
+ },
+ "waymond-jordan": {
+  "id": "5295318",
+  "conference": "Big Ten",
+  "height_in": 70,
+  "weight_lbs": 210
+ },
+ "wayne-knight": {
+  "id": "4912342",
+  "conference": "Big Ten",
+  "height_in": 67,
+  "weight_lbs": 193
+ },
+ "wayshawn-parker": {
+  "id": "5173431",
+  "conference": "Big 12",
+  "height_in": 70,
+  "weight_lbs": 205
+ },
+ "wendell-gregory": {
+  "id": "5079426",
+  "conference": "Big 12",
+  "height_in": 75,
+  "weight_lbs": 265
+ },
+ "whit-weeks": {
+  "id": "4871034",
+  "conference": "SEC",
+  "height_in": 75,
+  "weight_lbs": 223
+ },
+ "will-echoles": {
+  "id": "5218778",
+  "conference": "SEC",
+  "height_in": 75,
+  "weight_lbs": 315
+ },
+ "will-heldt": {
+  "id": "5077977",
+  "conference": "ACC",
+  "height_in": 78,
+  "weight_lbs": 260
+ },
+ "will-hryszko": {
+  "id": "4917286",
+  "conference": "MAC",
+  "height_in": 71,
+  "weight_lbs": 183
+ },
+ "will-whitson": {
+  "id": "4251322",
+  "conference": "SEC",
+  "height_in": 77,
+  "weight_lbs": 295
+ },
+ "williams-nwaneri": {
+  "id": "5079639",
+  "conference": "Big Ten",
+  "height_in": 79,
+  "weight_lbs": 270
+ },
+ "willie-rodriguez": {
+  "id": "5136838",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 249
+ },
+ "wyatt-young": {
+  "id": "5148787",
+  "conference": "Big 12",
+  "height_in": 72,
+  "weight_lbs": 199
+ },
+ "xavier-chaplin": {
+  "id": "4870517",
+  "conference": "ACC",
+  "height_in": 80,
+  "weight_lbs": 346
+ },
+ "xavier-gilliam": {
+  "id": "5146422",
+  "conference": "SEC",
+  "height_in": 74,
+  "weight_lbs": 305
+ },
+ "xavier-scott": {
+  "id": "4917004",
+  "conference": "Big Ten",
+  "height_in": 71,
+  "weight_lbs": 195
+ },
+ "yhonzae-pierre": {
+  "id": "4870970",
+  "conference": "SEC",
+  "height_in": 75,
+  "weight_lbs": 251
+ },
+ "zabien-brown": {
+  "id": "5079344",
+  "conference": "SEC",
+  "height_in": 72,
+  "weight_lbs": 194
+ },
+ "zach-lutmer": {
+  "id": "5067875",
+  "conference": "Big Ten",
+  "height_in": 73,
+  "weight_lbs": 203
+ },
+ "zach-rowell": {
+  "id": "4804886",
+  "conference": "ACC",
+  "height_in": 75,
+  "weight_lbs": 285
+ },
+ "zeke-berry": {
+  "id": "4794102",
+  "conference": "Big Ten",
+  "height_in": 71,
+  "weight_lbs": 188
+ },
+ "zereoue-williams": {
+  "id": "4701308",
+  "conference": "Big 12",
+  "height_in": 80,
+  "weight_lbs": 305
+ }
+}

@@ -18,9 +18,9 @@ const ROOT = path.join(__dirname, "..");
 // ── Paths ─────────────────────────────────────────────────────────────────────
 const ARCHIVE_DIR = "/Users/bspuds/Downloads/archive";
 const DIR_2023 = "/Users/bspuds/Downloads/2023";
-const COMBINE_DATA_TS = path.join(ROOT, "src/lib/combine-data.ts");
+const COMBINE_DATA_TS = path.join(ROOT, "src/lib/classes/2026/combine.ts");
 const OUT_HISTORICAL = path.join(ROOT, "src/lib/historical-combine.json");
-const OUT_MATCHES = path.join(ROOT, "src/lib/combine-matches.json");
+const OUT_MATCHES = path.join(ROOT, "src/lib/classes/2026/combine-matches.json");
 
 // ── CSV Parsing (no dependencies needed) ─────────────────────────────────────
 function parseCSV(content) {

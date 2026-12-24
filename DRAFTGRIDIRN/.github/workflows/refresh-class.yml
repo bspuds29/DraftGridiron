@@ -1,0 +1,50 @@
+# Daily refresh of the consensus board, draft decisions, combine results and pick order.
+# Stats and photos need the CFBD_API_KEY repository secret; without it that step is skipped.
+# Commits only when the data changed and the site still builds; Vercel deploys the push.
+# On GitHub this file must sit at the repository root, not inside DRAFTGRIDIRN/.
+name: Refresh draft class
+
+on:
+  schedule:
+    - cron: "0 10 * * *" # 10:00 UTC every day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: refresh-class
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+    defaults:
+      run:
+        working-directory: DRAFTGRIDIRN
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: DRAFTGRIDIRN/package-lock.json
+      - run: node scripts/refresh-class.mjs
+      - continue-on-error: true # the last good order stays
+        run: node scripts/refresh-order.mjs
+      - if: env.CFBD_API_KEY != ''
+        continue-on-error: true # the last good stats stay
+        run: node scripts/fetch-player-data.mjs
+      - id: diff
+        run: |
+          git add src/lib/classes
+          git diff --cached --quiet || echo "changed=true" >> "$GITHUB_OUTPUT"
+      - if: steps.diff.outputs.changed == 'true'
+        run: npm ci && npm run build
+      - if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh draft class data"
+          git push

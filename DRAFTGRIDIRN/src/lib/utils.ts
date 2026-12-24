@@ -132,3 +132,8 @@ export function pressable(onPress: () => void) {
     },
   };
 }
+
+/** "2026-12-23" as "December 23, 2026". */
+export function formatDay(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+}

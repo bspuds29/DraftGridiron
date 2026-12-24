@@ -157,6 +157,7 @@ function StatTable({
   posColor: string;
 }) {
   const allRows = yearRows.map((r) => r.data);
+  const transferred = new Set(allRows.map((r) => r.team).filter(Boolean)).size > 1;
   if (!hasAnyData([...allRows, career], cols)) return null;
 
   return (
@@ -177,6 +178,7 @@ function StatTable({
         </span>
       </div>
 
+      <div className="overflow-x-auto">
       <table style={{ width: "100%", borderCollapse: "collapse" }}>
         <thead>
           <tr style={{ borderBottom: "1px solid var(--border)" }}>
@@ -230,6 +232,11 @@ function StatTable({
                 }}
               >
                 {year}
+                {transferred && (
+                  <span className="block text-[11px] font-normal" style={{ color: "var(--text3)", fontFamily: "var(--font-barlow, sans-serif)" }}>
+                    {data.team}
+                  </span>
+                )}
               </td>
               {cols.map((col) => (
                 <td
@@ -289,6 +296,7 @@ function StatTable({
           )}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }
@@ -316,7 +324,7 @@ export default function StatsTab({ stats, position, name }: StatsTabProps) {
           Offensive Line Stats
         </p>
         <p className="text-xs mt-2" style={{ color: "var(--text3)" }}>
-          Individual OL production metrics are not tracked by the College Football Data API
+          Individual stats are not kept for offensive linemen
         </p>
       </div>
     );

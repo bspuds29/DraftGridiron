@@ -1,8 +1,8 @@
 "use client";
 
+import { DRAFT_YEAR } from "@/lib/site";
 import { formatBroadJump, alpha } from "@/lib/utils";
 import type { Prospect } from "@/types";
-import { DRAFT_YEAR } from "@/lib/site";
 
 export interface HistoricalMatch {
   name: string;
@@ -45,6 +45,7 @@ function fmtIn(val: number | null | undefined): string {
 
 export default function PastDraftComparisons({ prospect, matches, posColor }: Props) {
   if (matches.length === 0) {
+    const beforeCombine = prospect.listed_size && prospect.draft_year === DRAFT_YEAR;
     return (
       <div
         className="rounded-lg p-8 text-center"
@@ -55,10 +56,12 @@ export default function PastDraftComparisons({ prospect, matches, posColor }: Pr
           className="text-sm uppercase tracking-widest"
           style={{ color: "var(--text3)", letterSpacing: "0.1em" }}
         >
-          No Historical Matches
+          {beforeCombine ? "Waiting for the Combine" : "No Historical Matches"}
         </p>
         <p className="text-xs mt-2" style={{ color: "var(--text3)" }}>
-          {prospect.name} did not participate in the NFL Combine or no similar historical prospects were found
+          {beforeCombine
+            ? "Comparisons are based on NFL Combine results, which are not available for this player yet"
+            : `${prospect.name} did not participate in the NFL Combine or no similar historical prospects were found`}
         </p>
       </div>
     );
@@ -162,7 +165,7 @@ export default function PastDraftComparisons({ prospect, matches, posColor }: Pr
             className="text-[11px] uppercase tracking-widest mb-1.5"
             style={{ color: posColor, letterSpacing: "0.1em" }}
           >
-            {DRAFT_YEAR} Draft
+            {prospect.draft_year} Draft
           </div>
           <div
             className="text-sm font-bold leading-tight"

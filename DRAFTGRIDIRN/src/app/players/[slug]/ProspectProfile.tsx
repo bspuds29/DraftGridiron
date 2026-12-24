@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import type { Prospect, ScoutingReport } from "@/types";
-import { getPercentilesByProspect } from "@/lib/percentiles";
+import type { DraftResult, Prospect, ScoutingReport } from "@/types";
+import type { StatPercentiles } from "@/lib/percentiles";
+import { DRAFT_YEAR } from "@/lib/site";
+import { TEAM_NAMES } from "@/lib/teams";
 import {
   formatBroadJump, alpha,
   formatHeight,
@@ -15,10 +17,9 @@ import {
 } from "@/lib/utils";
 import PositionBadge from "@/components/ui/PositionBadge";
 import GradeBar from "@/components/ui/GradeBar";
-import PercentileBar from "@/components/ui/PercentileBar";
-import RadarChart from "@/components/charts/RadarChart";
 import { CollegeLogo } from "@/components/ui/Logos";
 import ProspectNotes from "@/components/prospect/ProspectNotes";
+import StatPercentileCards from "@/components/prospect/StatPercentileCards";
 import StatsTab, { type PlayerStats } from "./StatsTab";
 import PastDraftComparisons, { type HistoricalMatch } from "./PastDraftComparisons";
 
@@ -29,11 +30,13 @@ interface Props {
   prospect: Prospect;
   report: ScoutingReport | null;
   stats: PlayerStats | null;
+  percentiles: StatPercentiles;
   matches: HistoricalMatch[];
   headshot: string | null;
+  result: DraftResult | null;
 }
 
-export default function ProspectProfile({ prospect, report, stats, matches, headshot }: Props) {
+export default function ProspectProfile({ prospect, report, stats, percentiles, matches, headshot, result }: Props) {
   const [activeTab, setActiveTab] = useState<ProfileTab>("Overview");
   const [copied, setCopied] = useState(false);
 
@@ -49,8 +52,13 @@ export default function ProspectProfile({ prospect, report, stats, matches, head
     }
   }
 
-  const percentiles = getPercentilesByProspect(prospect);
-  const radarData = percentiles.map((p) => ({ label: p.metric_name, value: p.percentile_value }));
+  // Compare and the round projection only make sense for the class being scouted now.
+  const isPastClass = prospect.draft_year !== DRAFT_YEAR;
+  const tabs = PROFILE_TABS.filter((tab) => tab !== "Compare" || !isPastClass);
+  const pastLabel = result
+    ? `${prospect.draft_year} · Round ${result.round}, Pick ${result.pick} · ${TEAM_NAMES[result.team]}`
+    : `${prospect.draft_year} Draft Class`;
+  const badge = isPastClass ? pastLabel : prospect.round_projection && `${prospect.round_projection} Projection`;
 
   const { color: posColor } = getPositionColor(prospect.position);
 
@@ -157,7 +165,7 @@ export default function ProspectProfile({ prospect, report, stats, matches, head
             <div>
               <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                 <PositionBadge position={prospect.position} size="lg" />
-                {prospect.round_projection && (
+                {badge && (
                   <span
                     className="text-xs px-2 py-1 rounded"
                     style={{
@@ -167,7 +175,7 @@ export default function ProspectProfile({ prospect, report, stats, matches, head
                       fontFamily: "var(--font-space-mono, monospace)",
                     }}
                   >
-                    {prospect.round_projection} Projection
+                    {badge}
                   </span>
                 )}
               </div>
@@ -254,7 +262,7 @@ export default function ProspectProfile({ prospect, report, stats, matches, head
         className="flex gap-0 border-b overflow-x-auto"
         style={{ borderColor: "var(--border)", background: "var(--bg2)", scrollbarWidth: "none" }}
       >
-        {PROFILE_TABS.map((tab) =>
+        {tabs.map((tab) =>
           tab === "Compare" ? (
             <Link
               key={tab}
@@ -293,35 +301,12 @@ export default function ProspectProfile({ prospect, report, stats, matches, head
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
             {/* Left: radar + percentiles */}
             <div className="space-y-4 md:space-y-6">
-              <div
-                className="rounded-lg p-4 md:p-6"
-                style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
-              >
-                <div
-                  className="text-[11px] uppercase tracking-widest mb-4"
-                  style={{ color: "var(--text3)", letterSpacing: "0.12em" }}
-                >
-                  Athletic Profile
-                </div>
-                <div className="flex justify-center">
-                  <RadarChart metrics={radarData} size={240} color={posColor} />
-                </div>
-              </div>
-
-              <div
-                className="rounded-lg p-4 md:p-6 space-y-4"
-                style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
-              >
-                <div
-                  className="text-[11px] uppercase tracking-widest"
-                  style={{ color: "var(--text3)", letterSpacing: "0.12em" }}
-                >
-                  Percentile Rankings
-                </div>
-                {percentiles.map((p) => (
-                  <PercentileBar key={p.metric_name} label={p.metric_name} value={p.percentile_value} />
-                ))}
-              </div>
+              <StatPercentileCards
+                percentiles={percentiles}
+                boxClassName="rounded-lg p-4 md:p-6"
+                boxStyle={{ background: "var(--panel)", border: "1px solid var(--border)" }}
+                color={posColor}
+              />
             </div>
 
             {/* Right: grades + summary */}
@@ -383,7 +368,7 @@ export default function ProspectProfile({ prospect, report, stats, matches, head
               )}
 
               {/* Summary */}
-              {report?.summary && (
+              {(report?.summary || !isPastClass) && (
                 <div
                   className="rounded-lg p-4 md:p-6"
                   style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
@@ -398,7 +383,7 @@ export default function ProspectProfile({ prospect, report, stats, matches, head
                     className="text-sm leading-relaxed"
                     style={{ color: "var(--text2)", lineHeight: "1.7" }}
                   >
-                    {report?.summary}
+                    {report?.summary ?? "Coming soon!"}
                   </p>
                 </div>
               )}
@@ -445,6 +430,11 @@ export default function ProspectProfile({ prospect, report, stats, matches, head
               >
                 Combine Measurables
               </div>
+              {prospect.listed_size && (
+                <p className="text-xs mb-3" style={{ color: "var(--text3)" }}>
+                  Height and weight are the school&apos;s listing until the NFL Combine.
+                </p>
+              )}
               <div className="space-y-3">
                 {measurables.map(({ label, value }) => (
                   <div
@@ -558,7 +548,7 @@ export default function ProspectProfile({ prospect, report, stats, matches, head
                 Executive Summary
               </div>
               <p className="text-sm leading-relaxed" style={{ color: "var(--text2)", lineHeight: "1.7" }}>
-                {report?.summary || "Full scouting evaluation pending."}
+                {report?.summary ?? (isPastClass ? "No scouting report was written for this player." : "Coming soon!")}
               </p>
             </div>
 

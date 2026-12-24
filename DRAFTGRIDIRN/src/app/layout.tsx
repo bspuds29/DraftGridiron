@@ -26,7 +26,7 @@ const spaceMono = Space_Mono({
 });
 
 const TITLE = `${SITE_NAME} | ${DRAFT_YEAR} NFL Draft Big Board & Analytics`;
-const DESCRIPTION = `${SITE_NAME}: ${DRAFT_YEAR} NFL Draft big board with ${SEED_PROSPECTS.length} ranked prospects, combine measurables, scouting reports, mock draft simulator, team needs, and advanced analytics.`;
+const DESCRIPTION = `${SITE_NAME}: ${DRAFT_YEAR} NFL Draft big board with ${SEED_PROSPECTS.length} ranked prospects, college stats, combine measurables, mock draft simulator, team needs, and advanced analytics.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

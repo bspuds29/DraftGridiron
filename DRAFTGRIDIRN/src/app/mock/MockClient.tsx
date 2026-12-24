@@ -2,21 +2,22 @@
 
 import { useState, useEffect, useRef } from "react";
 import { Prospect } from "@/types";
-import headshotMapRaw from "@/lib/cfbd-headshots.json";
+import DRAFT_ORDER from "@/lib/classes/2027/draft-order.json";
+import PICK_TRADES from "@/lib/classes/2027/pick-trades.json";
+import { HEADSHOTS } from "@/lib/headshots";
 import { SEED_PROSPECTS } from "@/lib/prospects-data";
-import { getPercentilesByProspect } from "@/lib/percentiles";
 import { AFC_DIVS, NFC_DIVS, TEAMS, TEAM_ABBRS as ALL_ABBRS, TEAM_NAMES } from "@/lib/teams";
-import { DRAFT_YEAR } from "@/lib/site";
+import { DRAFT_YEAR, REPORTS_READY } from "@/lib/site";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
 import { useScoutingReport } from "@/hooks/useScoutingReport";
+import { useStatPercentiles } from "@/hooks/useStatPercentiles";
 import { CollegeLogo, TeamLogo } from "@/components/ui/Logos";
 import { BoltIcon, CloseIcon, PauseIcon, PlayIcon, RestartIcon, SkipIcon, SwapIcon } from "@/components/ui/icons";
 import PositionBadge from "@/components/ui/PositionBadge";
 import GradeBar from "@/components/ui/GradeBar";
-import PercentileBar from "@/components/ui/PercentileBar";
-import RadarChart from "@/components/charts/RadarChart";
+import StatPercentileCards from "@/components/prospect/StatPercentileCards";
 import {
-  formatBroadJump, alpha, formatHeight,
+  formatBroadJump, alpha, formatDay, formatHeight,
   formatForty,
   formatRAS,
   formatMeasurement,
@@ -25,134 +26,12 @@ import {
   pressable,
 } from "@/lib/utils";
 
-const headshotMap = headshotMapRaw as Record<string, string>;
 
-// Full draft order — all 7 rounds, 257 picks
-// via = original team the pick was traded from; "COMP" = compensatory selection
-type RawPick = { abbr: string; via?: string };
-const DRAFT_ORDER_BY_ROUND: RawPick[][] = [
-  // ── Round 1 ──────────────────────────────────────────────────────────────
-  [
-    { abbr: "LV" }, { abbr: "NYJ" }, { abbr: "ARI" }, { abbr: "TEN" },
-    { abbr: "NYG" }, { abbr: "CLE" }, { abbr: "WAS" }, { abbr: "NO" },
-    { abbr: "KC" }, { abbr: "NYG", via: "CIN" }, { abbr: "MIA" }, { abbr: "DAL" },
-    { abbr: "LAR", via: "ATL" }, { abbr: "BAL" }, { abbr: "TB" },
-    { abbr: "NYJ", via: "IND" }, { abbr: "DET" }, { abbr: "MIN" },
-    { abbr: "CAR" }, { abbr: "DAL", via: "GB" }, { abbr: "PIT" },
-    { abbr: "LAC" }, { abbr: "PHI" }, { abbr: "CLE", via: "JAX" },
-    { abbr: "CHI" }, { abbr: "BUF" }, { abbr: "SF" }, { abbr: "HOU" },
-    { abbr: "KC", via: "LAR" }, { abbr: "MIA", via: "DEN" },
-    { abbr: "NE" }, { abbr: "SEA" },
-  ],
-  // ── Round 2 ──────────────────────────────────────────────────────────────
-  [
-    { abbr: "NYJ" }, { abbr: "ARI" }, { abbr: "TEN" }, { abbr: "LV" },
-    { abbr: "NYG" }, { abbr: "HOU", via: "WAS" }, { abbr: "CLE" },
-    { abbr: "KC" }, { abbr: "CIN" }, { abbr: "NO" }, { abbr: "MIA" },
-    { abbr: "NYJ", via: "DAL" }, { abbr: "BAL" }, { abbr: "TB" },
-    { abbr: "IND" }, { abbr: "ATL" }, { abbr: "MIN" }, { abbr: "DET" },
-    { abbr: "CAR" }, { abbr: "GB" }, { abbr: "PIT" }, { abbr: "PHI" },
-    { abbr: "LAC" }, { abbr: "JAX" }, { abbr: "CHI" }, { abbr: "SF" },
-    { abbr: "HOU" }, { abbr: "CHI", via: "BUF" }, { abbr: "LAR" },
-    { abbr: "DEN" }, { abbr: "NE" }, { abbr: "SEA" },
-  ],
-  // ── Round 3 ──────────────────────────────────────────────────────────────
-  [
-    { abbr: "ARI" }, { abbr: "TEN" }, { abbr: "LV" },
-    { abbr: "PHI", via: "NYJ" }, { abbr: "HOU", via: "NYG" },
-    { abbr: "CLE" }, { abbr: "WAS" }, { abbr: "CIN" }, { abbr: "NO" },
-    { abbr: "KC" }, { abbr: "MIA" }, { abbr: "PIT", via: "DAL" },
-    { abbr: "TB" }, { abbr: "IND" }, { abbr: "ATL" }, { abbr: "BAL" },
-    { abbr: "JAX", via: "DET" }, { abbr: "MIN" }, { abbr: "CAR" },
-    { abbr: "GB" }, { abbr: "PIT" }, { abbr: "LAC" },
-    { abbr: "MIA", via: "PHI" }, { abbr: "JAX" }, { abbr: "CHI" },
-    { abbr: "MIA", via: "HOU" }, { abbr: "BUF" }, { abbr: "DAL", via: "SF" },
-    { abbr: "LAR" }, { abbr: "MIA", via: "DEN" }, { abbr: "NE" },
-    { abbr: "SEA" },
-    { abbr: "MIN", via: "COMP" }, { abbr: "PHI", via: "COMP" },
-    { abbr: "PIT", via: "COMP" }, { abbr: "JAX", via: "DET" }, // Special Comp from Lions
-  ],
-  // ── Round 4 ──────────────────────────────────────────────────────────────
-  [
-    { abbr: "TEN" }, { abbr: "LV" }, { abbr: "NYJ" }, { abbr: "ARI" },
-    { abbr: "NYG" }, { abbr: "HOU", via: "WAS" }, { abbr: "CLE" },
-    { abbr: "DEN", via: "NO" }, { abbr: "KC" }, { abbr: "CIN" },
-    { abbr: "DEN", via: "MIA" }, { abbr: "DAL" }, { abbr: "IND" },
-    { abbr: "PHI", via: "ATL" }, { abbr: "BAL" }, { abbr: "TB" },
-    { abbr: "LV", via: "MIN" }, { abbr: "DET" }, { abbr: "CAR" },
-    { abbr: "GB" }, { abbr: "PIT" }, { abbr: "ATL", via: "PHI" },
-    { abbr: "LAC" }, { abbr: "JAX" }, { abbr: "NE", via: "CHI" },
-    { abbr: "BUF" }, { abbr: "SF" }, { abbr: "DET", via: "HOU" },
-    { abbr: "CHI", via: "LAR" }, { abbr: "MIA", via: "DEN" },
-    { abbr: "NE" }, { abbr: "NO", via: "SEA" },
-    { abbr: "SF", via: "COMP" }, { abbr: "LV", via: "COMP" },
-    { abbr: "PIT", via: "COMP" }, { abbr: "NO", via: "COMP" },
-    { abbr: "PHI", via: "COMP" }, { abbr: "SF", via: "COMP" },
-    { abbr: "SF", via: "COMP" }, { abbr: "NYJ", via: "COMP" },
-  ],
-  // ── Round 5 ──────────────────────────────────────────────────────────────
-  [
-    { abbr: "HOU", via: "LV" }, { abbr: "TEN", via: "NYJ" },
-    { abbr: "ARI" }, { abbr: "TEN", via: "LAR" }, { abbr: "NYG" },
-    { abbr: "CLE" }, { abbr: "WAS" }, { abbr: "KC" },
-    { abbr: "CLE", via: "CIN" }, { abbr: "NO" }, { abbr: "MIA" },
-    { abbr: "DAL" }, { abbr: "PHI", via: "ATL" }, { abbr: "BAL" },
-    { abbr: "TB" }, { abbr: "IND" }, { abbr: "DET" },
-    { abbr: "CAR", via: "MIN" }, { abbr: "CAR" }, { abbr: "GB" },
-    { abbr: "PIT" }, { abbr: "BAL", via: "LAC" },
-    { abbr: "MIN", via: "PHI" }, { abbr: "JAX" },
-    { abbr: "BUF", via: "CHI" }, { abbr: "JAX", via: "SF" },
-    { abbr: "HOU", via: "PHI" }, { abbr: "BUF" },
-    { abbr: "KC", via: "LAR" }, { abbr: "DEN" }, { abbr: "NE" },
-    { abbr: "NO", via: "SEA" },
-    { abbr: "BAL", via: "COMP" }, { abbr: "BAL", via: "COMP" },
-    { abbr: "LV", via: "COMP" }, { abbr: "KC", via: "COMP" },
-    { abbr: "DAL", via: "COMP" }, { abbr: "PHI", via: "COMP" },
-    { abbr: "NYJ", via: "COMP" }, { abbr: "DAL", via: "COMP" },
-    { abbr: "DET", via: "COMP" },
-  ],
-  // ── Round 6 ──────────────────────────────────────────────────────────────
-  [
-    { abbr: "BUF", via: "NYJ" }, { abbr: "ARI" }, { abbr: "TEN" },
-    { abbr: "LV" }, { abbr: "NYG" }, { abbr: "WAS" },
-    { abbr: "SEA", via: "CLE" }, { abbr: "CIN" }, { abbr: "NO" },
-    { abbr: "NE", via: "KC" }, { abbr: "NYG", via: "MIA" },
-    { abbr: "NYG", via: "DAL" }, { abbr: "TEN", via: "BAL" },
-    { abbr: "TB" }, { abbr: "MIN", via: "IND" },
-    { abbr: "PHI", via: "ATL" }, { abbr: "NE", via: "MIN" },
-    { abbr: "CIN", via: "DET" }, { abbr: "CAR" }, { abbr: "GB" },
-    { abbr: "NE", via: "PIT" }, { abbr: "JAX", via: "PHI" },
-    { abbr: "LAC" }, { abbr: "DET", via: "JAX" },
-    { abbr: "CLE", via: "CHI" }, { abbr: "LAR", via: "HOU" },
-    { abbr: "LV", via: "BUF" }, { abbr: "WAS", via: "SF" },
-    { abbr: "KC", via: "LAR" }, { abbr: "BAL", via: "DEN" },
-    { abbr: "NE" }, { abbr: "DET", via: "SEA" },
-    { abbr: "IND", via: "PIT" }, // Comp
-    { abbr: "ATL", via: "PHI" }, // Comp
-    { abbr: "PIT", via: "COMP" },
-  ],
-  // ── Round 7 ──────────────────────────────────────────────────────────────
-  [
-    { abbr: "ARI" }, { abbr: "DAL", via: "TEN" }, { abbr: "LV" },
-    { abbr: "BUF", via: "NYJ" }, { abbr: "CIN", via: "NYG" },
-    { abbr: "DET", via: "CLE" }, { abbr: "WAS" },
-    { abbr: "PIT", via: "NO" }, { abbr: "TEN", via: "KC" },
-    { abbr: "CIN" }, { abbr: "MIA" }, { abbr: "NYJ", via: "DAL" },
-    { abbr: "TB" }, { abbr: "PIT", via: "IND" }, { abbr: "ATL" },
-    { abbr: "LAR", via: "BAL" }, { abbr: "JAX", via: "DET" },
-    { abbr: "MIN" }, { abbr: "MIN", via: "CAR" }, { abbr: "GB" },
-    { abbr: "PIT" }, { abbr: "MIA", via: "LAC" },
-    { abbr: "CHI", via: "PHI" }, { abbr: "JAX" }, { abbr: "CHI" },
-    { abbr: "NYJ", via: "BUF" }, { abbr: "HOU", via: "SF" },
-    { abbr: "MIN", via: "HOU" }, { abbr: "JAX", via: "LAR" },
-    { abbr: "DEN" }, { abbr: "NE" }, { abbr: "CLE", via: "SEA" },
-    { abbr: "IND", via: "COMP" }, { abbr: "BAL", via: "COMP" },
-    { abbr: "LAR", via: "COMP" }, { abbr: "LAR", via: "COMP" },
-    { abbr: "BAL", via: "COMP" }, { abbr: "IND", via: "COMP" },
-    { abbr: "GB", via: "COMP" }, { abbr: "DEN", via: "COMP" },
-    { abbr: "DEN", via: "COMP" },
-  ],
-];
+/** Where a draft in progress is saved in the browser. */
+const LS_KEY = `dg_mock_${DRAFT_YEAR}`;
+
+/** Every pick of all seven rounds. `via` is the team the pick came from. */
+const DRAFT_ORDER_BY_ROUND: { abbr: string; via?: string }[][] = DRAFT_ORDER.rounds;
 
 const TEAM_NEEDS: Record<string, { t1: string[]; t2: string[] }> = Object.fromEntries(
   TEAMS.map((t) => [t.abbr, { t1: t.critical, t2: t.high }]),
@@ -373,21 +252,13 @@ function pickValue(pickNum: number): number {
   return Math.round(TRADE_CFG.curve.base / Math.pow(pickNum, TRADE_CFG.curve.exp));
 }
 
-/** Tier of a team — drives CPU acceptance behavior */
-const TEAM_TIERS: Record<string, "bad" | "average" | "good"> = {
-  // Rebuilding / high picks
-  LV: "bad", NYJ: "bad", ARI: "bad", TEN: "bad", NYG: "bad",
-  CLE: "bad", WAS: "bad", NO: "bad", CAR: "bad",
-  // Average / mid-round picks
-  KC: "average", CIN: "average", MIA: "average", DAL: "average",
-  BAL: "average", TB: "average", IND: "average", DET: "average",
-  MIN: "average", GB: "average", PIT: "average", LAC: "average",
-  JAX: "average", CHI: "average",
-  // Contenders / late picks
-  SF: "good", HOU: "good", LAR: "good", BUF: "good",
-  PHI: "good", NE: "good", SEA: "good", DEN: "good", ATL: "good",
-};
-function getTeamTier(abbr: string): "bad" | "average" | "good" {
+type Tier = keyof typeof TRADE_CFG.tierPositions;
+
+/** Tier of a team, from where its own record puts it in the draft. Drives CPU acceptance behavior. */
+const TEAM_TIERS: Record<string, Tier> = Object.fromEntries(
+  DRAFT_ORDER_BY_ROUND[0].map(({ abbr, via }, i) => [via ?? abbr, i < 12 ? "bad" : i < 20 ? "average" : "good"]),
+);
+function getTeamTier(abbr: string): Tier {
   return TEAM_TIERS[abbr] ?? "average";
 }
 
@@ -413,33 +284,18 @@ function futurePickValue(pick: FuturePick): number {
 }
 
 /** Every team's picks in rounds 1–3 of the next three drafts, with known trades applied. */
-const FUTURE_PICKS: FuturePick[] = (() => {
-  const ALL = ["ARI","ATL","BAL","BUF","CAR","CHI","CIN","CLE","DAL","DEN","DET","GB",
-               "HOU","IND","JAX","KC","LV","LAC","LAR","MIA","MIN","NE","NO","NYG",
-               "NYJ","PHI","PIT","SF","SEA","TB","TEN","WAS"];
-  const picks: FuturePick[] = [];
-
-  // 2027 traded-out picks (team-round combos that no longer belong to that team)
-  const tradedOut2027 = new Set(["DAL-1", "GB-1", "IND-1", "LAR-3"]);
-
-  for (const team of ALL) {
-    for (const year of [DRAFT_YEAR + 1, DRAFT_YEAR + 2, DRAFT_YEAR + 3]) {
-      for (const round of [1, 2, 3]) {
-        if (year === 2027 && tradedOut2027.has(`${team}-${round}`)) continue;
-        picks.push({ id: `${team}-${year}-${round}`, teamAbbr: team, year, round });
-      }
-    }
-  }
-
-  // 2027 acquired / extra picks (from CSV)
-  picks.push({ id: "KC-2027-3-LAR",  teamAbbr: "KC",  year: 2027, round: 3, originalTeam: "LAR", note: "via LAR (McDuffie trade)" });
-  picks.push({ id: "NYJ-2027-1-IND", teamAbbr: "NYJ", year: 2027, round: 1, originalTeam: "IND", note: "via IND (Gardner trade)" });
-  picks.push({ id: "NYJ-2027-1-DAL", teamAbbr: "NYJ", year: 2027, round: 1, originalTeam: "DAL", note: "via DAL (Williams trade, conditional)" });
-  // DAL holds GB's 2027 R1 (acquired in Parsons trade); their own goes to NYJ
-  picks.push({ id: "DAL-2027-1-GB",  teamAbbr: "DAL", year: 2027, round: 1, originalTeam: "GB",  note: "via GB (Parsons trade)" });
-
-  return picks.sort((a, b) => a.year - b.year || a.round - b.round);
-})();
+const FUTURE_PICKS: FuturePick[] = [1, 2, 3].flatMap((yearsOut) =>
+  [1, 2, 3].flatMap((round) =>
+    ALL_ABBRS.map((team) => {
+      const year = DRAFT_YEAR + yearsOut;
+      const id = `${team}-${year}-${round}`;
+      const trade = PICK_TRADES.future.find((t) => t.year === year && t.round === round && t.from === team);
+      return trade
+        ? { id, teamAbbr: trade.to, originalTeam: team, year, round, note: `via ${team} (${trade.note})` }
+        : { id, teamAbbr: team, year, round };
+    }),
+  ),
+);
 
 /** Minimum fairness% the CPU will accept */
 function cpuMinAccept(
@@ -999,7 +855,6 @@ export default function MockDraftPage() {
   };
 
   // ── localStorage persistence ──────────────────────────────────────────────
-  const LS_KEY = "dg_mock_v1";
 
   // Restore saved draft on mount
   useEffect(() => {
@@ -1019,7 +874,8 @@ export default function MockDraftPage() {
         data.picks.filter((p) => p.prospect).map((p) => p.prospect!.id)
       );
       const restoredAvailable = SEED_PROSPECTS.filter((p) => !takenIds.has(p.id));
-      setPicks(data.picks);
+      // Ranks and grades may have moved since the draft was saved.
+      setPicks(data.picks.map((pick) => ({ ...pick, prospect: SEED_PROSPECTS.find((p) => p.id === pick.prospect?.id) ?? pick.prospect })));
       setAvailable(restoredAvailable);
       setSelectedTeams(data.selectedTeams ?? []);
       setAllMode(data.allMode ?? false);
@@ -1186,6 +1042,7 @@ export default function MockDraftPage() {
   });
 
   const report = useScoutingReport(previewProspect?.id);
+  const percentiles = useStatPercentiles(previewProspect);
   useEscapeKey(previewProspect !== null, () => setPreviewProspect(null));
 
   const myPicks = picks.filter((p) => p.prospect && userTeams.includes(p.teamAbbr));
@@ -1204,6 +1061,9 @@ export default function MockDraftPage() {
           <h1 className="text-3xl font-black" style={{ fontFamily: "var(--font-orbitron, monospace)", color: "var(--text)" }}>
             Mock Draft <span style={{ color: "var(--accent3)" }}>Simulator</span>
           </h1>
+          <p className="text-sm mt-1.5" style={{ color: "var(--text2)" }}>
+            Pick order if the season ended today, updated {formatDay(DRAFT_ORDER.updated)}. Compensatory picks join once the NFL awards them.
+          </p>
         </div>
 
         <div className="flex flex-col md:flex-row gap-6 p-4 md:p-8" style={{ minHeight: "calc(100vh - 120px)" }}>
@@ -2273,8 +2133,8 @@ export default function MockDraftPage() {
                 {/* Headshot */}
                 <div className="flex-shrink-0 rounded overflow-hidden"
                   style={{ width: 32, height: 32, background: "var(--bg2)", border: "1px solid var(--border)" }}>
-                  {headshotMap[p.id] ? (
-                    <img src={headshotMap[p.id]} alt={p.name}
+                  {HEADSHOTS[p.id] ? (
+                    <img src={HEADSHOTS[p.id]} alt={p.name}
                       style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center" }}
                       onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
                     />
@@ -2339,8 +2199,6 @@ export default function MockDraftPage() {
 
       {/* Prospect profile modal */}
       {previewProspect && (() => {
-        const pct = getPercentilesByProspect(previewProspect);
-        const radarData = pct.map((m) => ({ label: m.metric_name, value: m.percentile_value }));
         const { color: posColor } = getPositionColor(previewProspect.position);
         const measurables = [
           { label: "Height",     value: formatHeight(previewProspect.height_in) },
@@ -2391,7 +2249,7 @@ export default function MockDraftPage() {
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="flex items-center gap-4 min-w-0">
                       {/* Headshot */}
-                      {headshotMap[previewProspect.id] && (
+                      {HEADSHOTS[previewProspect.id] && (
                         <div
                           className="flex-shrink-0 rounded-xl overflow-hidden"
                           style={{
@@ -2402,7 +2260,7 @@ export default function MockDraftPage() {
                           }}
                         >
                           <img
-                            src={headshotMap[previewProspect.id]}
+                            src={HEADSHOTS[previewProspect.id]}
                             alt={previewProspect.name}
                             width={96}
                             height={96}
@@ -2469,20 +2327,12 @@ export default function MockDraftPage() {
                   <div className="grid grid-cols-2 gap-6 p-8">
                     {/* Left: radar + percentiles */}
                     <div className="space-y-5">
-                      <div className="rounded-xl p-5" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
-                        <div className="text-[11px] uppercase tracking-widest mb-3" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>Athletic Profile</div>
-                        <div className="flex justify-center">
-                          <RadarChart metrics={radarData} size={240} color={posColor} />
-                        </div>
-                      </div>
-                      {pct.length > 0 && (
-                        <div className="rounded-xl p-5 space-y-3" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
-                          <div className="text-[11px] uppercase tracking-widest" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>Percentile Rankings</div>
-                          {pct.map((p) => (
-                            <PercentileBar key={p.metric_name} label={p.metric_name} value={p.percentile_value} />
-                          ))}
-                        </div>
-                      )}
+                      <StatPercentileCards
+                        percentiles={percentiles}
+                        boxClassName="rounded-xl p-5"
+                        boxStyle={{ background: "var(--panel)", border: "1px solid var(--border)" }}
+                        color={posColor}
+                      />
                     </div>
 
                     {/* Right: grades + comp + summary */}
@@ -2504,21 +2354,19 @@ export default function MockDraftPage() {
                       </div>
 
                       {/* Player comp */}
-                      <div className="rounded-xl p-5" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
-                        <div className="text-[11px] uppercase tracking-widest mb-2" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>Player Comparison</div>
-                        <div className="text-xl font-bold" style={{ color: previewProspect.player_comp ? "var(--gold)" : "var(--text3)", fontStyle: previewProspect.player_comp ? "normal" : "italic", fontFamily: "var(--font-barlow, sans-serif)" }}>
-                          {previewProspect.player_comp || "No comp yet"}
-                        </div>
-                        {previewProspect.player_comp && (
+                      {previewProspect.player_comp && (
+                        <div className="rounded-xl p-5" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
+                          <div className="text-[11px] uppercase tracking-widest mb-2" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>Player Comparison</div>
+                          <div className="text-xl font-bold" style={{ color: "var(--gold)", fontFamily: "var(--font-barlow, sans-serif)" }}>{previewProspect.player_comp}</div>
                           <div className="text-xs mt-1" style={{ color: "var(--text3)" }}>Historical comp based on athletic profile and production</div>
-                        )}
-                      </div>
+                        </div>
+                      )}
 
                       {/* Summary */}
-                      {report?.summary && (
+                      {(report?.summary || !REPORTS_READY) && (
                         <div className="rounded-xl p-5" style={{ background: "var(--panel)", border: "1px solid var(--border)" }}>
                           <div className="text-[11px] uppercase tracking-widest mb-3" style={{ color: "var(--text3)", letterSpacing: "0.12em" }}>Executive Summary</div>
-                          <p className="text-sm leading-relaxed" style={{ color: "var(--text2)", lineHeight: "1.7" }}>{report.summary}</p>
+                          <p className="text-sm leading-relaxed" style={{ color: "var(--text2)", lineHeight: "1.7" }}>{report?.summary ?? "Coming soon!"}</p>
                         </div>
                       )}
 

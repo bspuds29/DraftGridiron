@@ -10,7 +10,10 @@ import GradeBar from "@/components/ui/GradeBar";
 import { CollegeLogo } from "@/components/ui/Logos";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import headshotMap from "@/lib/cfbd-headshots.json";
+import { HEADSHOTS } from "@/lib/headshots";
+
+// The column appears once anyone in the class has a comparison.
+const HAS_COMPS = SEED_PROSPECTS.some((p) => p.player_comp);
 
 type ViewMode = "table" | "grid";
 type SideGroup = "ALL" | "OFFENSE" | "DEFENSE" | "SPECIAL";
@@ -228,7 +231,7 @@ export default function ProspectsPage() {
                   <th>HT</th>
                   <th>WT</th>
                   <th>40-YD</th>
-                  <th style={{ textAlign: "left" }}>COMP</th>
+                  {HAS_COMPS && <th style={{ textAlign: "left" }}>COMP</th>}
                   <th>PROJ</th>
                 </tr>
               </thead>
@@ -315,11 +318,11 @@ export default function ProspectsPage() {
                         {formatForty(p.forty_time)}
                       </span>
                     </td>
-                    <td>
+                    {HAS_COMPS && <td>
                       <span style={{ color: "var(--text2)", fontSize: "11px", fontStyle: "italic" }}>
                         {p.player_comp || "—"}
                       </span>
-                    </td>
+                    </td>}
                     <td className="text-center">
                       {p.round_projection && (
                         <span
@@ -362,9 +365,9 @@ export default function ProspectsPage() {
                       border: `1px solid ${alpha(posColor, 15)}`,
                     }}
                   >
-                    {(headshotMap as Record<string, string>)[p.id] ? (
+                    {HEADSHOTS[p.id] ? (
                       <img
-                        src={(headshotMap as Record<string, string>)[p.id]}
+                        src={HEADSHOTS[p.id]}
                         alt={p.name}
                         style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center" }}
                         onError={(e) => {
@@ -378,7 +381,7 @@ export default function ProspectsPage() {
                     <div
                       className="w-full h-full items-center justify-center text-4xl font-bold"
                       style={{
-                        display: (headshotMap as Record<string, string>)[p.id] ? "none" : "flex",
+                        display: HEADSHOTS[p.id] ? "none" : "flex",
                         color: posColor,
                         fontFamily: "var(--font-orbitron, monospace)",
                       }}

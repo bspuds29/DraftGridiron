@@ -2,9 +2,9 @@
  * generate-reports.mjs
  *
  * Generates AI scouting reports for 2026 NFL Draft prospects using Claude.
- * Reads RAW prospect data directly from src/lib/prospects-data.ts, calls the
+ * Reads RAW prospect data directly from src/lib/classes/2026/prospects.ts, calls the
  * Anthropic API for each prospect not yet covered, then writes (or merges into)
- * src/lib/scouting-reports.ts.
+ * src/lib/classes/2026/reports.ts.
  *
  * Usage:
  *   ANTHROPIC_API_KEY=sk-ant-... node scripts/generate-reports.mjs [flags]
@@ -38,8 +38,8 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT            = path.resolve(__dirname, "..");
-const PROSPECTS_FILE  = path.join(ROOT, "src/lib/prospects-data.ts");
-const OUTPUT_FILE     = path.join(ROOT, "src/lib/scouting-reports.ts");
+const PROSPECTS_FILE  = path.join(ROOT, "src/lib/classes/2026/prospects.ts");
+const OUTPUT_FILE     = path.join(ROOT, "src/lib/classes/2026/reports.ts");
 
 // ── CLI args ────────────────────────────────────────────────────────────────
 function argVal(flag, def) {
@@ -366,7 +366,7 @@ async function main() {
   console.log(`   New reports this run : ${done - errors}`);
   console.log(`   Errors               : ${errors}`);
   console.log(`   Total in file        : ${total} / ${allProspects.length} prospects`);
-  console.log(`   Output               : src/lib/scouting-reports.ts\n`);
+  console.log(`   Output               : src/lib/classes/2026/reports.ts\n`);
 
   if (failed.length) {
     console.log("Failed (re-run with --force to retry):");

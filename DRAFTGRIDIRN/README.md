@@ -22,21 +22,26 @@ npm run typecheck && npm run lint && npm run build
 | Path | What it holds |
 | --- | --- |
 | `src/lib/site.ts` | Draft year, draft date, site name and URL. Start here for a new draft class. |
-| `src/lib/prospects-data.ts` | Prospect rankings, grades and measurables |
-| `src/lib/scouting-reports.ts` | Written reports, served one at a time from `/api/reports/[id]` |
+| `src/lib/classes/<year>/` | One draft class: rankings, reports, stats, headshots, combine numbers, draft results |
+| `src/lib/prospects-data.ts`, `scouting-reports.ts`, `headshots.ts`, `college-stats.ts` | Point at the class the site currently covers |
+| `src/lib/player-pages.ts` | Serves `/players/[slug]` for the current class and every past one |
+| `src/lib/percentiles.ts` | Stat percentiles, worked out from each class's `stats.json` when the site builds |
 | `src/lib/teams.ts` | Teams, divisions and draft needs, shared by Teams, Mock Draft and Redraft |
+| `src/lib/classes/<year>/pick-trades.json` | Who owns each traded pick, kept by hand. `draft-order.json` beside it is written by `refresh-order.mjs` |
 | `src/lib/historical-data.ts` | Past draft classes used by Redraft |
-| `src/lib/cfbd-*.json` | College stats and headshots written by the scripts below |
-| `src/app/mock/MockClient.tsx` | Mock draft, pick order and trade logic |
+| `src/app/mock/MockClient.tsx` | Mock draft and trade logic |
 
 ## Data scripts
 
-The CollegeFootballData scripts need an API key. Put `CFBD_API_KEY=...` in `.env.local`, which git ignores, then run:
+The player data script needs an API key. Put `CFBD_API_KEY=...` in `.env.local`, which git ignores, then run:
 
 ```bash
-node --env-file=.env.local scripts/fetch-cfbd-stats.mjs
-node --env-file=.env.local scripts/fetch-headshots.mjs
+node scripts/refresh-class.mjs                                 # board, decisions, combine
+node scripts/refresh-order.mjs                                 # draft order from the current standings
+node --env-file=.env.local scripts/fetch-player-data.mjs       # stats, headshots, size, conference
 ```
+
+Run the player data script last. Compensatory picks are not in the order until the NFL awards them in March. `fetch-cfbd-stats.mjs`, `fetch-headshots.mjs`, `generate-reports.mjs` and `build-historical-matches.mjs` hold the 2026 player list and only apply to that class.
 
 ## Environment
 

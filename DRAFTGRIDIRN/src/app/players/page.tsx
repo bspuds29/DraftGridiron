@@ -6,7 +6,7 @@ import ProspectsClient from "./ProspectsClient";
 export const metadata = pageMetadata({
   title: `${DRAFT_YEAR} NFL Draft Prospect Database`,
   description:
-    `All ${SEED_PROSPECTS.length} prospects in the ${DRAFT_YEAR} NFL Draft ranked with composite grades, combine measurables, player comps, team fits, and scouting reports.`,
+    `All ${SEED_PROSPECTS.length} prospects in the ${DRAFT_YEAR} NFL Draft ranked with composite grades, college stats, size, and combine results.`,
   path: "/players",
   keywords: [
     `${DRAFT_YEAR} NFL Draft Prospects`,

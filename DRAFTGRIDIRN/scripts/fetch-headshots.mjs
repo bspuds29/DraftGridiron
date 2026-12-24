@@ -18,7 +18,7 @@ if (!API_KEY) {
   process.exit(1);
 }
 const BASE = "https://api.collegefootballdata.com";
-const OUT = path.join(__dirname, "../src/lib/cfbd-headshots.json");
+const OUT = path.join(__dirname, "../src/lib/classes/2026/headshots.json");
 const RATE_MS = 120; // ms between API calls
 
 // School name overrides (our DB → CFBD)

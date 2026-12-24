@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { Prospect } from "@/types";
 import PositionBadge from "@/components/ui/PositionBadge";
-import PercentileBar from "@/components/ui/PercentileBar";
-import RadarChart from "@/components/charts/RadarChart";
 import { CollegeLogo } from "@/components/ui/Logos";
 import ProspectNotes from "@/components/prospect/ProspectNotes";
+import StatPercentileCards from "@/components/prospect/StatPercentileCards";
 import { useScoutingReport } from "@/hooks/useScoutingReport";
+import { useStatPercentiles } from "@/hooks/useStatPercentiles";
 import { formatHeight, formatForty, formatRAS } from "@/lib/utils";
-import { getPercentilesByProspect } from "@/lib/percentiles";
+import { REPORTS_READY } from "@/lib/site";
 
 interface RightPanelProps {
   prospect: Prospect | null;
@@ -17,6 +17,7 @@ interface RightPanelProps {
 
 export default function RightPanel({ prospect }: RightPanelProps) {
   const report = useScoutingReport(prospect?.id);
+  const percentiles = useStatPercentiles(prospect);
 
   if (!prospect) {
     return (
@@ -36,9 +37,6 @@ export default function RightPanel({ prospect }: RightPanelProps) {
       </div>
     );
   }
-
-  const percentiles = getPercentilesByProspect(prospect);
-  const radarData = percentiles.map((p) => ({ label: p.metric_name, value: p.percentile_value }));
 
   const measurables = [
     { label: "HT", value: formatHeight(prospect.height_in) },
@@ -149,26 +147,15 @@ export default function RightPanel({ prospect }: RightPanelProps) {
         </div>
       </div>
 
-      {/* Radar chart */}
-      <div className="flex justify-center p-4 border-b" style={{ borderColor: "var(--border)" }}>
-        <RadarChart metrics={radarData} size={220} />
-      </div>
-
-      {/* Percentile bars */}
-      <div className="p-4 border-b space-y-3" style={{ borderColor: "var(--border)" }}>
-        <div
-          className="text-xs uppercase tracking-widest mb-2"
-          style={{ color: "var(--text3)", letterSpacing: "0.12em" }}
-        >
-          Percentile Rankings
-        </div>
-        {percentiles.map((p) => (
-          <PercentileBar key={p.metric_name} label={p.metric_name} value={p.percentile_value} />
-        ))}
-      </div>
+      <StatPercentileCards
+        percentiles={percentiles}
+        boxClassName="p-4 border-b"
+        boxStyle={{ borderColor: "var(--border)" }}
+        chartSize={220}
+      />
 
       {/* Player comp */}
-      <div className="px-4 py-3 border-b" style={{ borderColor: "var(--border)" }}>
+      {prospect.player_comp && <div className="px-4 py-3 border-b" style={{ borderColor: "var(--border)" }}>
         <div
           className="text-xs uppercase tracking-widest mb-1"
           style={{ color: "var(--text3)", letterSpacing: "0.12em" }}
@@ -178,17 +165,16 @@ export default function RightPanel({ prospect }: RightPanelProps) {
         <div
           className="text-sm font-semibold"
           style={{
-            color: prospect.player_comp ? "var(--gold)" : "var(--text3)",
+            color: "var(--gold)",
             fontFamily: "var(--font-barlow, sans-serif)",
-            fontStyle: prospect.player_comp ? "normal" : "italic",
           }}
         >
-          {prospect.player_comp || "No comp yet"}
+          {prospect.player_comp}
         </div>
-      </div>
+      </div>}
 
       {/* Summary */}
-      {report?.summary && (
+      {(report?.summary || !REPORTS_READY) && (
         <div className="px-4 py-3 border-b" style={{ borderColor: "var(--border)" }}>
           <div
             className="text-xs uppercase tracking-widest mb-2"
@@ -200,7 +186,7 @@ export default function RightPanel({ prospect }: RightPanelProps) {
             className="text-xs leading-relaxed"
             style={{ color: "var(--text2)", lineHeight: "1.6" }}
           >
-            {report.summary}
+            {report?.summary ?? "Coming soon!"}
           </p>
         </div>
       )}
@@ -240,7 +226,7 @@ export default function RightPanel({ prospect }: RightPanelProps) {
             letterSpacing: "0.1em",
           }}
         >
-          Full Scouting Report →
+          {REPORTS_READY ? "Full Scouting Report" : "Full Profile"} →
         </Link>
       </div>
     </div>

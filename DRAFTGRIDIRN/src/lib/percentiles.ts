@@ -1,31 +1,163 @@
-import type { Prospect, ProspectPercentile } from "@/types";
+import type { PlayerStats } from "@/app/players/[slug]/StatsTab";
+import { DRAFT_YEAR } from "@/lib/site";
+import type { Position, Prospect } from "@/types";
 
-export function getPercentilesByProspect(prospect: Prospect): ProspectPercentile[] {
-  const base = Math.min(95, prospect.composite_grade);
-  const rasBase = prospect.ras_score ? Math.round(prospect.ras_score * 10) : base - 5;
+/**
+ * Percentiles worked out from real college stats: the player's last season before the draft
+ * against everyone else at the position in the same draft class. Nothing here is an opinion,
+ * so traits no stat measures (arm talent, leadership, footwork) have no number.
+ */
+export interface StatPercentile {
+  label: string;
+  /** The stat itself, ready to show. */
+  detail: string;
+  /** Share of the other players at the position with a worse number, 0 to 100. */
+  value: number;
+}
 
-  const metricsByPos: Record<string, [string, number][]> = {
-    QB: [["Arm Talent", base + 2], ["Accuracy", base - 3], ["Mobility", rasBase], ["Pocket Poise", base], ["Vision", base - 1], ["Leadership", base - 4]],
-    WR: [["Route Running", base], ["Separation", base - 2], ["Hands", base - 1], ["YAC", rasBase], ["Blocking", base - 10], ["Athleticism", rasBase]],
-    TE: [["Blocking", base - 5], ["Route Running", base - 3], ["Hands", base], ["Athleticism", rasBase], ["Separation", base - 4], ["Versatility", base - 2]],
-    OT: [["Pass Block", base], ["Run Block", base - 2], ["Athleticism", rasBase], ["Technique", base - 1], ["Anchor", base - 3], ["Footwork", base - 2]],
-    IOL: [["Pass Block", base - 1], ["Run Block", base], ["Power", base - 2], ["Technique", base - 3], ["Awareness", base], ["Athleticism", rasBase]],
-    EDGE: [["Pass Rush", base + 3], ["Run Defense", base - 2], ["First Step", rasBase], ["Bend", base], ["Power", base - 1], ["Counter Moves", base - 3]],
-    DL: [["Pass Rush", base + 5], ["Run Defense", base + 8], ["Power", base + 10], ["Technique", base], ["Motor", base + 3], ["Athleticism", rasBase]],
-    LB: [["Coverage", base - 4], ["Run Defense", base], ["Pass Rush", base - 6], ["Athleticism", rasBase], ["Instincts", base - 2], ["Tackling", base - 1]],
-    CB: [["Coverage", base + 2], ["Ball Skills", base - 2], ["Press", base - 1], ["Zone", base - 3], ["Athleticism", rasBase], ["Tackling", base - 5]],
-    S: [["Coverage", base], ["Run Defense", base - 2], ["Ball Skills", base - 3], ["Range", base + 2], ["Athleticism", rasBase], ["Leadership", base - 4]],
-    RB: [["Vision", base], ["Burst", rasBase], ["Receiving", base - 5], ["Pass Block", base - 12], ["Elusiveness", base - 2], ["Power", base - 3]],
-    P: [["Hang Time", base], ["Distance", base - 2], ["Accuracy", base - 1], ["Consistency", base - 3], ["Directional", base - 4], ["Athleticism", rasBase]],
-    K: [["Distance", base], ["Accuracy", base - 1], ["Kickoffs", base - 2], ["Consistency", base - 3], ["Clutch", base - 4], ["Leg Strength", base + 2]],
-    LS: [["Snap Speed", base], ["Accuracy", base - 1], ["Blocking", base - 3], ["Consistency", base - 2], ["Durability", base - 4], ["Athleticism", rasBase]],
+export interface StatPercentiles {
+  metrics: StatPercentile[];
+  /** What the numbers mean, or why there are none. */
+  note: string;
+}
+
+type Line = Record<string, number | string | null | undefined>;
+
+interface Metric {
+  label: string;
+  /** The stat, or null when the player has too few tries for it to mean anything. */
+  read: (line: Line) => number | null;
+  show?: (value: number) => string;
+  lowerIsBetter?: boolean;
+}
+
+const GROUP_NAMES: Partial<Record<Position, string>> = {
+  QB: "quarterbacks", RB: "running backs", WR: "receivers", TE: "tight ends", EDGE: "edge rushers", DL: "defensive linemen",
+  LB: "linebackers", CB: "cornerbacks", S: "safeties", K: "kickers", P: "punters",
+};
+
+/** Fewer players than this is not a comparison. */
+const MIN_GROUP = 8;
+
+const num = (line: Line, key: string) => (typeof line[key] === "number" ? line[key] : null);
+const total = (label: string, key: string): Metric => ({ label, read: (line) => num(line, key) });
+
+/** made / tried, for players with at least `min` tries. */
+function rate(label: string, made: string, tried: string, min: number, show: Metric["show"], lowerIsBetter = false): Metric {
+  return {
+    label, show, lowerIsBetter,
+    read: (line) => {
+      const [m, t] = [num(line, made), num(line, tried)];
+      return m === null || t === null || t < min ? null : m / t;
+    },
   };
+}
 
-  const metrics = metricsByPos[prospect.position] || metricsByPos["LB"];
-  return metrics.map(([metric, raw], i) => ({
-    id: `${prospect.id}-${i}`,
-    prospect_id: prospect.id,
-    metric_name: metric,
-    percentile_value: Math.min(99, Math.max(20, raw)),
-  }));
+const percent = (v: number) => `${(v * 100).toFixed(1)}%`;
+const decimal = (v: number) => v.toFixed(1);
+const count = (v: number) => v.toLocaleString("en-US");
+
+const RECEIVING = [
+  total("Catches", "receptions"),
+  total("Rec Yards", "rec_yds"),
+  total("Rec TDs", "rec_tds"),
+  rate("Yards / Catch", "rec_yds", "receptions", 15, decimal),
+];
+const FRONT = [
+  total("Sacks", "sacks"),
+  total("TFL", "tfl"),
+  total("Tackles", "tackles"),
+  // Some schools do not record hurries, and theirs come through as zero.
+  { label: "QB Hurries", read: (line: Line) => num(line, "qb_hurries") || null },
+  total("PBU", "pbu"),
+];
+const SECONDARY = [
+  total("Interceptions", "ints"),
+  total("PBU", "pbu"),
+  total("Tackles", "tackles"),
+  total("TFL", "tfl"),
+];
+
+const METRICS: Partial<Record<Position, Metric[]>> = {
+  QB: [
+    total("Pass Yards", "yards"),
+    total("Pass TDs", "tds"),
+    rate("Completion %", "completions", "attempts", 100, percent),
+    rate("Yards / Attempt", "yards", "attempts", 100, decimal),
+    rate("Avoiding INTs", "ints", "attempts", 100, (v) => `${percent(v)} picked off`, true),
+    total("Rush Yards", "rush_yds"),
+  ],
+  RB: [
+    total("Rush Yards", "rush_yds"),
+    total("Rush TDs", "rush_tds"),
+    rate("Yards / Carry", "rush_yds", "carries", 50, decimal),
+    total("Catches", "receptions"),
+    total("Rec Yards", "rec_yds"),
+  ],
+  WR: RECEIVING,
+  TE: RECEIVING,
+  EDGE: FRONT,
+  DL: FRONT,
+  LB: [
+    total("Tackles", "tackles"),
+    total("TFL", "tfl"),
+    total("Sacks", "sacks"),
+    total("PBU", "pbu"),
+    total("Interceptions", "ints"),
+  ],
+  CB: SECONDARY,
+  S: SECONDARY,
+  K: [
+    rate("Field Goal %", "fgm", "fga", 8, percent),
+    total("Field Goals", "fgm"),
+    { ...total("Longest", "long"), show: (v) => `${v} yards` },
+    rate("Extra Point %", "xpm", "xpa", 8, percent),
+  ],
+  P: [
+    rate("Yards / Punt", "yds", "punts", 20, decimal),
+    rate("Inside the 20", "inside_20", "punts", 20, percent),
+    { ...total("Longest", "long"), show: (v) => `${v} yards` },
+  ],
+};
+
+export function getStatPercentiles(
+  prospect: Prospect,
+  prospects: Prospect[],
+  stats: Record<string, PlayerStats>,
+): StatPercentiles {
+  const { position } = prospect;
+  const draftYear = prospect.draft_year ?? DRAFT_YEAR;
+  const season = draftYear - 1;
+  const none = (note: string): StatPercentiles => ({ metrics: [], note });
+
+  const metrics = METRICS[position];
+  if (!metrics) {
+    return none(position === "LS"
+      ? "Colleges don't publish individual stats for long snappers, so there is nothing to rank."
+      : "Colleges don't publish individual stats for offensive linemen, so there is nothing to rank.");
+  }
+  const lineOf = (id: string): Line | undefined => stats[id]?.statsByYear[season];
+  const line = lineOf(prospect.id);
+  if (!line) return none(`No stats recorded for the ${season} season.`);
+
+  const others = prospects
+    .filter((p) => p.position === position && p.id !== prospect.id)
+    .map((p) => lineOf(p.id))
+    .filter((l) => l !== undefined);
+  if (others.length < MIN_GROUP) {
+    return none(`Too few ${GROUP_NAMES[position]} in the ${draftYear} class have stats to compare them.`);
+  }
+
+  const ranked = metrics.flatMap(({ label, read, show = count, lowerIsBetter }): StatPercentile[] => {
+    const own = read(line);
+    const rest = others.map(read).filter((v) => v !== null);
+    if (own === null || rest.length < MIN_GROUP) return [];
+    const beaten = rest.filter((v) => (lowerIsBetter ? v > own : v < own)).length;
+    return [{ label, detail: show(own), value: Math.round((beaten / rest.length) * 100) }];
+  });
+  if (!ranked.length) return none(`Too few plays in ${season} to rank.`);
+  return {
+    metrics: ranked,
+    note: `${season} stats against ${others.length} other ${GROUP_NAMES[position]} in this class. 80 means better than 80% of them.`,
+  };
 }

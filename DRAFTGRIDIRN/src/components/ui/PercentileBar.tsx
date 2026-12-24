@@ -4,14 +4,15 @@ import { alpha, getPercentileColor } from "@/lib/utils";
 
 interface PercentileBarProps {
   label: string;
+  /** The stat behind the percentile, shown beside the label. */
+  detail?: string;
   value: number;
-  showValue?: boolean;
 }
 
 export default function PercentileBar({
   label,
+  detail,
   value,
-  showValue = true,
 }: PercentileBarProps) {
   const color = getPercentileColor(value);
   const tier =
@@ -38,20 +39,19 @@ export default function PercentileBar({
           }}
         >
           {label}
+          {detail && <span className="ml-2 normal-case tracking-normal font-semibold" style={{ color: "var(--text)" }}>{detail}</span>}
         </span>
         <div className="flex items-center gap-1.5">
-          {showValue && (
-            <span
-              className="text-xs font-bold"
-              style={{
-                color,
-                fontFamily: "var(--font-space-mono, monospace)",
-                fontSize: "11px",
-              }}
-            >
-              {value}
-            </span>
-          )}
+          <span
+            className="text-xs font-bold"
+            style={{
+              color,
+              fontFamily: "var(--font-space-mono, monospace)",
+              fontSize: "11px",
+            }}
+          >
+            {value}
+          </span>
           <span
             className="text-[11px] px-1 py-0.5 rounded"
             style={{

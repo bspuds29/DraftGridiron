@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { PauseIcon, PlayIcon, RestartIcon } from "@/components/ui/icons";
 import { HISTORICAL_BOARDS, HistoricalProspect } from "@/lib/redraft-boards";
-import { teamNeedsByYear, draftOrderByYear } from "@/lib/historical-data";
+import { teamNeedsByYear, draftOrderByYear, preDraftOrderByYear } from "@/lib/historical-data";
 import { AFC_DIVS, NFC_DIVS, TEAM_NAMES } from "@/lib/teams";
 import { alpha, getPositionColor, pressable } from "@/lib/utils";
 import { CollegeLogo, TeamLogo } from "@/components/ui/Logos";
@@ -33,8 +33,8 @@ interface DraftSlot {
   prospect: HistoricalProspect | null;
 }
 
-function buildDraftSlots(year: number): DraftSlot[] {
-  const order = draftOrderByYear[year];
+function buildDraftSlots(year: number, preDraft: boolean): DraftSlot[] {
+  const order = (preDraft && preDraftOrderByYear[year]) || draftOrderByYear[year];
   if (!order) return [];
   const picks = Object.keys(order).map(Number).sort((a, b) => a - b);
   // Approximate rounds: ~32 picks per round (close enough for display)
@@ -110,6 +110,7 @@ type Phase = "setup" | "draft";
 export default function RedraftPage() {
   const [phase, setPhase] = useState<Phase>("setup");
   const [year, setYear] = useState<number | null>(null);
+  const [preDraft, setPreDraft] = useState(false);
   const [rounds, setRounds] = useState<number>(1);
   const [userTeam, setUserTeam] = useState<string | null>(null);
   const [allMode, setAllMode] = useState(false);
@@ -205,7 +206,7 @@ export default function RedraftPage() {
 
   const enterDraft = () => {
     if (!year || !rounds) return;
-    const allSlots = buildDraftSlots(year).filter((s) => s.round <= rounds);
+    const allSlots = buildDraftSlots(year, preDraft).filter((s) => s.round <= rounds);
     setSlots(allSlots);
     setAvailable([...(HISTORICAL_BOARDS[year] || [])]);
     setSearchQ("");
@@ -226,7 +227,7 @@ export default function RedraftPage() {
 
   // ── SETUP SCREEN ────────────────────────────────────────────────────────────
   if (phase === "setup") {
-    const allSlots = year ? buildDraftSlots(year) : [];
+    const allSlots = year ? buildDraftSlots(year, preDraft) : [];
     const totalPicks = rounds ? allSlots.filter((s) => s.round <= rounds).length : allSlots.length;
     const totalProspects = year ? (HISTORICAL_BOARDS[year]?.length || 0) : 0;
 
@@ -244,7 +245,7 @@ export default function RedraftPage() {
             Redraft <span style={{ color: "var(--accent2)" }}>Simulator</span>
           </h1>
           <p className="text-sm mt-1" style={{ color: "var(--text2)" }}>
-            Replay any draft class (2016–2025) with hindsight. Pick your team — the CPU handles the rest.
+            Replay any draft class (2016–2026) with hindsight. Pick your team — the CPU handles the rest.
           </p>
         </div>
 
@@ -267,7 +268,7 @@ export default function RedraftPage() {
             )}
           </div>
           <div className="flex gap-2 flex-wrap">
-            {[2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016].map((y) => (
+            {[2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016].map((y) => (
               <button
                 key={y}
                 onClick={() => setYear(y)}
@@ -284,6 +285,30 @@ export default function RedraftPage() {
               </button>
             ))}
           </div>
+          {year && preDraftOrderByYear[year] && (
+            <div className="flex items-center gap-x-4 gap-y-2 flex-wrap mt-4">
+              <div role="group" aria-label="Pick order" className="flex gap-2">
+                {[{ label: "Actual picks", value: false }, { label: "Pre-draft order", value: true }].map(({ label, value }) => (
+                  <button
+                    key={label}
+                    onClick={() => setPreDraft(value)}
+                    aria-pressed={preDraft === value}
+                    className="px-4 py-2 rounded-lg text-sm font-bold transition"
+                    style={{
+                      background: preDraft === value ? "rgba(255,61,87,0.18)" : "var(--panel)",
+                      border: `1px solid ${preDraft === value ? "rgba(255,61,87,0.55)" : "var(--border)"}`,
+                      color: preDraft === value ? "var(--accent2)" : "var(--text2)",
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <span className="text-sm" style={{ color: "var(--text2)" }}>
+                {preDraft ? "Who held each pick before draft-day trades" : "The team that really made each pick"}
+              </span>
+            </div>
+          )}
         </div>
 
         <div className="flex flex-col md:flex-row gap-6 p-4 md:p-8">
@@ -474,6 +499,7 @@ export default function RedraftPage() {
               <div className="rounded-lg px-4 py-3 space-y-1.5" style={{ background: "var(--bg2)", border: "1px solid var(--border)" }}>
                 {[
                   { label: "Class",     value: year ? String(year) : "—" },
+                  ...(year && preDraftOrderByYear[year] ? [{ label: "Order", value: preDraft ? "Pre-draft" : "Actual" }] : []),
                   { label: "Rounds",    value: String(rounds) },
                   { label: "Picks",     value: year ? String(totalPicks) : "—" },
                   { label: "Your Team", value: allMode ? "All 32" : userTeam || "CPU All" },

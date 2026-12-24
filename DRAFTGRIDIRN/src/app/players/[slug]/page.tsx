@@ -1,15 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import cfbdStats from "@/lib/cfbd-stats.json";
-import combineMatches from "@/lib/combine-matches.json";
-import headshots from "@/lib/cfbd-headshots.json";
 import { pageMetadata } from "@/lib/metadata";
-import { SEED_PROSPECTS, getProspectBySlug } from "@/lib/prospects-data";
-import { SCOUTING } from "@/lib/scouting-reports";
-import { DRAFT_YEAR } from "@/lib/site";
-import type { HistoricalMatch } from "./PastDraftComparisons";
+import { PLAYER_SLUGS, getPlayerPage } from "@/lib/player-pages";
+import { TEAM_NAMES } from "@/lib/teams";
 import ProspectProfile from "./ProspectProfile";
-import type { PlayerStats } from "./StatsTab";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -19,37 +13,29 @@ interface Props {
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return SEED_PROSPECTS.map((p) => ({ slug: p.slug }));
+  return PLAYER_SLUGS.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const prospect = getProspectBySlug((await params).slug);
-  if (!prospect) return { title: "Prospect Not Found" };
+  const page = getPlayerPage((await params).slug);
+  if (!page) return { title: "Prospect Not Found" };
 
-  const summary = SCOUTING[prospect.id]?.summary;
+  const { prospect, report, result } = page;
+  const outcome = result
+    ? `Drafted by the ${TEAM_NAMES[result.team]} in round ${result.round}, pick ${result.pick}.`
+    : `Projected: ${prospect.round_projection ?? "TBD"}.`;
   return pageMetadata({
     title: `${prospect.name} | ${prospect.position} · ${prospect.school}`,
-    description: summary
-      ? `${summary.slice(0, 155)}…`
-      : `${DRAFT_YEAR} NFL Draft profile for ${prospect.name} (${prospect.position}, ${prospect.school}). Grade: ${prospect.composite_grade}. Projected: ${prospect.round_projection ?? "TBD"}.`,
+    description: report?.summary
+      ? `${report.summary.slice(0, 155)}…`
+      : `${prospect.draft_year} NFL Draft profile for ${prospect.name} (${prospect.position}, ${prospect.school}). Grade: ${prospect.composite_grade}. ${outcome}`,
     path: `/players/${prospect.slug}`,
     type: "profile",
   });
 }
 
 export default async function ProspectPage({ params }: Props) {
-  const prospect = getProspectBySlug((await params).slug);
-  if (!prospect) notFound();
-
-  // Look up this player's records here so the full data sets stay on the server.
-  const { id } = prospect;
-  return (
-    <ProspectProfile
-      prospect={prospect}
-      report={SCOUTING[id] ?? null}
-      stats={(cfbdStats as unknown as Record<string, PlayerStats>)[id] ?? null}
-      matches={(combineMatches as unknown as Record<string, HistoricalMatch[]>)[id] ?? []}
-      headshot={(headshots as Record<string, string>)[id] ?? null}
-    />
-  );
+  const page = getPlayerPage((await params).slug);
+  if (!page) notFound();
+  return <ProspectProfile {...page} />;
 }

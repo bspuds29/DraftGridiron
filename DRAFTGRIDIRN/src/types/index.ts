@@ -25,6 +25,12 @@ export interface ScoutingReport {
   risk_factors: string;
 }
 
+export interface DraftResult {
+  round: number;
+  pick: number;
+  team: string;
+}
+
 export interface Prospect {
   id: string;
   name: string;
@@ -35,6 +41,8 @@ export interface Prospect {
   draft_year?: number;
   height_in?: number;
   weight_lbs?: number;
+  /** Height and weight are the school's listing, not a combine measurement. */
+  listed_size?: boolean;
   forty_time?: number;
   vertical_in?: number;
   broad_jump_in?: number;
@@ -62,14 +70,6 @@ export interface Prospect {
   slug: string;
   created_at?: string;
   updated_at?: string;
-}
-
-export interface ProspectPercentile {
-  id: string;
-  prospect_id: string;
-  metric_name: string;
-  percentile_value: number;
-  positional_context?: string;
 }
 
 export type SortField =

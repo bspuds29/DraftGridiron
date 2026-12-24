@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { REPORTS_READY } from "@/lib/site";
 import type { ScoutingReport } from "@/types";
 
 const cache = new Map<string, ScoutingReport>();
@@ -10,7 +11,7 @@ export function useScoutingReport(prospectId: string | undefined): ScoutingRepor
   const [loaded, setLoaded] = useState<{ id: string; report: ScoutingReport } | null>(null);
 
   useEffect(() => {
-    if (!prospectId || cache.has(prospectId)) return;
+    if (!REPORTS_READY || !prospectId || cache.has(prospectId)) return;
     const controller = new AbortController();
     fetch(`/api/reports/${prospectId}`, { signal: controller.signal })
       .then((res) => (res.ok ? (res.json() as Promise<ScoutingReport>) : null))

@@ -6,6 +6,11 @@ import GradeBar from "@/components/ui/GradeBar";
 import { formatHeight, formatForty, formatRAS } from "@/lib/utils";
 import Link from "next/link";
 import { CollegeLogo, TeamLogo } from "@/components/ui/Logos";
+import { SEED_PROSPECTS } from "@/lib/prospects-data";
+
+// These columns appear once anyone in the class has a value for them.
+const HAS_FITS = SEED_PROSPECTS.some((p) => p.team_fits?.length);
+const HAS_COMPS = SEED_PROSPECTS.some((p) => p.player_comp);
 
 interface ProspectTableProps {
   prospects: Prospect[];
@@ -67,8 +72,8 @@ export default function ProspectTable({
             </th>
             <th className="hidden md:table-cell">HT/WT</th>
             <th className="hidden md:table-cell">40-YD</th>
-            <th className="hidden lg:table-cell" style={{ minWidth: 80, textAlign: "left" }}>FITS</th>
-            <th className="hidden lg:table-cell" style={{ textAlign: "left", minWidth: 120 }}>COMP</th>
+            {HAS_FITS && <th className="hidden lg:table-cell" style={{ minWidth: 80, textAlign: "left" }}>FITS</th>}
+            {HAS_COMPS && <th className="hidden lg:table-cell" style={{ textAlign: "left", minWidth: 120 }}>COMP</th>}
             <th>PROJ</th>
           </tr>
         </thead>
@@ -183,12 +188,14 @@ export default function ProspectTable({
               </td>
 
               {/* Team Fits */}
-              <td className="hidden lg:table-cell" style={{ minWidth: 80 }}>
-                <TeamFits fits={p.team_fits} />
-              </td>
+              {HAS_FITS && (
+                <td className="hidden lg:table-cell" style={{ minWidth: 80 }}>
+                  <TeamFits fits={p.team_fits} />
+                </td>
+              )}
 
               {/* Comp */}
-              <td className="hidden lg:table-cell">
+              {HAS_COMPS && <td className="hidden lg:table-cell">
                 <span
                   style={{
                     color: "var(--text2)",
@@ -199,7 +206,7 @@ export default function ProspectTable({
                 >
                   {p.player_comp || "—"}
                 </span>
-              </td>
+              </td>}
 
               {/* Projection */}
               <td className="text-center">

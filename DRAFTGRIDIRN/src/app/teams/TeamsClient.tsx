@@ -4,8 +4,8 @@ import { useState } from "react";
 import { TeamLogo } from "@/components/ui/Logos";
 import { CloseIcon } from "@/components/ui/icons";
 import { DRAFT_YEAR } from "@/lib/site";
-import { AFC_DIVS, NFC_DIVS, TEAMS, type Team } from "@/lib/teams";
-import { alpha, getPositionColor } from "@/lib/utils";
+import { AFC_DIVS, NEEDS_UPDATED, NFC_DIVS, TEAMS, type Team } from "@/lib/teams";
+import { alpha, formatDay, getPositionColor } from "@/lib/utils";
 
 const TIERS = {
   1: { label: "Critical", color: "var(--accent2)" },
@@ -51,6 +51,9 @@ export default function TeamsPage() {
         <h1 className="text-2xl md:text-3xl font-black" style={{ fontFamily: "var(--font-orbitron, monospace)", color: "var(--text)" }}>
           {DRAFT_YEAR} Team <span style={{ color: "var(--gold)" }}>Needs</span>
         </h1>
+        <p className="text-sm mt-1.5" style={{ color: "var(--text2)" }}>
+          Combined from six published lists, updated {formatDay(NEEDS_UPDATED)}
+        </p>
       </div>
 
       {/* Filter bar */}
@@ -222,7 +225,7 @@ export default function TeamsPage() {
                   )}
 
                   {/* Need badges */}
-                  <div className="flex flex-wrap gap-1.5 flex-1">
+                  <div className="flex flex-wrap content-start items-start gap-1.5 flex-1">
                     {needsOf(team).map(({ pos, tier }) => {
                       const posC = getPositionColor(pos);
                       return (

@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Prospect, Position } from "@/types";
 import { SEED_PROSPECTS } from "@/lib/prospects-data";
-import headshotMap from "@/lib/cfbd-headshots.json";
+import { HEADSHOTS } from "@/lib/headshots";
 import { CollegeLogo } from "@/components/ui/Logos";
 import {
   formatBroadJump, alpha, formatHeight,
@@ -18,7 +18,6 @@ import PositionBadge from "@/components/ui/PositionBadge";
 
 const getPosColor = (position: string) => getPositionColor(position).color;
 
-const headshotData = headshotMap as Record<string, string>;
 
 // ─── Stats types & data ───────────────────────────────────────────────────────
 type StatRecord = Record<string, number | null | undefined>;
@@ -32,7 +31,7 @@ type StatsById = Record<string, PlayerStatsEntry>;
 // The season stats file is large, so it loads once two players are being compared.
 let statsPromise: Promise<StatsById> | null = null;
 function loadStats() {
-  statsPromise ??= import("@/lib/cfbd-stats.json").then((m) => m.default as unknown as StatsById);
+  statsPromise ??= import("@/lib/college-stats").then((m) => m.STATS as unknown as StatsById);
   return statsPromise;
 }
 
@@ -257,7 +256,7 @@ function SlotHeaderCell({
   }, [editing]);
 
   const posColor = player ? getPosColor(player.position) : "var(--accent)";
-  const headshot = player ? headshotData[player.id] : null;
+  const headshot = player ? HEADSHOTS[player.id] : null;
 
   const inner = player && !editing ? (
     // ── Filled player card ──
