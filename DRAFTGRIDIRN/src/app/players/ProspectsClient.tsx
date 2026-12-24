@@ -189,7 +189,7 @@ export default function ProspectsPage({ cards, schools }: Props) {
           <p>Meet the {SEED_PROSPECTS.length} players in the class.</p>
         </div>
         <div className={styles.tools}>
-          <div className={styles.views} role="group" aria-label="How to show the class">
+          <div className="segmented" role="group" aria-label="How to show the class">
             <button type="button" aria-pressed={!everyone} onClick={() => showEveryone(false)}>By position</button>
             <button type="button" aria-pressed={everyone} onClick={() => showEveryone(true)}>Everyone</button>
           </div>

@@ -107,7 +107,7 @@ a,
   }
 
   .nav-link {
-    @apply rounded px-3 py-2 text-xs font-medium uppercase transition-colors;
+    @apply rounded px-2 xl:px-3 py-2 text-xs font-medium uppercase transition-colors;
     color: var(--text2);
     letter-spacing: 0.08em;
   }
@@ -149,6 +149,32 @@ a,
   }
   .support-link:hover {
     background: color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+
+  /* A row of buttons where one is always on. */
+  .segmented {
+    @apply flex rounded-lg p-1;
+    border: 1px solid var(--border);
+    background: var(--panel);
+  }
+  .segmented button {
+    @apply flex-1 whitespace-nowrap rounded px-4 font-semibold transition-colors;
+    min-height: 38px;
+    font-size: 17px;
+    color: var(--text2);
+  }
+  .segmented button:hover {
+    color: var(--text);
+  }
+  .segmented button[aria-pressed="true"] {
+    background: var(--border);
+    color: var(--text);
+  }
+  @media (max-width: 700px) {
+    .segmented button {
+      @apply px-2;
+      min-height: 44px;
+    }
   }
 
   .note-button {

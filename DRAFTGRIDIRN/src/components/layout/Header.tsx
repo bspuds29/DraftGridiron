@@ -11,6 +11,7 @@ import { DRAFT_YEAR } from "@/lib/site";
 const NAV_ITEMS = [
   { href: "/", label: "Big Board" },
   { href: "/players", label: "Prospects" },
+  { href: "/trends", label: "Trends" },
   { href: "/compare", label: "Compare" },
   { href: "/mock", label: "Mock Draft" },
   { href: "/analytics", label: "Analytics" },
@@ -73,7 +74,7 @@ export default function Header() {
             <XLogoIcon />
           </a>
           <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" className="support-link hidden lg:flex">
-            <HeartIcon /> Support Creator
+            <HeartIcon /> <span>Support<span className="hidden xl:inline"> Creator</span></span>
           </a>
           <button onClick={toggle} aria-label="Toggle light and dark theme" className="icon-button flex">
             {theme === "dark" ? <SunIcon size={16} /> : <MoonIcon size={16} />}

@@ -470,6 +470,27 @@ function save(file, data) {
   console.log(`${file}: written`);
 }
 
+/**
+ * One line per update that moved the board: the date, the boards used, and the players in order.
+ * The Trends page compares updates made from the same boards, because adding or losing
+ * a board moves hundreds of players on its own.
+ */
+export function withUpdate(entries, entry) {
+  const last = entries.at(-1);
+  const body = (e) => JSON.stringify([e.sources, e.order]);
+  if (last && body(last) === body(entry)) return entries;
+  return [...entries.filter((e) => e.date !== entry.date), entry];
+}
+
+function saveHistory(entry) {
+  const entries = load("history.json")?.entries ?? [];
+  const next = withUpdate(entries, entry);
+  if (next === entries) return console.log("history.json: no changes");
+  if (DRY_RUN) return console.log("history.json: would change (dry run)");
+  fs.writeFileSync(path.join(CLASS_DIR, "history.json"), `{"entries":[\n${next.map((e) => JSON.stringify(e)).join(",\n")}\n]}\n`);
+  console.log("history.json: written");
+}
+
 async function main() {
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }); // YYYY-MM-DD
   const consensusFile = "consensus.json";
@@ -513,6 +534,11 @@ async function main() {
         ({ rank, slug, name, position, school, declared, boards: count, high, low })),
       decisions,
     });
+    // Which boards have each player highest and lowest.
+    const boardsAt = (ranks, rank) => Object.keys(ranks).filter((name) => ranks[name] === rank);
+    save("spread.json", Object.fromEntries(prospects.map((p) =>
+      [p.slug, { high: p.high, highOn: boardsAt(p.ranks, p.high), low: p.low, lowOn: boardsAt(p.ranks, p.low) }])));
+    saveHistory({ date: today, sources: boards.map((b) => b.name).sort(), order: prospects.map((p) => p.slug) });
     if (REVIEW_FILE) {
       const names = boards.map((b) => b.name);
       const quote = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;

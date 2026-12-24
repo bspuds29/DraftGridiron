@@ -62,6 +62,8 @@ export interface Prospect {
   pff_grade?: number;
   overall_rank: number;
   positional_rank?: number;
+  /** How many of the source boards list the player. */
+  boards?: number;
   round_projection?: RoundProjection;
   player_comp?: string;
   team_fits?: string[];

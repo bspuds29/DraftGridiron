@@ -33,6 +33,7 @@ export const PROSPECTS: Prospect[] = consensus.prospects.map(({ rank, slug, name
     conference: roster?.conference,
     composite_grade: gradeFromRank(rank),
     floor_grade: Math.max(40, gradeFromRank(rank) - 8),
+    boards: rest.boards,
     positional_rank: (positionCount[position] = (positionCount[position] ?? 0) + 1),
     round_projection: roundFromRank(rank),
     trend: "--",
