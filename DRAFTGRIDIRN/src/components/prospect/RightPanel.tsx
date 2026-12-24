@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { Prospect } from "@/types";
 import PositionBadge from "@/components/ui/PositionBadge";
+import Headshot from "@/components/ui/Headshot";
 import { CollegeLogo } from "@/components/ui/Logos";
 import ProspectNotes from "@/components/prospect/ProspectNotes";
-import StatPercentileCards from "@/components/prospect/StatPercentileCards";
+import PercentileCards from "@/components/prospect/PercentileCards";
 import { useScoutingReport } from "@/hooks/useScoutingReport";
-import { useStatPercentiles } from "@/hooks/useStatPercentiles";
+import { usePlayerPercentiles } from "@/hooks/usePlayerPercentiles";
 import { formatHeight, formatForty, formatRAS } from "@/lib/utils";
 import { REPORTS_READY } from "@/lib/site";
 
@@ -17,7 +18,7 @@ interface RightPanelProps {
 
 export default function RightPanel({ prospect }: RightPanelProps) {
   const report = useScoutingReport(prospect?.id);
-  const percentiles = useStatPercentiles(prospect);
+  const percentiles = usePlayerPercentiles(prospect);
 
   if (!prospect) {
     return (
@@ -56,8 +57,9 @@ export default function RightPanel({ prospect }: RightPanelProps) {
           background: "var(--bg2)",
         }}
       >
-        <div className="flex items-start justify-between mb-2">
-          <div>
+        <div className="flex items-start gap-3 mb-2">
+          <Headshot prospect={prospect} size={48} />
+          <div className="flex-1 min-w-0">
             <h2
               className="text-lg font-bold leading-tight"
               style={{
@@ -147,7 +149,7 @@ export default function RightPanel({ prospect }: RightPanelProps) {
         </div>
       </div>
 
-      <StatPercentileCards
+      <PercentileCards
         percentiles={percentiles}
         boxClassName="p-4 border-b"
         boxStyle={{ borderColor: "var(--border)" }}

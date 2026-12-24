@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * College stats, headshots, listed size and conference for everyone on a class's
+ * College stats, player profiles, headshots, listed size and conference for everyone on a class's
  * consensus board, from the College Football Data API and ESPN's image server.
  * Run it after refresh-class.mjs, so players who just joined the board are covered.
  *
@@ -13,6 +13,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readProfiles } from "./player-profile.mjs";
 import { nameKey } from "./refresh-class.mjs";
 
 const args = process.argv.slice(2);
@@ -186,23 +187,26 @@ function save(file, data) {
 }
 
 const { prospects } = load("consensus.json");
-const [oldPlayers, oldStats, oldHeadshots] = ["players.json", "stats.json", "headshots.json"].map(load);
+const [oldPlayers, oldStats, oldHeadshots, oldProfiles] = ["players.json", "stats.json", "headshots.json", "profile.json"].map(load);
 
 const conferences = new Map((await api(`/teams?year=${SEASON}`)).map((t) => [t.school, CONFERENCES[t.conference] ?? t.conference]));
 const onRoster = rosterMatcher(await api(`/roster?year=${SEASON}`));
 const wasOnRoster = rosterMatcher(await api(`/roster?year=${SEASON - 1}`));
 
 const players = {};
+const people = [];
 const missing = [];
 const owners = new Map();
 for (const prospect of prospects) {
-  const person = onRoster(prospect) ?? wasOnRoster(prospect);
+  const current = onRoster(prospect);
+  const person = current ?? wasOnRoster(prospect);
   const conference = conferences.get(apiSchool(prospect.school));
   if (!conference) console.log(`No conference found for ${prospect.school}`);
   if (!person) { missing.push(`${prospect.name} (#${prospect.rank}, ${prospect.position}, ${prospect.school})`); continue; }
   if (owners.has(person.id)) console.log(`Same player twice on the board? ${owners.get(person.id)} / ${prospect.name}`);
   owners.set(person.id, prospect.name);
   if (person.team !== apiSchool(prospect.school)) console.log(`Different school: ${prospect.name}, board ${prospect.school}, roster ${person.team}`);
+  people.push({ key: prospect.slug, id: person.id, position: prospect.position, team: current?.team });
   players[prospect.slug] = {
     id: person.id,
     conference,
@@ -230,9 +234,12 @@ for (const { slug, position } of prospects) {
   const years = Object.keys(statsByYear).map(Number);
   if (years.length) stats[slug] = { statsByYear, career: careerLine(Object.values(statsByYear)), mostRecentYear: Math.max(...years) };
 }
+const knownProfiles = everyoneKnown && Object.keys(oldProfiles).length ? oldProfiles : undefined;
+const profiles = await readProfiles(api, SEASON, people, knownProfiles);
 const headshots = await readHeadshots(players, oldHeadshots);
 console.log(`${Object.keys(stats).length} with stats, ${Object.keys(headshots).length} with a photo`);
 
 save("players.json", players);
 save("stats.json", stats);
+save("profile.json", profiles);
 save("headshots.json", headshots);

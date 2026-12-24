@@ -5,22 +5,25 @@
 import type { HistoricalMatch } from "@/app/players/[slug]/PastDraftComparisons";
 import type { PlayerStats } from "@/app/players/[slug]/StatsTab";
 import type { DraftResult, Prospect, ScoutingReport } from "@/types";
-import { getStatPercentiles } from "./percentiles";
+import { getPlayerPercentiles, type ProfileData } from "./percentiles";
 import { PROSPECTS as PROSPECTS_2026 } from "./classes/2026/prospects";
 import { SCOUTING as REPORTS_2026 } from "./classes/2026/reports";
 import { PROSPECTS as PROSPECTS_2027 } from "./classes/2027/prospects";
 import { SCOUTING as REPORTS_2027 } from "./classes/2027/reports";
 import headshots2026 from "./classes/2026/headshots.json";
 import matches2026 from "./classes/2026/combine-matches.json";
+import profiles2026 from "./classes/2026/profile.json";
 import results2026 from "./classes/2026/draft-results.json";
 import stats2026 from "./classes/2026/stats.json";
 import headshots2027 from "./classes/2027/headshots.json";
+import profiles2027 from "./classes/2027/profile.json";
 import stats2027 from "./classes/2027/stats.json";
 
 interface DraftClass {
   prospects: Prospect[];
   reports: Record<string, ScoutingReport>;
   stats: Record<string, PlayerStats>;
+  profiles: Record<string, ProfileData>;
   headshots: Record<string, string>;
   /** The most similar past combine results. Empty until the combine has happened. */
   matches: Record<string, HistoricalMatch[]>;
@@ -34,6 +37,7 @@ const CLASSES: DraftClass[] = [
     prospects: PROSPECTS_2027,
     reports: REPORTS_2027,
     stats: stats2027 as unknown as Record<string, PlayerStats>,
+    profiles: profiles2027,
     headshots: headshots2027,
     matches: {},
     results: {},
@@ -42,6 +46,7 @@ const CLASSES: DraftClass[] = [
     prospects: PROSPECTS_2026,
     reports: REPORTS_2026,
     stats: stats2026 as unknown as Record<string, PlayerStats>,
+    profiles: profiles2026,
     headshots: headshots2026,
     matches: matches2026 as unknown as Record<string, HistoricalMatch[]>,
     results: results2026,
@@ -66,7 +71,7 @@ export function getPlayerPage(slug: string) {
     prospect,
     report: draftClass.reports[id] ?? null,
     stats: draftClass.stats[id] ?? null,
-    percentiles: getStatPercentiles(prospect, draftClass.prospects, draftClass.stats),
+    percentiles: getPlayerPercentiles(prospect, draftClass.prospects, draftClass.stats, draftClass.profiles),
     matches: draftClass.matches[id] ?? [],
     headshot: draftClass.headshots[id] ?? null,
     result: draftClass.results[id] ?? null,

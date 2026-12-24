@@ -1,0 +1,4312 @@
+{
+ "1": {
+  "efficiency": 0.549,
+  "opponents": 6.88,
+  "recruit": {
+   "rating": 0.7933,
+   "stars": 2
+  }
+ },
+ "2": {
+  "opponents": 5.27,
+  "recruit": {
+   "rating": 0.9209,
+   "stars": 4
+  }
+ },
+ "3": {
+  "opponents": 0.53,
+  "recruit": {
+   "rating": 0.9718,
+   "stars": 4
+  }
+ },
+ "4": {
+  "efficiency": 0.337,
+  "opponents": 3.87,
+  "recruit": {
+   "rating": 0.9634,
+   "stars": 4
+  }
+ },
+ "5": {
+  "opponents": 7.58
+ },
+ "6": {
+  "opponents": 5.27,
+  "recruit": {
+   "rating": 0.9937,
+   "stars": 5
+  }
+ },
+ "7": {
+  "opponents": 7.58,
+  "recruit": {
+   "rating": 0.9709,
+   "stars": 4
+  }
+ },
+ "8": {
+  "efficiency": 1.113,
+  "opponents": 5.27,
+  "recruit": {
+   "rating": 0.9728,
+   "stars": 4
+  }
+ },
+ "9": {
+  "opponents": 5.27,
+  "recruit": {
+   "rating": 0.9971,
+   "stars": 5
+  }
+ },
+ "10": {
+  "opponents": 7.17,
+  "recruit": {
+   "rating": 0.8752,
+   "stars": 3
+  }
+ },
+ "11": {
+  "opponents": 5.09,
+  "recruit": {
+   "rating": 0.9865,
+   "stars": 5
+  }
+ },
+ "12": {
+  "opponents": -0.08,
+  "recruit": {
+   "rating": 0.9564,
+   "stars": 4
+  }
+ },
+ "13": {
+  "efficiency": 0.607,
+  "opponents": 5.95,
+  "recruit": {
+   "rating": 0.9799,
+   "stars": 4
+  }
+ },
+ "14": {
+  "efficiency": 0.514,
+  "opponents": 3.85,
+  "recruit": {
+   "rating": 0.8637,
+   "stars": 3
+  }
+ },
+ "15": {
+  "opponents": 1.84,
+  "recruit": {
+   "rating": 0.8486,
+   "stars": 3
+  }
+ },
+ "16": {
+  "opponents": 4.46,
+  "recruit": {
+   "rating": 0.8796,
+   "stars": 3
+  }
+ },
+ "17": {
+  "efficiency": 0.565,
+  "opponents": 7.61,
+  "recruit": {
+   "rating": 0.9467,
+   "stars": 4
+  }
+ },
+ "18": {
+  "opponents": 7.61,
+  "recruit": {
+   "rating": 0.8647,
+   "stars": 3
+  }
+ },
+ "19": {
+  "opponents": 7.58,
+  "recruit": {
+   "rating": 0.8726,
+   "stars": 3
+  }
+ },
+ "20": {
+  "opponents": 4.05,
+  "recruit": {
+   "rating": 0.9655,
+   "stars": 4
+  }
+ },
+ "21": {
+  "opponents": 9.29,
+  "recruit": {
+   "rating": 0.996,
+   "stars": 5
+  }
+ },
+ "22": {
+  "opponents": 1.05,
+  "recruit": {
+   "rating": 0.9149,
+   "stars": 4
+  }
+ },
+ "23": {
+  "opponents": -0.08,
+  "recruit": {
+   "rating": 0.9458,
+   "stars": 4
+  }
+ },
+ "24": {
+  "efficiency": 0.794,
+  "opponents": 6.88,
+  "recruit": {
+   "rating": 0.9012,
+   "stars": 4
+  }
+ },
+ "25": {
+  "opponents": -8.93,
+  "recruit": {
+   "rating": 0.8467,
+   "stars": 3
+  }
+ },
+ "26": {
+  "opponents": 1.05,
+  "recruit": {
+   "rating": 0.9863,
+   "stars": 5
+  }
+ },
+ "27": {
+  "opponents": 1.05,
+  "recruit": {
+   "rating": 0.9764,
+   "stars": 4
+  }
+ },
+ "28": {
+  "opponents": 1.05,
+  "recruit": {
+   "rating": 0.9187,
+   "stars": 4
+  }
+ },
+ "30": {
+  "efficiency": 0.315,
+  "opponents": 9.29,
+  "recruit": {
+   "rating": 0.9883,
+   "stars": 5
+  }
+ },
+ "31": {
+  "opponents": 5.27,
+  "recruit": {
+   "rating": 0.9118,
+   "stars": 4
+  }
+ },
+ "32": {
+  "efficiency": 0.629,
+  "opponents": 1.42,
+  "recruit": {
+   "rating": 0.8644,
+   "stars": 3
+  }
+ },
+ "33": {
+  "opponents": 5.09,
+  "recruit": {
+   "rating": 0.9671,
+   "stars": 4
+  }
+ },
+ "34": {
+  "opponents": 1.84,
+  "recruit": {
+   "rating": 0.8963,
+   "stars": 4
+  }
+ },
+ "35": {
+  "opponents": 6.17,
+  "recruit": {
+   "rating": 0.8141,
+   "stars": 3
+  }
+ },
+ "36": {
+  "opponents": 3.85
+ },
+ "37": {
+  "opponents": 9.92,
+  "recruit": {
+   "rating": 0.8578,
+   "stars": 3
+  }
+ },
+ "38": {
+  "opponents": 2.52,
+  "recruit": {
+   "rating": 0.8456,
+   "stars": 3
+  }
+ },
+ "39": {
+  "opponents": 6.03,
+  "recruit": {
+   "rating": 0.8866,
+   "stars": 3
+  }
+ },
+ "40": {
+  "opponents": 7.61
+ },
+ "41": {
+  "opponents": -0.33
+ },
+ "42": {
+  "opponents": -6.62,
+  "recruit": {
+   "rating": 0.8467,
+   "stars": 3
+  }
+ },
+ "43": {
+  "opponents": 6.17,
+  "recruit": {
+   "rating": 0.9789,
+   "stars": 4
+  }
+ },
+ "44": {
+  "opponents": 6.03,
+  "recruit": {
+   "rating": 0.8915,
+   "stars": 4
+  }
+ },
+ "45": {
+  "opponents": 0.53,
+  "recruit": {
+   "rating": 0.889,
+   "stars": 3
+  }
+ },
+ "46": {
+  "opponents": 0.53,
+  "recruit": {
+   "rating": 0.9633,
+   "stars": 4
+  }
+ },
+ "47": {
+  "opponents": 5.09,
+  "recruit": {
+   "rating": 0.956,
+   "stars": 4
+  }
+ },
+ "48": {
+  "efficiency": 0.272,
+  "opponents": 3.87,
+  "recruit": {
+   "rating": 0.9207,
+   "stars": 4
+  }
+ },
+ "49": {
+  "opponents": 6.22,
+  "recruit": {
+   "rating": 0.9902,
+   "stars": 5
+  }
+ },
+ "50": {
+  "efficiency": 0.741,
+  "opponents": 1.84,
+  "recruit": {
+   "rating": 0.8493,
+   "stars": 3
+  }
+ },
+ "51": {
+  "efficiency": 0.536,
+  "opponents": 0.94,
+  "recruit": {
+   "rating": 0.8493,
+   "stars": 3
+  }
+ },
+ "52": {
+  "efficiency": 0.673,
+  "opponents": 2.72,
+  "recruit": {
+   "rating": 0.9267,
+   "stars": 4
+  }
+ },
+ "53": {
+  "opponents": 6.88,
+  "recruit": {
+   "rating": 0.8256,
+   "stars": 3
+  }
+ },
+ "54": {
+  "opponents": 6.02,
+  "recruit": {
+   "rating": 0.85,
+   "stars": 3
+  }
+ },
+ "55": {
+  "efficiency": 0.586,
+  "opponents": 9.29,
+  "recruit": {
+   "rating": 0.9125,
+   "stars": 4
+  }
+ },
+ "56": {
+  "opponents": 1.59
+ },
+ "57": {
+  "opponents": 7.17,
+  "recruit": {
+   "rating": 0.8196,
+   "stars": 3
+  }
+ },
+ "58": {
+  "opponents": 7.58
+ },
+ "59": {
+  "opponents": 6.98,
+  "recruit": {
+   "rating": 0.9789,
+   "stars": 4
+  }
+ },
+ "60": {
+  "opponents": 2.52,
+  "recruit": {
+   "rating": 0.885,
+   "stars": 3
+  }
+ },
+ "61": {
+  "opponents": 3.94,
+  "recruit": {
+   "rating": 0.8785,
+   "stars": 3
+  }
+ },
+ "62": {
+  "opponents": 3.85,
+  "recruit": {
+   "rating": 0.8556,
+   "stars": 3
+  }
+ },
+ "63": {
+  "opponents": -0.52,
+  "recruit": {
+   "rating": 0.8315,
+   "stars": 3
+  }
+ },
+ "64": {
+  "opponents": 0.71
+ },
+ "65": {
+  "opponents": 1.42,
+  "recruit": {
+   "rating": 0.8956,
+   "stars": 4
+  }
+ },
+ "66": {
+  "efficiency": 0.482,
+  "opponents": 1.05,
+  "recruit": {
+   "rating": 0.9731,
+   "stars": 4
+  }
+ },
+ "67": {
+  "efficiency": 0.152,
+  "opponents": 8.58,
+  "recruit": {
+   "rating": 0.7956,
+   "stars": 2
+  }
+ },
+ "68": {
+  "efficiency": 0.569,
+  "opponents": 5.09
+ },
+ "69": {
+  "efficiency": 0.63,
+  "opponents": 3.87,
+  "recruit": {
+   "rating": 0.8296,
+   "stars": 3
+  }
+ },
+ "70": {
+  "opponents": 0.55,
+  "recruit": {
+   "rating": 0.8856,
+   "stars": 3
+  }
+ },
+ "71": {
+  "opponents": 4.46,
+  "recruit": {
+   "rating": 0.9869,
+   "stars": 5
+  }
+ },
+ "72": {
+  "opponents": 4.05,
+  "recruit": {
+   "rating": 0.8903,
+   "stars": 4
+  }
+ },
+ "73": {
+  "opponents": 2.09
+ },
+ "74": {
+  "opponents": 0.09,
+  "recruit": {
+   "rating": 0.8593,
+   "stars": 3
+  }
+ },
+ "75": {
+  "efficiency": 0.444,
+  "opponents": 5.27,
+  "recruit": {
+   "rating": 0.8522,
+   "stars": 3
+  }
+ },
+ "76": {
+  "efficiency": 0.429,
+  "opponents": -2.03
+ },
+ "77": {
+  "opponents": 0.53,
+  "recruit": {
+   "rating": 0.8926,
+   "stars": 4
+  }
+ },
+ "78": {
+  "opponents": 6.03,
+  "recruit": {
+   "rating": 0.9073,
+   "stars": 4
+  }
+ },
+ "79": {
+  "efficiency": 0.785,
+  "opponents": 6.88
+ },
+ "80": {
+  "opponents": 5.27,
+  "recruit": {
+   "rating": 0.9363,
+   "stars": 4
+  }
+ },
+ "81": {
+  "efficiency": 0.619,
+  "opponents": -11.17,
+  "recruit": {
+   "rating": 0.8578,
+   "stars": 3
+  }
+ },
+ "82": {
+  "opponents": 5.95,
+  "recruit": {
+   "rating": 0.9322,
+   "stars": 4
+  }
+ },
+ "83": {
+  "opponents": 1.84,
+  "recruit": {
+   "rating": 0.8993,
+   "stars": 4
+  }
+ },
+ "84": {
+  "opponents": 6.03
+ },
+ "85": {
+  "efficiency": 0.205,
+  "opponents": 7.17,
+  "recruit": {
+   "rating": 0.9624,
+   "stars": 4
+  }
+ },
+ "86": {
+  "opponents": 6.98,
+  "recruit": {
+   "rating": 0.9519,
+   "stars": 4
+  }
+ },
+ "87": {
+  "efficiency": 1.108
+ },
+ "88": {
+  "opponents": 8.58,
+  "recruit": {
+   "rating": 0.8348,
+   "stars": 3
+  }
+ },
+ "89": {
+  "opponents": 0.06,
+  "recruit": {
+   "rating": 0.8685,
+   "stars": 3
+  }
+ },
+ "90": {
+  "opponents": 0.71,
+  "recruit": {
+   "rating": 0.8858,
+   "stars": 3
+  }
+ },
+ "91": {
+  "opponents": 5.09,
+  "recruit": {
+   "rating": 0.9577,
+   "stars": 4
+  }
+ },
+ "92": {
+  "opponents": 6.22,
+  "recruit": {
+   "rating": 0.9796,
+   "stars": 4
+  }
+ },
+ "93": {
+  "opponents": 4.46,
+  "recruit": {
+   "rating": 0.8962,
+   "stars": 4
+  }
+ },
+ "94": {
+  "opponents": 1.69,
+  "recruit": {
+   "rating": 0.9,
+   "stars": 4
+  }
+ },
+ "95": {
+  "opponents": 4.05,
+  "recruit": {
+   "rating": 0.8607,
+   "stars": 3
+  }
+ },
+ "96": {
+  "efficiency": 0.347,
+  "opponents": 1.42,
+  "recruit": {
+   "rating": 0.8848,
+   "stars": 3
+  }
+ },
+ "97": {
+  "efficiency": 0.292,
+  "opponents": 6.03,
+  "recruit": {
+   "rating": 0.8644,
+   "stars": 3
+  }
+ },
+ "98": {
+  "opponents": 7.31,
+  "recruit": {
+   "rating": 0.8737,
+   "stars": 3
+  }
+ },
+ "99": {
+  "opponents": 3.94,
+  "recruit": {
+   "rating": 0.9127,
+   "stars": 4
+  }
+ },
+ "100": {
+  "opponents": 9.92,
+  "recruit": {
+   "rating": 0.9103,
+   "stars": 4
+  }
+ },
+ "101": {
+  "opponents": 6.17,
+  "recruit": {
+   "rating": 0.8859,
+   "stars": 3
+  }
+ },
+ "102": {
+  "opponents": 1.44,
+  "recruit": {
+   "rating": 0.8696,
+   "stars": 3
+  }
+ },
+ "103": {
+  "opponents": 9.29,
+  "recruit": {
+   "rating": 0.9744,
+   "stars": 4
+  }
+ },
+ "104": {
+  "opponents": 9.92,
+  "recruit": {
+   "rating": 0.8693,
+   "stars": 3
+  }
+ },
+ "105": {
+  "opponents": 9.29,
+  "recruit": {
+   "rating": 0.9932,
+   "stars": 5
+  }
+ },
+ "106": {
+  "opponents": 1.44,
+  "recruit": {
+   "rating": 0.8541,
+   "stars": 3
+  }
+ },
+ "108": {
+  "efficiency": 0.223,
+  "opponents": 3.01,
+  "recruit": {
+   "rating": 0.8641,
+   "stars": 3
+  }
+ },
+ "109": {
+  "efficiency": 0.819,
+  "opponents": 5.95,
+  "recruit": {
+   "rating": 0.8941,
+   "stars": 4
+  }
+ },
+ "110": {
+  "efficiency": 0.28,
+  "opponents": 5.85,
+  "recruit": {
+   "rating": 0.9018,
+   "stars": 4
+  }
+ },
+ "111": {
+  "opponents": 1.59,
+  "recruit": {
+   "rating": 0.8326,
+   "stars": 3
+  }
+ },
+ "112": {
+  "efficiency": 0.831,
+  "opponents": 5.55,
+  "recruit": {
+   "rating": 0.9476,
+   "stars": 4
+  }
+ },
+ "113": {
+  "opponents": 5.09,
+  "recruit": {
+   "rating": 0.9874,
+   "stars": 5
+  }
+ },
+ "114": {
+  "efficiency": 0.218,
+  "opponents": 4.46,
+  "recruit": {
+   "rating": 0.9852,
+   "stars": 5
+  }
+ },
+ "115": {
+  "efficiency": 0.381,
+  "opponents": 7.58,
+  "recruit": {
+   "rating": 0.9095,
+   "stars": 4
+  }
+ },
+ "116": {
+  "opponents": 2.52,
+  "recruit": {
+   "rating": 0.9536,
+   "stars": 4
+  }
+ },
+ "117": {
+  "opponents": 1.2,
+  "recruit": {
+   "rating": 0.8685,
+   "stars": 3
+  }
+ },
+ "118": {
+  "efficiency": 0.446,
+  "opponents": 3.12,
+  "recruit": {
+   "rating": 0.9402,
+   "stars": 4
+  }
+ },
+ "119": {
+  "opponents": 6.17
+ },
+ "120": {
+  "opponents": 4.88
+ },
+ "121": {
+  "efficiency": 0.591,
+  "opponents": 4.28,
+  "recruit": {
+   "rating": 0.78,
+   "stars": 2
+  }
+ },
+ "122": {
+  "opponents": -0.78,
+  "recruit": {
+   "rating": 0.8533,
+   "stars": 3
+  }
+ },
+ "123": {
+  "opponents": 1.69,
+  "recruit": {
+   "rating": 0.8896,
+   "stars": 3
+  }
+ },
+ "124": {
+  "opponents": 3.87,
+  "recruit": {
+   "rating": 0.9402,
+   "stars": 4
+  }
+ },
+ "125": {
+  "opponents": 1.42,
+  "recruit": {
+   "rating": 0.8544,
+   "stars": 3
+  }
+ },
+ "126": {
+  "opponents": 4.46,
+  "recruit": {
+   "rating": 0.8991,
+   "stars": 4
+  }
+ },
+ "127": {
+  "opponents": 7.17,
+  "recruit": {
+   "rating": 0.9948,
+   "stars": 5
+  }
+ },
+ "128": {
+  "opponents": 6.98,
+  "recruit": {
+   "rating": 0.9253,
+   "stars": 4
+  }
+ },
+ "129": {
+  "efficiency": 0.553,
+  "opponents": 3.87,
+  "recruit": {
+   "rating": 0.931,
+   "stars": 4
+  }
+ },
+ "130": {
+  "opponents": -2.78,
+  "recruit": {
+   "rating": 0.7833,
+   "stars": 2
+  }
+ },
+ "131": {
+  "opponents": 2.09,
+  "recruit": {
+   "rating": 0.8567,
+   "stars": 3
+  }
+ },
+ "132": {
+  "opponents": 6.17,
+  "recruit": {
+   "rating": 0.9048,
+   "stars": 4
+  }
+ },
+ "133": {
+  "opponents": 1.05,
+  "recruit": {
+   "rating": 0.9829,
+   "stars": 4
+  }
+ },
+ "134": {
+  "opponents": 7.58
+ },
+ "135": {
+  "efficiency": 0.66
+ },
+ "136": {
+  "efficiency": 0.778,
+  "opponents": 4.88,
+  "recruit": {
+   "rating": 0.8206,
+   "stars": 3
+  }
+ },
+ "137": {
+  "opponents": 9.29,
+  "recruit": {
+   "rating": 0.8826,
+   "stars": 3
+  }
+ },
+ "138": {
+  "opponents": 4.46,
+  "recruit": {
+   "rating": 0.9512,
+   "stars": 4
+  }
+ },
+ "139": {
+  "opponents": 9.92,
+  "recruit": {
+   "rating": 0.8763,
+   "stars": 3
+  }
+ },
+ "140": {
+  "opponents": 7.61
+ },
+ "141": {
+  "opponents": 4.38,
+  "recruit": {
+   "rating": 0.8556,
+   "stars": 3
+  }
+ },
+ "142": {
+  "opponents": 3.94,
+  "recruit": {
+   "rating": 0.8793,
+   "stars": 3
+  }
+ },
+ "143": {
+  "efficiency": 0.239,
+  "opponents": 4.46,
+  "recruit": {
+   "rating": 0.986,
+   "stars": 5
+  }
+ },
+ "144": {
+  "opponents": 3.94,
+  "recruit": {
+   "rating": 0.8956,
+   "stars": 4
+  }
+ },
+ "145": {
+  "opponents": 6.03,
+  "recruit": {
+   "rating": 0.9049,
+   "stars": 4
+  }
+ },
+ "146": {
+  "efficiency": -0.002,
+  "opponents": -2.23,
+  "recruit": {
+   "rating": 0.8994,
+   "stars": 4
+  }
+ },
+ "147": {
+  "efficiency": 0.061,
+  "opponents": 6.22,
+  "recruit": {
+   "rating": 0.83,
+   "stars": 3
+  }
+ },
+ "148": {
+  "opponents": 1.42,
+  "recruit": {
+   "rating": 0.908,
+   "stars": 4
+  }
+ },
+ "149": {
+  "opponents": 7.31,
+  "recruit": {
+   "rating": 0.9387,
+   "stars": 4
+  }
+ },
+ "150": {
+  "opponents": 7.61,
+  "recruit": {
+   "rating": 0.8322,
+   "stars": 3
+  }
+ },
+ "151": {
+  "efficiency": 0.544,
+  "opponents": 3.12
+ },
+ "152": {
+  "opponents": 2.52
+ },
+ "153": {
+  "efficiency": 0.401,
+  "opponents": 8.58,
+  "recruit": {
+   "rating": 0.8493,
+   "stars": 3
+  }
+ },
+ "154": {
+  "efficiency": 0.233,
+  "opponents": 4.46,
+  "recruit": {
+   "rating": 0.9385,
+   "stars": 4
+  }
+ },
+ "155": {
+  "opponents": 3.85,
+  "recruit": {
+   "rating": 0.8204,
+   "stars": 3
+  }
+ },
+ "156": {
+  "efficiency": 0.721,
+  "opponents": 1.59,
+  "recruit": {
+   "rating": 0.8904,
+   "stars": 4
+  }
+ },
+ "157": {
+  "opponents": 4.88,
+  "recruit": {
+   "rating": 0.8789,
+   "stars": 3
+  }
+ },
+ "158": {
+  "opponents": 9.29,
+  "recruit": {
+   "rating": 0.8933,
+   "stars": 4
+  }
+ },
+ "159": {
+  "opponents": 5.95,
+  "recruit": {
+   "rating": 0.9757,
+   "stars": 4
+  }
+ },
+ "160": {
+  "opponents": 7.61,
+  "recruit": {
+   "rating": 0.8456,
+   "stars": 3
+  }
+ },
+ "161": {
+  "efficiency": 0.607,
+  "opponents": 1.59
+ },
+ "162": {
+  "opponents": 6.88
+ },
+ "163": {
+  "opponents": 4.05,
+  "recruit": {
+   "rating": 0.8719,
+   "stars": 3
+  }
+ },
+ "164": {
+  "opponents": 6.17,
+  "recruit": {
+   "rating": 0.8653,
+   "stars": 3
+  }
+ },
+ "165": {
+  "opponents": 6.02
+ },
+ "166": {
+  "opponents": 6.17
+ },
+ "167": {
+  "opponents": 3.94,
+  "recruit": {
+   "rating": 0.887,
+   "stars": 3
+  }
+ },
+ "168": {
+  "efficiency": 0.553,
+  "opponents": 2.52,
+  "recruit": {
+   "rating": 0.9773,
+   "stars": 4
+  }
+ },
+ "169": {
+  "efficiency": 0.129,
+  "opponents": 7.31,
+  "recruit": {
+   "rating": 0.9378,
+   "stars": 4
+  }
+ },
+ "170": {
+  "opponents": 6.98,
+  "recruit": {
+   "rating": 0.9151,
+   "stars": 4
+  }
+ },
+ "171": {
+  "opponents": 9.92,
+  "recruit": {
+   "rating": 0.8315,
+   "stars": 3
+  }
+ },
+ "172": {
+  "efficiency": 0.209,
+  "opponents": 1.05,
+  "recruit": {
+   "rating": 0.9951,
+   "stars": 5
+  }
+ },
+ "173": {
+  "opponents": 6.17,
+  "recruit": {
+   "rating": 0.8852,
+   "stars": 3
+  }
+ },
+ "174": {
+  "efficiency": 0.404,
+  "opponents": -5.72,
+  "recruit": {
+   "rating": 0.8193,
+   "stars": 3
+  }
+ },
+ "175": {
+  "opponents": 6.17,
+  "recruit": {
+   "rating": 0.8422,
+   "stars": 3
+  }
+ },
+ "177": {
+  "opponents": 6.88
+ },
+ "178": {
+  "opponents": 1.44,
+  "recruit": {
+   "rating": 0.9018,
+   "stars": 4
+  }
+ },
+ "179": {
+  "opponents": 5.27,
+  "recruit": {
+   "rating": 0.9506,
+   "stars": 4
+  }
+ },
+ "180": {
+  "opponents": 9.92,
+  "recruit": {
+   "rating": 0.9578,
+   "stars": 4
+  }
+ },
+ "181": {
+  "efficiency": 0.17,
+  "opponents": 6.88
+ },
+ "182": {
+  "opponents": 6.22
+ },
+ "183": {
+  "opponents": -2.42,
+  "recruit": {
+   "rating": 0.8156,
+   "stars": 3
+  }
+ },
+ "184": {
+  "efficiency": 0.176,
+  "opponents": 6.98,
+  "recruit": {
+   "rating": 0.8815,
+   "stars": 3
+  }
+ },
+ "185": {
+  "opponents": 4.62
+ },
+ "186": {
+  "opponents": 6.88
+ },
+ "187": {
+  "efficiency": 0.485,
+  "opponents": 7.31,
+  "recruit": {
+   "rating": 0.9629,
+   "stars": 4
+  }
+ },
+ "188": {
+  "efficiency": 0.456,
+  "opponents": -0.08
+ },
+ "189": {
+  "efficiency": 0.451,
+  "opponents": 0.53,
+  "recruit": {
+   "rating": 0.8259,
+   "stars": 3
+  }
+ },
+ "190": {
+  "efficiency": 0.55,
+  "opponents": -2.42
+ },
+ "191": {
+  "efficiency": 0.658,
+  "opponents": 1.59
+ },
+ "192": {
+  "opponents": -8.81
+ },
+ "193": {
+  "opponents": 6.22
+ },
+ "194": {
+  "opponents": 9.29
+ },
+ "195": {
+  "opponents": 4.28
+ },
+ "196": {
+  "opponents": 7.58,
+  "recruit": {
+   "rating": 0.8541,
+   "stars": 3
+  }
+ },
+ "197": {
+  "efficiency": 0.677,
+  "opponents": 4.88,
+  "recruit": {
+   "rating": 0.8756,
+   "stars": 3
+  }
+ },
+ "198": {
+  "opponents": 3.87,
+  "recruit": {
+   "rating": 0.9548,
+   "stars": 4
+  }
+ },
+ "199": {
+  "opponents": 9.29,
+  "recruit": {
+   "rating": 0.9084,
+   "stars": 4
+  }
+ },
+ "200": {
+  "efficiency": 0.116,
+  "opponents": 1.05
+ },
+ "201": {
+  "opponents": 6.17,
+  "recruit": {
+   "rating": 0.8348,
+   "stars": 3
+  }
+ },
+ "202": {
+  "opponents": 7.58,
+  "recruit": {
+   "rating": 0.8183,
+   "stars": 3
+  }
+ },
+ "203": {
+  "opponents": 6.03
+ },
+ "204": {
+  "efficiency": 0.119,
+  "opponents": 6.17,
+  "recruit": {
+   "rating": 0.9652,
+   "stars": 4
+  }
+ },
+ "205": {
+  "efficiency": 0.689,
+  "opponents": 7.58,
+  "recruit": {
+   "rating": 0.8115,
+   "stars": 3
+  }
+ },
+ "206": {
+  "opponents": 6.03
+ },
+ "207": {
+  "opponents": 12.44
+ },
+ "208": {
+  "efficiency": 0.66,
+  "opponents": -2.71,
+  "recruit": {
+   "rating": 0.7859,
+   "stars": 2
+  }
+ },
+ "209": {
+  "efficiency": 0.49,
+  "opponents": -0.52,
+  "recruit": {
+   "rating": 0.8467,
+   "stars": 3
+  }
+ },
+ "210": {
+  "opponents": 6.22,
+  "recruit": {
+   "rating": 0.9944,
+   "stars": 5
+  }
+ },
+ "211": {
+  "opponents": -3.88
+ },
+ "212": {
+  "efficiency": 0.242,
+  "opponents": 3.12,
+  "recruit": {
+   "rating": 0.9392,
+   "stars": 4
+  }
+ },
+ "213": {
+  "opponents": 5.27
+ },
+ "214": {
+  "opponents": -2.23,
+  "recruit": {
+   "rating": 0.85,
+   "stars": 3
+  }
+ },
+ "215": {
+  "opponents": -12.34
+ },
+ "216": {
+  "efficiency": 0.137,
+  "opponents": -1.56
+ },
+ "217": {
+  "opponents": 7.61
+ },
+ "218": {
+  "efficiency": 0.688,
+  "opponents": 1.69
+ },
+ "219": {
+  "efficiency": 0.66,
+  "opponents": 9.92,
+  "recruit": {
+   "rating": 0.9369,
+   "stars": 4
+  }
+ },
+ "220": {
+  "opponents": 6.03
+ },
+ "221": {
+  "opponents": 5.27,
+  "recruit": {
+   "rating": 0.9477,
+   "stars": 4
+  }
+ },
+ "222": {
+  "opponents": 1.2,
+  "recruit": {
+   "rating": 0.8948,
+   "stars": 4
+  }
+ },
+ "223": {
+  "efficiency": 0.844,
+  "opponents": -1.07,
+  "recruit": {
+   "rating": 0.8918,
+   "stars": 4
+  }
+ },
+ "224": {
+  "opponents": 5.95
+ },
+ "225": {
+  "opponents": 0.53
+ },
+ "226": {
+  "efficiency": 0.597,
+  "opponents": 9.29
+ },
+ "227": {
+  "opponents": -0.08,
+  "recruit": {
+   "rating": 0.9587,
+   "stars": 4
+  }
+ },
+ "228": {
+  "opponents": 1.84,
+  "recruit": {
+   "rating": 0.903,
+   "stars": 4
+  }
+ },
+ "229": {
+  "efficiency": 0.119,
+  "opponents": 6.88,
+  "recruit": {
+   "rating": 0.8293,
+   "stars": 3
+  }
+ },
+ "230": {
+  "opponents": 6.03,
+  "recruit": {
+   "rating": 0.9483,
+   "stars": 4
+  }
+ },
+ "231": {
+  "opponents": 0.53
+ },
+ "232": {
+  "opponents": 9.29
+ },
+ "233": {
+  "efficiency": 0.082,
+  "opponents": 3.94
+ },
+ "234": {
+  "efficiency": 0.393,
+  "opponents": 6.02,
+  "recruit": {
+   "rating": 0.9219,
+   "stars": 4
+  }
+ },
+ "235": {
+  "opponents": 0.4,
+  "recruit": {
+   "rating": 0.8044,
+   "stars": 3
+  }
+ },
+ "236": {
+  "opponents": 1.2,
+  "recruit": {
+   "rating": 0.8411,
+   "stars": 3
+  }
+ },
+ "237": {
+  "efficiency": 0.243,
+  "opponents": 0.09,
+  "recruit": {
+   "rating": 0.84,
+   "stars": 3
+  }
+ },
+ "238": {
+  "opponents": 1.42,
+  "recruit": {
+   "rating": 0.8574,
+   "stars": 3
+  }
+ },
+ "240": {
+  "opponents": 5.95,
+  "recruit": {
+   "rating": 0.8656,
+   "stars": 3
+  }
+ },
+ "241": {
+  "efficiency": 0.605,
+  "opponents": 7.17,
+  "recruit": {
+   "rating": 0.9832,
+   "stars": 4
+  }
+ },
+ "242": {
+  "opponents": 6.88
+ },
+ "243": {
+  "opponents": -5.63
+ },
+ "244": {
+  "opponents": 5.09,
+  "recruit": {
+   "rating": 0.9698,
+   "stars": 4
+  }
+ },
+ "245": {
+  "opponents": 8.58,
+  "recruit": {
+   "rating": 0.8163,
+   "stars": 3
+  }
+ },
+ "246": {
+  "efficiency": 0.499,
+  "opponents": 4.62
+ },
+ "247": {
+  "opponents": -8.93
+ },
+ "248": {
+  "opponents": 8.58,
+  "recruit": {
+   "rating": 0.8815,
+   "stars": 3
+  }
+ },
+ "250": {
+  "opponents": -0.52
+ },
+ "251": {
+  "efficiency": 0.433,
+  "opponents": 0.53,
+  "recruit": {
+   "rating": 0.8859,
+   "stars": 3
+  }
+ },
+ "252": {
+  "opponents": 6.22,
+  "recruit": {
+   "rating": 0.8938,
+   "stars": 4
+  }
+ },
+ "253": {
+  "efficiency": 0.231,
+  "opponents": 7.17,
+  "recruit": {
+   "rating": 0.9586,
+   "stars": 4
+  }
+ },
+ "254": {
+  "opponents": 4.46,
+  "recruit": {
+   "rating": 0.9918,
+   "stars": 5
+  }
+ },
+ "255": {
+  "efficiency": -0.032,
+  "opponents": 9.29,
+  "recruit": {
+   "rating": 0.9628,
+   "stars": 4
+  }
+ },
+ "256": {
+  "opponents": 2.52,
+  "recruit": {
+   "rating": 0.9673,
+   "stars": 4
+  }
+ },
+ "257": {
+  "opponents": -0.08,
+  "recruit": {
+   "rating": 0.8933,
+   "stars": 4
+  }
+ },
+ "258": {
+  "opponents": 1.44,
+  "recruit": {
+   "rating": 0.8648,
+   "stars": 3
+  }
+ },
+ "259": {
+  "opponents": 2.18,
+  "recruit": {
+   "rating": 0.8955,
+   "stars": 4
+  }
+ },
+ "260": {
+  "opponents": 7.17,
+  "recruit": {
+   "rating": 0.8889,
+   "stars": 3
+  }
+ },
+ "261": {
+  "opponents": 5.85,
+  "recruit": {
+   "rating": 0.8719,
+   "stars": 3
+  }
+ },
+ "262": {
+  "opponents": 7.17,
+  "recruit": {
+   "rating": 0.8986,
+   "stars": 4
+  }
+ },
+ "263": {
+  "efficiency": 0.252,
+  "opponents": -3.52
+ },
+ "264": {
+  "efficiency": 0.283,
+  "opponents": 5.09,
+  "recruit": {
+   "rating": 0.887,
+   "stars": 3
+  }
+ },
+ "265": {
+  "opponents": 8.58,
+  "recruit": {
+   "rating": 0.9864,
+   "stars": 5
+  }
+ },
+ "266": {
+  "efficiency": 0.105,
+  "opponents": 6.03
+ },
+ "267": {
+  "efficiency": 0.691,
+  "opponents": 6.88
+ },
+ "268": {
+  "opponents": -3.88
+ },
+ "269": {
+  "efficiency": 0.398,
+  "opponents": 12.44
+ },
+ "270": {
+  "efficiency": 0.443,
+  "opponents": 7.17,
+  "recruit": {
+   "rating": 0.8663,
+   "stars": 3
+  }
+ },
+ "271": {
+  "opponents": 6.02,
+  "recruit": {
+   "rating": 0.8467,
+   "stars": 3
+  }
+ },
+ "272": {
+  "opponents": 4.28,
+  "recruit": {
+   "rating": 0.8933,
+   "stars": 4
+  }
+ },
+ "273": {
+  "efficiency": 0.647,
+  "opponents": 1.69
+ },
+ "274": {
+  "opponents": -1.07,
+  "recruit": {
+   "rating": 0.8511,
+   "stars": 3
+  }
+ },
+ "275": {
+  "efficiency": 0.319,
+  "opponents": 3.31,
+  "recruit": {
+   "rating": 0.817,
+   "stars": 3
+  }
+ },
+ "276": {
+  "opponents": -8.93,
+  "recruit": {
+   "rating": 0.8241,
+   "stars": 3
+  }
+ },
+ "277": {
+  "opponents": 5.09,
+  "recruit": {
+   "rating": 0.8293,
+   "stars": 3
+  }
+ },
+ "278": {
+  "opponents": 6.98
+ },
+ "279": {
+  "opponents": -2.78
+ },
+ "280": {
+  "efficiency": 0.259,
+  "opponents": 5.27,
+  "recruit": {
+   "rating": 0.863,
+   "stars": 3
+  }
+ },
+ "281": {
+  "opponents": -1.07,
+  "recruit": {
+   "rating": 0.8815,
+   "stars": 3
+  }
+ },
+ "282": {
+  "opponents": -0.33,
+  "recruit": {
+   "rating": 0.9609,
+   "stars": 4
+  }
+ },
+ "283": {
+  "opponents": 3.87,
+  "recruit": {
+   "rating": 0.973,
+   "stars": 4
+  }
+ },
+ "284": {
+  "efficiency": 0.348,
+  "opponents": 0.53,
+  "recruit": {
+   "rating": 0.9356,
+   "stars": 4
+  }
+ },
+ "285": {
+  "efficiency": 0.45,
+  "opponents": -1.07,
+  "recruit": {
+   "rating": 0.8978,
+   "stars": 4
+  }
+ },
+ "286": {
+  "opponents": 7.31,
+  "recruit": {
+   "rating": 0.8489,
+   "stars": 3
+  }
+ },
+ "287": {
+  "opponents": 3.01
+ },
+ "288": {
+  "opponents": 3.01,
+  "recruit": {
+   "rating": 0.9636,
+   "stars": 4
+  }
+ },
+ "289": {
+  "opponents": 6.03,
+  "recruit": {
+   "rating": 0.9887,
+   "stars": 5
+  }
+ },
+ "290": {
+  "efficiency": 0.514,
+  "opponents": 1.84
+ },
+ "291": {
+  "efficiency": 0.258,
+  "opponents": 0.94,
+  "recruit": {
+   "rating": 0.8252,
+   "stars": 3
+  }
+ },
+ "292": {
+  "efficiency": 0.342,
+  "opponents": -0.52,
+  "recruit": {
+   "rating": 0.9397,
+   "stars": 4
+  }
+ },
+ "293": {
+  "opponents": 6.22,
+  "recruit": {
+   "rating": 0.9365,
+   "stars": 4
+  }
+ },
+ "294": {
+  "opponents": 9.92,
+  "recruit": {
+   "rating": 0.8226,
+   "stars": 3
+  }
+ },
+ "295": {
+  "efficiency": 0.466,
+  "opponents": 12.44,
+  "recruit": {
+   "rating": 0.8719,
+   "stars": 3
+  }
+ },
+ "296": {
+  "opponents": -7.89
+ },
+ "297": {
+  "opponents": 4.28
+ },
+ "298": {
+  "opponents": 0.71,
+  "recruit": {
+   "rating": 0.8444,
+   "stars": 3
+  }
+ },
+ "299": {
+  "efficiency": 0.194,
+  "opponents": 7.61,
+  "recruit": {
+   "rating": 0.8148,
+   "stars": 3
+  }
+ },
+ "300": {
+  "efficiency": 0.583,
+  "opponents": -1.07,
+  "recruit": {
+   "rating": 0.9595,
+   "stars": 4
+  }
+ },
+ "301": {
+  "opponents": 3.31
+ },
+ "302": {
+  "opponents": 5.09,
+  "recruit": {
+   "rating": 0.9011,
+   "stars": 4
+  }
+ },
+ "303": {
+  "opponents": -5.63,
+  "recruit": {
+   "rating": 0.8422,
+   "stars": 3
+  }
+ },
+ "304": {
+  "opponents": -9.56,
+  "recruit": {
+   "rating": 0.8119,
+   "stars": 3
+  }
+ },
+ "305": {
+  "opponents": 9.92,
+  "recruit": {
+   "rating": 0.8356,
+   "stars": 3
+  }
+ },
+ "306": {
+  "opponents": 6.98
+ },
+ "307": {
+  "efficiency": 0.71,
+  "opponents": 4.88,
+  "recruit": {
+   "rating": 0.8841,
+   "stars": 3
+  }
+ },
+ "308": {
+  "opponents": 3.87,
+  "recruit": {
+   "rating": 0.8674,
+   "stars": 3
+  }
+ },
+ "309": {
+  "efficiency": 0.44,
+  "opponents": 5.06,
+  "recruit": {
+   "rating": 0.85,
+   "stars": 3
+  }
+ },
+ "310": {
+  "opponents": 6.03,
+  "recruit": {
+   "rating": 0.9578,
+   "stars": 4
+  }
+ },
+ "311": {
+  "opponents": -8.27
+ },
+ "312": {
+  "efficiency": 0.841,
+  "opponents": 7.61
+ },
+ "313": {
+  "efficiency": 0.501,
+  "opponents": 5.95,
+  "recruit": {
+   "rating": 0.8826,
+   "stars": 3
+  }
+ },
+ "314": {
+  "opponents": 12.44,
+  "recruit": {
+   "rating": 0.9379,
+   "stars": 4
+  }
+ },
+ "315": {
+  "efficiency": 0.562,
+  "opponents": 1.2,
+  "recruit": {
+   "rating": 0.8511,
+   "stars": 3
+  }
+ },
+ "316": {
+  "efficiency": 0.461,
+  "opponents": -11.17
+ },
+ "317": {
+  "efficiency": 0.176,
+  "opponents": -8.93,
+  "recruit": {
+   "rating": 0.9017,
+   "stars": 4
+  }
+ },
+ "318": {
+  "efficiency": 0.673,
+  "opponents": 5.09
+ },
+ "319": {
+  "opponents": 3.94,
+  "recruit": {
+   "rating": 0.9773,
+   "stars": 4
+  }
+ },
+ "320": {
+  "opponents": 0.4
+ },
+ "321": {
+  "efficiency": 0.401,
+  "opponents": 1.84
+ },
+ "322": {
+  "efficiency": 0.277,
+  "opponents": 3.94
+ },
+ "323": {
+  "efficiency": 0.052,
+  "opponents": 7.17
+ },
+ "324": {
+  "opponents": 0.06,
+  "recruit": {
+   "rating": 0.8478,
+   "stars": 3
+  }
+ },
+ "325": {
+  "opponents": 4.88
+ },
+ "326": {
+  "efficiency": 0.254,
+  "opponents": 6.42,
+  "recruit": {
+   "rating": 0.8964,
+   "stars": 4
+  }
+ },
+ "327": {
+  "opponents": 7.58,
+  "recruit": {
+   "rating": 0.9224,
+   "stars": 4
+  }
+ },
+ "328": {
+  "opponents": 5.27,
+  "recruit": {
+   "rating": 0.8404,
+   "stars": 3
+  }
+ },
+ "329": {
+  "efficiency": 0.108,
+  "opponents": 5.29,
+  "recruit": {
+   "rating": 0.8185,
+   "stars": 3
+  }
+ },
+ "330": {
+  "opponents": 7.31,
+  "recruit": {
+   "rating": 0.9049,
+   "stars": 4
+  }
+ },
+ "331": {
+  "opponents": 0.94,
+  "recruit": {
+   "rating": 0.8596,
+   "stars": 3
+  }
+ },
+ "332": {
+  "efficiency": 0.598,
+  "opponents": 6.03,
+  "recruit": {
+   "rating": 0.9378,
+   "stars": 4
+  }
+ },
+ "333": {
+  "opponents": 1.05,
+  "recruit": {
+   "rating": 0.8789,
+   "stars": 3
+  }
+ },
+ "334": {
+  "efficiency": -0.002,
+  "opponents": -2.71
+ },
+ "335": {
+  "opponents": 6.88,
+  "recruit": {
+   "rating": 0.8644,
+   "stars": 3
+  }
+ },
+ "336": {
+  "efficiency": 0.489,
+  "opponents": 2.72
+ },
+ "337": {
+  "opponents": 6.02
+ },
+ "338": {
+  "opponents": 3.31,
+  "recruit": {
+   "rating": 0.9703,
+   "stars": 4
+  }
+ },
+ "339": {
+  "opponents": -5.72,
+  "recruit": {
+   "rating": 0.8159,
+   "stars": 3
+  }
+ },
+ "340": {
+  "opponents": -8.88,
+  "recruit": {
+   "rating": 0.8951,
+   "stars": 4
+  }
+ },
+ "341": {
+  "opponents": 1.42,
+  "recruit": {
+   "rating": 0.8681,
+   "stars": 3
+  }
+ },
+ "342": {
+  "opponents": -1.07
+ },
+ "343": {
+  "efficiency": 0.407,
+  "opponents": 4.46,
+  "recruit": {
+   "rating": 0.8426,
+   "stars": 3
+  }
+ },
+ "344": {
+  "opponents": 6.17,
+  "recruit": {
+   "rating": 0.9001,
+   "stars": 4
+  }
+ },
+ "345": {
+  "opponents": 6.02,
+  "recruit": {
+   "rating": 0.8185,
+   "stars": 3
+  }
+ },
+ "346": {
+  "efficiency": 0.349,
+  "opponents": 3.01,
+  "recruit": {
+   "rating": 0.9129,
+   "stars": 4
+  }
+ },
+ "347": {
+  "opponents": 1.44,
+  "recruit": {
+   "rating": 0.8567,
+   "stars": 3
+  }
+ },
+ "348": {
+  "opponents": 1.05,
+  "recruit": {
+   "rating": 0.9921,
+   "stars": 5
+  }
+ },
+ "349": {
+  "efficiency": -0.058,
+  "opponents": -0.52,
+  "recruit": {
+   "rating": 0.8641,
+   "stars": 3
+  }
+ },
+ "350": {
+  "opponents": 7.58,
+  "recruit": {
+   "rating": 0.9274,
+   "stars": 4
+  }
+ },
+ "351": {
+  "opponents": -1.08
+ },
+ "352": {
+  "efficiency": 0.596,
+  "opponents": 4.38,
+  "recruit": {
+   "rating": 0.8667,
+   "stars": 3
+  }
+ },
+ "353": {
+  "opponents": 7.61
+ },
+ "354": {
+  "opponents": 5.09,
+  "recruit": {
+   "rating": 0.8,
+   "stars": 3
+  }
+ },
+ "355": {
+  "opponents": 4.62
+ },
+ "356": {
+  "opponents": 5.95,
+  "recruit": {
+   "rating": 0.8978,
+   "stars": 4
+  }
+ },
+ "357": {
+  "opponents": 2.52,
+  "recruit": {
+   "rating": 0.8903,
+   "stars": 4
+  }
+ },
+ "358": {
+  "opponents": 1.84,
+  "recruit": {
+   "rating": 0.9341,
+   "stars": 4
+  }
+ },
+ "359": {
+  "efficiency": 0.205,
+  "opponents": 0.94,
+  "recruit": {
+   "rating": 0.9663,
+   "stars": 4
+  }
+ },
+ "360": {
+  "efficiency": 0.462,
+  "opponents": 6.98,
+  "recruit": {
+   "rating": 0.9167,
+   "stars": 4
+  }
+ },
+ "361": {
+  "efficiency": 0.596,
+  "opponents": 3.87,
+  "recruit": {
+   "rating": 0.8511,
+   "stars": 3
+  }
+ },
+ "362": {
+  "opponents": 3.94
+ },
+ "363": {
+  "opponents": 9.29,
+  "recruit": {
+   "rating": 0.9723,
+   "stars": 4
+  }
+ },
+ "365": {
+  "efficiency": 0.572,
+  "opponents": 4.62,
+  "recruit": {
+   "rating": 0.901,
+   "stars": 4
+  }
+ },
+ "366": {
+  "opponents": 7.17,
+  "recruit": {
+   "rating": 0.8467,
+   "stars": 3
+  }
+ },
+ "368": {
+  "opponents": 6.42
+ },
+ "369": {
+  "efficiency": 0.483,
+  "opponents": 3.31,
+  "recruit": {
+   "rating": 0.9809,
+   "stars": 4
+  }
+ },
+ "370": {
+  "opponents": 3.94,
+  "recruit": {
+   "rating": 0.9503,
+   "stars": 4
+  }
+ },
+ "371": {
+  "opponents": 3.31,
+  "recruit": {
+   "rating": 0.8589,
+   "stars": 3
+  }
+ },
+ "372": {
+  "opponents": 4.05
+ },
+ "373": {
+  "efficiency": 0.315,
+  "opponents": -1.07,
+  "recruit": {
+   "rating": 0.9368,
+   "stars": 4
+  }
+ },
+ "374": {
+  "opponents": 6.03
+ },
+ "375": {
+  "opponents": 6.17,
+  "recruit": {
+   "rating": 0.8741,
+   "stars": 3
+  }
+ },
+ "376": {
+  "opponents": 6.98,
+  "recruit": {
+   "rating": 0.8589,
+   "stars": 3
+  }
+ },
+ "377": {
+  "opponents": -0.52,
+  "recruit": {
+   "rating": 0.9174,
+   "stars": 4
+  }
+ },
+ "378": {
+  "opponents": 8.58
+ },
+ "379": {
+  "efficiency": 0.432,
+  "opponents": 0.4,
+  "recruit": {
+   "rating": 0.9441,
+   "stars": 4
+  }
+ },
+ "380": {
+  "opponents": 2.52
+ },
+ "381": {
+  "efficiency": 0.166,
+  "opponents": -7.95,
+  "recruit": {
+   "rating": 0.8556,
+   "stars": 3
+  }
+ },
+ "382": {
+  "opponents": 7.17,
+  "recruit": {
+   "rating": 0.9646,
+   "stars": 4
+  }
+ },
+ "383": {
+  "efficiency": 0.224,
+  "opponents": 2.18,
+  "recruit": {
+   "rating": 0.8726,
+   "stars": 3
+  }
+ },
+ "384": {
+  "opponents": 12.44,
+  "recruit": {
+   "rating": 0.8865,
+   "stars": 3
+  }
+ },
+ "385": {
+  "opponents": 4.28,
+  "recruit": {
+   "rating": 0.8763,
+   "stars": 3
+  }
+ },
+ "386": {
+  "opponents": 6.98,
+  "recruit": {
+   "rating": 0.9612,
+   "stars": 4
+  }
+ },
+ "387": {
+  "opponents": 4.46
+ },
+ "389": {
+  "efficiency": 0.161,
+  "opponents": -7.88,
+  "recruit": {
+   "rating": 0.8837,
+   "stars": 3
+  }
+ },
+ "390": {
+  "opponents": 7.58
+ },
+ "391": {
+  "opponents": 0.55
+ },
+ "392": {
+  "opponents": 4.62
+ },
+ "393": {
+  "opponents": 7.31,
+  "recruit": {
+   "rating": 0.7794,
+   "stars": 2
+  }
+ },
+ "394": {
+  "opponents": 7.17,
+  "recruit": {
+   "rating": 0.8511,
+   "stars": 3
+  }
+ },
+ "395": {
+  "efficiency": 0.833,
+  "opponents": 8.58,
+  "recruit": {
+   "rating": 0.8685,
+   "stars": 3
+  }
+ },
+ "396": {
+  "opponents": 6.22,
+  "recruit": {
+   "rating": 0.9206,
+   "stars": 4
+  }
+ },
+ "397": {
+  "opponents": 3.01,
+  "recruit": {
+   "rating": 0.9713,
+   "stars": 4
+  }
+ },
+ "398": {
+  "opponents": 1.42
+ },
+ "399": {
+  "opponents": 4.62
+ },
+ "400": {
+  "opponents": 3.94
+ },
+ "401": {
+  "opponents": -6.34
+ },
+ "403": {
+  "opponents": 3.94,
+  "recruit": {
+   "rating": 0.8641,
+   "stars": 3
+  }
+ },
+ "404": {
+  "opponents": -8.26,
+  "recruit": {
+   "rating": 0.8315,
+   "stars": 3
+  }
+ },
+ "405": {
+  "opponents": 4.46
+ },
+ "406": {
+  "opponents": 12.71,
+  "recruit": {
+   "rating": 0.8685,
+   "stars": 3
+  }
+ },
+ "407": {
+  "opponents": 0.94,
+  "recruit": {
+   "rating": 0.8081,
+   "stars": 3
+  }
+ },
+ "408": {
+  "opponents": 1.42
+ },
+ "409": {
+  "opponents": 12.44,
+  "recruit": {
+   "rating": 0.8722,
+   "stars": 3
+  }
+ },
+ "410": {
+  "efficiency": 0.248,
+  "opponents": 5.58
+ },
+ "411": {
+  "opponents": 2.18,
+  "recruit": {
+   "rating": 0.8685,
+   "stars": 3
+  }
+ },
+ "412": {
+  "opponents": 0.53
+ },
+ "413": {
+  "opponents": -2.23
+ },
+ "414": {
+  "opponents": 1.69
+ },
+ "415": {
+  "opponents": 4.88,
+  "recruit": {
+   "rating": 0.8756,
+   "stars": 3
+  }
+ },
+ "416": {
+  "opponents": 4.05,
+  "recruit": {
+   "rating": 0.81,
+   "stars": 3
+  }
+ },
+ "417": {
+  "opponents": 5.58
+ },
+ "418": {
+  "opponents": 6.42,
+  "recruit": {
+   "rating": 0.83,
+   "stars": 3
+  }
+ },
+ "419": {
+  "opponents": 3.12,
+  "recruit": {
+   "rating": 0.8774,
+   "stars": 3
+  }
+ },
+ "420": {
+  "efficiency": 0.315,
+  "opponents": -7.88,
+  "recruit": {
+   "rating": 0.7883,
+   "stars": 2
+  }
+ },
+ "421": {
+  "opponents": 4.88
+ },
+ "422": {
+  "efficiency": 0.077,
+  "opponents": 5.09
+ },
+ "423": {
+  "opponents": 1.59,
+  "recruit": {
+   "rating": 0.8519,
+   "stars": 3
+  }
+ },
+ "424": {
+  "opponents": 4.46,
+  "recruit": {
+   "rating": 0.8711,
+   "stars": 3
+  }
+ },
+ "425": {
+  "opponents": -2.23,
+  "recruit": {
+   "rating": 0.8404,
+   "stars": 3
+  }
+ },
+ "426": {
+  "opponents": 5.95,
+  "recruit": {
+   "rating": 0.9841,
+   "stars": 5
+  }
+ },
+ "427": {
+  "opponents": 0.94,
+  "recruit": {
+   "rating": 0.8574,
+   "stars": 3
+  }
+ },
+ "428": {
+  "opponents": 0.53
+ },
+ "429": {
+  "efficiency": 0.364,
+  "opponents": 2.22
+ },
+ "430": {
+  "opponents": 1.42
+ },
+ "432": {
+  "opponents": 2.72,
+  "recruit": {
+   "rating": 0.825,
+   "stars": 3
+  }
+ },
+ "433": {
+  "efficiency": 0.611,
+  "opponents": 6.88,
+  "recruit": {
+   "rating": 0.9682,
+   "stars": 4
+  }
+ },
+ "434": {
+  "opponents": -0.08
+ },
+ "436": {
+  "opponents": 5.29,
+  "recruit": {
+   "rating": 0.8656,
+   "stars": 3
+  }
+ },
+ "437": {
+  "opponents": 0.94,
+  "recruit": {
+   "rating": 0.8237,
+   "stars": 3
+  }
+ },
+ "438": {
+  "efficiency": 0.21,
+  "opponents": 5.29,
+  "recruit": {
+   "rating": 0.9087,
+   "stars": 4
+  }
+ },
+ "439": {
+  "opponents": -6.62,
+  "recruit": {
+   "rating": 0.8226,
+   "stars": 3
+  }
+ },
+ "440": {
+  "efficiency": 0.309
+ },
+ "441": {
+  "opponents": 3.87,
+  "recruit": {
+   "rating": 0.9472,
+   "stars": 4
+  }
+ },
+ "442": {
+  "opponents": 5.29,
+  "recruit": {
+   "rating": 0.8685,
+   "stars": 3
+  }
+ },
+ "443": {
+  "efficiency": 0.303,
+  "opponents": -7
+ },
+ "444": {
+  "efficiency": 0.646,
+  "opponents": 5.55
+ },
+ "445": {
+  "efficiency": 0.35,
+  "opponents": 0.06,
+  "recruit": {
+   "rating": 0.8815,
+   "stars": 3
+  }
+ },
+ "447": {
+  "opponents": 5.06
+ },
+ "448": {
+  "efficiency": 0.265,
+  "opponents": -10.78,
+  "recruit": {
+   "rating": 0.8681,
+   "stars": 3
+  }
+ },
+ "449": {
+  "efficiency": 0.268,
+  "opponents": -7.89,
+  "recruit": {
+   "rating": 0.8526,
+   "stars": 3
+  }
+ },
+ "450": {
+  "efficiency": 0.377,
+  "opponents": -2.78
+ },
+ "451": {
+  "efficiency": 0.648,
+  "opponents": -5.36,
+  "recruit": {
+   "rating": 0.8422,
+   "stars": 3
+  }
+ },
+ "452": {
+  "opponents": 2.72,
+  "recruit": {
+   "rating": 0.8419,
+   "stars": 3
+  }
+ },
+ "453": {
+  "efficiency": 0.583
+ },
+ "454": {
+  "opponents": 0.94,
+  "recruit": {
+   "rating": 0.8289,
+   "stars": 3
+  }
+ },
+ "455": {
+  "opponents": 12.44,
+  "recruit": {
+   "rating": 0.8918,
+   "stars": 4
+  }
+ },
+ "456": {
+  "opponents": -3.52
+ },
+ "457": {
+  "opponents": 0.09,
+  "recruit": {
+   "rating": 0.8833,
+   "stars": 3
+  }
+ },
+ "458": {
+  "opponents": 6.02,
+  "recruit": {
+   "rating": 0.8244,
+   "stars": 3
+  }
+ },
+ "459": {
+  "opponents": -2.71,
+  "recruit": {
+   "rating": 0.9164,
+   "stars": 4
+  }
+ },
+ "460": {
+  "opponents": 1.42,
+  "recruit": {
+   "rating": 0.8819,
+   "stars": 3
+  }
+ },
+ "461": {
+  "opponents": 12.44
+ },
+ "462": {
+  "opponents": 1.05,
+  "recruit": {
+   "rating": 0.9745,
+   "stars": 4
+  }
+ },
+ "463": {
+  "opponents": 8.02,
+  "recruit": {
+   "rating": 0.9859,
+   "stars": 5
+  }
+ },
+ "464": {
+  "opponents": 4.62
+ },
+ "466": {
+  "opponents": 9.92,
+  "recruit": {
+   "rating": 0.8144,
+   "stars": 3
+  }
+ },
+ "467": {
+  "efficiency": 0.005,
+  "opponents": 1.69,
+  "recruit": {
+   "rating": 0.8315,
+   "stars": 3
+  }
+ },
+ "468": {
+  "opponents": 6.03,
+  "recruit": {
+   "rating": 0.8556,
+   "stars": 3
+  }
+ },
+ "469": {
+  "opponents": 12.71,
+  "recruit": {
+   "rating": 0.8411,
+   "stars": 3
+  }
+ },
+ "470": {
+  "opponents": -3.52
+ },
+ "472": {
+  "opponents": -7.85
+ },
+ "473": {
+  "opponents": -7.89,
+  "recruit": {
+   "rating": 0.8341,
+   "stars": 3
+  }
+ },
+ "474": {
+  "efficiency": 0.705,
+  "opponents": 6.02,
+  "recruit": {
+   "rating": 0.8459,
+   "stars": 3
+  }
+ },
+ "475": {
+  "opponents": 1.05,
+  "recruit": {
+   "rating": 0.986,
+   "stars": 5
+  }
+ },
+ "476": {
+  "efficiency": 0.265,
+  "opponents": -6.62,
+  "recruit": {
+   "rating": 0.9226,
+   "stars": 4
+  }
+ },
+ "477": {
+  "efficiency": 0.636,
+  "opponents": 7.58
+ },
+ "478": {
+  "opponents": 6.03,
+  "recruit": {
+   "rating": 0.86,
+   "stars": 3
+  }
+ },
+ "479": {
+  "opponents": -5.36
+ },
+ "480": {
+  "opponents": 7.17,
+  "recruit": {
+   "rating": 0.8715,
+   "stars": 3
+  }
+ },
+ "481": {
+  "opponents": 4.38
+ },
+ "482": {
+  "opponents": 12.71
+ },
+ "483": {
+  "opponents": 5.85
+ },
+ "484": {
+  "opponents": 8.02
+ },
+ "485": {
+  "opponents": 1.84,
+  "recruit": {
+   "rating": 0.8081,
+   "stars": 3
+  }
+ },
+ "486": {
+  "opponents": 3.85,
+  "recruit": {
+   "rating": 0.9134,
+   "stars": 4
+  }
+ },
+ "487": {
+  "opponents": 0.53,
+  "recruit": {
+   "rating": 0.8858,
+   "stars": 3
+  }
+ },
+ "488": {
+  "opponents": -1.07
+ },
+ "490": {
+  "opponents": -0.08
+ },
+ "491": {
+  "opponents": 0.71
+ },
+ "492": {
+  "opponents": -8.91
+ },
+ "493": {
+  "opponents": 4.05
+ },
+ "494": {
+  "opponents": -1.07,
+  "recruit": {
+   "rating": 0.9711,
+   "stars": 4
+  }
+ },
+ "495": {
+  "opponents": -10.76
+ },
+ "496": {
+  "recruit": {
+   "rating": 0.9098,
+   "stars": 4
+  }
+ },
+ "497": {
+  "opponents": 6.03,
+  "recruit": {
+   "rating": 0.9362,
+   "stars": 4
+  }
+ },
+ "498": {
+  "opponents": 3.12,
+  "recruit": {
+   "rating": 0.971,
+   "stars": 4
+  }
+ },
+ "499": {
+  "opponents": 6.17,
+  "recruit": {
+   "rating": 0.977,
+   "stars": 4
+  }
+ },
+ "500": {
+  "opponents": 4.88,
+  "recruit": {
+   "rating": 0.9404,
+   "stars": 4
+  }
+ },
+ "501": {
+  "efficiency": 0.191,
+  "opponents": 5.55,
+  "recruit": {
+   "rating": 0.958,
+   "stars": 4
+  }
+ },
+ "503": {
+  "opponents": 5.27,
+  "recruit": {
+   "rating": 0.9679,
+   "stars": 4
+  }
+ },
+ "504": {
+  "opponents": 1.84,
+  "recruit": {
+   "rating": 0.9031,
+   "stars": 4
+  }
+ },
+ "505": {
+  "opponents": 1.69,
+  "recruit": {
+   "rating": 0.942,
+   "stars": 4
+  }
+ },
+ "506": {
+  "opponents": 5.58,
+  "recruit": {
+   "rating": 0.9653,
+   "stars": 4
+  }
+ },
+ "507": {
+  "opponents": 3.87,
+  "recruit": {
+   "rating": 0.9236,
+   "stars": 4
+  }
+ },
+ "508": {
+  "opponents": 5.27,
+  "recruit": {
+   "rating": 0.9166,
+   "stars": 4
+  }
+ },
+ "509": {
+  "opponents": 5.55,
+  "recruit": {
+   "rating": 0.9448,
+   "stars": 4
+  }
+ },
+ "510": {
+  "opponents": 6.17,
+  "recruit": {
+   "rating": 0.9557,
+   "stars": 4
+  }
+ },
+ "511": {
+  "opponents": -0.33,
+  "recruit": {
+   "rating": 0.9362,
+   "stars": 4
+  }
+ },
+ "512": {
+  "opponents": 6.98,
+  "recruit": {
+   "rating": 0.9627,
+   "stars": 4
+  }
+ },
+ "513": {
+  "opponents": 3.87,
+  "recruit": {
+   "rating": 0.9339,
+   "stars": 4
+  }
+ },
+ "514": {
+  "opponents": 6.22,
+  "recruit": {
+   "rating": 0.9695,
+   "stars": 4
+  }
+ },
+ "515": {
+  "opponents": -7.89,
+  "recruit": {
+   "rating": 0.975,
+   "stars": 4
+  }
+ },
+ "516": {
+  "opponents": -3.88,
+  "recruit": {
+   "rating": 0.9656,
+   "stars": 4
+  }
+ },
+ "517": {
+  "recruit": {
+   "rating": 0.9121,
+   "stars": 4
+  }
+ },
+ "518": {
+  "opponents": 3.31,
+  "recruit": {
+   "rating": 0.8781,
+   "stars": 3
+  }
+ },
+ "519": {
+  "recruit": {
+   "rating": 0.8978,
+   "stars": 4
+  }
+ },
+ "520": {
+  "efficiency": 0.346,
+  "opponents": 2.72,
+  "recruit": {
+   "rating": 0.8744,
+   "stars": 3
+  }
+ },
+ "521": {
+  "efficiency": 0.008,
+  "opponents": -0.52,
+  "recruit": {
+   "rating": 0.8681,
+   "stars": 3
+  }
+ },
+ "522": {
+  "opponents": -0.78
+ },
+ "523": {
+  "opponents": 6.02
+ },
+ "524": {
+  "opponents": -8.45,
+  "recruit": {
+   "rating": 0.9889,
+   "stars": 5
+  }
+ },
+ "525": {
+  "opponents": 6.22,
+  "recruit": {
+   "rating": 0.99,
+   "stars": 5
+  }
+ },
+ "526": {
+  "opponents": 1.05,
+  "recruit": {
+   "rating": 0.9394,
+   "stars": 4
+  }
+ },
+ "527": {
+  "opponents": 3.01,
+  "recruit": {
+   "rating": 0.9701,
+   "stars": 4
+  }
+ },
+ "529": {
+  "opponents": -11.43,
+  "recruit": {
+   "rating": 0.9722,
+   "stars": 4
+  }
+ },
+ "530": {
+  "opponents": -0.78,
+  "recruit": {
+   "rating": 0.8593,
+   "stars": 3
+  }
+ },
+ "531": {
+  "opponents": -2.78,
+  "recruit": {
+   "rating": 0.9627,
+   "stars": 4
+  }
+ },
+ "532": {
+  "opponents": -0.08,
+  "recruit": {
+   "rating": 0.9512,
+   "stars": 4
+  }
+ },
+ "533": {
+  "opponents": -8.81,
+  "recruit": {
+   "rating": 0.9292,
+   "stars": 4
+  }
+ },
+ "534": {
+  "recruit": {
+   "rating": 0.8969,
+   "stars": 4
+  }
+ },
+ "535": {
+  "efficiency": 0.262,
+  "opponents": -8.45,
+  "recruit": {
+   "rating": 0.8976,
+   "stars": 4
+  }
+ },
+ "536": {
+  "efficiency": 0.204,
+  "opponents": -1.08
+ },
+ "537": {
+  "opponents": 6.42,
+  "recruit": {
+   "rating": 0.9046,
+   "stars": 4
+  }
+ },
+ "538": {
+  "opponents": 5.58,
+  "recruit": {
+   "rating": 0.9222,
+   "stars": 4
+  }
+ },
+ "539": {
+  "opponents": 3.31,
+  "recruit": {
+   "rating": 0.9531,
+   "stars": 4
+  }
+ },
+ "540": {
+  "opponents": 6.88,
+  "recruit": {
+   "rating": 0.9026,
+   "stars": 4
+  }
+ },
+ "541": {
+  "efficiency": 0.607,
+  "opponents": 5.85,
+  "recruit": {
+   "rating": 0.9706,
+   "stars": 4
+  }
+ },
+ "542": {
+  "opponents": -1.99,
+  "recruit": {
+   "rating": 0.9684,
+   "stars": 4
+  }
+ },
+ "543": {
+  "efficiency": 0.804,
+  "opponents": 3.12,
+  "recruit": {
+   "rating": 0.9687,
+   "stars": 4
+  }
+ },
+ "544": {
+  "efficiency": 0.06,
+  "recruit": {
+   "rating": 0.955,
+   "stars": 4
+  }
+ },
+ "545": {
+  "opponents": 6.03,
+  "recruit": {
+   "rating": 0.9709,
+   "stars": 4
+  }
+ },
+ "546": {
+  "opponents": 9.92,
+  "recruit": {
+   "rating": 0.8949,
+   "stars": 4
+  }
+ },
+ "547": {
+  "recruit": {
+   "rating": 0.9175,
+   "stars": 4
+  }
+ },
+ "548": {
+  "opponents": 5.55,
+  "recruit": {
+   "rating": 0.959,
+   "stars": 4
+  }
+ },
+ "549": {
+  "opponents": 5.09,
+  "recruit": {
+   "rating": 0.9758,
+   "stars": 4
+  }
+ },
+ "550": {
+  "opponents": 6.22,
+  "recruit": {
+   "rating": 0.8965,
+   "stars": 4
+  }
+ },
+ "551": {
+  "opponents": -13.56
+ },
+ "552": {
+  "efficiency": 0.281,
+  "opponents": -6.98,
+  "recruit": {
+   "rating": 0.8955,
+   "stars": 4
+  }
+ },
+ "553": {
+  "opponents": 12.71,
+  "recruit": {
+   "rating": 0.9395,
+   "stars": 4
+  }
+ },
+ "554": {
+  "opponents": 6.17,
+  "recruit": {
+   "rating": 0.9416,
+   "stars": 4
+  }
+ },
+ "555": {
+  "opponents": -0.08,
+  "recruit": {
+   "rating": 0.9124,
+   "stars": 4
+  }
+ },
+ "556": {
+  "opponents": 1.05,
+  "recruit": {
+   "rating": 0.8456,
+   "stars": 3
+  }
+ },
+ "557": {
+  "recruit": {
+   "rating": 0.8444,
+   "stars": 3
+  }
+ },
+ "558": {
+  "opponents": 1.84,
+  "recruit": {
+   "rating": 0.8256,
+   "stars": 3
+  }
+ },
+ "559": {
+  "opponents": 0.06
+ },
+ "560": {
+  "opponents": 2.72,
+  "recruit": {
+   "rating": 0.8726,
+   "stars": 3
+  }
+ },
+ "561": {
+  "opponents": -6.86,
+  "recruit": {
+   "rating": 0.8159,
+   "stars": 3
+  }
+ },
+ "562": {
+  "opponents": 0.06,
+  "recruit": {
+   "rating": 0.8815,
+   "stars": 3
+  }
+ },
+ "563": {
+  "opponents": 4.38,
+  "recruit": {
+   "rating": 0.8759,
+   "stars": 3
+  }
+ },
+ "564": {
+  "opponents": -1.08
+ },
+ "565": {
+  "opponents": 2.22,
+  "recruit": {
+   "rating": 0.82,
+   "stars": 3
+  }
+ },
+ "566": {
+  "efficiency": 0.181,
+  "recruit": {
+   "rating": 0.873,
+   "stars": 3
+  }
+ },
+ "567": {
+  "efficiency": 0.367,
+  "opponents": 5.06,
+  "recruit": {
+   "rating": 0.8415,
+   "stars": 3
+  }
+ },
+ "568": {
+  "efficiency": 0.3,
+  "opponents": -3.52,
+  "recruit": {
+   "rating": 0.867,
+   "stars": 3
+  }
+ },
+ "569": {
+  "efficiency": 0.268,
+  "opponents": -11.43,
+  "recruit": {
+   "rating": 0.8826,
+   "stars": 3
+  }
+ },
+ "570": {
+  "opponents": 3.98,
+  "recruit": {
+   "rating": 0.867,
+   "stars": 3
+  }
+ },
+ "571": {
+  "opponents": -3.88,
+  "recruit": {
+   "rating": 0.86,
+   "stars": 3
+  }
+ },
+ "572": {
+  "opponents": 3.94,
+  "recruit": {
+   "rating": 0.8611,
+   "stars": 3
+  }
+ },
+ "573": {
+  "recruit": {
+   "rating": 0.8333,
+   "stars": 3
+  }
+ },
+ "574": {
+  "opponents": -0.78,
+  "recruit": {
+   "rating": 0.8493,
+   "stars": 3
+  }
+ },
+ "575": {
+  "opponents": 6.03,
+  "recruit": {
+   "rating": 0.8819,
+   "stars": 3
+  }
+ },
+ "576": {
+  "opponents": 7.31,
+  "recruit": {
+   "rating": 0.8219,
+   "stars": 3
+  }
+ },
+ "577": {
+  "opponents": -0.78,
+  "recruit": {
+   "rating": 0.8415,
+   "stars": 3
+  }
+ },
+ "578": {
+  "opponents": -1.07,
+  "recruit": {
+   "rating": 0.8641,
+   "stars": 3
+  }
+ },
+ "579": {
+  "opponents": -6.34,
+  "recruit": {
+   "rating": 0.8837,
+   "stars": 3
+  }
+ },
+ "580": {
+  "opponents": 0.55,
+  "recruit": {
+   "rating": 0.8163,
+   "stars": 3
+  }
+ },
+ "581": {
+  "opponents": 7.31,
+  "recruit": {
+   "rating": 0.8541,
+   "stars": 3
+  }
+ },
+ "582": {
+  "opponents": 4.33,
+  "recruit": {
+   "rating": 0.7844,
+   "stars": 2
+  }
+ },
+ "583": {
+  "opponents": -3.52,
+  "recruit": {
+   "rating": 0.75,
+   "stars": 2
+  }
+ },
+ "584": {
+  "opponents": -5.08,
+  "recruit": {
+   "rating": 0.7933,
+   "stars": 2
+  }
+ },
+ "585": {
+  "opponents": 6.22,
+  "recruit": {
+   "rating": 0.7911,
+   "stars": 2
+  }
+ },
+ "590": {
+  "opponents": 3.12
+ },
+ "591": {
+  "opponents": 6.98,
+  "recruit": {
+   "rating": 0.9872,
+   "stars": 5
+  }
+ },
+ "592": {
+  "opponents": -8.26,
+  "recruit": {
+   "rating": 0.9992,
+   "stars": 5
+  }
+ },
+ "593": {
+  "opponents": 4.88,
+  "recruit": {
+   "rating": 0.9851,
+   "stars": 5
+  }
+ },
+ "594": {
+  "recruit": {
+   "rating": 0.9652,
+   "stars": 4
+  }
+ },
+ "595": {
+  "opponents": -7,
+  "recruit": {
+   "rating": 0.9583,
+   "stars": 4
+  }
+ },
+ "596": {
+  "efficiency": 0.241,
+  "opponents": 4.46
+ },
+ "597": {
+  "opponents": -7,
+  "recruit": {
+   "rating": 0.8932,
+   "stars": 4
+  }
+ },
+ "598": {
+  "efficiency": 0.248,
+  "opponents": 3.85,
+  "recruit": {
+   "rating": 0.9056,
+   "stars": 4
+  }
+ },
+ "599": {
+  "opponents": 6.17,
+  "recruit": {
+   "rating": 0.9391,
+   "stars": 4
+  }
+ },
+ "600": {
+  "opponents": -8.65,
+  "recruit": {
+   "rating": 0.9442,
+   "stars": 4
+  }
+ },
+ "601": {
+  "recruit": {
+   "rating": 0.9624,
+   "stars": 4
+  }
+ },
+ "602": {
+  "opponents": 12.44,
+  "recruit": {
+   "rating": 0.9397,
+   "stars": 4
+  }
+ },
+ "603": {
+  "opponents": 3.85,
+  "recruit": {
+   "rating": 0.9812,
+   "stars": 4
+  }
+ },
+ "604": {
+  "efficiency": 0.457,
+  "opponents": -8.45,
+  "recruit": {
+   "rating": 0.9762,
+   "stars": 4
+  }
+ },
+ "605": {
+  "opponents": 1.05,
+  "recruit": {
+   "rating": 0.9536,
+   "stars": 4
+  }
+ },
+ "606": {
+  "opponents": -3.52,
+  "recruit": {
+   "rating": 0.9231,
+   "stars": 4
+  }
+ },
+ "607": {
+  "opponents": 12.44,
+  "recruit": {
+   "rating": 0.958,
+   "stars": 4
+  }
+ },
+ "608": {
+  "opponents": 6.88,
+  "recruit": {
+   "rating": 0.9012,
+   "stars": 4
+  }
+ },
+ "609": {
+  "opponents": 3.85,
+  "recruit": {
+   "rating": 0.9682,
+   "stars": 4
+  }
+ },
+ "610": {
+  "opponents": 3.98,
+  "recruit": {
+   "rating": 0.9615,
+   "stars": 4
+  }
+ },
+ "611": {
+  "opponents": 1.05,
+  "recruit": {
+   "rating": 0.9236,
+   "stars": 4
+  }
+ },
+ "612": {
+  "efficiency": 0.007,
+  "opponents": -9.73
+ },
+ "614": {
+  "efficiency": -0.091,
+  "opponents": -2.78,
+  "recruit": {
+   "rating": 0.9779,
+   "stars": 4
+  }
+ },
+ "615": {
+  "opponents": -8.91,
+  "recruit": {
+   "rating": 0.9442,
+   "stars": 4
+  }
+ },
+ "616": {
+  "efficiency": 0.36,
+  "opponents": -7.89,
+  "recruit": {
+   "rating": 0.957,
+   "stars": 4
+  }
+ },
+ "617": {
+  "opponents": 2.72,
+  "recruit": {
+   "rating": 0.9366,
+   "stars": 4
+  }
+ },
+ "618": {
+  "efficiency": 0.166,
+  "opponents": 1.42,
+  "recruit": {
+   "rating": 0.9497,
+   "stars": 4
+  }
+ },
+ "619": {
+  "opponents": 3.01,
+  "recruit": {
+   "rating": 0.9145,
+   "stars": 4
+  }
+ },
+ "620": {
+  "opponents": 2.22,
+  "recruit": {
+   "rating": 0.9809,
+   "stars": 4
+  }
+ },
+ "621": {
+  "opponents": -1.08,
+  "recruit": {
+   "rating": 0.9746,
+   "stars": 4
+  }
+ },
+ "622": {
+  "opponents": -8.81,
+  "recruit": {
+   "rating": 0.9672,
+   "stars": 4
+  }
+ },
+ "623": {
+  "opponents": -1.07,
+  "recruit": {
+   "rating": 0.9706,
+   "stars": 4
+  }
+ },
+ "624": {
+  "recruit": {
+   "rating": 0.9584,
+   "stars": 4
+  }
+ },
+ "625": {
+  "opponents": 4.33,
+  "recruit": {
+   "rating": 0.935,
+   "stars": 4
+  }
+ },
+ "626": {
+  "opponents": -1.07,
+  "recruit": {
+   "rating": 0.9407,
+   "stars": 4
+  }
+ },
+ "627": {
+  "opponents": 2.72,
+  "recruit": {
+   "rating": 0.9715,
+   "stars": 4
+  }
+ },
+ "628": {
+  "opponents": 5.27,
+  "recruit": {
+   "rating": 0.9707,
+   "stars": 4
+  }
+ },
+ "629": {
+  "opponents": 0.94,
+  "recruit": {
+   "rating": 0.9248,
+   "stars": 4
+  }
+ },
+ "630": {
+  "opponents": 5.29,
+  "recruit": {
+   "rating": 0.952,
+   "stars": 4
+  }
+ },
+ "631": {
+  "opponents": -8.81,
+  "recruit": {
+   "rating": 0.9178,
+   "stars": 4
+  }
+ },
+ "632": {
+  "opponents": -0.33,
+  "recruit": {
+   "rating": 0.8667,
+   "stars": 3
+  }
+ },
+ "633": {
+  "recruit": {
+   "rating": 0.9449,
+   "stars": 4
+  }
+ },
+ "634": {
+  "opponents": -5.63,
+  "recruit": {
+   "rating": 0.9396,
+   "stars": 4
+  }
+ },
+ "635": {
+  "opponents": -10.52,
+  "recruit": {
+   "rating": 0.8256,
+   "stars": 3
+  }
+ },
+ "636": {
+  "efficiency": 0.164
+ },
+ "637": {
+  "opponents": -7.65,
+  "recruit": {
+   "rating": 0.8204,
+   "stars": 3
+  }
+ },
+ "638": {
+  "opponents": 4.05,
+  "recruit": {
+   "rating": 0.8914,
+   "stars": 4
+  }
+ },
+ "639": {
+  "efficiency": 0.309,
+  "opponents": 4.88,
+  "recruit": {
+   "rating": 0.8815,
+   "stars": 3
+  }
+ },
+ "640": {
+  "opponents": -8.91
+ },
+ "641": {
+  "opponents": 0.06,
+  "recruit": {
+   "rating": 0.8574,
+   "stars": 3
+  }
+ },
+ "642": {
+  "efficiency": 0.561,
+  "opponents": 1.69,
+  "recruit": {
+   "rating": 0.87,
+   "stars": 3
+  }
+ },
+ "643": {
+  "opponents": 0.71,
+  "recruit": {
+   "rating": 0.9161,
+   "stars": 4
+  }
+ },
+ "644": {
+  "opponents": 6.03,
+  "recruit": {
+   "rating": 0.8337,
+   "stars": 3
+  }
+ },
+ "645": {
+  "opponents": -6.98,
+  "recruit": {
+   "rating": 0.8222,
+   "stars": 3
+  }
+ },
+ "646": {
+  "opponents": 2.52,
+  "recruit": {
+   "rating": 0.8833,
+   "stars": 3
+  }
+ },
+ "647": {
+  "opponents": -1.56,
+  "recruit": {
+   "rating": 0.8991,
+   "stars": 4
+  }
+ },
+ "648": {
+  "opponents": 1.69,
+  "recruit": {
+   "rating": 0.9439,
+   "stars": 4
+  }
+ },
+ "649": {
+  "efficiency": -0.046,
+  "opponents": -5.88,
+  "recruit": {
+   "rating": 0.8893,
+   "stars": 3
+  }
+ },
+ "650": {
+  "efficiency": 0.343,
+  "opponents": 1.44,
+  "recruit": {
+   "rating": 0.8793,
+   "stars": 3
+  }
+ },
+ "651": {
+  "opponents": 2.09,
+  "recruit": {
+   "rating": 0.8889,
+   "stars": 3
+  }
+ },
+ "652": {
+  "opponents": 4.28,
+  "recruit": {
+   "rating": 0.8281,
+   "stars": 3
+  }
+ },
+ "653": {
+  "opponents": 6.02,
+  "recruit": {
+   "rating": 0.8348,
+   "stars": 3
+  }
+ },
+ "654": {
+  "opponents": 2.72,
+  "recruit": {
+   "rating": 0.8411,
+   "stars": 3
+  }
+ },
+ "655": {
+  "efficiency": 0.363,
+  "opponents": 3.85,
+  "recruit": {
+   "rating": 0.8933,
+   "stars": 4
+  }
+ },
+ "657": {
+  "opponents": -10.13
+ },
+ "658": {
+  "opponents": -10.63,
+  "recruit": {
+   "rating": 0.7783,
+   "stars": 2
+  }
+ },
+ "661": {
+  "opponents": 9.92
+ },
+ "662": {
+  "opponents": 7.61
+ },
+ "663": {
+  "opponents": 7.58
+ },
+ "664": {
+  "efficiency": 0.194,
+  "opponents": 3.85,
+  "recruit": {
+   "rating": 0.917,
+   "stars": 4
+  }
+ },
+ "665": {
+  "opponents": 3.85
+ },
+ "666": {
+  "opponents": 3.31,
+  "recruit": {
+   "rating": 0.8763,
+   "stars": 3
+  }
+ },
+ "667": {
+  "opponents": -3.88,
+  "recruit": {
+   "rating": 0.9366,
+   "stars": 4
+  }
+ },
+ "668": {
+  "opponents": 4.05
+ },
+ "669": {
+  "opponents": -5.63
+ },
+ "670": {
+  "opponents": 8.58,
+  "recruit": {
+   "rating": 0.9124,
+   "stars": 4
+  }
+ },
+ "671": {
+  "opponents": 1.84,
+  "recruit": {
+   "rating": 0.9182,
+   "stars": 4
+  }
+ },
+ "672": {
+  "efficiency": 0.221,
+  "opponents": 6.17,
+  "recruit": {
+   "rating": 0.9515,
+   "stars": 4
+  }
+ },
+ "673": {
+  "recruit": {
+   "rating": 0.9549,
+   "stars": 4
+  }
+ },
+ "674": {
+  "opponents": 5.58,
+  "recruit": {
+   "rating": 0.9183,
+   "stars": 4
+  }
+ },
+ "675": {
+  "opponents": 6.03,
+  "recruit": {
+   "rating": 0.9168,
+   "stars": 4
+  }
+ },
+ "676": {
+  "opponents": 0.06
+ },
+ "677": {
+  "efficiency": 0.021,
+  "opponents": -10.63,
+  "recruit": {
+   "rating": 0.9165,
+   "stars": 4
+  }
+ },
+ "678": {
+  "opponents": 12.71,
+  "recruit": {
+   "rating": 0.9646,
+   "stars": 4
+  }
+ },
+ "679": {
+  "opponents": 3.01,
+  "recruit": {
+   "rating": 0.9748,
+   "stars": 4
+  }
+ },
+ "680": {
+  "opponents": -1.07,
+  "recruit": {
+   "rating": 0.9173,
+   "stars": 4
+  }
+ },
+ "681": {
+  "opponents": -7.65
+ },
+ "682": {
+  "efficiency": 0.117,
+  "opponents": 12.71,
+  "recruit": {
+   "rating": 0.9374,
+   "stars": 4
+  }
+ },
+ "683": {
+  "opponents": 1.42,
+  "recruit": {
+   "rating": 0.8781,
+   "stars": 3
+  }
+ },
+ "684": {
+  "opponents": -1.56,
+  "recruit": {
+   "rating": 0.867,
+   "stars": 3
+  }
+ },
+ "685": {
+  "opponents": 7.31,
+  "recruit": {
+   "rating": 0.8781,
+   "stars": 3
+  }
+ },
+ "686": {
+  "opponents": 4.46,
+  "recruit": {
+   "rating": 0.8622,
+   "stars": 3
+  }
+ },
+ "687": {
+  "opponents": 2.72,
+  "recruit": {
+   "rating": 0.863,
+   "stars": 3
+  }
+ },
+ "688": {
+  "opponents": -4.9
+ },
+ "689": {
+  "opponents": 3.31,
+  "recruit": {
+   "rating": 0.8859,
+   "stars": 3
+  }
+ },
+ "690": {
+  "opponents": 5.29,
+  "recruit": {
+   "rating": 0.8333,
+   "stars": 3
+  }
+ },
+ "692": {
+  "opponents": 6.02,
+  "recruit": {
+   "rating": 0.8422,
+   "stars": 3
+  }
+ },
+ "693": {
+  "recruit": {
+   "rating": 0.8444,
+   "stars": 3
+  }
+ },
+ "694": {
+  "opponents": 12.71,
+  "recruit": {
+   "rating": 0.9812,
+   "stars": 4
+  }
+ },
+ "695": {
+  "efficiency": 0.084,
+  "opponents": -6.98
+ },
+ "696": {
+  "opponents": 7.17,
+  "recruit": {
+   "rating": 0.8659,
+   "stars": 3
+  }
+ },
+ "697": {
+  "opponents": -1.56,
+  "recruit": {
+   "rating": 0.8563,
+   "stars": 3
+  }
+ },
+ "698": {
+  "recruit": {
+   "rating": 0.8596,
+   "stars": 3
+  }
+ },
+ "699": {
+  "opponents": 0.06,
+  "recruit": {
+   "rating": 0.8685,
+   "stars": 3
+  }
+ },
+ "700": {
+  "opponents": 0.06,
+  "recruit": {
+   "rating": 0.853,
+   "stars": 3
+  }
+ },
+ "701": {
+  "opponents": 5.58,
+  "recruit": {
+   "rating": 0.8837,
+   "stars": 3
+  }
+ },
+ "702": {
+  "opponents": -8.27,
+  "recruit": {
+   "rating": 0.8063,
+   "stars": 3
+  }
+ },
+ "704": {
+  "efficiency": 0.324,
+  "opponents": -5.36
+ },
+ "705": {
+  "opponents": 4.28
+ },
+ "706": {
+  "efficiency": 0.173,
+  "recruit": {
+   "rating": 0.9052,
+   "stars": 4
+  }
+ },
+ "707": {
+  "efficiency": 0.576,
+  "opponents": 5.29,
+  "recruit": {
+   "rating": 0.9089,
+   "stars": 4
+  }
+ },
+ "708": {
+  "recruit": {
+   "rating": 0.8959,
+   "stars": 4
+  }
+ },
+ "709": {
+  "efficiency": -0.154,
+  "opponents": 7.31,
+  "recruit": {
+   "rating": 0.8859,
+   "stars": 3
+  }
+ },
+ "710": {
+  "opponents": -1.56,
+  "recruit": {
+   "rating": 0.8611,
+   "stars": 3
+  }
+ },
+ "711": {
+  "opponents": -5.63,
+  "recruit": {
+   "rating": 0.8722,
+   "stars": 3
+  }
+ },
+ "712": {
+  "opponents": 3.85,
+  "recruit": {
+   "rating": 0.8752,
+   "stars": 3
+  }
+ },
+ "713": {
+  "opponents": 7.61,
+  "recruit": {
+   "rating": 0.8663,
+   "stars": 3
+  }
+ }
+}

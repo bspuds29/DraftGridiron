@@ -10,12 +10,12 @@ import { AFC_DIVS, NFC_DIVS, TEAMS, TEAM_ABBRS as ALL_ABBRS, TEAM_NAMES } from "
 import { DRAFT_YEAR, REPORTS_READY } from "@/lib/site";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
 import { useScoutingReport } from "@/hooks/useScoutingReport";
-import { useStatPercentiles } from "@/hooks/useStatPercentiles";
+import { usePlayerPercentiles } from "@/hooks/usePlayerPercentiles";
 import { CollegeLogo, TeamLogo } from "@/components/ui/Logos";
 import { BoltIcon, CloseIcon, PauseIcon, PlayIcon, RestartIcon, SkipIcon, SwapIcon } from "@/components/ui/icons";
 import PositionBadge from "@/components/ui/PositionBadge";
 import GradeBar from "@/components/ui/GradeBar";
-import StatPercentileCards from "@/components/prospect/StatPercentileCards";
+import PercentileCards from "@/components/prospect/PercentileCards";
 import {
   formatBroadJump, alpha, formatDay, formatHeight,
   formatForty,
@@ -1042,7 +1042,7 @@ export default function MockDraftPage() {
   });
 
   const report = useScoutingReport(previewProspect?.id);
-  const percentiles = useStatPercentiles(previewProspect);
+  const percentiles = usePlayerPercentiles(previewProspect);
   useEscapeKey(previewProspect !== null, () => setPreviewProspect(null));
 
   const myPicks = picks.filter((p) => p.prospect && userTeams.includes(p.teamAbbr));
@@ -2327,7 +2327,7 @@ export default function MockDraftPage() {
                   <div className="grid grid-cols-2 gap-6 p-8">
                     {/* Left: radar + percentiles */}
                     <div className="space-y-5">
-                      <StatPercentileCards
+                      <PercentileCards
                         percentiles={percentiles}
                         boxClassName="rounded-xl p-5"
                         boxStyle={{ background: "var(--panel)", border: "1px solid var(--border)" }}

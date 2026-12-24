@@ -3,6 +3,7 @@
 import { Prospect, SortField } from "@/types";
 import PositionBadge from "@/components/ui/PositionBadge";
 import GradeBar from "@/components/ui/GradeBar";
+import Headshot from "@/components/ui/Headshot";
 import { formatHeight, formatForty, formatRAS } from "@/lib/utils";
 import Link from "next/link";
 import { CollegeLogo, TeamLogo } from "@/components/ui/Logos";
@@ -99,27 +100,32 @@ export default function ProspectTable({
 
               {/* Name */}
               <td>
-                <Link
-                  href={`/players/${p.slug}`}
-                  className="font-semibold hover:text-accent transition-colors"
-                  style={{
-                    color: "var(--text)",
-                    fontFamily: "var(--font-barlow, sans-serif)",
-                    fontSize: "14px",
-                    letterSpacing: "0.02em",
-                  }}
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  {p.name}
-                </Link>
-                {p.conference && (
-                  <div
-                    className="text-xs"
-                    style={{ color: "var(--text3)", fontSize: "11px", letterSpacing: "0.05em" }}
-                  >
-                    {p.conference}
+                <div className="flex items-center gap-2.5">
+                  <Headshot prospect={p} />
+                  <div className="min-w-0">
+                    <Link
+                      href={`/players/${p.slug}`}
+                      className="font-semibold hover:text-accent transition-colors"
+                      style={{
+                        color: "var(--text)",
+                        fontFamily: "var(--font-barlow, sans-serif)",
+                        fontSize: "14px",
+                        letterSpacing: "0.02em",
+                      }}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      {p.name}
+                    </Link>
+                    {p.conference && (
+                      <div
+                        className="text-xs"
+                        style={{ color: "var(--text3)", fontSize: "11px", letterSpacing: "0.05em" }}
+                      >
+                        {p.conference}
+                      </div>
+                    )}
                   </div>
-                )}
+                </div>
               </td>
 
               {/* Position */}

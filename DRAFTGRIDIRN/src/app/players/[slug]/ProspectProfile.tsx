@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { DraftResult, Prospect, ScoutingReport } from "@/types";
-import type { StatPercentiles } from "@/lib/percentiles";
+import type { PlayerPercentiles } from "@/lib/percentiles";
 import { DRAFT_YEAR } from "@/lib/site";
 import { TEAM_NAMES } from "@/lib/teams";
 import {
@@ -19,7 +19,7 @@ import PositionBadge from "@/components/ui/PositionBadge";
 import GradeBar from "@/components/ui/GradeBar";
 import { CollegeLogo } from "@/components/ui/Logos";
 import ProspectNotes from "@/components/prospect/ProspectNotes";
-import StatPercentileCards from "@/components/prospect/StatPercentileCards";
+import PercentileCards from "@/components/prospect/PercentileCards";
 import StatsTab, { type PlayerStats } from "./StatsTab";
 import PastDraftComparisons, { type HistoricalMatch } from "./PastDraftComparisons";
 
@@ -30,7 +30,7 @@ interface Props {
   prospect: Prospect;
   report: ScoutingReport | null;
   stats: PlayerStats | null;
-  percentiles: StatPercentiles;
+  percentiles: PlayerPercentiles;
   matches: HistoricalMatch[];
   headshot: string | null;
   result: DraftResult | null;
@@ -301,7 +301,7 @@ export default function ProspectProfile({ prospect, report, stats, percentiles, 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
             {/* Left: radar + percentiles */}
             <div className="space-y-4 md:space-y-6">
-              <StatPercentileCards
+              <PercentileCards
                 percentiles={percentiles}
                 boxClassName="rounded-lg p-4 md:p-6"
                 boxStyle={{ background: "var(--panel)", border: "1px solid var(--border)" }}

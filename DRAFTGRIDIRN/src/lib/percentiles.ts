@@ -3,22 +3,35 @@ import { DRAFT_YEAR } from "@/lib/site";
 import type { Position, Prospect } from "@/types";
 
 /**
- * Percentiles worked out from real college stats: the player's last season before the draft
- * against everyone else at the position in the same draft class. Nothing here is an opinion,
- * so traits no stat measures (arm talent, leadership, footwork) have no number.
+ * Percentiles worked out from real data, against everyone else at the position in the same
+ * draft class. Nothing here is an opinion about film, so traits nobody measures (arm talent,
+ * leadership, footwork) have no number, and a part with no data is left out, never guessed.
  */
-export interface StatPercentile {
+export interface Percentile {
   label: string;
-  /** The stat itself, ready to show. */
-  detail: string;
+  /** What the number comes from, ready to show. */
+  detail?: string;
   /** Share of the other players at the position with a worse number, 0 to 100. */
   value: number;
 }
 
-export interface StatPercentiles {
-  metrics: StatPercentile[];
-  /** What the numbers mean, or why there are none. */
-  note: string;
+export interface PlayerPercentiles {
+  /** The parts of the graph: production, efficiency, competition, recruiting, athleticism. */
+  profile: Percentile[];
+  profileNote: string;
+  /** Every stat behind the production score. */
+  stats: Percentile[];
+  /** What the stat numbers mean, or why there are none. */
+  statsNote: string;
+}
+
+/** Written by scripts/player-profile.mjs. */
+export interface ProfileData {
+  /** Average predicted points added per play. */
+  efficiency?: number;
+  /** Average SP+ rating of the teams on the schedule. */
+  opponents?: number;
+  recruit?: { rating: number; stars: number };
 }
 
 type Line = Record<string, number | string | null | undefined>;
@@ -31,15 +44,22 @@ interface Metric {
   lowerIsBetter?: boolean;
 }
 
-const GROUP_NAMES: Partial<Record<Position, string>> = {
-  QB: "quarterbacks", RB: "running backs", WR: "receivers", TE: "tight ends", EDGE: "edge rushers", DL: "defensive linemen",
-  LB: "linebackers", CB: "cornerbacks", S: "safeties", K: "kickers", P: "punters",
+const GROUP_NAMES: Record<Position, string> = {
+  QB: "quarterbacks", RB: "running backs", WR: "receivers", TE: "tight ends",
+  OT: "offensive tackles", IOL: "interior linemen", EDGE: "edge rushers", DL: "defensive linemen",
+  LB: "linebackers", CB: "cornerbacks", S: "safeties", K: "kickers", P: "punters", LS: "long snappers",
 };
 
 /** Fewer players than this is not a comparison. */
 const MIN_GROUP = 8;
 
 const num = (line: Line, key: string) => (typeof line[key] === "number" ? line[key] : null);
+/** Several stats added up, or null when none is recorded. */
+const sum = (line: Line, keys: string[]) => {
+  const values = keys.map((key) => num(line, key)).filter((v) => v !== null);
+  const added = values.reduce((a, b) => a + b, 0);
+  return !values.length || (added === 0 && keys[0] === "qb_hurries") ? null : added;
+};
 const total = (label: string, key: string): Metric => ({ label, read: (line) => num(line, key) });
 
 /** made / tried, for players with at least `min` tries. */
@@ -68,7 +88,7 @@ const FRONT = [
   total("TFL", "tfl"),
   total("Tackles", "tackles"),
   // Some schools do not record hurries, and theirs come through as zero.
-  { label: "QB Hurries", read: (line: Line) => num(line, "qb_hurries") || null },
+  { label: "QB Hurries", read: (line: Line) => sum(line, ["qb_hurries"]) },
   total("PBU", "pbu"),
 ];
 const SECONDARY = [
@@ -120,44 +140,113 @@ const METRICS: Partial<Record<Position, Metric[]>> = {
   ],
 };
 
-export function getStatPercentiles(
+/**
+ * What counts as production: output only, because rates belong to efficiency.
+ * Each entry is one measure, adding up the stats it names.
+ */
+const PRODUCTION: Partial<Record<Position, { measures: string[][]; words: string }>> = {
+  QB: { measures: [["yards", "rush_yds"], ["tds", "rush_tds"]], words: "passing and rushing yards and touchdowns" },
+  RB: { measures: [["rush_yds"], ["rush_tds"], ["rec_yds"]], words: "rushing yards, rushing touchdowns and receiving yards" },
+  WR: { measures: [["receptions"], ["rec_yds"], ["rec_tds"]], words: "catches, yards and touchdowns" },
+  TE: { measures: [["receptions"], ["rec_yds"], ["rec_tds"]], words: "catches, yards and touchdowns" },
+  EDGE: { measures: [["sacks"], ["tfl"], ["qb_hurries"]], words: "sacks, tackles for loss and hurries" },
+  DL: { measures: [["sacks"], ["tfl"], ["tackles"]], words: "sacks, tackles for loss and tackles" },
+  LB: { measures: [["tackles"], ["tfl"], ["sacks"], ["pbu"]], words: "tackles, tackles for loss, sacks and passes broken up" },
+  CB: { measures: [["ints"], ["pbu"], ["tackles"]], words: "interceptions, passes broken up and tackles" },
+  S: { measures: [["ints"], ["pbu"], ["tackles"]], words: "interceptions, passes broken up and tackles" },
+  K: { measures: [["fgm"], ["fg_pct"]], words: "field goals made and accuracy" },
+};
+
+/** Combine drills, and whether a lower number is better. */
+const DRILLS: [keyof Prospect, boolean][] = [
+  ["forty_time", true], ["vertical_in", false], ["broad_jump_in", false], ["three_cone", true], ["shuttle", true],
+];
+const MIN_DRILLS = 2;
+const NO_DRILLS: Position[] = ["K", "P", "LS"];
+
+const average = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.length;
+
+/** Share of the others with a worse number, or null without a number or enough others. */
+function percentile(own: number | null, others: (number | null)[], lowerIsBetter = false): number | null {
+  const rest = others.filter((v) => v !== null);
+  if (own === null || rest.length < MIN_GROUP) return null;
+  return (rest.filter((v) => (lowerIsBetter ? v > own : v < own)).length / rest.length) * 100;
+}
+
+/** One score per player: the average of their percentiles in several measures. */
+function combined(group: Prospect[], measures: { read: (p: Prospect) => number | null; lowerIsBetter?: boolean }[], min: number) {
+  const values = measures.map(({ read }) => group.map(read));
+  return group.map((_, i) => {
+    const scores = measures
+      .map(({ lowerIsBetter }, m) => percentile(values[m][i], values[m].filter((_, other) => other !== i), lowerIsBetter))
+      .filter((v) => v !== null);
+    return scores.length >= min ? average(scores) : null;
+  });
+}
+
+export function getPlayerPercentiles(
   prospect: Prospect,
   prospects: Prospect[],
   stats: Record<string, PlayerStats>,
-): StatPercentiles {
+  profiles: Record<string, ProfileData>,
+): PlayerPercentiles {
   const { position } = prospect;
   const draftYear = prospect.draft_year ?? DRAFT_YEAR;
   const season = draftYear - 1;
-  const none = (note: string): StatPercentiles => ({ metrics: [], note });
+  const groupName = GROUP_NAMES[position];
+  const group = [prospect, ...prospects.filter((p) => p.position === position && p.id !== prospect.id)];
+  const metrics = METRICS[position] ?? [];
 
-  const metrics = METRICS[position];
-  if (!metrics) {
-    return none(position === "LS"
-      ? "Colleges don't publish individual stats for long snappers, so there is nothing to rank."
-      : "Colleges don't publish individual stats for offensive linemen, so there is nothing to rank.");
-  }
-  const lineOf = (id: string): Line | undefined => stats[id]?.statsByYear[season];
-  const line = lineOf(prospect.id);
-  if (!line) return none(`No stats recorded for the ${season} season.`);
-
-  const others = prospects
-    .filter((p) => p.position === position && p.id !== prospect.id)
-    .map((p) => lineOf(p.id))
-    .filter((l) => l !== undefined);
-  if (others.length < MIN_GROUP) {
-    return none(`Too few ${GROUP_NAMES[position]} in the ${draftYear} class have stats to compare them.`);
-  }
-
-  const ranked = metrics.flatMap(({ label, read, show = count, lowerIsBetter }): StatPercentile[] => {
-    const own = read(line);
-    const rest = others.map(read).filter((v) => v !== null);
-    if (own === null || rest.length < MIN_GROUP) return [];
-    const beaten = rest.filter((v) => (lowerIsBetter ? v > own : v < own)).length;
-    return [{ label, detail: show(own), value: Math.round((beaten / rest.length) * 100) }];
-  });
-  if (!ranked.length) return none(`Too few plays in ${season} to rank.`);
-  return {
-    metrics: ranked,
-    note: `${season} stats against ${others.length} other ${GROUP_NAMES[position]} in this class. 80 means better than 80% of them.`,
+  /** A percentile for the prospect, who is always first in the group. */
+  const score = (label: string, values: (number | null)[], detail?: string): Percentile[] => {
+    const value = percentile(values[0], values.slice(1));
+    return value === null ? [] : [{ label, detail, value: Math.round(value) }];
   };
+
+  const lineOf = (p: Prospect): Line | undefined => stats[p.id]?.statsByYear[season];
+  const read = (metric: Metric) => (p: Prospect) => {
+    const line = lineOf(p);
+    return line ? metric.read(line) : null;
+  };
+  const ranked = metrics.flatMap((metric): Percentile[] => {
+    const own = read(metric)(prospect);
+    const value = percentile(own, group.slice(1).map(read(metric)), metric.lowerIsBetter);
+    return own === null || value === null ? [] : [{ label: metric.label, detail: (metric.show ?? count)(own), value: Math.round(value) }];
+  });
+
+  const production = PRODUCTION[position];
+  const output = (production?.measures ?? []).map((keys) => ({
+    read: (p: Prospect) => { const line = lineOf(p); return line ? sum(line, keys) : null; },
+  }));
+  const data = profiles[prospect.id];
+  const signed = (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(1)}`;
+  const drills = DRILLS.map(([key, lowerIsBetter]) => ({ read: (p: Prospect) => (p[key] as number | undefined) ?? null, lowerIsBetter }));
+  const drillsDone = drills.filter((d) => d.read(prospect) !== null).length;
+  const profile = [
+    ...score("Production", combined(group, output, 1)),
+    ...score("Efficiency", group.map((p) => profiles[p.id]?.efficiency ?? null), data?.efficiency !== undefined ? `${data.efficiency.toFixed(2)} points added per play` : undefined),
+    ...score("Competition", group.map((p) => profiles[p.id]?.opponents ?? null), data?.opponents !== undefined ? `opponents rated ${signed(data.opponents)}` : undefined),
+    ...score("Recruiting", group.map((p) => profiles[p.id]?.recruit?.rating ?? null), data?.recruit && `${data.recruit.stars}-star, ${(data.recruit.rating * 100).toFixed(1)}`),
+    ...score("Athleticism", combined(group, drills, MIN_DRILLS), `${drillsDone} combine drills`),
+  ];
+
+  const compared = `Compared with the other ${groupName} in the ${draftYear} class. 80 means better than 80% of them. Parts with no data are left off.`;
+  const awaitingCombine = !NO_DRILLS.includes(position) && !prospects.some((p) => p.forty_time);
+  return {
+    profile,
+    profileNote: !profile.length
+      ? `There is not enough data on ${groupName} in the ${draftYear} class to compare them.`
+      : awaitingCombine ? `${compared} Athleticism joins after the combine.` : compared,
+    stats: ranked,
+    statsNote: ranked.length
+      ? `From the ${season} season.${production ? ` Production counts ${production.words}.` : ""}`
+      : noStatsReason(),
+  };
+
+  function noStatsReason() {
+    if (!metrics.length) return `Colleges don't publish individual stats for ${groupName}.`;
+    if (!lineOf(prospect)) return `No stats recorded for the ${season} season.`;
+    if (group.slice(1).filter(lineOf).length < MIN_GROUP) return `Too few ${groupName} in the ${draftYear} class have stats to compare them.`;
+    return `Too few plays in ${season} to rank.`;
+  }
 }

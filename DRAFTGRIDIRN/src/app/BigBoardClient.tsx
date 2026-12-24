@@ -10,6 +10,7 @@ import { DRAFT_YEAR } from "@/lib/site";
 import { alpha, downloadCsv, formatDay, getPositionColor, getGradeColor } from "@/lib/utils";
 import { useDaysUntilDraft } from "@/hooks/useDaysUntilDraft";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
+import Headshot from "@/components/ui/Headshot";
 import ProspectTable from "@/components/prospect/ProspectTable";
 import RightPanel from "@/components/prospect/RightPanel";
 import { ChevronDownIcon, ChevronUpIcon, CloseIcon, DownloadIcon, GripIcon, PencilIcon, UploadIcon } from "@/components/ui/icons";
@@ -668,6 +669,9 @@ export default function BigBoard() {
                     >
                       {p.position}
                     </span>
+
+                    {/* Photo, where there is room for it */}
+                    <div className="hidden sm:block"><Headshot prospect={p} size={32} /></div>
 
                     {/* Name */}
                     <span className="flex-1 text-sm font-semibold truncate" style={{ color: "var(--text)" }}>
