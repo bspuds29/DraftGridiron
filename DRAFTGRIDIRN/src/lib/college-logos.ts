@@ -1,6 +1,7 @@
 export const COLLEGE_LOGO_IDS: Record<string, number> = {
   Marshall: 276, "East Carolina": 151, Delaware: 48, Liberty: 2335, Louisiana: 309, "App State": 2026,
   "Georgia Southern": 290, "Kennesaw State": 338, "Middle Tennessee": 2393,
+  "Washington State": 265, "Northern Iowa": 2460, Chattanooga: 236, "Alabama State": 2011,
   Temple: 218,
   UAB: 5,
   Ohio: 195,

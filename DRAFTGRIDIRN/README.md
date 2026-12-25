@@ -30,6 +30,7 @@ npm run typecheck && npm run lint && npm run build
 | `src/lib/classes/<year>/pick-trades.json` | Who owns each traded pick, kept by hand. `draft-order.json` beside it is written by `refresh-order.mjs` |
 | `src/lib/pick-values.ts` | What picks are worth in a trade, for the mock draft and the trade calculator |
 | `src/lib/combine-history/` | Past combine results by position. After each draft, run `node scripts/build-combine-history.mjs` |
+| `src/lib/team-history.json` | Each team's last ten drafts. After each draft, run `node scripts/build-team-history.mjs` |
 | `src/lib/historical-data.ts` | Past draft classes used by Redraft |
 | `src/app/mock/MockClient.tsx` | Mock draft and trade logic |
 

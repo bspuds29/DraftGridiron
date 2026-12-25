@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProspectCard from "@/components/prospect/ProspectCard";
 import FollowTeam from "@/components/team/FollowTeam";
+import TeamHistory from "@/components/team/TeamHistory";
 import Facts, { type Fact } from "@/components/ui/Facts";
 import { TeamMark } from "@/components/ui/Logos";
 import ShareButton from "@/components/ui/ShareButton";
@@ -11,6 +12,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { GROUP_NAMES } from "@/lib/percentiles";
 import { DRAFT_YEAR } from "@/lib/site";
 import { ORDER_UPDATED, type TeamPick } from "@/lib/pick-values";
+import { getTeamHistory } from "@/lib/team-history";
 import { getTeamPage } from "@/lib/team-pages";
 import { NEEDS_UPDATED, splitTeamName, TEAM_NAMES, TEAMS, teamSlug } from "@/lib/teams";
 import { formatDay } from "@/lib/utils";
@@ -64,6 +66,7 @@ export default async function TeamPage({ params }: Props) {
   if (!data) notFound();
   const { team, summary, picks, fits, tradedAway, later, rivals } = data;
   const [city, nick] = splitTeamName(team.name);
+  const history = getTeamHistory(team.abbr);
   const early = picks.filter((p) => p.pick <= 100).length;
   const facts: Fact[] = [
     [`#${picks[0].pick}`, "first pick"],
@@ -140,6 +143,12 @@ export default async function TeamPage({ params }: Props) {
               </div>
             </div>
           ))}
+        </section>
+
+        <section>
+          <h2>The last {history.years.length} drafts</h2>
+          <p className={page.note}>What the {nick} did from {history.first} to {history.last}.</p>
+          <TeamHistory history={history} nick={nick} />
         </section>
 
         <section>
