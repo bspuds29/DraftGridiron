@@ -20,6 +20,7 @@ const NAV_ITEMS = [
 
 /** Behind "More" on a computer. Phones list every page. */
 const MORE_ITEMS = [
+  { href: "/this-or-that", label: "This or That" },
   { href: "/watch", label: "Who to Watch" },
   { href: "/trends", label: "Trends" },
   { href: "/trade", label: "Trade Calculator" },

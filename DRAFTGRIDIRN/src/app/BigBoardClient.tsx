@@ -1,13 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useMemo, useRef, useEffect } from "react";
 import {
   Prospect, SortField, Position, POSITIONS,
   OFFENSE_POSITIONS, DEFENSE_POSITIONS, SPECIAL_POSITIONS,
 } from "@/types";
 import { BOARD_SOURCES, SEED_PROSPECTS } from "@/lib/prospects-data";
+import { BOARD_KEY, BOARD_MESSAGE, boardLink, boardPictures, saveMyBoard, type BoardScope } from "@/lib/my-board";
 import { DRAFT_YEAR } from "@/lib/site";
-import { alpha, downloadCsv, formatDay, getPositionColor, ink, isoToday, getGradeColor } from "@/lib/utils";
+import { alpha, downloadCsv, formatDay, getPositionColor, ink, getGradeColor } from "@/lib/utils";
 import { useDaysUntilDraft } from "@/hooks/useDaysUntilDraft";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
 import Headshot from "@/components/ui/Headshot";
@@ -17,7 +19,7 @@ import MyTeamBar from "@/components/team/MyTeamBar";
 import MyTeamPicker from "@/components/team/MyTeamPicker";
 import { useMyTeam } from "@/hooks/useMyTeam";
 import type { MyTeamInfo } from "@/lib/team-pages";
-import SharePicture, { type PictureChoice } from "@/components/ui/SharePicture";
+import SharePicture from "@/components/ui/SharePicture";
 import PhoneMyBoardRow from "@/components/prospect/PhoneMyBoardRow";
 import ProspectTable from "@/components/prospect/ProspectTable";
 import RightPanel from "@/components/prospect/RightPanel";
@@ -25,7 +27,6 @@ import { ChevronDownIcon, ChevronUpIcon, CloseIcon, DownloadIcon, GripIcon, Penc
 
 type SideGroup = "ALL" | "OFFENSE" | "DEFENSE" | "SPECIAL";
 const GROUP_LABELS: Record<SideGroup, string> = { ALL: "All", OFFENSE: "Offense", DEFENSE: "Defense", SPECIAL: "Special teams" };
-type BoardScope = "ALL" | "TOP100" | "TOP50" | "TOP30";
 
 /** Parse one CSV row respecting double-quoted fields */
 function parseCSVRow(row: string): string[] {
@@ -66,7 +67,6 @@ const SCOPE_LABELS: { key: BoardScope; label: string; limit: number | null }[] =
 ];
 
 const HAS_RAS = SEED_PROSPECTS.some((p) => p.ras_score);
-const BOARD_KEY = `dg_myboard_${DRAFT_YEAR}`;
 const UPDATED = formatDay(BOARD_SOURCES.refreshed);
 
 export default function BigBoard({ teams }: { teams: MyTeamInfo[] }) {
@@ -113,14 +113,7 @@ export default function BigBoard({ teams }: { teams: MyTeamInfo[] }) {
   }, []);
 
   useEffect(() => {
-    if (myBoard.length > 0) {
-      try {
-        localStorage.setItem(BOARD_KEY, JSON.stringify({
-          scope: myBoardScope,
-          ids: myBoard.map((p) => p.id),
-        }));
-      } catch { /* ignore */ }
-    }
+    if (myBoard.length > 0) saveMyBoard(myBoardScope, myBoard.map((p) => p.id));
   }, [myBoard, myBoardScope]);
 
   function initMyBoard(scope: BoardScope) {
@@ -325,23 +318,6 @@ export default function BigBoard({ teams }: { teams: MyTeamInfo[] }) {
     setPosFilter(posFilter === pos ? null : pos);
   };
 
-  const boardSizes = [10, 20, 32].filter((size) => size <= myBoard.length);
-  const boardPictures: PictureChoice[] = (boardSizes.length ? boardSizes : [myBoard.length]).map((size) => ({
-    label: `Top ${size}`,
-    picture: () => ({
-      title: "My Big Board",
-      subtitle: `My top ${size} for the ${DRAFT_YEAR} NFL Draft`,
-      rows: myBoard.slice(0, size).map((player, i) => ({ number: i + 1, player })),
-    }),
-  }));
-  const boardMessage = `My ${DRAFT_YEAR} NFL Draft big board, made on Draft Gridiron.`;
-
-  const boardLink = async () => {
-    const { encodeBoard } = await import("@/lib/board-link");
-    const code = encodeBoard(myBoard, isoToday());
-    return code && `${window.location.origin}/board/${code}`;
-  };
-
   /** On phones the list can be scrolled far down when a filter shortens it. */
   const backToTop = () => window.scrollTo({ top: 0 });
 
@@ -396,6 +372,11 @@ export default function BigBoard({ teams }: { teams: MyTeamInfo[] }) {
                 </button>
               ))}
             </div>
+            <p className="mt-4 text-base leading-snug" style={{ color: "var(--text2)" }}>
+              Or play{" "}
+              <Link href="/this-or-that" className="font-bold underline underline-offset-4" style={{ color: "var(--accent)" }}>This or That</Link>
+              {" "}and get a board from 30 quick picks.
+            </p>
             {myBoard.length > 0 && (
               <button
                 onClick={() => { setMyBoardMode(true); setShowScopeModal(false); }}
@@ -532,9 +513,9 @@ export default function BigBoard({ teams }: { teams: MyTeamInfo[] }) {
             )}
           {myBoardMode && (
             <SharePicture
-              choices={boardPictures}
-              message={boardMessage}
-              link={boardLink}
+              choices={boardPictures(myBoard)}
+              message={BOARD_MESSAGE}
+              link={() => boardLink(myBoard)}
               whole="board"
               className="flex h-11 flex-shrink-0 items-center gap-2 rounded-lg px-4 text-[17px] font-bold"
               style={{ background: "var(--accent)", color: "var(--bg)" }}
@@ -673,9 +654,9 @@ export default function BigBoard({ teams }: { teams: MyTeamInfo[] }) {
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <SharePicture
-                choices={boardPictures}
-                message={boardMessage}
-                link={boardLink}
+                choices={boardPictures(myBoard)}
+                message={BOARD_MESSAGE}
+                link={() => boardLink(myBoard)}
                 whole="board"
                 className="flex items-center gap-1.5 rounded px-4 py-1.5 text-[15px] font-bold leading-tight"
                 style={{ background: "var(--accent)", color: "var(--bg)" }}

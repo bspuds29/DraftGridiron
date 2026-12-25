@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/compare`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/analytics`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${SITE_URL}/guess`, changeFrequency: "daily", priority: 0.8 },
+    { url: `${SITE_URL}/this-or-that`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/trade`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${SITE_URL}/combine`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/watch`, changeFrequency: "weekly", priority: 0.7 },
