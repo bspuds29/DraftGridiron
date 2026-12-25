@@ -3,6 +3,11 @@
   font-size: 16px; font-weight: 500; line-height: 1.4;
   background: #1e2f4a; color: #fff; transition: transform 0.18s ease-out;
 }
+.body { flex: 1; display: flex; flex-direction: column; }
+.star { position: absolute; right: 4px; top: 4px; }
+.star svg { box-sizing: content-box; padding: 7px; border-radius: 50%; background: rgb(0 0 0 / 0.5); }
+.star, .star:hover { color: #fff; }
+.star[aria-pressed="true"] { color: #ffd700; }
 .stage { position: relative; height: 168px; overflow: hidden; }
 .mark {
   position: absolute; right: -26px; top: -18px; width: 150px; height: 150px; max-width: none;

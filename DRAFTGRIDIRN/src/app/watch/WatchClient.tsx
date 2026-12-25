@@ -1,29 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import Headshot from "@/components/ui/Headshot";
 import { CollegeLogo } from "@/components/ui/Logos";
+import { useHour } from "@/hooks/useHour";
 import type { BowlGame } from "@/lib/bowls";
+import { gameDate, gameDay, gameTime, isLeft } from "@/lib/game-time";
 import { DRAFT_YEAR } from "@/lib/site";
 import styles from "./watch.module.css";
 
-const HOUR_MS = 3_600_000;
-/** A game is dropped from the list once it is surely over. */
-const GAME_HOURS = 4;
 const SHOWN = 4;
-const ZONE = "America/New_York";
-
-const dayOf = (start: string) => new Intl.DateTimeFormat("en-CA", { timeZone: ZONE }).format(new Date(start));
-const dayName = (start: string) => new Intl.DateTimeFormat("en-US", { timeZone: ZONE, weekday: "long", month: "long", day: "numeric" }).format(new Date(start));
-const time = (start: string) => `${new Intl.DateTimeFormat("en-US", { timeZone: ZONE, hour: "numeric", minute: "2-digit" }).format(new Date(start)).replace(":00", "")} ET`;
-
-function onReturn(update: () => void) {
-  document.addEventListener("visibilitychange", update);
-  return () => document.removeEventListener("visibilitychange", update);
-}
-/** The hour it is now, or 0 while the page is made on the server, which cannot know when it will be read. */
-const useHour = () => useSyncExternalStore(onReturn, () => Math.floor(Date.now() / HOUR_MS), () => 0);
 
 const early = (game: BowlGame, top: number) => game.teams.flatMap((t) => t.players).filter((p) => p.overall_rank <= top).length;
 
@@ -58,8 +45,8 @@ function Game({ game, top, withDay }: { game: BowlGame; top: number; withDay: bo
   return (
     <article className={styles.game}>
       <div className={styles.when}>
-        {withDay && <p>{dayName(game.start)}</p>}
-        <p><b>{game.timeUnknown ? "Time to be set" : time(game.start)}</b></p>
+        {withDay && <p>{gameDay(game.start)}</p>}
+        <p><b>{game.timeUnknown ? "Time to be set" : gameTime(game.start)}</b></p>
         {game.tv.length > 0 && <p>{game.tv.join(", ")}</p>}
         <h3>{game.name}</h3>
         {count > 0 && <p className={styles.count}>{count} of our top {top}</p>}
@@ -72,8 +59,8 @@ function Game({ game, top, withDay }: { game: BowlGame; top: number; withDay: bo
 export default function WatchClient({ games, over, top }: { games: BowlGame[]; over: boolean; top: number }) {
   const [byPlayers, setByPlayers] = useState(false);
   const hour = useHour();
-  const left = games.filter((g) => Date.parse(g.start) / HOUR_MS + GAME_HOURS > hour);
-  const days = [...Map.groupBy(left, (g) => dayOf(g.start)).values()];
+  const left = games.filter((g) => isLeft(g, hour));
+  const days = [...Map.groupBy(left, (g) => gameDate(g.start)).values()];
   const ranked = [...left].sort((a, b) => early(b, top) - early(a, top) || a.start.localeCompare(b.start));
   const best = ranked[0];
 
@@ -105,7 +92,7 @@ export default function WatchClient({ games, over, top }: { games: BowlGame[]; o
         ? <section>{ranked.map((g) => <Game key={g.id} game={g} top={top} withDay />)}</section>
         : days.map((list) => (
           <section key={list[0].id}>
-            <h2>{dayName(list[0].start)}</h2>
+            <h2>{gameDay(list[0].start)}</h2>
             {list.map((g) => <Game key={g.id} game={g} top={top} withDay={false} />)}
           </section>
         ))}

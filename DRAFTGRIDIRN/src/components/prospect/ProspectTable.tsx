@@ -5,6 +5,7 @@ import PositionBadge from "@/components/ui/PositionBadge";
 import GradeBar from "@/components/ui/GradeBar";
 import Headshot from "@/components/ui/Headshot";
 import DeclaredMark from "./DeclaredMark";
+import FollowStar from "./FollowStar";
 import { formatHeight, formatForty, formatRAS, ROUND_NAMES } from "@/lib/utils";
 import Link from "next/link";
 import { CollegeLogo, TeamLogo } from "@/components/ui/Logos";
@@ -68,6 +69,7 @@ export default function ProspectTable({
         <thead className="hidden md:table-header-group">
           <tr>
             <th style={{ width: 60 }}>Rank</th>
+            <th style={{ width: 44 }}><span className="sr-only">Follow</span></th>
             <th style={{ textAlign: "left", minWidth: 210 }}>Prospect</th>
             <th>Position</th>
             <th className="hidden md:table-cell" style={{ textAlign: "left", minWidth: 100 }}>School</th>
@@ -102,6 +104,9 @@ export default function ProspectTable({
                   {p.overall_rank}
                 </span>
               </td>
+
+              {/* Phones have the star on the cards and the player pages, where there is room */}
+              <td className="hidden md:table-cell !p-0 text-center"><FollowStar player={p} /></td>
 
               {/* Name */}
               <td>

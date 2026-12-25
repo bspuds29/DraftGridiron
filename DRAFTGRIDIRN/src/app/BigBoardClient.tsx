@@ -17,6 +17,7 @@ import BoardExplainer from "@/components/prospect/BoardExplainer";
 import { PhoneFilters, PhoneMenu } from "@/components/prospect/PhoneBoardTools";
 import MyTeamBar from "@/components/team/MyTeamBar";
 import MyTeamPicker from "@/components/team/MyTeamPicker";
+import { useFollowed } from "@/hooks/useFollowed";
 import { useMyTeam } from "@/hooks/useMyTeam";
 import type { MyTeamInfo } from "@/lib/team-pages";
 import SharePicture from "@/components/ui/SharePicture";
@@ -80,6 +81,7 @@ export default function BigBoard({ teams }: { teams: MyTeamInfo[] }) {
 
   // ── MY BOARD STATE ──────────────────────────────────────────────
   const [myBoardMode, setMyBoardMode] = useState(false);
+  const following = useFollowed()?.length ?? 0;
   const [myBoardScope, setMyBoardScope] = useState<BoardScope>("ALL");
   const [myBoard, setMyBoard] = useState<Prospect[]>([]);
   const [showScopeModal, setShowScopeModal] = useState(false);
@@ -419,6 +421,7 @@ export default function BigBoard({ teams }: { teams: MyTeamInfo[] }) {
                 </p>
                 <BoardExplainer />
                 {!team && <MyTeamPicker label="Pick your team" className="min-h-[44px] text-base font-semibold underline underline-offset-4 md:min-h-0" />}
+                {following > 0 && <Link href="/following" className="flex min-h-[44px] items-center text-base font-semibold underline underline-offset-4 md:min-h-0">Players you follow ({following})</Link>}
                 {days !== null && <p className="md:hidden text-base" style={{ color: "var(--text2)" }}>{days} days to the draft</p>}
               </div>
             </div>

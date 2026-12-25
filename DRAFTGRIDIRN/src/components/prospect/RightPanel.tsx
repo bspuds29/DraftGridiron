@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { Prospect } from "@/types";
+import FollowStar from "@/components/prospect/FollowStar";
 import PositionBadge from "@/components/ui/PositionBadge";
 import Headshot from "@/components/ui/Headshot";
 import { CollegeLogo } from "@/components/ui/Logos";
@@ -77,6 +78,7 @@ export default function RightPanel({ prospect }: RightPanelProps) {
             </div>
           </div>
           <PositionBadge position={prospect.position} size="md" />
+          <FollowStar player={prospect} className="-mr-2 -mt-2" />
         </div>
 
         {/* Quick measurables */}

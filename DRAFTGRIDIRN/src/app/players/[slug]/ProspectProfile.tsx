@@ -1,5 +1,6 @@
 import Link from "next/link";
 import RadarChart from "@/components/charts/RadarChart";
+import FollowStar from "@/components/prospect/FollowStar";
 import ProspectNotes from "@/components/prospect/ProspectNotes";
 import RankRange, { RankRangeKey } from "@/components/prospect/RankRange";
 import Facts, { type Fact } from "@/components/ui/Facts";
@@ -94,6 +95,7 @@ export default function ProspectProfile({
       <div className={styles.links}>
         <Link href="/">← Big Board</Link>
         <span>
+          {!isPastClass && <FollowStar player={{ id: p.id, name: p.name }} labeled />}
           {!isPastClass && <Link href={`/compare?ids=${p.id}`}>Compare</Link>}
           <ShareButton title={`${p.name} | Draft Gridiron`} />
         </span>

@@ -13,6 +13,12 @@ function Stroke({ size = 12, children }: IconProps & { children: React.ReactNode
   );
 }
 
+export const StarIcon = ({ size = 20, filled }: IconProps & { filled?: boolean }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+    <path d="M12 2.8l2.85 5.95 6.5.85-4.77 4.5 1.2 6.45L12 17.4l-5.78 3.15 1.2-6.45L2.65 9.6l6.5-.85z" />
+  </svg>
+);
+
 export const PencilIcon = (p: IconProps) => (
   <Stroke {...p}>
     <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />

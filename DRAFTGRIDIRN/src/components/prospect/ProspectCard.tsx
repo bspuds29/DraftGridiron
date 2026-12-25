@@ -7,6 +7,7 @@ import { resizedPhoto } from "@/lib/headshots";
 import type { CardInfo, Figure, SchoolColor } from "@/lib/prospect-cards";
 import { formatHeight } from "@/lib/utils";
 import type { Prospect } from "@/types";
+import FollowStar from "./FollowStar";
 import styles from "./prospect-card.module.css";
 
 /** Shorter labels for the small cards. */
@@ -37,7 +38,7 @@ interface Props {
   note?: string;
 }
 
-/** A player on their school's color, linking to their page. */
+/** A player on their school's color, linking to their page, with a star to follow them. */
 export default function ProspectCard({ prospect: p, photo, info, school, rank, lead, showPosition, note }: Props) {
   const [photoFailed, setPhotoFailed] = useState(false);
   const logo = getLogoMark(p.school, lead ? 500 : 240);
@@ -45,52 +46,50 @@ export default function ProspectCard({ prospect: p, photo, info, school, rank, l
   const meta = [showPosition && p.position, p.school, ...(lead && !info.sizeOnly ? size : [])].filter(Boolean).join(", ");
 
   return (
-    <Link
-      href={`/players/${p.slug}`}
-      prefetch={false}
-      className={`${styles.card} ${lead ? styles.lead : ""} ${school?.light ? styles.light : ""}`}
-      style={school && { background: school.color }}
-    >
-      <div className={styles.stage}>
-        {logo && (
-          <img
-            src={logo}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className={styles.mark}
-            onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
-          />
-        )}
-        <span className={styles.rank}>{rank}</span>
-        {photo && !photoFailed ? (
-          <img
-            src={lead ? resizedPhoto(photo, 880, 638) : resizedPhoto(photo, 412, 300)}
-            alt=""
-            loading={lead ? "eager" : "lazy"}
-            decoding="async"
-            className={styles.face}
-            onError={() => setPhotoFailed(true)}
-          />
-        ) : (
-          <span className={styles.initials} aria-hidden="true">
-            {p.name.split(" ").map((n) => n[0]).join("").slice(0, 2)}
-          </span>
-        )}
-      </div>
-      <div className={styles.plate}>
-        <div className={styles.name}>{p.name}</div>
-        <div className={styles.meta}>{meta}</div>
-        {lead ? (
-          <div className={styles.figures}>
-            {info.figures.map(([value, label]) => (
-              <div key={label}><b>{value}</b> <span>{label}</span></div>
-            ))}
-          </div>
-        ) : (
-          <div className={styles.line}>{note ?? info.figures.slice(0, 2).map(shortFigure).join(", ")}</div>
-        )}
-      </div>
-    </Link>
+    <div className={`${styles.card} ${lead ? styles.lead : ""} ${school?.light ? styles.light : ""}`} style={school && { background: school.color }}>
+      <Link href={`/players/${p.slug}`} prefetch={false} className={styles.body}>
+        <div className={styles.stage}>
+          {logo && (
+            <img
+              src={logo}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className={styles.mark}
+              onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
+            />
+          )}
+          <span className={styles.rank}>{rank}</span>
+          {photo && !photoFailed ? (
+            <img
+              src={lead ? resizedPhoto(photo, 880, 638) : resizedPhoto(photo, 412, 300)}
+              alt=""
+              loading={lead ? "eager" : "lazy"}
+              decoding="async"
+              className={styles.face}
+              onError={() => setPhotoFailed(true)}
+            />
+          ) : (
+            <span className={styles.initials} aria-hidden="true">
+              {p.name.split(" ").map((n) => n[0]).join("").slice(0, 2)}
+            </span>
+          )}
+        </div>
+        <div className={styles.plate}>
+          <div className={styles.name}>{p.name}</div>
+          <div className={styles.meta}>{meta}</div>
+          {lead ? (
+            <div className={styles.figures}>
+              {info.figures.map(([value, label]) => (
+                <div key={label}><b>{value}</b> <span>{label}</span></div>
+              ))}
+            </div>
+          ) : (
+            <div className={styles.line}>{note ?? info.figures.slice(0, 2).map(shortFigure).join(", ")}</div>
+          )}
+        </div>
+      </Link>
+      <FollowStar player={p} className={styles.star} />
+    </div>
   );
 }

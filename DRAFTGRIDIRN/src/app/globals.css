@@ -196,6 +196,13 @@ a,
     }
   }
 
+  .follow-star {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-width: 44px; min-height: 44px; color: var(--text3); transition: color 0.15s;
+  }
+  .follow-star:hover { color: var(--text); }
+  .follow-star[aria-pressed="true"] { color: var(--gold); }
+
   .note-button {
     @apply rounded px-2.5 py-1 text-[15px] font-medium transition-colors;
     background: rgba(255, 215, 0, 0.08);
