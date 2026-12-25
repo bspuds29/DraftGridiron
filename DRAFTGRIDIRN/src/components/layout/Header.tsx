@@ -22,6 +22,7 @@ const NAV_ITEMS = [
 const MORE_ITEMS = [
   { href: "/following", label: "Players You Follow" },
   { href: "/this-or-that", label: "This or That" },
+  { href: "/colleges", label: "Colleges" },
   { href: "/watch", label: "Who to Watch" },
   { href: "/trends", label: "Trends" },
   { href: "/trade", label: "Trade Calculator" },

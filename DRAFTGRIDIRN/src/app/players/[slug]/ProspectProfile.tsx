@@ -6,6 +6,7 @@ import RankRange, { RankRangeKey } from "@/components/prospect/RankRange";
 import Facts, { type Fact } from "@/components/ui/Facts";
 import ShareButton from "@/components/ui/ShareButton";
 import { GROUP_NAMES, type Percentile } from "@/lib/percentiles";
+import { collegePath } from "@/lib/colleges";
 import type { getPlayerPage } from "@/lib/player-pages";
 import { entryLine } from "@/lib/draft-status";
 import { COMBINE_NOTE } from "@/lib/prospects-data";
@@ -70,7 +71,7 @@ export default function ProspectProfile({
   const season = (p.draft_year ?? DRAFT_YEAR) - 1;
   const [first, ...rest] = p.name.split(" ");
   const last = rest.join(" ");
-  const size = [p.height_in && formatHeight(p.height_in), p.weight_lbs && `${p.weight_lbs} lbs`];
+  const size = card.sizeOnly ? [] : [p.height_in && formatHeight(p.height_in), p.weight_lbs && `${p.weight_lbs} lbs`].filter(Boolean);
 
   const facts: Fact[] = [
     ...(result ? [[`Pick ${result.pick}`, `round ${result.round}, ${TEAM_NAMES[result.team]}`] as Fact] : []),
@@ -81,6 +82,7 @@ export default function ProspectProfile({
   ];
   const { profile, profileNote, stats: ranked, statsNote } = percentiles;
   const entry = entryLine(p);
+  const college = collegePath(p.school);
   const combine = measurements(p);
   const combineNote = isPastClass ? null : COMBINE_NOTE;
   const evaluations: [string, string | undefined][] = [
@@ -105,7 +107,7 @@ export default function ProspectProfile({
         <div className={styles.heroInner}>
           <div className={styles.intro}>
             <h1><span>{first}</span> {last}</h1>
-            <p>{[p.position, p.school, ...(card.sizeOnly ? [] : size)].filter(Boolean).join(", ")}</p>
+            <p>{p.position}, {college ? <Link href={college} prefetch={false} className={styles.college}>{p.school}</Link> : p.school}{size.map((part) => `, ${part}`)}</p>
             {entry && <p className={styles.entry}><Link href="/declarations" prefetch={false}>{entry}</Link></p>}
             <Facts items={facts} className={styles.facts} />
           </div>

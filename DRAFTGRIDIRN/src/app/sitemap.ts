@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getCollegeSummaries } from "@/lib/colleges";
 import { PLAYER_SLUGS } from "@/lib/player-pages";
 import { SITE_URL } from "@/lib/site";
 import { TEAMS, teamSlug } from "@/lib/teams";
@@ -11,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/trends`, changeFrequency: "daily", priority: 0.8 },
     { url: `${SITE_URL}/mock`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/teams`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/colleges`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/compare`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/analytics`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${SITE_URL}/guess`, changeFrequency: "daily", priority: 0.8 },
@@ -32,5 +34,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "weekly",
     priority: 0.7,
   }));
-  return [...pages, ...teams, ...players];
+  const colleges: MetadataRoute.Sitemap = getCollegeSummaries().map(({ slug }) => ({
+    url: `${SITE_URL}/colleges/${slug}`,
+    changeFrequency: "weekly",
+    priority: 0.7,
+  }));
+  return [...pages, ...teams, ...colleges, ...players];
 }

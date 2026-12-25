@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * What each team did in the last ten drafts, for the team pages, from nflverse. Run it by hand
- * once a draft is over:
+ * What each team did in the last ten drafts, for the team pages, and who each college sent to the
+ * NFL, for the college pages, from nflverse. Run it by hand once a draft is over:
  *
  *   node scripts/build-team-history.mjs
  *
@@ -55,7 +55,11 @@ const GROUPS = {
 const BY_HAND = { "2019 Josh Hines-Allen": "EDGE", "2023 Quan Martin": "S", "2024 Olu Fashanu": "OT" };
 
 /** The records shorten school names. */
-const SCHOOL = { "Boston Col.": "Boston College", "Central Florida": "UCF", "Texas-San Antonio": "UTSA", "North Carolina St.": "NC State" };
+const SCHOOL = {
+  "Boston Col.": "Boston College", "Central Florida": "UCF", "Texas-San Antonio": "UTSA", "North Carolina St.": "NC State",
+  Connecticut: "UConn", "South Florida": "USF", "Ala-Birmingham": "UAB", Massachusetts: "UMass", "Texas-El Paso": "UTEP",
+  "Middle Tenn. St.": "Middle Tennessee", "S.F. Austin": "Stephen F. Austin", "La-Monroe": "UL Monroe",
+};
 const school = (name) => SCHOOL[name] ?? name.replace(/ St\.$/, " State");
 
 function positionOf(pick) {
@@ -81,15 +85,20 @@ const first = last - YEARS + 1;
 const teams = {};
 const of = (abbr) => (teams[abbr] ??= { firsts: [], positions: {}, up: 0, down: 0 });
 const unknown = [];
+const colleges = {};
 
 for (const pick of picks) {
   if (Number(pick.season) < first) continue;
   const owner = of(team(pick.team));
+  // A few players never went to college.
+  const college = pick.college && (colleges[school(pick.college)] ??= { drafted: Array(YEARS).fill(0), firsts: [] });
+  if (college) college.drafted[last - Number(pick.season)] += 1;
   if (Number(pick.round) > ROUNDS) continue;
   const position = positionOf(pick);
   if (!position) unknown.push(`${pick.season} #${pick.pick} ${pick.pfr_player_name} ${pick.position}`);
   owner.positions[position] = (owner.positions[position] ?? 0) + 1;
   if (pick.round === "1") owner.firsts.push([Number(pick.season), Number(pick.pick), pick.pfr_player_name, position, school(pick.college)]);
+  if (pick.round === "1") college.firsts.push([Number(pick.season), Number(pick.pick), pick.pfr_player_name, position, team(pick.team)]);
 }
 if (unknown.length) throw new Error(`No position for ${unknown.join(", ")}`);
 
@@ -107,8 +116,9 @@ for (const rows of Map.groupBy(trades, (t) => t.trade_id).values()) {
   of(team(best.gave)).down += 1;
 }
 
-for (const { firsts } of Object.values(teams)) firsts.sort((a, b) => b[0] - a[0] || a[1] - b[1]);
-const sorted = Object.keys(teams).sort();
+for (const { firsts } of [...Object.values(teams), ...Object.values(colleges)]) firsts.sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+const rows = (data) => Object.keys(data).sort().map((key) => `${JSON.stringify(key)}:${JSON.stringify(data[key])}`).join(",\n");
 fs.writeFileSync(path.join(LIB, "team-history.json"), `{"first":${first},"last":${last},"rounds":${ROUNDS},"teams":{\n${
-  sorted.map((abbr) => `${JSON.stringify(abbr)}:${JSON.stringify(teams[abbr])}`).join(",\n")}\n}}\n`);
-console.log(`${sorted.length} teams, ${first} to ${last}`);
+  rows(teams)}\n}}\n`);
+fs.writeFileSync(path.join(LIB, "college-history.json"), `{"first":${first},"last":${last},"colleges":{\n${rows(colleges)}\n}}\n`);
+console.log(`${Object.keys(teams).length} teams, ${Object.keys(colleges).length} colleges, ${first} to ${last}`);

@@ -15,6 +15,8 @@
 .hero h1 span { display: block; font-size: 36px; margin-bottom: 6px; }
 .intro > p { margin-top: 16px; font-size: 22px; font-weight: 700; }
 .intro > .entry { margin-top: 4px; font-size: 19px; }
+.college { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.college:hover { text-decoration-thickness: 3px; }
 .entry a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* The label comes first in the page, but the number is shown above it. */
