@@ -36,13 +36,6 @@ export const metadata: Metadata = {
     images: [{ url: OG_IMAGE, width: 512, height: 512, alt: SITE_NAME }],
   },
   twitter: { card: "summary", site: "@DraftGridiron", title: TITLE, description: DESCRIPTION, images: [OG_IMAGE] },
-  icons: {
-    icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: OG_IMAGE, sizes: "512x512" },
-    ],
-    apple: OG_IMAGE,
-  },
 };
 
 export const viewport: Viewport = { themeColor: "#050810" };
