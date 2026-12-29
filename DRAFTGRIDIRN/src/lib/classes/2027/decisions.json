@@ -1,5 +1,5 @@
 {
- "refreshed": "2026-12-24",
+ "refreshed": "2026-12-29",
  "source": "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
  "returning": [
   {
@@ -15,6 +15,13 @@
    "school": "South Carolina",
    "high": 26,
    "date": "2026-12-14"
+  },
+  {
+   "name": "Kade Pieper",
+   "position": "IOL",
+   "school": "Iowa",
+   "high": 32,
+   "date": "2026-12-25"
   },
   {
    "name": "Bryce Hawthorne",
@@ -34,7 +41,7 @@
    "name": "Omarion Miller",
    "position": "WR",
    "school": "Arizona State",
-   "high": 72,
+   "high": 69,
    "date": "2026-12-21"
   },
   {
@@ -52,6 +59,13 @@
    "date": "2026-12-22"
   },
   {
+   "name": "Ian Strong",
+   "position": "WR",
+   "school": "California",
+   "high": 107,
+   "date": "2026-12-26"
+  },
+  {
    "name": "Elinneus Davis",
    "position": "DL",
    "school": "Washington",
@@ -62,14 +76,14 @@
    "name": "C.J. Fite",
    "position": "DL",
    "school": "Arizona State",
-   "high": 242,
+   "high": 241,
    "date": "2026-12-17"
   },
   {
    "name": "Conner Moore",
    "position": "IOL",
    "school": "Michigan State",
-   "high": 265,
+   "high": 260,
    "date": "2026-12-15"
   },
   {
@@ -80,10 +94,17 @@
    "date": "2026-12-23"
   },
   {
+   "name": "T.J. Searcy",
+   "position": "EDGE",
+   "school": "Texas A&M",
+   "high": 291,
+   "date": "2026-12-23"
+  },
+  {
    "name": "Jeremiah Cobb",
    "position": "RB",
    "school": "Auburn",
-   "high": 375,
+   "high": 369,
    "date": "2026-12-18"
   },
   {
@@ -111,11 +132,473 @@
    "name": "Liam Boyd",
    "position": "K",
    "school": "Michigan State",
-   "high": 486,
+   "high": 474,
    "date": "2026-12-01"
   }
  ],
  "decisions": [
+  {
+   "name": "Grant Stec",
+   "school": "Wisconsin",
+   "status": "returning",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Isiah Switzer",
+   "school": "UConn",
+   "status": "returning",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Jerry Lawson",
+   "school": "Oklahoma State",
+   "status": "returning",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Josh Derry",
+   "school": "UCF",
+   "status": "returning",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Kaleb Edwards",
+   "school": "Alabama",
+   "status": "returning",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Koron Hayward",
+   "school": "TCU",
+   "status": "returning",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Princewill Umanmielen",
+   "school": "LSU",
+   "status": "declared",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Rocco Marriott",
+   "school": "UCF",
+   "status": "returning",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Aki Harvey",
+   "school": "Morgan State",
+   "status": "declared",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Amier Washington",
+   "school": "UCLA",
+   "status": "returning",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Arion Carter",
+   "school": "Tennessee",
+   "status": "declared",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Austin Alexander",
+   "school": "Kansas",
+   "status": "returning",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Bray Hubbard",
+   "school": "Alabama",
+   "status": "declared",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Brian Rowe Jr.",
+   "school": "UCLA",
+   "status": "returning",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Brice Pollock",
+   "school": "Texas Tech",
+   "status": "declared",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Darius Gray",
+   "school": "South Carolina",
+   "status": "returning",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Dylan Edwards",
+   "school": "Kansas",
+   "status": "returning",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Jojo Hayden",
+   "school": "Purdue",
+   "status": "returning",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Jon Horton",
+   "school": "Grambling State",
+   "status": "declared",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Mumu Bin-Wahad",
+   "school": "UNLV",
+   "status": "declared",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Nick Thompson",
+   "school": "Toledo",
+   "status": "returning",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Noah Clark",
+   "school": "South Carolina",
+   "status": "returning",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Sawyer Arnold",
+   "school": "Appalachian State",
+   "status": "returning",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Trovon Baugh",
+   "school": "Texas A&M",
+   "status": "returning",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Ty Redmond",
+   "school": "Tennessee",
+   "status": "returning",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Caleb Triplett",
+   "school": "Southern Miss",
+   "status": "returning",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Caleb Tucker",
+   "school": "Charlotte",
+   "status": "returning",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Colton Joseph",
+   "school": "Wisconsin",
+   "status": "returning",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Dane Eisenmenger",
+   "school": "Illinois",
+   "status": "returning",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Ian Strong",
+   "school": "California",
+   "status": "returning",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Jabree Coleman",
+   "school": "South Carolina",
+   "status": "returning",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Jadyn Ramos",
+   "school": "USC",
+   "status": "returning",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "James Reddick II",
+   "school": "South Carolina State",
+   "status": "declared",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Keawe Browne",
+   "school": "Boise State",
+   "status": "returning",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Marshall Pritchett",
+   "school": "Alabama",
+   "status": "returning",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Nick Marsh",
+   "school": "Indiana",
+   "status": "declared",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Noah Wily",
+   "school": "Hawaii",
+   "status": "returning",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Qumonte Williams Jr.",
+   "school": "Boise State",
+   "status": "returning",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Racin Delgatty",
+   "school": "Alabama",
+   "status": "returning",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Avery Morcho",
+   "school": "Texas A&M",
+   "status": "returning",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Chauncey Gooden",
+   "school": "Colorado",
+   "status": "returning",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Hank Brown",
+   "school": "Iowa",
+   "status": "returning",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Jayvon Thomas",
+   "school": "SMU",
+   "status": "returning",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Kade Pieper",
+   "school": "Iowa",
+   "status": "returning",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Kaden Beatty",
+   "school": "Washington State",
+   "status": "returning",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Robert Woodyard Jr.",
+   "school": "Missouri",
+   "status": "declared",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Sam Roseborough",
+   "school": "Texas A&M",
+   "status": "returning",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Tavian Combs",
+   "school": "New Mexico",
+   "status": "declared",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Zach Lutmer",
+   "school": "Iowa",
+   "status": "returning",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Ashton Stamps",
+   "school": "Arizona State",
+   "status": "returning",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Boo Carter",
+   "school": "Colorado",
+   "status": "returning",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Braden Atkinson",
+   "school": "Oregon State",
+   "status": "returning",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Brandon Davis-Swain",
+   "school": "Texas A&M",
+   "status": "returning",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Brenden Jordan",
+   "school": "Texas Tech",
+   "status": "returning",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Ca'Lil Valentine",
+   "school": "Illinois",
+   "status": "returning",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Cameron Dickey",
+   "school": "Texas Tech",
+   "status": "returning",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Carmelow Reed",
+   "school": "Ole Miss",
+   "status": "returning",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Carsyn Baker",
+   "school": "Texas A&M",
+   "status": "returning",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Gavin Jenkins",
+   "school": "Auburn",
+   "status": "returning",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Henry Tabansi",
+   "school": "UCF",
+   "status": "returning",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Iverson McCoy",
+   "school": "Ole Miss",
+   "status": "returning",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Jackson Ford",
+   "school": "Penn State",
+   "status": "returning",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Jacob Ponton",
+   "school": "Texas Tech",
+   "status": "returning",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Jalen Thompson",
+   "school": "Arizona State",
+   "status": "returning",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Jesse Perry",
+   "school": "Tennessee",
+   "status": "returning",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Jessiah McGrew",
+   "school": "Arizona State",
+   "status": "returning",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Kade Pietrzak",
+   "school": "Nebraska",
+   "status": "returning",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "KJ Edwards",
+   "school": "Texas A&M",
+   "status": "returning",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Lachlan Carrigan",
+   "school": "USC",
+   "status": "returning",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Peyton Dyer",
+   "school": "USC",
+   "status": "returning",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Rasean Jones",
+   "school": "Boise State",
+   "status": "returning",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Tron Baker",
+   "school": "USC",
+   "status": "returning",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Brady Pretzlaff",
+   "school": "Michigan State",
+   "status": "returning",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Brandon Henderson",
+   "school": "Illinois",
+   "status": "returning",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Brandon Lockhart",
+   "school": "USC",
+   "status": "returning",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Caleb Wheatland",
+   "school": "Michigan State",
+   "status": "declared",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Carter Nelson",
+   "school": "Nebraska",
+   "status": "returning",
+   "date": "2026-12-23"
+  },
   {
    "name": "Charlie Becker",
    "school": "Indiana",
@@ -123,8 +606,32 @@
    "date": "2026-12-23"
   },
   {
+   "name": "Cooper Ranvier",
+   "school": "Tennessee",
+   "status": "returning",
+   "date": "2026-12-23"
+  },
+  {
    "name": "D.J. Hicks",
    "school": "Texas A&M",
+   "status": "returning",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Dalton Brooks",
+   "school": "Texas A&M",
+   "status": "returning",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Daniel Kaelin",
+   "school": "Nebraska",
+   "status": "returning",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Donovan Jones",
+   "school": "Nebraska",
    "status": "returning",
    "date": "2026-12-23"
   },
@@ -135,14 +642,68 @@
    "date": "2026-12-23"
   },
   {
+   "name": "J'Koby Williams",
+   "school": "Texas Tech",
+   "status": "returning",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Jamal Rule",
+   "school": "Nebraska",
+   "status": "returning",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Javin Gordon",
+   "school": "Tennessee",
+   "status": "returning",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Jayden Jenkins",
+   "school": "Delaware State",
+   "status": "declared",
+   "date": "2026-12-23"
+  },
+  {
    "name": "Lacota Dippre",
    "school": "Florida",
    "status": "returning",
    "date": "2026-12-23"
   },
   {
+   "name": "Madden Riordan",
+   "school": "USC",
+   "status": "returning",
+   "date": "2026-12-23"
+  },
+  {
    "name": "Matt Wagner",
    "school": "Boise State",
+   "status": "returning",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Micah Ford",
+   "school": "Stanford",
+   "status": "returning",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Ramzak Fruean",
+   "school": "Washington",
+   "status": "returning",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Sebastian Cheeks",
+   "school": "Wisconsin",
+   "status": "declared",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "TJ Searcy",
+   "school": "Texas A&M",
    "status": "returning",
    "date": "2026-12-23"
   },
@@ -155,6 +716,18 @@
   {
    "name": "Wilkin Formby",
    "school": "Texas A&M",
+   "status": "returning",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Zay Johnson",
+   "school": "Cincinnati",
+   "status": "returning",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Zion Gist",
+   "school": "Michigan State",
    "status": "returning",
    "date": "2026-12-23"
   },
@@ -345,6 +918,12 @@
    "date": "2026-12-21"
   },
   {
+   "name": "Jordan Anderson",
+   "school": "Illinois",
+   "status": "returning",
+   "date": "2026-12-21"
+  },
+  {
    "name": "Jordan Gant",
    "school": "Akron",
    "status": "declared",
@@ -371,6 +950,12 @@
   {
    "name": "Luke Metz",
    "school": "Alabama",
+   "status": "returning",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "Maika Matelau",
+   "school": "Illinois",
    "status": "returning",
    "date": "2026-12-21"
   },
@@ -1846,7 +2431,7 @@
   },
   {
    "name": "Ben Roberts",
-   "school": "Texas Tech",
+   "school": "Michigan State",
    "status": "declared",
    "date": "2026-12-03"
   },

@@ -90,6 +90,13 @@
   "weight_lbs": 275,
   "final_season": true
  },
+ "aliou-bah": {
+  "id": "4691816",
+  "conference": "SEC",
+  "height_in": 77,
+  "weight_lbs": 327,
+  "final_season": true
+ },
  "alvin-ebosele": {
   "id": "4702819",
   "conference": "Big 12",
@@ -227,6 +234,13 @@
   "height_in": 76,
   "weight_lbs": 265
  },
+ "asani-redwood": {
+  "id": "4911975",
+  "conference": "AAC",
+  "height_in": 75,
+  "weight_lbs": 300,
+  "final_season": true
+ },
  "ashlynd-barker": {
   "id": "5150837",
   "conference": "ACC",
@@ -252,12 +266,6 @@
   "conference": "ACC",
   "height_in": 74,
   "weight_lbs": 205
- },
- "ashton-stamps": {
-  "id": "5078918",
-  "conference": "Big 12",
-  "height_in": 72,
-  "weight_lbs": 190
  },
  "audavion-collins": {
   "id": "4837460",
@@ -348,12 +356,6 @@
   "height_in": 71,
   "weight_lbs": 199
  },
- "boo-carter": {
-  "id": "5079381",
-  "conference": "Big 12",
-  "height_in": 71,
-  "weight_lbs": 200
- },
  "boubacar-traore": {
   "id": "4871079",
   "conference": "Ind.",
@@ -374,11 +376,11 @@
   "weight_lbs": 200,
   "final_season": true
  },
- "brady-small": {
-  "id": "5150344",
-  "conference": "AAC",
+ "brady-braun": {
+  "id": "5299485",
+  "conference": "MWC",
   "height_in": 72,
-  "weight_lbs": 318
+  "weight_lbs": 245
  },
  "braelin-moore": {
   "id": "4735845",
@@ -765,6 +767,13 @@
   "weight_lbs": 252,
   "final_season": true
  },
+ "darris-smith": {
+  "id": "4708355",
+  "conference": "SEC",
+  "height_in": 77,
+  "weight_lbs": 265,
+  "final_season": true
+ },
  "dashawn-spears": {
   "id": "5218723",
   "conference": "SEC",
@@ -813,6 +822,12 @@
   "conference": "SEC",
   "height_in": 74,
   "weight_lbs": 215
+ },
+ "demello-jones": {
+  "id": "5122447",
+  "conference": "SEC",
+  "height_in": 73,
+  "weight_lbs": 185
  },
  "derek-mcdonald": {
   "id": "4683224",
@@ -929,12 +944,6 @@
   "height_in": 78,
   "weight_lbs": 297
  },
- "donovan-jones": {
-  "id": "5148418",
-  "conference": "Big Ten",
-  "height_in": 73,
-  "weight_lbs": 200
- },
  "dq-smith": {
   "id": "5081211",
   "conference": "ACC",
@@ -1037,6 +1046,13 @@
   "conference": "Big Ten",
   "height_in": 75,
   "weight_lbs": 304
+ },
+ "ej-lightsey": {
+  "id": "4837472",
+  "conference": "ACC",
+  "height_in": 74,
+  "weight_lbs": 230,
+  "final_season": true
  },
  "elhadj-fall": {
   "id": "4917323",
@@ -1149,6 +1165,12 @@
   "conference": "Big Ten",
   "height_in": 77,
   "weight_lbs": 328
+ },
+ "eric-olsen": {
+  "id": "5088952",
+  "conference": "Pac-12",
+  "height_in": 77,
+  "weight_lbs": 240
  },
  "eric-singleton-jr": {
   "id": "5095360",
@@ -1277,6 +1299,12 @@
   "height_in": 72,
   "weight_lbs": 220
  },
+ "gideon-lampron": {
+  "id": "5328093",
+  "conference": "Big 12",
+  "height_in": 72,
+  "weight_lbs": 220
+ },
  "gio-lopez": {
   "id": "4920227",
   "conference": "ACC",
@@ -1318,6 +1346,13 @@
   "id": "4878109",
   "conference": "SEC",
   "height_in": 80,
+  "weight_lbs": 270,
+  "final_season": true
+ },
+ "henry-boyer": {
+  "id": "4826637",
+  "conference": "SEC",
+  "height_in": 78,
   "weight_lbs": 270,
   "final_season": true
  },
@@ -1372,12 +1407,6 @@
   "conference": "Big Ten",
   "height_in": 78,
   "weight_lbs": 315
- },
- "ian-strong": {
-  "id": "5075390",
-  "conference": "ACC",
-  "height_in": 76,
-  "weight_lbs": 215
  },
  "iapani-laloulu": {
   "id": "4870845",
@@ -1484,12 +1513,6 @@
   "height_in": 74,
   "weight_lbs": 202
  },
- "jacob-ponton": {
-  "id": "5144440",
-  "conference": "Big 12",
-  "height_in": 80,
-  "weight_lbs": 315
- },
  "jadan-baugh": {
   "id": "5079322",
   "conference": "SEC",
@@ -1554,6 +1577,12 @@
   "weight_lbs": 305,
   "final_season": true
  },
+ "jakobi-jackson": {
+  "id": "5151892",
+  "conference": "Big Ten",
+  "height_in": 72,
+  "weight_lbs": 219
+ },
  "jaleel-johnson": {
   "id": "4869314",
   "conference": "Big 12",
@@ -1581,12 +1610,6 @@
   "height_in": 74,
   "weight_lbs": 190
  },
- "jalen-thompson": {
-  "id": "4870992",
-  "conference": "Big 12",
-  "height_in": 75,
-  "weight_lbs": 265
- },
  "jamal-roberts": {
   "id": "4921116",
   "conference": "SEC",
@@ -1599,6 +1622,12 @@
   "height_in": 73,
   "weight_lbs": 183,
   "final_season": true
+ },
+ "jamaree-gibson": {
+  "id": "5083491",
+  "conference": "Coastal Athletic",
+  "height_in": 72,
+  "weight_lbs": 204
  },
  "jamari-johnson": {
   "id": "4922988",
@@ -1745,12 +1774,6 @@
   "weight_lbs": 250,
   "final_season": true
  },
- "jeremiah-mcclellan": {
-  "id": "5079519",
-  "conference": "Big Ten",
-  "height_in": 72,
-  "weight_lbs": 190
- },
  "jeremiah-smith": {
   "id": "5079720",
   "conference": "Big Ten",
@@ -1769,12 +1792,6 @@
   "height_in": 74,
   "weight_lbs": 241
  },
- "jesse-perry": {
-  "id": "5140260",
-  "conference": "SEC",
-  "height_in": 78,
-  "weight_lbs": 320
- },
  "jett-jefferson": {
   "id": "5294647",
   "conference": "SEC",
@@ -1792,19 +1809,6 @@
   "conference": "ACC",
   "height_in": 77,
   "weight_lbs": 314
- },
- "jk-johnson": {
-  "id": "5081803",
-  "conference": "AAC",
-  "height_in": 72,
-  "weight_lbs": 185,
-  "final_season": true
- },
- "jkoby-williams": {
-  "id": "5086393",
-  "conference": "Big 12",
-  "height_in": 70,
-  "weight_lbs": 185
  },
  "jmond-tapp": {
   "id": "4685575",
@@ -1945,6 +1949,19 @@
   "height_in": 77,
   "weight_lbs": 307
  },
+ "joseph-borjon": {
+  "id": "5086638",
+  "conference": "Pac-12",
+  "height_in": 81,
+  "weight_lbs": 340
+ },
+ "joseph-himon-ii": {
+  "id": "4816307",
+  "conference": "Big Ten",
+  "height_in": 69,
+  "weight_lbs": 195,
+  "final_season": true
+ },
  "josh-hoover": {
   "id": "4685401",
   "conference": "Big Ten",
@@ -1970,12 +1987,6 @@
   "conference": "Big 12",
   "height_in": 76,
   "weight_lbs": 300
- },
- "judge-collier": {
-  "id": "5077110",
-  "conference": "SEC",
-  "height_in": 74,
-  "weight_lbs": 206
  },
  "junior-sherrill": {
   "id": "5078165",
@@ -2021,11 +2032,11 @@
   "height_in": 74,
   "weight_lbs": 190
  },
- "kade-pieper": {
-  "id": "5112633",
-  "conference": "Big Ten",
-  "height_in": 75,
-  "weight_lbs": 298
+ "kam-davis": {
+  "id": "5079364",
+  "conference": "CUSA",
+  "height_in": 70,
+  "weight_lbs": 224
  },
  "kam-franklin": {
   "id": "5079400",
@@ -2197,12 +2208,6 @@
   "height_in": 73,
   "weight_lbs": 202
  },
- "koron-hayward": {
-  "id": "5084770",
-  "conference": "Big 12",
-  "height_in": 77,
-  "weight_lbs": 245
- },
  "kp-price": {
   "id": "4921446",
   "conference": "ACC",
@@ -2220,6 +2225,12 @@
   "conference": "SEC",
   "height_in": 78,
   "weight_lbs": 325
+ },
+ "landon-woodard": {
+  "id": "5087239",
+  "conference": "MVFC",
+  "height_in": 77,
+  "weight_lbs": 335
  },
  "langston-hardy": {
   "id": "4683727",
@@ -2290,6 +2301,13 @@
   "height_in": 71,
   "weight_lbs": 195
  },
+ "lucky-sutton": {
+  "id": "4912453",
+  "conference": "Pac-12",
+  "height_in": 73,
+  "weight_lbs": 225,
+  "final_season": true
+ },
  "luke-drzewiecki": {
   "id": "5082358",
   "conference": "Big Ten",
@@ -2321,6 +2339,12 @@
   "height_in": 76,
   "weight_lbs": 222
  },
+ "mac-chiumento": {
+  "id": "5081075",
+  "conference": "SEC",
+  "height_in": 76,
+  "weight_lbs": 228
+ },
  "makhi-hughes": {
   "id": "4816098",
   "conference": "Big 12",
@@ -2333,6 +2357,13 @@
   "conference": "ACC",
   "height_in": 75,
   "weight_lbs": 317,
+  "final_season": true
+ },
+ "malachi-carney": {
+  "id": "4909124",
+  "conference": "ACC",
+  "height_in": 76,
+  "weight_lbs": 350,
   "final_season": true
  },
  "malcolm-alcorn-crowder": {
@@ -2466,6 +2497,12 @@
   "weight_lbs": 230,
   "final_season": true
  },
+ "max-pelham": {
+  "id": "5227819",
+  "conference": "MVFC",
+  "height_in": 73,
+  "weight_lbs": 205
+ },
  "mckale-boley": {
   "id": "4876608",
   "conference": "ACC",
@@ -2484,12 +2521,6 @@
   "conference": "SEC",
   "height_in": 78,
   "weight_lbs": 317
- },
- "micah-ford": {
-  "id": "5143191",
-  "conference": "ACC",
-  "height_in": 72,
-  "weight_lbs": 220
  },
  "michael-molnar": {
   "id": "5083312",
@@ -2656,6 +2687,12 @@
   "conference": "Big 12",
   "height_in": 74,
   "weight_lbs": 221
+ },
+ "pat-mcquaide": {
+  "id": "4875733",
+  "conference": "Patriot",
+  "height_in": 72,
+  "weight_lbs": 205
  },
  "patrick-kutas": {
   "id": "4701945",
@@ -2959,6 +2996,12 @@
   "height_in": 70,
   "weight_lbs": 185
  },
+ "samuel-omosigho": {
+  "id": "4899483",
+  "conference": "Big Ten",
+  "height_in": 74,
+  "weight_lbs": 239
+ },
  "santana-banner": {
   "id": "5121688",
   "conference": "SEC",
@@ -3113,12 +3156,25 @@
   "weight_lbs": 190,
   "final_season": true
  },
+ "tayven-jackson": {
+  "id": "4801307",
+  "conference": "AAC",
+  "height_in": 76,
+  "weight_lbs": 209,
+  "final_season": true
+ },
  "teague-andersen": {
   "id": "5082623",
   "conference": "ACC",
   "height_in": 77,
   "weight_lbs": 322,
   "final_season": true
+ },
+ "teddy-williams": {
+  "id": "5150370",
+  "conference": "AAC",
+  "height_in": 77,
+  "weight_lbs": 295
  },
  "tegra-tshabola": {
   "id": "4685558",
@@ -3191,12 +3247,6 @@
   "conference": "ACC",
   "height_in": 75,
   "weight_lbs": 200
- },
- "tj-searcy": {
-  "id": "4870990",
-  "conference": "SEC",
-  "height_in": 77,
-  "weight_lbs": 260
  },
  "tobi-osunsanmi": {
   "id": "4857878",
@@ -3386,13 +3436,6 @@
   "height_in": 72,
   "weight_lbs": 193
  },
- "walker-eget": {
-  "id": "4694149",
-  "conference": "ACC",
-  "height_in": 75,
-  "weight_lbs": 235,
-  "final_season": true
- },
  "walker-lyons": {
   "id": "5221043",
   "conference": "Big 12",
@@ -3485,6 +3528,12 @@
   "height_in": 74,
   "weight_lbs": 305
  },
+ "xavier-lucas": {
+  "id": "5127735",
+  "conference": "ACC",
+  "height_in": 74,
+  "weight_lbs": 198
+ },
  "xavier-scott": {
   "id": "4917004",
   "conference": "Big Ten",
@@ -3503,12 +3552,6 @@
   "conference": "SEC",
   "height_in": 72,
   "weight_lbs": 194
- },
- "zach-lutmer": {
-  "id": "5067875",
-  "conference": "Big Ten",
-  "height_in": 73,
-  "weight_lbs": 203
  },
  "zach-rowell": {
   "id": "4804886",

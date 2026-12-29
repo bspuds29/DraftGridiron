@@ -5,7 +5,6 @@
    "Drafttek",
    "Pro Football Network",
    "WalterFootball",
-   "Anthony Russo",
    "Football Scout 365",
    "StickToTheModel",
    "Mock Draft Hero",
@@ -16,7 +15,6 @@
    "Drafttek",
    "Pro Football Network",
    "WalterFootball",
-   "Anthony Russo",
    "Football Scout 365",
    "StickToTheModel",
    "Mock Draft Hero",
@@ -28,14 +26,10 @@
   "highOn": [
    "Drafttek",
    "Pro Football Network",
-   "Anthony Russo",
-   "Football Scout 365",
-   "StickToTheModel",
-   "Mock Draft Hero"
+   "Football Scout 365"
   ],
-  "low": 3,
+  "low": 4,
   "lowOn": [
-   "WalterFootball",
    "The Big Board"
   ]
  },
@@ -43,50 +37,58 @@
   "high": 2,
   "highOn": [
    "WalterFootball",
-   "The Big Board"
+   "StickToTheModel",
+   "Mock Draft Hero"
   ],
-  "low": 6,
+  "low": 4,
   "lowOn": [
-   "Anthony Russo"
+   "Pro Football Network"
   ]
  },
  "charlie-becker": {
-  "high": 5,
+  "high": 3,
   "highOn": [
+   "Pro Football Network"
+  ],
+  "low": 5,
+  "lowOn": [
    "Drafttek",
-   "Pro Football Network",
    "WalterFootball",
    "Football Scout 365",
    "StickToTheModel",
-   "Mock Draft Hero",
    "The Big Board"
-  ],
-  "low": 7,
-  "lowOn": [
-   "Anthony Russo"
   ]
  },
  "dylan-stewart": {
-  "high": 3,
+  "high": 4,
   "highOn": [
-   "Pro Football Network",
-   "Anthony Russo"
+   "Football Scout 365",
+   "StickToTheModel"
   ],
-  "low": 8,
+  "low": 7,
   "lowOn": [
-   "The Big Board"
+   "WalterFootball"
   ]
  },
  "drew-mestemaker": {
-  "high": 4,
+  "high": 2,
   "highOn": [
-   "Drafttek",
-   "Mock Draft Hero",
    "The Big Board"
   ],
-  "low": 34,
+  "low": 28,
   "lowOn": [
-   "Anthony Russo"
+   "WalterFootball"
+  ]
+ },
+ "chris-cole": {
+  "high": 7,
+  "highOn": [
+   "Drafttek",
+   "Mock Draft Hero"
+  ],
+  "low": 13,
+  "lowOn": [
+   "The Big Board"
   ]
  },
  "xavier-gilliam": {
@@ -100,39 +102,18 @@
    "StickToTheModel"
   ]
  },
- "chris-cole": {
-  "high": 4,
-  "highOn": [
-   "Anthony Russo"
-  ],
-  "low": 13,
-  "lowOn": [
-   "The Big Board"
-  ]
- },
  "jordan-seaton": {
   "high": 7,
   "highOn": [
-   "Football Scout 365",
-   "The Big Board"
+   "Football Scout 365"
   ],
-  "low": 20,
-  "lowOn": [
-   "Anthony Russo"
-  ]
- },
- "ellis-robinson-iv": {
-  "high": 5,
-  "highOn": [
-   "Anthony Russo"
-  ],
-  "low": 16,
+  "low": 15,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "ashton-hampton": {
-  "high": 7,
+  "high": 6,
   "highOn": [
    "StickToTheModel"
   ],
@@ -145,23 +126,33 @@
   "high": 9,
   "highOn": [
    "WalterFootball",
+   "Mock Draft Hero",
    "The Big Board"
   ],
-  "low": 38,
+  "low": 16,
   "lowOn": [
-   "Anthony Russo"
+   "Football Scout 365"
   ]
  },
- "darian-mensah": {
+ "ellis-robinson-iv": {
   "high": 6,
   "highOn": [
-   "StickToTheModel",
-   "The Big Board"
+   "WalterFootball"
   ],
-  "low": 44,
+  "low": 17,
   "lowOn": [
-   "Pro Football Network",
-   "Anthony Russo"
+   "StickToTheModel"
+  ]
+ },
+ "jadan-baugh": {
+  "high": 12,
+  "highOn": [
+   "Drafttek",
+   "WalterFootball"
+  ],
+  "low": 20,
+  "lowOn": [
+   "The Big Board"
   ]
  },
  "will-echoles": {
@@ -174,15 +165,25 @@
    "WalterFootball"
   ]
  },
- "jadan-baugh": {
-  "high": 12,
+ "darian-mensah": {
+  "high": 7,
   "highOn": [
-   "Drafttek",
-   "WalterFootball"
+   "StickToTheModel",
+   "The Big Board"
   ],
-  "low": 38,
+  "low": 40,
   "lowOn": [
-   "StickToTheModel"
+   "Pro Football Network"
+  ]
+ },
+ "austin-simmons": {
+  "high": 6,
+  "highOn": [
+   "Pro Football Network"
+  ],
+  "low": 35,
+  "lowOn": [
+   "The Big Board"
   ]
  },
  "kelley-jones": {
@@ -190,24 +191,25 @@
   "highOn": [
    "WalterFootball"
   ],
-  "low": 45,
+  "low": 26,
   "lowOn": [
-   "Anthony Russo"
+   "Pro Football Network",
+   "Mock Draft Hero"
   ]
  },
- "austin-simmons": {
-  "high": 11,
+ "kj-bolden": {
+  "high": 15,
   "highOn": [
-   "Drafttek",
-   "Pro Football Network"
+   "Football Scout 365"
   ],
-  "low": 38,
+  "low": 24,
   "lowOn": [
+   "Mock Draft Hero",
    "The Big Board"
   ]
  },
  "trevor-lauck": {
-  "high": 13,
+  "high": 14,
   "highOn": [
    "StickToTheModel"
   ],
@@ -216,21 +218,23 @@
    "WalterFootball"
   ]
  },
- "kj-bolden": {
+ "zereoue-williams": {
   "high": 15,
   "highOn": [
    "Pro Football Network",
-   "Football Scout 365"
+   "Mock Draft Hero"
   ],
-  "low": 31,
+  "low": 33,
   "lowOn": [
-   "Anthony Russo"
+   "WalterFootball"
   ]
  },
  "greg-johnson": {
-  "high": 18,
+  "high": 19,
   "highOn": [
    "Pro Football Network",
+   "WalterFootball",
+   "Football Scout 365",
    "Mock Draft Hero"
   ],
   "low": 29,
@@ -238,45 +242,24 @@
    "The Big Board"
   ]
  },
- "nick-marsh": {
-  "high": 12,
-  "highOn": [
-   "Anthony Russo"
-  ],
-  "low": 33,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
  "treydez-green": {
   "high": 14,
   "highOn": [
    "WalterFootball"
   ],
-  "low": 39,
+  "low": 32,
   "lowOn": [
    "Pro Football Network"
   ]
  },
- "zereoue-williams": {
-  "high": 17,
-  "highOn": [
-   "Pro Football Network"
-  ],
-  "low": 33,
-  "lowOn": [
-   "WalterFootball"
-  ]
- },
- "reed-harris": {
+ "nick-marsh": {
   "high": 14,
   "highOn": [
-   "Anthony Russo"
-  ],
-  "low": 35,
-  "lowOn": [
-   "Pro Football Network",
    "Football Scout 365"
+  ],
+  "low": 32,
+  "lowOn": [
+   "Drafttek"
   ]
  },
  "boubacar-traore": {
@@ -284,13 +267,24 @@
   "highOn": [
    "Drafttek"
   ],
-  "low": 37,
+  "low": 39,
   "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "reed-harris": {
+  "high": 17,
+  "highOn": [
    "WalterFootball"
+  ],
+  "low": 35,
+  "lowOn": [
+   "Football Scout 365",
+   "StickToTheModel"
   ]
  },
  "jackson-harris": {
-  "high": 16,
+  "high": 18,
   "highOn": [
    "The Big Board"
   ],
@@ -304,30 +298,10 @@
   "highOn": [
    "WalterFootball"
   ],
-  "low": 40,
+  "low": 38,
   "lowOn": [
-   "Pro Football Network",
-   "Anthony Russo"
-  ]
- },
- "kade-pieper": {
-  "high": 19,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 74,
-  "lowOn": [
-   "WalterFootball"
-  ]
- },
- "jamari-johnson": {
-  "high": 17,
-  "highOn": [
-   "Anthony Russo"
-  ],
-  "low": 35,
-  "lowOn": [
-   "WalterFootball"
+   "Football Scout 365",
+   "StickToTheModel"
   ]
  },
  "aj-holmes-jr": {
@@ -335,17 +309,28 @@
   "highOn": [
    "Drafttek"
   ],
-  "low": 73,
+  "low": 72,
   "lowOn": [
    "The Big Board"
   ]
  },
- "kyngstonn-viliamu-asa": {
-  "high": 9,
+ "jamari-johnson": {
+  "high": 27,
   "highOn": [
-   "Anthony Russo"
+   "StickToTheModel",
+   "Mock Draft Hero"
   ],
-  "low": 63,
+  "low": 46,
+  "lowOn": [
+   "Pro Football Network"
+  ]
+ },
+ "trinidad-chambliss": {
+  "high": 21,
+  "highOn": [
+   "Football Scout 365"
+  ],
+  "low": 204,
   "lowOn": [
    "The Big Board"
   ]
@@ -355,9 +340,9 @@
   "highOn": [
    "WalterFootball"
   ],
-  "low": 62,
+  "low": 50,
   "lowOn": [
-   "Anthony Russo"
+   "Drafttek"
   ]
  },
  "yhonzae-pierre": {
@@ -365,29 +350,9 @@
   "highOn": [
    "WalterFootball"
   ],
-  "low": 48,
+  "low": 43,
   "lowOn": [
    "Pro Football Network"
-  ]
- },
- "jelani-mcdonald": {
-  "high": 13,
-  "highOn": [
-   "Anthony Russo"
-  ],
-  "low": 42,
-  "lowOn": [
-   "WalterFootball"
-  ]
- },
- "trinidad-chambliss": {
-  "high": 20,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 207,
-  "lowOn": [
-   "The Big Board"
   ]
  },
  "ty-benefield": {
@@ -395,9 +360,19 @@
   "highOn": [
    "WalterFootball"
   ],
-  "low": 58,
+  "low": 52,
   "lowOn": [
-   "Anthony Russo"
+   "The Big Board"
+  ]
+ },
+ "jelani-mcdonald": {
+  "high": 30,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 42,
+  "lowOn": [
+   "WalterFootball"
   ]
  },
  "tae-johnson": {
@@ -405,27 +380,48 @@
   "highOn": [
    "WalterFootball"
   ],
-  "low": 55,
+  "low": 47,
   "lowOn": [
    "Mock Draft Hero"
   ]
  },
+ "kyngstonn-viliamu-asa": {
+  "high": 24,
+  "highOn": [
+   "Drafttek",
+   "Pro Football Network"
+  ],
+  "low": 60,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
  "david-stone": {
-  "high": 16,
+  "high": 20,
   "highOn": [
    "Pro Football Network"
   ],
-  "low": 65,
+  "low": 55,
   "lowOn": [
-   "Anthony Russo"
+   "WalterFootball"
   ]
  },
  "lance-heard": {
-  "high": 23,
+  "high": 27,
   "highOn": [
    "Pro Football Network"
   ],
-  "low": 49,
+  "low": 42,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "amauri-washington": {
+  "high": 28,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 58,
   "lowOn": [
    "The Big Board"
   ]
@@ -435,31 +431,9 @@
   "highOn": [
    "Football Scout 365"
   ],
-  "low": 48,
-  "lowOn": [
-   "WalterFootball",
-   "Anthony Russo"
-  ]
- },
- "amauri-washington": {
-  "high": 31,
-  "highOn": [
-   "Pro Football Network"
-  ],
   "low": 53,
   "lowOn": [
-   "Anthony Russo",
-   "The Big Board"
-  ]
- },
- "devan-thompkins": {
-  "high": 24,
-  "highOn": [
-   "Anthony Russo"
-  ],
-  "low": 52,
-  "lowOn": [
-   "WalterFootball"
+   "StickToTheModel"
   ]
  },
  "will-heldt": {
@@ -467,13 +441,23 @@
   "highOn": [
    "WalterFootball"
   ],
-  "low": 64,
+  "low": 56,
   "lowOn": [
    "The Big Board"
   ]
  },
+ "devan-thompkins": {
+  "high": 36,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 52,
+  "lowOn": [
+   "WalterFootball"
+  ]
+ },
  "matayo-uiagalelei": {
-  "high": 26,
+  "high": 24,
   "highOn": [
    "StickToTheModel"
   ],
@@ -483,54 +467,13 @@
   ]
  },
  "carter-smith": {
-  "high": 41,
+  "high": 43,
   "highOn": [
    "The Big Board"
   ],
-  "low": 48,
+  "low": 54,
   "lowOn": [
-   "StickToTheModel",
    "Mock Draft Hero"
-  ]
- },
- "cayden-green": {
-  "high": 16,
-  "highOn": [
-   "Anthony Russo"
-  ],
-  "low": 50,
-  "lowOn": [
-   "Pro Football Network"
-  ]
- },
- "kewan-lacy": {
-  "high": 37,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 66,
-  "lowOn": [
-   "Anthony Russo"
-  ]
- },
- "ahmad-moten-sr": {
-  "high": 30,
-  "highOn": [
-   "Pro Football Network"
-  ],
-  "low": 82,
-  "lowOn": [
-   "Anthony Russo"
-  ]
- },
- "luke-reynolds": {
-  "high": 35,
-  "highOn": [
-   "Anthony Russo"
-  ],
-  "low": 154,
-  "lowOn": [
-   "The Big Board"
   ]
  },
  "audavion-collins": {
@@ -538,29 +481,80 @@
   "highOn": [
    "WalterFootball"
   ],
-  "low": 63,
+  "low": 65,
   "lowOn": [
-   "Anthony Russo"
+   "The Big Board"
   ]
  },
- "elijah-paige": {
-  "high": 43,
+ "luke-reynolds": {
+  "high": 39,
   "highOn": [
-   "Mock Draft Hero"
+   "WalterFootball"
   ],
-  "low": 64,
+  "low": 171,
   "lowOn": [
-   "Anthony Russo"
+   "The Big Board"
   ]
  },
- "kingston-lopa": {
-  "high": 37,
+ "ahmad-moten-sr": {
+  "high": 38,
   "highOn": [
    "Pro Football Network"
   ],
-  "low": 58,
+  "low": 61,
   "lowOn": [
+   "StickToTheModel",
+   "Mock Draft Hero"
+  ]
+ },
+ "elijah-paige": {
+  "high": 38,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 54,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "cayden-green": {
+  "high": 34,
+  "highOn": [
    "Drafttek"
+  ],
+  "low": 47,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "kewan-lacy": {
+  "high": 41,
+  "highOn": [
+   "WalterFootball"
+  ],
+  "low": 57,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "arch-manning": {
+  "high": 16,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 100,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "kingston-lopa": {
+  "high": 39,
+  "highOn": [
+   "Pro Football Network"
+  ],
+  "low": 59,
+  "lowOn": [
+   "StickToTheModel"
   ]
  },
  "ryan-coleman-williams": {
@@ -568,47 +562,98 @@
   "highOn": [
    "WalterFootball"
   ],
-  "low": 73,
+  "low": 72,
   "lowOn": [
    "Drafttek"
   ]
  },
  "jordan-ross": {
-  "high": 42,
+  "high": 41,
   "highOn": [
    "The Big Board"
   ],
-  "low": 65,
+  "low": 56,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "clev-lubin": {
-  "high": 37,
+ "anthonie-knapp": {
+  "high": 43,
   "highOn": [
-   "Anthony Russo"
+   "Drafttek",
+   "Mock Draft Hero"
   ],
-  "low": 88,
+  "low": 178,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "princewill-umanmielen": {
+  "high": 45,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 139,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "clev-lubin": {
+  "high": 49,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 87,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "austin-siereveld": {
+  "high": 51,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 91,
+  "lowOn": [
+   "WalterFootball"
+  ]
+ },
+ "justin-scott": {
+  "high": 44,
+  "highOn": [
+   "Football Scout 365"
+  ],
+  "low": 83,
   "lowOn": [
    "The Big Board"
   ]
  },
  "deuce-alexander": {
-  "high": 43,
+  "high": 53,
   "highOn": [
-   "Anthony Russo"
+   "Mock Draft Hero"
   ],
   "low": 68,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "princewill-umanmielen": {
-  "high": 47,
+ "sammy-brown": {
+  "high": 43,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 89,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "tony-rojas": {
+  "high": 52,
   "highOn": [
    "Drafttek"
   ],
-  "low": 146,
+  "low": 85,
   "lowOn": [
    "The Big Board"
   ]
@@ -618,29 +663,19 @@
   "highOn": [
    "WalterFootball"
   ],
-  "low": 93,
+  "low": 92,
   "lowOn": [
    "Drafttek"
   ]
  },
- "austin-siereveld": {
-  "high": 52,
+ "sebastian-cheeks": {
+  "high": 48,
   "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 91,
-  "lowOn": [
-   "WalterFootball"
-  ]
- },
- "tony-rojas": {
-  "high": 53,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 86,
-  "lowOn": [
    "The Big Board"
+  ],
+  "low": 81,
+  "lowOn": [
+   "StickToTheModel"
   ]
  },
  "kenyatta-jackson-jr": {
@@ -648,7 +683,7 @@
   "highOn": [
    "WalterFootball"
   ],
-  "low": 114,
+  "low": 112,
   "lowOn": [
    "The Big Board"
   ]
@@ -658,103 +693,13 @@
   "highOn": [
    "WalterFootball"
   ],
-  "low": 85,
+  "low": 83,
   "lowOn": [
    "Mock Draft Hero"
-  ]
- },
- "zabien-brown": {
-  "high": 61,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 76,
-  "lowOn": [
-   "WalterFootball"
-  ]
- },
- "anthonie-knapp": {
-  "high": 43,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 179,
-  "lowOn": [
-   "The Big Board"
-  ]
- },
- "justin-scott": {
-  "high": 44,
-  "highOn": [
-   "Football Scout 365"
-  ],
-  "low": 85,
-  "lowOn": [
-   "The Big Board"
-  ]
- },
- "sammy-omosigho": {
-  "high": 30,
-  "highOn": [
-   "Anthony Russo"
-  ],
-  "low": 153,
-  "lowOn": [
-   "The Big Board"
-  ]
- },
- "arch-manning": {
-  "high": 17,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 104,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "sebastian-cheeks": {
-  "high": 56,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 93,
-  "lowOn": [
-   "Anthony Russo"
-  ]
- },
- "sammy-brown": {
-  "high": 64,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 90,
-  "lowOn": [
-   "The Big Board"
-  ]
- },
- "bear-alexander": {
-  "high": 59,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 138,
-  "lowOn": [
-   "The Big Board"
-  ]
- },
- "damon-wilson-ii": {
-  "high": 46,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 110,
-  "lowOn": [
-   "StickToTheModel"
   ]
  },
  "ryan-wingo": {
-  "high": 54,
+  "high": 45,
   "highOn": [
    "StickToTheModel"
   ],
@@ -763,142 +708,212 @@
    "The Big Board"
   ]
  },
- "john-henry-daley": {
-  "high": 58,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 91,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "rasheem-biles": {
-  "high": 62,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 109,
-  "lowOn": [
-   "The Big Board"
-  ]
- },
- "jyaire-hill": {
-  "high": 67,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 118,
-  "lowOn": [
-   "The Big Board"
-  ]
- },
  "wyatt-young": {
-  "high": 49,
+  "high": 48,
   "highOn": [
    "Pro Football Network"
   ],
-  "low": 71,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "luke-montgomery": {
-  "high": 66,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 89,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "bray-hubbard": {
-  "high": 71,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 91,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "teitum-tuioti": {
-  "high": 73,
-  "highOn": [
-   "WalterFootball"
-  ],
-  "low": 102,
-  "lowOn": [
-   "The Big Board"
-  ]
- },
- "jayden-maiava": {
-  "high": 67,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 128,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "ahmad-hardy": {
-  "high": 59,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 101,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "zach-lutmer": {
-  "high": 73,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 103,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "tavion-gadson": {
-  "high": 70,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 128,
-  "lowOn": [
-   "The Big Board"
-  ]
- },
- "isaac-brown": {
-  "high": 83,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 100,
+  "low": 67,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "jaylen-mcclain": {
-  "high": 39,
+  "high": 41,
   "highOn": [
-   "Anthony Russo"
+   "Pro Football Network"
   ],
-  "low": 141,
+  "low": 140,
   "lowOn": [
    "The Big Board"
   ]
  },
- "amare-thomas": {
+ "damon-wilson-ii": {
+  "high": 53,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 97,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "rasheem-biles": {
+  "high": 61,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 110,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "bear-alexander": {
   "high": 60,
   "highOn": [
    "StickToTheModel"
   ],
-  "low": 104,
+  "low": 158,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "zabien-brown": {
+  "high": 66,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 92,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "jyaire-hill": {
+  "high": 66,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 117,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "john-henry-daley": {
+  "high": 65,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 91,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "teitum-tuioti": {
+  "high": 66,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 100,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "jayden-maiava": {
+  "high": 59,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 113,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "emmanuel-oyebadejo": {
+  "high": 18,
+  "highOn": [
+   "WalterFootball"
+  ],
+  "low": 123,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "bray-hubbard": {
+  "high": 67,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 96,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "isaac-brown": {
+  "high": 77,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 94,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "luke-montgomery": {
+  "high": 80,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 89,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "ahmad-hardy": {
+  "high": 51,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 119,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "tavion-gadson": {
+  "high": 69,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 129,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "nate-frazier": {
+  "high": 47,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 120,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "melvin-siani": {
+  "high": 68,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 80,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "wayshawn-parker": {
+  "high": 75,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 83,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "amare-thomas": {
+  "high": 64,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 102,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "brice-pollock": {
+  "high": 76,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 109,
   "lowOn": [
    "Drafttek"
   ]
@@ -908,47 +923,47 @@
   "highOn": [
    "WalterFootball"
   ],
-  "low": 151,
+  "low": 157,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "sammy-omosigho": {
+  "high": 31,
+  "highOn": [
+   "Pro Football Network"
+  ],
+  "low": 150,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "ben-roberts": {
+  "high": 46,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 121,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "melvin-siani": {
-  "high": 69,
+ "jalen-mayo": {
+  "high": 67,
   "highOn": [
-   "Drafttek"
+   "Mock Draft Hero"
   ],
-  "low": 86,
+  "low": 94,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "brice-pollock": {
-  "high": 76,
+ "jordan-hall": {
+  "high": 73,
   "highOn": [
-   "The Big Board"
+   "Mock Draft Hero"
   ],
-  "low": 110,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "nate-frazier": {
-  "high": 62,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 122,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "emmanuel-oyebadejo": {
-  "high": 18,
-  "highOn": [
-   "WalterFootball"
-  ],
-  "low": 125,
+  "low": 93,
   "lowOn": [
    "Drafttek"
   ]
@@ -958,163 +973,94 @@
   "highOn": [
    "The Big Board"
   ],
-  "low": 139,
+  "low": 129,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "jacarrius-peak": {
-  "high": 84,
+  "high": 85,
   "highOn": [
-   "Mock Draft Hero"
+   "Drafttek"
   ],
-  "low": 137,
+  "low": 136,
   "lowOn": [
    "The Big Board"
-  ]
- },
- "quincy-rhodes-jr": {
-  "high": 72,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 89,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "wayshawn-parker": {
-  "high": 76,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 92,
-  "lowOn": [
-   "StickToTheModel"
   ]
  },
  "niki-prongos": {
-  "high": 74,
+  "high": 79,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 127,
+  "low": 125,
   "lowOn": [
    "The Big Board"
   ]
  },
- "jordan-hall": {
-  "high": 36,
+ "koi-perich": {
+  "high": 71,
   "highOn": [
-   "Anthony Russo"
-  ],
-  "low": 95,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "ben-roberts": {
-  "high": 55,
-  "highOn": [
+   "StickToTheModel",
    "The Big Board"
   ],
-  "low": 140,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "jalen-mayo": {
-  "high": 72,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 94,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "zeke-berry": {
-  "high": 44,
-  "highOn": [
-   "WalterFootball"
-  ],
-  "low": 310,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "bryant-wesco-jr": {
-  "high": 73,
-  "highOn": [
-   "Anthony Russo"
-  ],
-  "low": 133,
-  "lowOn": [
-   "The Big Board"
-  ]
- },
- "terrance-carter-jr": {
-  "high": 83,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 122,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "andrew-marshall": {
-  "high": 33,
-  "highOn": [
-   "Anthony Russo"
-  ],
-  "low": 162,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "samson-okunlola": {
-  "high": 83,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 102,
+  "low": 166,
   "lowOn": [
    "Mock Draft Hero"
   ]
  },
  "junior-sherrill": {
-  "high": 78,
+  "high": 71,
   "highOn": [
    "Mock Draft Hero"
+  ],
+  "low": 93,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "samuel-omosigho": {
+  "high": 71,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 75,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "bryant-wesco-jr": {
+  "high": 80,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 132,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "terrance-carter-jr": {
+  "high": 82,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 127,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "samson-okunlola": {
+  "high": 83,
+  "highOn": [
+   "Drafttek"
   ],
   "low": 101,
   "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "koi-perich": {
-  "high": 70,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 155,
-  "lowOn": [
    "Mock Draft Hero"
-  ]
- },
- "evan-tengesdahl": {
-  "high": 96,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 124,
-  "lowOn": [
-   "StickToTheModel"
   ]
  },
  "desean-bishop": {
-  "high": 97,
+  "high": 96,
   "highOn": [
    "Drafttek"
   ],
@@ -1123,144 +1069,84 @@
    "The Big Board"
   ]
  },
- "dj-mckinney": {
-  "high": 66,
-  "highOn": [
-   "WalterFootball"
-  ],
-  "low": 144,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "mark-fletcher-jr": {
-  "high": 82,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 148,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "jett-jefferson": {
-  "high": 56,
-  "highOn": [
-   "WalterFootball"
-  ],
-  "low": 149,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "lj-martin": {
-  "high": 97,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 152,
-  "lowOn": [
-   "The Big Board"
-  ]
- },
- "brendan-sorsby": {
-  "high": 102,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 129,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "duce-robinson": {
-  "high": 60,
-  "highOn": [
-   "WalterFootball"
-  ],
-  "low": 165,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
  "sam-leavitt": {
   "high": 79,
   "highOn": [
    "WalterFootball"
   ],
-  "low": 120,
+  "low": 119,
   "lowOn": [
    "The Big Board"
   ]
  },
- "john-nestor": {
-  "high": 80,
+ "evan-tengesdahl": {
+  "high": 92,
   "highOn": [
-   "Drafttek"
-  ],
-  "low": 153,
-  "lowOn": [
    "Mock Draft Hero"
+  ],
+  "low": 126,
+  "lowOn": [
+   "StickToTheModel"
   ]
  },
- "jide-abasiri": {
-  "high": 96,
+ "andrew-marshall": {
+  "high": 49,
+  "highOn": [
+   "WalterFootball"
+  ],
+  "low": 159,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "mark-fletcher-jr": {
+  "high": 74,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 142,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "dj-mckinney": {
+  "high": 66,
+  "highOn": [
+   "WalterFootball"
+  ],
+  "low": 135,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "lj-martin": {
+  "high": 93,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 156,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "brendan-sorsby": {
+  "high": 98,
   "highOn": [
    "StickToTheModel"
   ],
   "low": 127,
   "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "jordan-faison": {
-  "high": 81,
-  "highOn": [
-   "WalterFootball"
-  ],
-  "low": 132,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "bo-mascoe": {
-  "high": 59,
-  "highOn": [
-   "WalterFootball"
-  ],
-  "low": 211,
-  "lowOn": [
-   "StickToTheModel"
+   "Drafttek"
   ]
  },
  "earnest-greene-iii": {
-  "high": 88,
+  "high": 87,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 276,
+  "low": 274,
   "lowOn": [
    "The Big Board"
-  ]
- },
- "iapani-laloulu": {
-  "high": 111,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 139,
-  "lowOn": [
-   "The Big Board"
-  ]
- },
- "koron-hayward": {
-  "high": 55,
-  "highOn": [
-   "Anthony Russo"
-  ],
-  "low": 136,
-  "lowOn": [
-   "StickToTheModel"
   ]
  },
  "arion-carter": {
@@ -1268,37 +1154,67 @@
   "highOn": [
    "WalterFootball"
   ],
-  "low": 199,
+  "low": 168,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "sahir-west": {
-  "high": 101,
+ "john-nestor": {
+  "high": 79,
   "highOn": [
    "Drafttek"
   ],
-  "low": 120,
+  "low": 137,
   "lowOn": [
    "Mock Draft Hero"
   ]
  },
- "chris-peal": {
-  "high": 34,
+ "duce-robinson": {
+  "high": 60,
   "highOn": [
-   "The Big Board"
+   "WalterFootball"
   ],
-  "low": 184,
+  "low": 162,
   "lowOn": [
-   "StickToTheModel"
+   "Drafttek"
   ]
  },
- "cj-heard": {
-  "high": 61,
+ "quincy-rhodes-jr": {
+  "high": 72,
   "highOn": [
-   "Anthony Russo"
+   "StickToTheModel"
   ],
-  "low": 150,
+  "low": 200,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "zeke-berry": {
+  "high": 44,
+  "highOn": [
+   "WalterFootball"
+  ],
+  "low": 308,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "iapani-laloulu": {
+  "high": 102,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 138,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "jordan-faison": {
+  "high": 81,
+  "highOn": [
+   "WalterFootball"
+  ],
+  "low": 138,
   "lowOn": [
    "StickToTheModel"
   ]
@@ -1308,28 +1224,90 @@
   "highOn": [
    "WalterFootball"
   ],
-  "low": 217,
+  "low": 179,
   "lowOn": [
    "Drafttek"
   ]
  },
- "ify-obidegwu": {
-  "high": 42,
+ "sahir-west": {
+  "high": 100,
   "highOn": [
-   "Pro Football Network"
+   "Drafttek"
   ],
-  "low": 199,
+  "low": 123,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "jide-abasiri": {
+  "high": 99,
+  "highOn": [
+   "Drafttek",
+   "StickToTheModel"
+  ],
+  "low": 133,
   "lowOn": [
    "Mock Draft Hero"
   ]
  },
+ "cooper-barkate": {
+  "high": 78,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 155,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
  "pj-williams": {
-  "high": 111,
+  "high": 110,
   "highOn": [
    "Drafttek"
   ],
-  "low": 126,
+  "low": 117,
   "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "bo-mascoe": {
+  "high": 59,
+  "highOn": [
+   "WalterFootball"
+  ],
+  "low": 237,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "chris-peal": {
+  "high": 34,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 181,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "ify-obidegwu": {
+  "high": 36,
+  "highOn": [
+   "Pro Football Network"
+  ],
+  "low": 175,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "justice-haynes": {
+  "high": 108,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 141,
+  "lowOn": [
+   "Drafttek",
    "StickToTheModel"
   ]
  },
@@ -1338,84 +1316,75 @@
   "highOn": [
    "WalterFootball"
   ],
-  "low": 138,
+  "low": 136,
   "lowOn": [
-   "Drafttek",
-   "Mock Draft Hero"
+   "Drafttek"
   ]
  },
- "justice-haynes": {
+ "tj-dottery": {
+  "high": 108,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 130,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "horace-lockett": {
   "high": 104,
   "highOn": [
-   "The Big Board"
-  ],
-  "low": 179,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "anthony-smith": {
-  "high": 95,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 146,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "howard-sampson": {
-  "high": 15,
-  "highOn": [
-   "Anthony Russo"
-  ],
-  "low": 142,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "raylen-wilson": {
-  "high": 99,
-  "highOn": [
-   "WalterFootball"
-  ],
-  "low": 178,
-  "lowOn": [
-   "The Big Board"
-  ]
- },
- "mateen-ibirogba": {
-  "high": 106,
-  "highOn": [
    "Drafttek"
   ],
-  "low": 132,
+  "low": 131,
   "lowOn": [
    "Mock Draft Hero"
+  ]
+ },
+ "jelani-thurman": {
+  "high": 105,
+  "highOn": [
+   "StickToTheModel",
+   "Mock Draft Hero"
+  ],
+  "low": 265,
+  "lowOn": [
+   "The Big Board"
   ]
  },
  "miquise-humphrey-grace": {
-  "high": 54,
+  "high": 61,
   "highOn": [
    "The Big Board"
   ],
-  "low": 202,
+  "low": 181,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "nyck-harbor": {
-  "high": 67,
+ "peter-clarke": {
+  "high": 116,
   "highOn": [
-   "WalterFootball"
+   "Drafttek",
+   "StickToTheModel"
   ],
-  "low": 233,
+  "low": 128,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "mateen-ibirogba": {
+  "high": 105,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 137,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "marquise-lightfoot": {
-  "high": 108,
+  "high": 107,
   "highOn": [
    "Drafttek"
   ],
@@ -1424,32 +1393,32 @@
    "StickToTheModel"
   ]
  },
- "peyton-bowen": {
-  "high": 70,
+ "anthony-smith": {
+  "high": 103,
   "highOn": [
-   "Anthony Russo"
+   "StickToTheModel"
   ],
-  "low": 293,
+  "low": 144,
   "lowOn": [
-   "The Big Board"
-  ]
- },
- "elliot-washington-ii": {
-  "high": 62,
-  "highOn": [
-   "WalterFootball"
-  ],
-  "low": 249,
-  "lowOn": [
-   "The Big Board"
-  ]
- },
- "peter-clarke": {
-  "high": 118,
-  "highOn": [
    "Drafttek"
+  ]
+ },
+ "whit-weeks": {
+  "high": 120,
+  "highOn": [
+   "Mock Draft Hero"
   ],
-  "low": 138,
+  "low": 160,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "howard-sampson": {
+  "high": 104,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 134,
   "lowOn": [
    "StickToTheModel"
   ]
@@ -1459,17 +1428,87 @@
   "highOn": [
    "The Big Board"
   ],
-  "low": 155,
+  "low": 149,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "hollywood-smothers": {
-  "high": 103,
+ "drew-azzopardi": {
+  "high": 106,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 147,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "raylen-wilson": {
+  "high": 99,
+  "highOn": [
+   "WalterFootball"
+  ],
+  "low": 176,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "cj-heard": {
+  "high": 108,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 159,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "keon-sabb": {
+  "high": 64,
   "highOn": [
    "The Big Board"
   ],
-  "low": 186,
+  "low": 222,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "elliot-washington-ii": {
+  "high": 62,
+  "highOn": [
+   "WalterFootball"
+  ],
+  "low": 247,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "hollywood-smothers": {
+  "high": 101,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 179,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "tawfiq-thomas": {
+  "high": 122,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 133,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "nyck-harbor": {
+  "high": 67,
+  "highOn": [
+   "WalterFootball"
+  ],
+  "low": 241,
   "lowOn": [
    "StickToTheModel"
   ]
@@ -1479,87 +1518,97 @@
   "highOn": [
    "WalterFootball"
   ],
-  "low": 160,
+  "low": 165,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "tj-dottery": {
-  "high": 109,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 137,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "whit-weeks": {
-  "high": 131,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 181,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "cooper-barkate": {
+ "peyton-bowen": {
   "high": 109,
   "highOn": [
    "StickToTheModel"
   ],
-  "low": 158,
+  "low": 291,
   "lowOn": [
-   "Drafttek"
+   "The Big Board"
   ]
  },
- "keon-sabb": {
-  "high": 69,
+ "francis-brewu": {
+  "high": 117,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 210,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "jayvion-cole": {
+  "high": 50,
   "highOn": [
    "The Big Board"
   ],
-  "low": 237,
+  "low": 224,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "eli-bowen": {
-  "high": 89,
+  "high": 86,
   "highOn": [
    "The Big Board"
   ],
-  "low": 192,
+  "low": 212,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "jelani-thurman": {
-  "high": 121,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 267,
-  "lowOn": [
-   "The Big Board"
-  ]
- },
- "drew-azzopardi": {
-  "high": 121,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 143,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "francis-brewu": {
-  "high": 119,
+ "mckale-boley": {
+  "high": 125,
   "highOn": [
    "Drafttek"
   ],
-  "low": 211,
+  "low": 154,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "jackson-bennee": {
+  "high": 114,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 194,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "kayin-lee": {
+  "high": 107,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 275,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "carlos-hernandez": {
+  "high": 94,
+  "highOn": [
+   "WalterFootball"
+  ],
+  "low": 167,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "mike-matthews": {
+  "high": 132,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 200,
   "lowOn": [
    "The Big Board"
   ]
@@ -1569,97 +1618,37 @@
   "highOn": [
    "WalterFootball"
   ],
-  "low": 274,
+  "low": 279,
   "lowOn": [
    "Mock Draft Hero"
-  ]
- },
- "carlos-hernandez": {
-  "high": 59,
-  "highOn": [
-   "Anthony Russo"
-  ],
-  "low": 170,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "horace-lockett": {
-  "high": 115,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 158,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "mike-matthews": {
-  "high": 134,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 209,
-  "lowOn": [
-   "The Big Board"
-  ]
- },
- "tawfiq-thomas": {
-  "high": 125,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 145,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "jackson-bennee": {
-  "high": 116,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 180,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "devon-jackson": {
-  "high": 68,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 235,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "mckale-boley": {
-  "high": 88,
-  "highOn": [
-   "Anthony Russo"
-  ],
-  "low": 157,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "kayin-lee": {
-  "high": 116,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 277,
-  "lowOn": [
-   "The Big Board"
   ]
  },
  "anto-saka": {
-  "high": 140,
+  "high": 142,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 214,
+  "low": 197,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "amare-ferrell": {
+  "high": 111,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 172,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "jett-jefferson": {
+  "high": 56,
+  "highOn": [
+   "WalterFootball"
+  ],
+  "low": 138,
   "lowOn": [
    "StickToTheModel"
   ]
@@ -1669,89 +1658,79 @@
   "highOn": [
    "WalterFootball"
   ],
-  "low": 243,
+  "low": 239,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "guerby-lambert": {
-  "high": 41,
+ "devon-jackson": {
+  "high": 73,
   "highOn": [
-   "Anthony Russo"
+   "The Big Board"
   ],
-  "low": 200,
+  "low": 217,
   "lowOn": [
-   "Mock Draft Hero"
+   "StickToTheModel"
   ]
  },
  "tobi-osunsanmi": {
-  "high": 50,
+  "high": 110,
   "highOn": [
-   "Anthony Russo"
+   "Mock Draft Hero"
   ],
-  "low": 173,
+  "low": 170,
   "lowOn": [
    "Drafttek"
   ]
  },
- "jayvion-cole": {
-  "high": 52,
+ "robert-fitzgerald": {
+  "high": 125,
   "highOn": [
-   "The Big Board"
-  ],
-  "low": 252,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "anthony-boswell": {
-  "high": 98,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 157,
-  "lowOn": [
    "Mock Draft Hero"
-  ]
- },
- "amare-ferrell": {
-  "high": 131,
-  "highOn": [
-   "StickToTheModel"
   ],
-  "low": 175,
+  "low": 164,
   "lowOn": [
    "Drafttek"
   ]
  },
  "earl-little-jr": {
-  "high": 149,
+  "high": 141,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 244,
+  "low": 242,
   "lowOn": [
    "The Big Board"
   ]
  },
- "willie-rodriguez": {
-  "high": 91,
+ "anthony-boswell": {
+  "high": 127,
   "highOn": [
-   "Anthony Russo"
+   "StickToTheModel"
   ],
-  "low": 178,
+  "low": 139,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "willie-rodriguez": {
+  "high": 148,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 174,
   "lowOn": [
    "Drafttek"
   ]
  },
- "jkoby-williams": {
-  "high": 99,
+ "jermaine-mathews-jr": {
+  "high": 145,
   "highOn": [
-   "The Big Board"
+   "Drafttek"
   ],
-  "low": 209,
+  "low": 271,
   "lowOn": [
-   "StickToTheModel"
+   "The Big Board"
   ]
  },
  "brandon-baker": {
@@ -1759,73 +1738,13 @@
   "highOn": [
    "The Big Board"
   ],
-  "low": 244,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "braden-pegan": {
-  "high": 84,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 242,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "jermaine-mathews-jr": {
-  "high": 137,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 273,
-  "lowOn": [
-   "The Big Board"
-  ]
- },
- "robert-fitzgerald": {
-  "high": 134,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 201,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "adon-shuler": {
-  "high": 130,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 226,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "anthony-evans-iii": {
-  "high": 158,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 205,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "xavier-chaplin": {
-  "high": 116,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 329,
+  "low": 233,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "shadre-hurst": {
-  "high": 146,
+  "high": 129,
   "highOn": [
    "Mock Draft Hero"
   ],
@@ -1834,84 +1753,214 @@
    "StickToTheModel"
   ]
  },
- "raleek-brown": {
-  "high": 161,
+ "adon-shuler": {
+  "high": 128,
   "highOn": [
    "The Big Board"
   ],
-  "low": 261,
+  "low": 216,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "braden-pegan": {
+  "high": 117,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 237,
   "lowOn": [
    "Drafttek"
   ]
  },
  "jabari-mack": {
-  "high": 137,
+  "high": 135,
   "highOn": [
    "Drafttek"
   ],
-  "low": 195,
+  "low": 206,
   "lowOn": [
    "Mock Draft Hero"
   ]
  },
- "cayden-lee": {
-  "high": 151,
+ "xavier-chaplin": {
+  "high": 115,
   "highOn": [
    "The Big Board"
   ],
-  "low": 218,
+  "low": 314,
   "lowOn": [
    "StickToTheModel"
-  ]
- },
- "faletau-satuala": {
-  "high": 135,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 232,
-  "lowOn": [
-   "Drafttek"
   ]
  },
  "langston-hardy": {
-  "high": 160,
+  "high": 157,
   "highOn": [
    "Drafttek"
   ],
-  "low": 195,
+  "low": 184,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "anthony-donkoh": {
-  "high": 90,
+ "andrew-rappleyea": {
+  "high": 161,
   "highOn": [
-   "Anthony Russo"
+   "StickToTheModel"
   ],
-  "low": 214,
+  "low": 194,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "austin-romaine": {
+  "high": 141,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 220,
   "lowOn": [
    "Mock Draft Hero"
   ]
  },
  "gunner-stockton": {
-  "high": 142,
+  "high": 140,
   "highOn": [
    "Drafttek"
   ],
-  "low": 285,
+  "low": 283,
   "lowOn": [
    "The Big Board"
   ]
  },
- "andrew-rappleyea": {
-  "high": 159,
+ "anthony-evans-iii": {
+  "high": 157,
   "highOn": [
-   "Mock Draft Hero"
+   "The Big Board"
   ],
-  "low": 197,
+  "low": 230,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "ryan-baer": {
+  "high": 163,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 199,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "qua-moss": {
+  "high": 27,
+  "highOn": [
+   "WalterFootball"
+  ],
+  "low": 329,
   "lowOn": [
    "Drafttek"
+  ]
+ },
+ "tj-moore": {
+  "high": 162,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 253,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "kameryn-crawford": {
+  "high": 96,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 210,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "raleek-brown": {
+  "high": 159,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 256,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "carson-hinzman": {
+  "high": 165,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 202,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "collin-dixon": {
+  "high": 146,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 214,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "faletau-satuala": {
+  "high": 140,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 232,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "taylor-wein": {
+  "high": 160,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 190,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "anthony-donkoh": {
+  "high": 153,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 211,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "guerby-lambert": {
+  "high": 145,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 167,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "cayden-lee": {
+  "high": 149,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 231,
+  "lowOn": [
+   "StickToTheModel"
   ]
  },
  "sheridan-wilson": {
@@ -1919,177 +1968,197 @@
   "highOn": [
    "StickToTheModel"
   ],
-  "low": 260,
+  "low": 258,
   "lowOn": [
    "The Big Board"
   ]
  },
- "austin-romaine": {
-  "high": 142,
+ "maraad-watson": {
+  "high": 97,
   "highOn": [
    "The Big Board"
   ],
-  "low": 233,
+  "low": 342,
   "lowOn": [
-   "Mock Draft Hero"
+   "Drafttek"
   ]
  },
  "marcus-neal-jr": {
-  "high": 94,
+  "high": 92,
   "highOn": [
    "The Big Board"
   ],
   "low": 263,
   "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "ryan-baer": {
-  "high": 166,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 203,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "kameryn-crawford": {
-  "high": 97,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 223,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "collin-dixon": {
-  "high": 153,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 219,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "tj-moore": {
-  "high": 163,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 301,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "taylor-wein": {
-  "high": 163,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 213,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "justin-evans": {
-  "high": 161,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 232,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "carson-hinzman": {
-  "high": 167,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 204,
-  "lowOn": [
-   "StickToTheModel"
+   "Mock Draft Hero"
   ]
  },
  "coleton-price": {
-  "high": 142,
+  "high": 138,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 269,
+  "low": 264,
   "lowOn": [
    "Drafttek"
   ]
  },
- "braelin-moore": {
-  "high": 154,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 257,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
  "lawson-luckie": {
-  "high": 160,
+  "high": 149,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 282,
+  "low": 280,
   "lowOn": [
    "The Big Board"
   ]
  },
+ "chris-marshall": {
+  "high": 156,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 269,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "justin-evans": {
+  "high": 158,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 225,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "braelin-moore": {
+  "high": 161,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 246,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "cade-uluave": {
+  "high": 183,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 198,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "jamal-roberts": {
+  "high": 184,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 207,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "desmeal-leigh": {
+  "high": 175,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 226,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
  "eli-finley": {
-  "high": 171,
+  "high": 177,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 222,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "antwan-raymond": {
+  "high": 170,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 244,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "tomiwa-durojaiye": {
+  "high": 177,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 211,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "justin-bowick": {
+  "high": 163,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 280,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "enow-etta": {
+  "high": 100,
+  "highOn": [
+   "WalterFootball"
+  ],
+  "low": 326,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "kenny-johnson": {
+  "high": 182,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 228,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "wayne-knight": {
+  "high": 187,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 209,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "umari-hatcher": {
+  "high": 98,
+  "highOn": [
+   "WalterFootball"
+  ],
+  "low": 278,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "tyler-thompson": {
+  "high": 185,
   "highOn": [
    "StickToTheModel"
   ],
   "low": 213,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "maraad-watson": {
-  "high": 98,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 348,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "chris-marshall": {
-  "high": 162,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 271,
-  "lowOn": [
-   "The Big Board"
-  ]
- },
- "kenny-johnson": {
-  "high": 86,
-  "highOn": [
-   "Anthony Russo"
-  ],
-  "low": 226,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "jabril-rawls": {
-  "high": 54,
-  "highOn": [
-   "WalterFootball"
-  ],
-  "low": 479,
   "lowOn": [
    "Drafttek"
   ]
@@ -2099,223 +2168,53 @@
   "highOn": [
    "WalterFootball"
   ],
-  "low": 376,
+  "low": 385,
   "lowOn": [
    "Mock Draft Hero"
   ]
  },
- "justin-bowick": {
-  "high": 67,
+ "owen-chambliss": {
+  "high": 139,
   "highOn": [
-   "Anthony Russo"
+   "StickToTheModel"
   ],
-  "low": 285,
+  "low": 311,
   "lowOn": [
    "Drafttek"
-  ]
- },
- "cade-uluave": {
-  "high": 186,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 203,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "myles-graham": {
-  "high": 119,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 269,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "desmeal-leigh": {
-  "high": 181,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 231,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "jeremiah-hasley": {
-  "high": 157,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 256,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "jamal-roberts": {
-  "high": 179,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 238,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "evan-link": {
-  "high": 191,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 214,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "tomiwa-durojaiye": {
-  "high": 178,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 227,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "tre-richardson": {
-  "high": 46,
-  "highOn": [
-   "Anthony Russo"
-  ],
-  "low": 289,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "elija-lofton": {
-  "high": 89,
-  "highOn": [
-   "WalterFootball"
-  ],
-  "low": 339,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "ian-strong": {
-  "high": 112,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 293,
-  "lowOn": [
-   "StickToTheModel"
   ]
  },
  "jayden-montgomery": {
-  "high": 179,
+  "high": 175,
   "highOn": [
    "Drafttek"
-  ],
-  "low": 234,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "christian-alliegro": {
-  "high": 181,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 255,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "jmond-tapp": {
-  "high": 182,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 225,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "antwan-raymond": {
-  "high": 184,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 249,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "hero-kanu": {
-  "high": 159,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 244,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "umari-hatcher": {
-  "high": 98,
-  "highOn": [
-   "WalterFootball"
-  ],
-  "low": 296,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "tyler-thompson": {
-  "high": 190,
-  "highOn": [
-   "StickToTheModel"
   ],
   "low": 219,
   "lowOn": [
    "Mock Draft Hero"
   ]
  },
- "qua-moss": {
-  "high": 27,
+ "jabril-rawls": {
+  "high": 54,
   "highOn": [
    "WalterFootball"
   ],
-  "low": 347,
+  "low": 476,
   "lowOn": [
-   "Mock Draft Hero"
+   "Drafttek"
   ]
  },
- "enow-etta": {
-  "high": 100,
+ "christian-alliegro": {
+  "high": 184,
   "highOn": [
-   "WalterFootball"
+   "Mock Draft Hero"
   ],
-  "low": 399,
+  "low": 247,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "dom-nichols": {
-  "high": 197,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 225,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "wayne-knight": {
-  "high": 207,
+  "high": 194,
   "highOn": [
    "StickToTheModel"
   ],
@@ -2325,317 +2224,107 @@
   ]
  },
  "blake-frazier": {
-  "high": 202,
+  "high": 183,
   "highOn": [
-   "Drafttek"
+   "StickToTheModel"
   ],
-  "low": 228,
+  "low": 237,
   "lowOn": [
    "Mock Draft Hero"
   ]
  },
- "cam-cook": {
-  "high": 189,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 257,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "smith-snowden": {
-  "high": 171,
+ "myles-graham": {
+  "high": 116,
   "highOn": [
    "The Big Board"
   ],
-  "low": 377,
+  "low": 320,
   "lowOn": [
-   "Drafttek"
+   "Mock Draft Hero"
   ]
  },
- "adam-trick": {
-  "high": 192,
+ "jeremiah-hasley": {
+  "high": 154,
   "highOn": [
    "Drafttek"
+  ],
+  "low": 251,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "evan-link": {
+  "high": 201,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 219,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "jmond-tapp": {
+  "high": 188,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 225,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "noah-fifita": {
+  "high": 163,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 277,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
+ "ben-murawski": {
+  "high": 178,
+  "highOn": [
+   "Mock Draft Hero"
   ],
   "low": 249,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "ben-murawski": {
-  "high": 186,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 256,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "deshaun-lee": {
-  "high": 188,
+ "adam-trick": {
+  "high": 189,
   "highOn": [
    "Drafttek"
   ],
-  "low": 277,
+  "low": 242,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "owen-chambliss": {
-  "high": 167,
+ "elija-lofton": {
+  "high": 89,
   "highOn": [
-   "StickToTheModel"
+   "WalterFootball"
   ],
-  "low": 314,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "tyree-weathersby": {
-  "high": 199,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 250,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "conner-weigman": {
-  "high": 204,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 286,
-  "lowOn": [
-   "The Big Board"
-  ]
- },
- "amare-campbell": {
-  "high": 144,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 305,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "john-mateer": {
-  "high": 101,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 346,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "keyjuan-brown": {
-  "high": 79,
-  "highOn": [
-   "Anthony Russo"
-  ],
-  "low": 329,
+  "low": 335,
   "lowOn": [
    "Drafttek"
   ]
  },
  "rabbit-evans": {
-  "high": 156,
+  "high": 150,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 278,
+  "low": 273,
   "lowOn": [
    "Drafttek"
   ]
  },
- "caleb-woodson": {
-  "high": 88,
-  "highOn": [
-   "WalterFootball"
-  ],
-  "low": 562,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "dashawn-spears": {
-  "high": 205,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 294,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "cody-sigler": {
-  "high": 210,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 254,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "khalil-barnes": {
-  "high": 92,
-  "highOn": [
-   "Anthony Russo"
-  ],
-  "low": 455,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "stephen-daley": {
-  "high": 206,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 271,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "noah-fifita": {
-  "high": 193,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 307,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "tyrique-tucker": {
-  "high": 207,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 264,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "evan-johnson": {
-  "high": 208,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 254,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "turbo-richard": {
-  "high": 230,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 240,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "mario-landino": {
-  "high": 203,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 286,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "kemari-copeland": {
-  "high": 190,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 290,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "matthew-bailey": {
-  "high": 204,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 285,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "kip-lewis": {
-  "high": 211,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 287,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "josh-hoover": {
-  "high": 148,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 373,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "tamarcus-cooley": {
-  "high": 224,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 258,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "marques-white": {
-  "high": 194,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 294,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "armondo-blount": {
-  "high": 188,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 306,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "patrick-overmyer": {
-  "high": 209,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 271,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "traevon-mitchell": {
-  "high": 236,
+ "cam-cook": {
+  "high": 196,
   "highOn": [
    "Mock Draft Hero"
   ],
@@ -2644,18 +2333,148 @@
    "Drafttek"
   ]
  },
- "austin-brawley": {
-  "high": 238,
+ "hero-kanu": {
+  "high": 156,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 276,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "smith-snowden": {
+  "high": 166,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 372,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "tyrique-tucker": {
+  "high": 203,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 249,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "deshaun-lee": {
+  "high": 185,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 264,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "amare-campbell": {
+  "high": 142,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 291,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "tyree-weathersby": {
+  "high": 196,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 243,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "john-mateer": {
+  "high": 99,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 340,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "kip-lewis": {
+  "high": 197,
   "highOn": [
    "Mock Draft Hero"
+  ],
+  "low": 272,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "tamarcus-cooley": {
+  "high": 209,
+  "highOn": [
+   "StickToTheModel"
   ],
   "low": 253,
   "lowOn": [
    "Drafttek"
   ]
  },
- "drew-bobo": {
-  "high": 215,
+ "makilan-thomas": {
+  "high": 173,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 290,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "tre-richardson": {
+  "high": 176,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 284,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "will-whitson": {
+  "high": 202,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 256,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "caleb-woodson": {
+  "high": 88,
+  "highOn": [
+   "WalterFootball"
+  ],
+  "low": 563,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "cody-sigler": {
+  "high": 213,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 249,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "matthew-bailey": {
+  "high": 200,
   "highOn": [
    "Drafttek"
   ],
@@ -2664,138 +2483,208 @@
    "StickToTheModel"
   ]
  },
- "jesse-perry": {
-  "high": 156,
+ "josh-hoover": {
+  "high": 147,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 304,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "keyjuan-brown": {
+  "high": 206,
   "highOn": [
    "StickToTheModel"
   ],
-  "low": 283,
+  "low": 326,
   "lowOn": [
-   "Mock Draft Hero"
+   "Drafttek"
   ]
  },
- "jaleel-johnson": {
-  "high": 226,
+ "stephen-daley": {
+  "high": 202,
   "highOn": [
    "Drafttek"
   ],
-  "low": 289,
+  "low": 257,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "garrett-oakley": {
-  "high": 220,
+ "conner-weigman": {
+  "high": 195,
   "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 275,
-  "lowOn": [
    "Mock Draft Hero"
+  ],
+  "low": 284,
+  "lowOn": [
+   "The Big Board"
   ]
  },
- "devon-jordan": {
-  "high": 106,
+ "dashawn-spears": {
+  "high": 206,
   "highOn": [
-   "StickToTheModel"
+   "The Big Board"
   ],
-  "low": 424,
+  "low": 306,
   "lowOn": [
    "Mock Draft Hero"
   ]
  },
  "maverick-baranowski": {
-  "high": 237,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 279,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "rod-moore": {
-  "high": 125,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 370,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "will-whitson": {
-  "high": 230,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 266,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "jordan-norman": {
-  "high": 216,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 292,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "donovan-jones": {
-  "high": 115,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 323,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "christian-gray": {
-  "high": 195,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 363,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "dj-barksdale": {
-  "high": 223,
+  "high": 229,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 311,
+  "low": 240,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "patrick-overmyer": {
+  "high": 191,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 266,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "mario-landino": {
+  "high": 199,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 276,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "tegra-tshabola": {
-  "high": 222,
+  "high": 203,
   "highOn": [
    "StickToTheModel"
   ],
-  "low": 284,
+  "low": 261,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "austin-brawley": {
+  "high": 227,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 248,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "marques-white": {
+  "high": 190,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 291,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "evan-johnson": {
+  "high": 209,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 273,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "kemari-copeland": {
+  "high": 192,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 297,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "christian-gray": {
+  "high": 192,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 357,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "traevon-mitchell": {
+  "high": 238,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 247,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "garrett-oakley": {
+  "high": 214,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 273,
   "lowOn": [
    "Mock Draft Hero"
   ]
  },
- "mj-cannon": {
-  "high": 241,
+ "drew-bobo": {
+  "high": 211,
   "highOn": [
    "Drafttek"
   ],
-  "low": 284,
+  "low": 273,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "ethan-oconnor": {
-  "high": 198,
+ "armondo-blount": {
+  "high": 191,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 313,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "devon-jordan": {
+  "high": 107,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 428,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "turbo-richard": {
+  "high": 235,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 275,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "dj-barksdale": {
+  "high": 230,
   "highOn": [
    "Drafttek"
   ],
@@ -2804,318 +2693,208 @@
    "StickToTheModel"
   ]
  },
- "dominick-giudice": {
-  "high": 210,
+ "mj-cannon": {
+  "high": 236,
   "highOn": [
    "Drafttek"
   ],
-  "low": 295,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "evan-stewart": {
-  "high": 157,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 384,
+  "low": 284,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "makilan-thomas": {
-  "high": 245,
+ "khalil-barnes": {
+  "high": 178,
   "highOn": [
    "StickToTheModel"
   ],
-  "low": 293,
+  "low": 453,
   "lowOn": [
    "Drafttek"
   ]
  },
  "deuce-blades-ii": {
-  "high": 248,
+  "high": 243,
   "highOn": [
    "Drafttek"
+  ],
+  "low": 275,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "joey-gerlach": {
+  "high": 224,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 292,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "rod-moore": {
+  "high": 122,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 372,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "ethan-oconnor": {
+  "high": 195,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 301,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "matthew-jung": {
+  "high": 244,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 277,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "trey-white": {
+  "high": 228,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 284,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "dominick-mckinley": {
+  "high": 180,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 383,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "dominick-giudice": {
+  "high": 206,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 309,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "luke-drzewiecki": {
+  "high": 222,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 282,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "evan-stewart": {
+  "high": 153,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 377,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "hunter-tipton": {
+  "high": 242,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 295,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "sterling-webb": {
+  "high": 253,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 281,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "santana-banner": {
+  "high": 224,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 328,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "jaleel-johnson": {
+  "high": 221,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 317,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "jaray-bledsoe": {
+  "high": 244,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 289,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "rolijah-hardy": {
+  "high": 216,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 321,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "matthew-mccoy": {
+  "high": 243,
+  "highOn": [
+   "Mock Draft Hero"
   ],
   "low": 296,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "luke-drzewiecki": {
-  "high": 227,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 293,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "hunter-tipton": {
-  "high": 237,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 306,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "matthew-jung": {
-  "high": 259,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 282,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "rolijah-hardy": {
-  "high": 221,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 294,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "santana-banner": {
-  "high": 229,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 312,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "addison-nichols": {
-  "high": 79,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 397,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
  "tao-johnson": {
-  "high": 132,
+  "high": 130,
   "highOn": [
    "The Big Board"
   ],
-  "low": 407,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "sterling-webb": {
-  "high": 257,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 291,
+  "low": 390,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "ashlynd-barker": {
-  "high": 212,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 335,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "matthew-mccoy": {
-  "high": 244,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 303,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "trey-white": {
-  "high": 233,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 315,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "myles-bradley": {
-  "high": 223,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 308,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "jahiem-lawson": {
-  "high": 241,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 327,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "joey-gerlach": {
-  "high": 265,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 295,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "jaray-bledsoe": {
-  "high": 266,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 288,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "elijah-green": {
-  "high": 225,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 328,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "boo-carter": {
-  "high": 159,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 362,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "david-oke": {
-  "high": 254,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 349,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "james-smith": {
-  "high": 176,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 368,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "isaiah-jones": {
-  "high": 258,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 329,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "jordan-castell": {
-  "high": 150,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 381,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "drayk-bowen": {
-  "high": 182,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 362,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "terry-moore": {
-  "high": 149,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 412,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "dominick-mckinley": {
-  "high": 183,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 387,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "rahtrel-perry": {
-  "high": 253,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 336,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "eric-singleton-jr": {
-  "high": 140,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 422,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "elijah-rushing": {
-  "high": 105,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 435,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "fatutoa-henry": {
-  "high": 263,
+  "high": 214,
   "highOn": [
    "Mock Draft Hero"
   ],
@@ -3124,108 +2903,38 @@
    "StickToTheModel"
   ]
  },
- "griffin-empey": {
-  "high": 245,
+ "rayshawn-pleasant": {
+  "high": 260,
   "highOn": [
-   "Drafttek"
-  ],
-  "low": 324,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "drew-evans": {
-  "high": 251,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 328,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "keanu-tanuvasa": {
-  "high": 273,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 309,
-  "lowOn": [
    "StickToTheModel"
-  ]
- },
- "daniel-sparks": {
-  "high": 264,
-  "highOn": [
-   "Drafttek"
   ],
-  "low": 325,
+  "low": 276,
   "lowOn": [
-   "StickToTheModel"
+   "Drafttek"
   ]
  },
  "monroe-mills": {
-  "high": 247,
+  "high": 242,
   "highOn": [
    "Drafttek"
   ],
-  "low": 350,
+  "low": 335,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "prophet-brown": {
-  "high": 268,
+ "jordan-norman": {
+  "high": 212,
   "highOn": [
    "Drafttek"
   ],
-  "low": 334,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "trell-harris": {
-  "high": 245,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 342,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "rayshawn-pleasant": {
-  "high": 276,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 348,
+  "low": 315,
   "lowOn": [
    "Mock Draft Hero"
   ]
  },
- "elijah-pritchett": {
-  "high": 282,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 320,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "miguel-mitchell": {
-  "high": 280,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 341,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "byrum-brown": {
-  "high": 190,
+ "addison-nichols": {
+  "high": 75,
   "highOn": [
    "The Big Board"
   ],
@@ -3234,102 +2943,372 @@
    "Drafttek"
   ]
  },
- "aj-harris": {
-  "high": 110,
+ "rahtrel-perry": {
+  "high": 246,
   "highOn": [
-   "The Big Board"
-  ],
-  "low": 473,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "jalen-thompson": {
-  "high": 213,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 382,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "jacob-ponton": {
-  "high": 199,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 397,
-  "lowOn": [
    "Mock Draft Hero"
+  ],
+  "low": 318,
+  "lowOn": [
+   "StickToTheModel"
   ]
  },
- "john-curry": {
-  "high": 160,
+ "myles-bradley": {
+  "high": 218,
   "highOn": [
-   "The Big Board"
+   "Drafttek"
   ],
-  "low": 394,
+  "low": 325,
   "lowOn": [
    "Mock Draft Hero"
   ]
  },
  "xavier-scott": {
-  "high": 259,
+  "high": 257,
   "highOn": [
    "The Big Board"
   ],
-  "low": 371,
+  "low": 318,
   "lowOn": [
    "Drafttek"
   ]
  },
- "joe-otting": {
-  "high": 100,
+ "fatutoa-henry": {
+  "high": 233,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 337,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "david-oke": {
+  "high": 259,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 337,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "chase-sowell": {
+  "high": 220,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 368,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "elijah-rushing": {
+  "high": 102,
   "highOn": [
    "The Big Board"
   ],
-  "low": 516,
+  "low": 433,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "jahiem-lawson": {
+  "high": 262,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 310,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "jaleel-skinner": {
+  "high": 254,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 316,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "drayk-bowen": {
+  "high": 181,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 363,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "prophet-brown": {
+  "high": 263,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 332,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "jordan-castell": {
+  "high": 148,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 413,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "isaiah-jones": {
+  "high": 265,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 337,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "griffin-empey": {
+  "high": 240,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 335,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "elijah-pritchett": {
+  "high": 260,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 310,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "james-smith": {
+  "high": 175,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 362,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "terry-moore": {
+  "high": 146,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 397,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "drew-evans": {
+  "high": 246,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 340,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "eli-gillman": {
+  "high": 262,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 328,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "joe-cotton": {
+  "high": 226,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 348,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "daniel-sparks": {
+  "high": 259,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 309,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "miguel-mitchell": {
+  "high": 271,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 336,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "elijah-green": {
+  "high": 250,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 325,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "eric-singleton-jr": {
+  "high": 137,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 429,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "keanu-tanuvasa": {
+  "high": 282,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 312,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "trell-harris": {
+  "high": 247,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 333,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "john-curry": {
+  "high": 154,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 380,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "joe-otting": {
+  "high": 98,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 504,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "taran-tyo": {
+  "high": 251,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 369,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "ryan-rodriguez": {
-  "high": 263,
+  "high": 258,
   "highOn": [
    "Drafttek"
   ],
-  "low": 339,
+  "low": 348,
   "lowOn": [
    "Mock Draft Hero"
   ]
  },
- "joe-cotton": {
-  "high": 239,
+ "patrick-kutas": {
+  "high": 292,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 354,
+  "low": 334,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "jalen-buckley": {
+  "high": 281,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 326,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "marlin-dean": {
+  "high": 261,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 390,
   "lowOn": [
    "Drafttek"
   ]
  },
- "pj-woodland": {
-  "high": 277,
+ "ashton-beers": {
+  "high": 297,
   "highOn": [
-   "Drafttek"
-  ],
-  "low": 345,
-  "lowOn": [
    "Mock Draft Hero"
+  ],
+  "low": 318,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "keaton-thomas": {
+  "high": 280,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 360,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "aj-harris": {
+  "high": 106,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 460,
+  "lowOn": [
+   "StickToTheModel"
   ]
  },
  "tayon-holloway": {
-  "high": 264,
+  "high": 270,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 363,
+  "low": 355,
   "lowOn": [
    "StickToTheModel"
   ]
@@ -3339,177 +3318,268 @@
   "highOn": [
    "The Big Board"
   ],
-  "low": 464,
+  "low": 462,
   "lowOn": [
    "Drafttek"
   ]
  },
- "taran-tyo": {
-  "high": 278,
+ "jontez-williams": {
+  "high": 293,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 360,
+  "low": 331,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "jayden-virgin-morgan": {
-  "high": 292,
+  "high": 288,
   "highOn": [
-   "Drafttek"
-  ],
-  "low": 352,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "jontez-williams": {
-  "high": 299,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 326,
-  "lowOn": [
+   "Drafttek",
    "StickToTheModel"
+  ],
+  "low": 366,
+  "lowOn": [
+   "Mock Draft Hero"
   ]
  },
- "jaleel-skinner": {
-  "high": 259,
+ "lee-beebe-jr": {
+  "high": 279,
   "highOn": [
    "Drafttek"
   ],
-  "low": 353,
+  "low": 366,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "terrance-green": {
-  "high": 273,
+  "high": 262,
   "highOn": [
    "StickToTheModel"
   ],
-  "low": 340,
+  "low": 355,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "pj-woodland": {
+  "high": 272,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 353,
   "lowOn": [
    "Mock Draft Hero"
   ]
  },
  "peyton-williams": {
-  "high": 296,
+  "high": 305,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 337,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "tj-searcy": {
-  "high": 279,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 354,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "melkart-abou-jaoude": {
-  "high": 280,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 366,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "sullivan-absher": {
-  "high": 165,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 447,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "jahiem-white": {
-  "high": 117,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 487,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "brett-norfleet": {
-  "high": 304,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 344,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "stephiylan-green": {
-  "high": 270,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 406,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "phillip-daniels": {
-  "high": 299,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 344,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "ashton-beers": {
-  "high": 308,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 340,
+  "low": 329,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "nick-james": {
-  "high": 290,
+  "high": 299,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 352,
+  "low": 327,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "phillip-daniels": {
+  "high": 279,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 360,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "jahiem-white": {
+  "high": 118,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 483,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "melkart-abou-jaoude": {
+  "high": 287,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 361,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "dwight-phillips-jr": {
+  "high": 296,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 345,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "theo-melin-ohrstrom": {
+  "high": 304,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 351,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "hayden-hansen": {
+  "high": 286,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 389,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "sullivan-absher": {
+  "high": 161,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 445,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "dantre-robinson": {
+  "high": 221,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 286,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "stephiylan-green": {
+  "high": 268,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 407,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "daniel-harris": {
+  "high": 278,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 362,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "byrum-brown": {
+  "high": 188,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 392,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "javan-robinson": {
+  "high": 258,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 391,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "eric-olsen": {
+  "high": 294,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 398,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "williams-nwaneri": {
+  "high": 234,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 397,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "brett-norfleet": {
+  "high": 302,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 344,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "dallas-afalava": {
-  "high": 306,
+  "high": 304,
   "highOn": [
    "Drafttek"
   ],
-  "low": 347,
+  "low": 346,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "cj-bailey": {
-  "high": 208,
+ "mark-nabou-jr": {
+  "high": 179,
   "highOn": [
-   "StickToTheModel"
+   "The Big Board"
   ],
-  "low": 373,
+  "low": 418,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "jordan-dwyer": {
+  "high": 311,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 361,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "eugene-wilson-iii": {
+  "high": 172,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 430,
   "lowOn": [
    "Mock Draft Hero"
   ]
@@ -3519,635 +3589,23 @@
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 360,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "hayden-hansen": {
-  "high": 289,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 405,
+  "low": 381,
   "lowOn": [
    "StickToTheModel"
-  ]
- },
- "daniel-harris": {
-  "high": 283,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 356,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "dantre-robinson": {
-  "high": 223,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 282,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "williams-nwaneri": {
-  "high": 236,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 382,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "jordan-dwyer": {
-  "high": 303,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 366,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "mark-nabou-jr": {
-  "high": 181,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 433,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "eugene-wilson-iii": {
-  "high": 173,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 426,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "keaton-thomas": {
-  "high": 290,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 374,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "theo-melin-ohrstrom": {
-  "high": 307,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 359,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "patrick-kutas": {
-  "high": 296,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 357,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "marlin-dean": {
-  "high": 275,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 392,
-  "lowOn": [
-   "Drafttek"
   ]
  },
  "braden-turner": {
-  "high": 313,
+  "high": 324,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 347,
+  "low": 341,
   "lowOn": [
    "Drafttek"
-  ]
- },
- "jalen-buckley": {
-  "high": 301,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 398,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "chase-sowell": {
-  "high": 288,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 315,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "chas-nimrod": {
-  "high": 327,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 355,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "aiden-flora": {
-  "high": 174,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 498,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "toby-anene": {
-  "high": 310,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 380,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "bryce-thornton": {
-  "high": 325,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 375,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "lee-beebe-jr": {
-  "high": 284,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 399,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "dwight-phillips-jr": {
-  "high": 321,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 370,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "nathaniel-staehling": {
-  "high": 309,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 419,
-  "lowOn": [
-   "StickToTheModel"
   ]
  },
  "issa-ouattara": {
-  "high": 326,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 387,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "wendell-gregory": {
-  "high": 177,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 395,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "elijah-davis": {
-  "high": 317,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 396,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "eddrick-houston": {
-  "high": 240,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 389,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "trequon-fegans": {
-  "high": 305,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 383,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "deandre-moore-jr": {
-  "high": 245,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 410,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "devin-mccuin": {
-  "high": 57,
-  "highOn": [
-   "Anthony Russo"
-  ],
-  "low": 420,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "kendrick-raphael": {
-  "high": 97,
-  "highOn": [
-   "WalterFootball"
-  ],
-  "low": 553,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "trent-fraley": {
-  "high": 95,
-  "highOn": [
-   "Anthony Russo"
-  ],
-  "low": 422,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "payton-pierce": {
-  "high": 197,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 454,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "cj-baxter": {
-  "high": 168,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 490,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "emerson-mandell": {
-  "high": 156,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 471,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "jerry-mixon": {
-  "high": 336,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 392,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "nick-sharpe": {
-  "high": 327,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 378,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "javan-robinson": {
-  "high": 321,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 410,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "makhi-hughes": {
-  "high": 266,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 433,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "nicholas-rodriguez": {
-  "high": 124,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 535,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "antonio-kite": {
-  "high": 188,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 485,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "judea-milon": {
-  "high": 345,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 398,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "quintrevion-wisner": {
-  "high": 162,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 496,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "brody-foley": {
-  "high": 310,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 418,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "dylan-flowers": {
-  "high": 326,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 436,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "emmett-mosley-v": {
-  "high": 340,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 385,
-  "lowOn": [
-   "StickToTheModel",
-   "Mock Draft Hero"
-  ]
- },
- "dj-lagway": {
-  "high": 145,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 577,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "gabe-harris-jr": {
-  "high": 331,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 417,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "matthew-fobbs-white": {
-  "high": 335,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 416,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "jason-moore": {
-  "high": 351,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 391,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "alex-honig": {
-  "high": 341,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 400,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "david-olano": {
-  "high": 358,
-  "highOn": [
-   "Drafttek",
-   "Mock Draft Hero"
-  ],
-  "low": 413,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "luke-lindenmeyer": {
-  "high": 325,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 445,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "jay-green": {
-  "high": 342,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 403,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "walker-lyons": {
-  "high": 167,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 528,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "kelby-collins": {
-  "high": 247,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 434,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "trey-lathan": {
-  "high": 342,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 420,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "nick-del-grande": {
-  "high": 352,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 412,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "kari-ashley": {
-  "high": 297,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 409,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "kevin-jennings": {
-  "high": 284,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 465,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "jamel-johnson": {
-  "high": 362,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 425,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "alvin-ebosele": {
-  "high": 366,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 423,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "malcolm-alcorn-crowder": {
-  "high": 367,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 434,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "dante-dowdell": {
-  "high": 185,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 529,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "owen-heinecke": {
-  "high": 338,
+  "high": 308,
   "highOn": [
    "Mock Draft Hero"
   ],
@@ -4156,39 +3614,730 @@
    "StickToTheModel"
   ]
  },
- "ian-geffrard": {
-  "high": 327,
+ "chas-nimrod": {
+  "high": 318,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 358,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "cj-bailey": {
+  "high": 229,
   "highOn": [
    "StickToTheModel"
   ],
-  "low": 390,
+  "low": 384,
   "lowOn": [
    "Mock Draft Hero"
   ]
  },
- "vernon-glover-jr": {
-  "high": 381,
+ "jay-green": {
+  "high": 289,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 402,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "gavin-freeman": {
+  "high": 298,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 388,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "teague-andersen": {
+  "high": 299,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 372,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "quinten-christensen": {
+  "high": 287,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 331,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "trequon-fegans": {
+  "high": 303,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 373,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "nathaniel-staehling": {
+  "high": 300,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 409,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "toby-anene": {
+  "high": 332,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 351,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "kendrick-raphael": {
+  "high": 97,
+  "highOn": [
+   "WalterFootball"
+  ],
+  "low": 512,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "aiden-flora": {
+  "high": 200,
   "highOn": [
    "StickToTheModel"
   ],
-  "low": 426,
+  "low": 471,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "emerson-mandell": {
+  "high": 152,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 470,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "elijah-davis": {
+  "high": 331,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 375,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "kari-ashley": {
+  "high": 299,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 316,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "wendell-gregory": {
+  "high": 174,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 413,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "jerry-mixon": {
+  "high": 338,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 364,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "bryce-thornton": {
+  "high": 333,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 381,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "eddrick-houston": {
+  "high": 234,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 417,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "payton-pierce": {
+  "high": 196,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 448,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "nick-sharpe": {
+  "high": 324,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 386,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "katin-houser": {
+  "high": 285,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 442,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "demello-jones": {
+  "high": 214,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 493,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "deandre-moore-jr": {
+  "high": 243,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 411,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "cj-baxter": {
+  "high": 169,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 472,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "malcolm-alcorn-crowder": {
+  "high": 345,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 374,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "xavier-lucas": {
+  "high": 217,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 488,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "waymond-jordan": {
+  "high": 307,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 428,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "kevin-jennings": {
+  "high": 282,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 420,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "antonio-kite": {
+  "high": 186,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 474,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "nicholas-rodriguez": {
+  "high": 124,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 538,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "dylan-flowers": {
+  "high": 334,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 417,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "judea-milon": {
+  "high": 339,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 388,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "vernon-glover-jr": {
+  "high": 361,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 377,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "quintrevion-wisner": {
+  "high": 160,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 504,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "walker-lyons": {
+  "high": 170,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 493,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "david-olano": {
+  "high": 352,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 400,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "dj-lagway": {
+  "high": 144,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 577,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "matthew-fobbs-white": {
+  "high": 347,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 401,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "gabe-harris-jr": {
+  "high": 328,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 402,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "kelby-collins": {
+  "high": 245,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 433,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "ian-moore": {
+  "high": 312,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 371,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "lucky-sutton": {
+  "high": 325,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 381,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "makhi-hughes": {
+  "high": 264,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 432,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "alvin-ebosele": {
+  "high": 344,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 411,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "emmett-mosley-v": {
+  "high": 336,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 400,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "luke-lindenmeyer": {
+  "high": 322,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 430,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "michael-molnar": {
+  "high": 310,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 416,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "ian-geffrard": {
+  "high": 322,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 365,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "jason-moore": {
+  "high": 357,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 398,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "davaughn-patterson": {
+  "high": 364,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 406,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "alex-honig": {
+  "high": 349,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 399,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "nick-del-grande": {
+  "high": 346,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 409,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "trent-fraley": {
+  "high": 359,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 409,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "owen-heinecke": {
+  "high": 326,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 376,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "dante-dowdell": {
+  "high": 184,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 510,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "trey-lathan": {
+  "high": 350,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 422,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "kam-robinson": {
+  "high": 311,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 403,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "brody-foley": {
+  "high": 343,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 419,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "jamel-johnson": {
+  "high": 357,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 437,
   "lowOn": [
    "Mock Draft Hero"
   ]
  },
  "cam-calhoun": {
-  "high": 155,
+  "high": 151,
   "highOn": [
    "The Big Board"
   ],
-  "low": 597,
+  "low": 589,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "braylon-staley": {
+  "high": 217,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 473,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "ty-bryant": {
+  "high": 302,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 471,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "tree-babalade": {
+  "high": 168,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 579,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "qua-russaw": {
+  "high": 355,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 426,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "sione-laulea": {
+  "high": 308,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 466,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "dezz-ricks": {
+  "high": 261,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 518,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "marquis-johnson": {
+  "high": 190,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 530,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "aiden-gobaira": {
+  "high": 379,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 441,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "james-jones": {
+  "high": 341,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 463,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "leighton-jones": {
+  "high": 366,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 423,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "joseph-borjon": {
+  "high": 368,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 394,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "jake-guarnera": {
+  "high": 165,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 632,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "miles-capers": {
-  "high": 371,
+  "high": 392,
   "highOn": [
+   "Drafttek",
    "Mock Draft Hero"
   ],
   "low": 427,
@@ -4196,188 +4345,78 @@
    "StickToTheModel"
   ]
  },
- "qua-russaw": {
-  "high": 361,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 437,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "sione-laulea": {
-  "high": 304,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 468,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "braylon-staley": {
-  "high": 219,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 481,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "gavin-freeman": {
-  "high": 301,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 477,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "jordan-marshall": {
-  "high": 238,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 451,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "aiden-gobaira": {
-  "high": 384,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 430,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "quintavius-johnson": {
-  "high": 313,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 432,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "tree-babalade": {
-  "high": 172,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 578,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "dezz-ricks": {
-  "high": 263,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 521,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
  "isaiah-reed": {
-  "high": 374,
+  "high": 368,
   "highOn": [
    "Drafttek"
   ],
-  "low": 424,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "leighton-jones": {
-  "high": 372,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 430,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "ian-moore": {
-  "high": 361,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 380,
+  "low": 427,
   "lowOn": [
    "Mock Draft Hero"
-  ]
- },
- "michael-molnar": {
-  "high": 396,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 412,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "marquis-johnson": {
-  "high": 192,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 533,
-  "lowOn": [
-   "Drafttek"
   ]
  },
  "preston-zachman": {
-  "high": 388,
+  "high": 379,
   "highOn": [
    "StickToTheModel"
   ],
-  "low": 438,
+  "low": 445,
   "lowOn": [
    "Mock Draft Hero"
   ]
  },
- "davaughn-patterson": {
-  "high": 369,
+ "aliou-bah": {
+  "high": 360,
   "highOn": [
    "Drafttek"
   ],
-  "low": 447,
+  "low": 407,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "eli-gillman": {
-  "high": 291,
+ "santana-hopper": {
+  "high": 354,
   "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 437,
+  "lowOn": [
    "Drafttek"
-  ],
-  "low": 662,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "josiah-freeman": {
-  "high": 361,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 465,
-  "lowOn": [
-   "StickToTheModel"
   ]
  },
  "daevin-hobbs": {
-  "high": 187,
+  "high": 189,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 559,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "nyziah-hunter": {
+  "high": 195,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 544,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "randon-fontenette": {
+  "high": 249,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 488,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "nic-anderson": {
+  "high": 191,
   "highOn": [
    "The Big Board"
   ],
@@ -4387,63 +4426,23 @@
   ]
  },
  "lavon-johnson": {
-  "high": 368,
+  "high": 363,
   "highOn": [
    "Drafttek"
   ],
-  "low": 457,
+  "low": 450,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "kam-robinson": {
+ "josiah-freeman": {
   "high": 358,
   "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 398,
-  "lowOn": [
    "Mock Draft Hero"
-  ]
- },
- "grant-seagren": {
-  "high": 380,
-  "highOn": [
-   "Drafttek"
   ],
-  "low": 437,
+  "low": 470,
   "lowOn": [
    "StickToTheModel"
-  ]
- },
- "nyziah-hunter": {
-  "high": 196,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 545,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "ty-bryant": {
-  "high": 324,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 474,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "santana-hopper": {
-  "high": 393,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 438,
-  "lowOn": [
-   "Drafttek"
   ]
  },
  "jackson-arnold": {
@@ -4451,27 +4450,37 @@
   "highOn": [
    "The Big Board"
   ],
-  "low": 563,
+  "low": 564,
   "lowOn": [
    "Drafttek"
   ]
  },
- "emmanuel-karnley": {
-  "high": 235,
+ "grant-seagren": {
+  "high": 375,
   "highOn": [
-   "The Big Board"
+   "Drafttek"
   ],
-  "low": 503,
+  "low": 435,
   "lowOn": [
-   "StickToTheModel"
+   "Mock Draft Hero"
   ]
  },
- "jake-guarnera": {
-  "high": 170,
+ "devin-mccuin": {
+  "high": 386,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 434,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "jordan-marshall": {
+  "high": 236,
   "highOn": [
    "The Big Board"
   ],
-  "low": 681,
+  "low": 499,
   "lowOn": [
    "StickToTheModel"
   ]
@@ -4481,259 +4490,289 @@
   "highOn": [
    "The Big Board"
   ],
-  "low": 566,
+  "low": 555,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "randon-fontenette": {
-  "high": 251,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 487,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "jayden-bellamy": {
-  "high": 360,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 459,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "james-jones": {
+ "jamare-glasker": {
   "high": 395,
   "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 466,
-  "lowOn": [
    "StickToTheModel"
+  ],
+  "low": 452,
+  "lowOn": [
+   "Mock Draft Hero"
   ]
  },
  "beau-brungard": {
-  "high": 378,
+  "high": 367,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 477,
+  "low": 473,
   "lowOn": [
    "StickToTheModel"
-  ]
- },
- "sonny-makasini": {
-  "high": 418,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 427,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "nic-anderson": {
-  "high": 191,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 557,
-  "lowOn": [
-   "Drafttek"
   ]
  },
  "king-mack": {
-  "high": 258,
+  "high": 256,
   "highOn": [
    "The Big Board"
   ],
-  "low": 458,
+  "low": 456,
   "lowOn": [
    "Drafttek"
   ]
  },
  "beau-sparks": {
-  "high": 367,
+  "high": 359,
   "highOn": [
    "StickToTheModel"
   ],
-  "low": 418,
+  "low": 422,
   "lowOn": [
    "Mock Draft Hero"
   ]
  },
  "adepoju-adebawore": {
-  "high": 242,
+  "high": 240,
   "highOn": [
    "The Big Board"
   ],
-  "low": 493,
+  "low": 489,
   "lowOn": [
    "Drafttek"
   ]
  },
- "jamare-glasker": {
-  "high": 402,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 480,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "jaden-greathouse": {
-  "high": 269,
+ "emmanuel-karnley": {
+  "high": 233,
   "highOn": [
    "The Big Board"
   ],
-  "low": 520,
+  "low": 525,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "jaden-craig": {
-  "high": 304,
+ "elhadj-fall": {
+  "high": 387,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 479,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "roger-carreon": {
+  "high": 323,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 530,
+  "low": 536,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "malachi-carney": {
+  "high": 370,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 441,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "justin-okoronkwo": {
-  "high": 77,
+ "sonny-makasini": {
+  "high": 410,
   "highOn": [
-   "Anthony Russo"
+   "StickToTheModel"
   ],
-  "low": 533,
+  "low": 440,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "shelton-lewis": {
+  "high": 395,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 449,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "quintavius-johnson": {
+  "high": 352,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 446,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "jakobi-jackson": {
+  "high": 385,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 432,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "jayden-bellamy": {
+  "high": 382,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 457,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "chase-kennedy": {
-  "high": 398,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 449,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "katin-houser": {
-  "high": 373,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 449,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "shelton-lewis": {
   "high": 396,
   "highOn": [
    "Drafttek"
   ],
-  "low": 453,
+  "low": 450,
   "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "waymond-jordan": {
-  "high": 309,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 542,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "charles-jagusah": {
-  "high": 298,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 540,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "cj-hicks": {
-  "high": 419,
-  "highOn": [
    "Mock Draft Hero"
-  ],
-  "low": 463,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "marcus-ratcliffe": {
-  "high": 399,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 460,
-  "lowOn": [
-   "StickToTheModel"
   ]
  },
  "chris-corbo": {
-  "high": 359,
+  "high": 354,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 560,
+  "low": 539,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "jaden-greathouse": {
+  "high": 267,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 512,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "teddy-williams": {
+  "high": 399,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 404,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "henry-boyer": {
+  "high": 388,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 439,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "quinten-joyner": {
-  "high": 283,
+  "high": 281,
   "highOn": [
    "The Big Board"
   ],
-  "low": 463,
+  "low": 461,
   "lowOn": [
    "Drafttek"
   ]
  },
- "red-morgan": {
-  "high": 380,
+ "darren-agu": {
+  "high": 343,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 490,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "cj-hicks": {
+  "high": 421,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 455,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "bruce-mitchell": {
+  "high": 400,
   "highOn": [
    "StickToTheModel"
   ],
-  "low": 437,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "roger-carreon": {
-  "high": 384,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 537,
+  "low": 434,
   "lowOn": [
    "Drafttek"
   ]
  },
- "javon-tracy": {
-  "high": 411,
+ "derek-williams-jr": {
+  "high": 263,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 523,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "aycen-stevens": {
+  "high": 405,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 435,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "marcus-ratcliffe": {
+  "high": 398,
   "highOn": [
    "Drafttek"
   ],
-  "low": 474,
+  "low": 461,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "gio-lopez": {
+  "high": 421,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 451,
   "lowOn": [
    "Mock Draft Hero"
+  ]
+ },
+ "jaden-craig": {
+  "high": 330,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 528,
+  "lowOn": [
+   "StickToTheModel"
   ]
  },
  "palmer-williams": {
@@ -4741,7 +4780,27 @@
   "highOn": [
    "Drafttek"
   ],
-  "low": 462,
+  "low": 461,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "charles-jagusah": {
+  "high": 296,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 537,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "joseph-himon-ii": {
+  "high": 397,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 453,
   "lowOn": [
    "StickToTheModel"
   ]
@@ -4751,87 +4810,27 @@
   "highOn": [
    "Drafttek"
   ],
-  "low": 470,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "derek-williams-jr": {
-  "high": 265,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 538,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "kenny-soares-jr": {
-  "high": 422,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 484,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "aycen-stevens": {
-  "high": 421,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 436,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "elhadj-fall": {
-  "high": 390,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 497,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "aj-green": {
-  "high": 301,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 599,
+  "low": 468,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "gideon-espn-lampron": {
-  "high": 370,
+  "high": 365,
   "highOn": [
    "Drafttek"
   ],
-  "low": 439,
+  "low": 443,
   "lowOn": [
    "Mock Draft Hero"
   ]
  },
- "gio-lopez": {
-  "high": 448,
+ "aj-green": {
+  "high": 299,
   "highOn": [
-   "StickToTheModel"
+   "The Big Board"
   ],
-  "low": 455,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "marquis-buchanan": {
-  "high": 422,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 489,
+  "low": 552,
   "lowOn": [
    "StickToTheModel"
   ]
@@ -4841,47 +4840,107 @@
   "highOn": [
    "Drafttek"
   ],
-  "low": 479,
+  "low": 467,
   "lowOn": [
-   "StickToTheModel"
+   "Mock Draft Hero"
   ]
  },
- "bruce-mitchell": {
-  "high": 435,
+ "javon-tracy": {
+  "high": 412,
   "highOn": [
    "Drafttek"
   ],
-  "low": 440,
+  "low": 477,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "ej-lightsey": {
+  "high": 400,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 459,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "ikenna-ezeogu": {
-  "high": 393,
+ "kenny-soares-jr": {
+  "high": 429,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 538,
+  "low": 487,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "teague-andersen": {
-  "high": 421,
+ "easton-messer": {
+  "high": 395,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 576,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "darris-smith": {
+  "high": 406,
   "highOn": [
    "Drafttek"
   ],
-  "low": 461,
+  "low": 463,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "red-morgan": {
+  "high": 387,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 466,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "landon-woodard": {
+  "high": 365,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 493,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "marquis-buchanan": {
+  "high": 422,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 486,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "london-humphreys": {
+  "high": 298,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 549,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "timmy-hinspeter": {
-  "high": 415,
+  "high": 426,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 524,
+  "low": 522,
   "lowOn": [
    "StickToTheModel"
   ]
@@ -4891,67 +4950,47 @@
   "highOn": [
    "Drafttek"
   ],
-  "low": 469,
+  "low": 477,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "isaiah-horton": {
-  "high": 375,
+  "high": 387,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 521,
+  "low": 516,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "jk-johnson": {
-  "high": 292,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 496,
-  "lowOn": [
-   "Mock Draft Hero"
-  ]
- },
- "ezra-christensen": {
-  "high": 448,
+ "ikenna-ezeogu": {
+  "high": 425,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 503,
+  "low": 536,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "london-humphreys": {
-  "high": 300,
+ "joe-hjelle": {
+  "high": 430,
   "highOn": [
-   "The Big Board"
+   "Drafttek"
   ],
-  "low": 563,
+  "low": 482,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "jahlil-florence": {
-  "high": 430,
+  "high": 429,
   "highOn": [
    "Drafttek"
   ],
-  "low": 486,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "leon-bell": {
-  "high": 410,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 577,
+  "low": 485,
   "lowOn": [
    "StickToTheModel"
   ]
@@ -4961,37 +5000,47 @@
   "highOn": [
    "Drafttek"
   ],
-  "low": 493,
+  "low": 497,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "ezra-christensen": {
+  "high": 454,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 498,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "jake-johnson": {
-  "high": 280,
+  "high": 278,
   "highOn": [
    "The Big Board"
   ],
-  "low": 586,
+  "low": 588,
   "lowOn": [
    "Drafttek"
   ]
  },
  "antwan-peek-jr": {
-  "high": 415,
+  "high": 416,
   "highOn": [
    "Drafttek"
   ],
-  "low": 515,
+  "low": 509,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "joe-hjelle": {
-  "high": 431,
+ "nijhay-burt": {
+  "high": 408,
   "highOn": [
-   "Drafttek"
+   "Mock Draft Hero"
   ],
-  "low": 499,
+  "low": 490,
   "lowOn": [
    "StickToTheModel"
   ]
@@ -5001,57 +5050,17 @@
   "highOn": [
    "Drafttek"
   ],
-  "low": 504,
+  "low": 497,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "cole-sullivan": {
-  "high": 372,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 547,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "jake-maikkula": {
-  "high": 439,
+ "jamaree-gibson": {
+  "high": 428,
   "highOn": [
    "Drafttek"
   ],
-  "low": 494,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "nijhay-burt": {
-  "high": 392,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 520,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "charles-pierre-jr": {
-  "high": 404,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 541,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "rocco-becht": {
-  "high": 417,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 524,
+  "low": 496,
   "lowOn": [
    "StickToTheModel"
   ]
@@ -5061,133 +5070,233 @@
   "highOn": [
    "Drafttek"
   ],
+  "low": 501,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "leon-bell": {
+  "high": 436,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 560,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "gideon-lampron": {
+  "high": 425,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 481,
+  "lowOn": [
+   "Mock Draft Hero"
+  ]
+ },
+ "rocco-becht": {
+  "high": 418,
+  "highOn": [
+   "Drafttek"
+  ],
   "low": 517,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "darren-agu": {
-  "high": 428,
+ "jake-maikkula": {
+  "high": 438,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 495,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "charles-pierre-jr": {
+  "high": 416,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 531,
+  "low": 540,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "decker-degraaf": {
+  "high": 448,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 524,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "kam-davis": {
+  "high": 405,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 526,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "justin-okoronkwo": {
+  "high": 404,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 532,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "brandon-inniss": {
+  "high": 293,
+  "highOn": [
+   "The Big Board"
+  ],
+  "low": 626,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "emmanuel-kojo-poku": {
-  "high": 400,
+  "high": 432,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 518,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "decker-degraaf": {
-  "high": 406,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 492,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "jeremiah-mcclellan": {
-  "high": 442,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 482,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "aidan-laughery": {
-  "high": 440,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 523,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "easton-messer": {
-  "high": 404,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 575,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "brandon-inniss": {
-  "high": 295,
-  "highOn": [
-   "The Big Board"
-  ],
-  "low": 642,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "dq-smith": {
-  "high": 402,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 549,
+  "low": 507,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "jimarion-mccrimon": {
-  "high": 467,
+  "high": 465,
   "highOn": [
    "Drafttek"
   ],
-  "low": 506,
+  "low": 502,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "asani-redwood": {
+  "high": 457,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 463,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "hunter-green": {
+  "high": 442,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 557,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "armel-mukam": {
+  "high": 449,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 533,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "aidan-laughery": {
+  "high": 439,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 550,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "zach-rowell": {
+  "high": 406,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 563,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "dq-smith": {
+  "high": 415,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 556,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "cole-sullivan": {
+  "high": 431,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 540,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "ashton-craig": {
+  "high": 461,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 543,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "knijeah-harris": {
+  "high": 456,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 565,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "joe-brunner": {
-  "high": 411,
+  "high": 438,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 522,
+  "low": 519,
   "lowOn": [
    "Drafttek"
   ]
  },
- "isaiah-glasker": {
-  "high": 438,
+ "tayven-jackson": {
+  "high": 391,
   "highOn": [
-   "StickToTheModel"
+   "Mock Draft Hero"
   ],
-  "low": 574,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "armel-mukam": {
-  "high": 451,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 554,
+  "low": 609,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "marcel-reed": {
-  "high": 456,
+  "high": 467,
   "highOn": [
    "StickToTheModel"
   ],
@@ -5196,8 +5305,238 @@
    "Drafttek"
   ]
  },
- "quinten-christensen": {
-  "high": 441,
+ "isaiah-glasker": {
+  "high": 454,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 575,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "tyree-adams": {
+  "high": 443,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 580,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "thomas-castellanos": {
+  "high": 465,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 582,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "lucas-carneiro": {
+  "high": 475,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 619,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "simeon-harris": {
+  "high": 442,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 579,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "tellek-lockette": {
+  "high": 370,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 680,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "noah-josey": {
+  "high": 506,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 539,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "connor-robertson": {
+  "high": 509,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 540,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "caleb-bacon": {
+  "high": 484,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 573,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "tymere-jackson": {
+  "high": 522,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 529,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "raion-strader": {
+  "high": 502,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 561,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "gabe-burkle": {
+  "high": 468,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 564,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "dylan-wade": {
+  "high": 472,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 566,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "jeremiah-cooper": {
+  "high": 491,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 521,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "louis-brown-iv": {
+  "high": 470,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 572,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "jordan-cooke": {
+  "high": 458,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 588,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "trace-thaden": {
+  "high": 401,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 672,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "tyler-ebel": {
+  "high": 493,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 639,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "samuel-gbatu-jr": {
+  "high": 412,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 681,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "jason-onye": {
+  "high": 494,
+  "highOn": [
+   "Drafttek"
+  ],
+  "low": 596,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "tate-sandell": {
+  "high": 473,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 610,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "ethan-wesloski": {
+  "high": 521,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 594,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "ty-pennington": {
+  "high": 500,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 554,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "jaquez-white": {
+  "high": 541,
   "highOn": [
    "Drafttek"
   ],
@@ -5206,288 +5545,68 @@
    "StickToTheModel"
   ]
  },
- "hunter-green": {
-  "high": 444,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 574,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "knijeah-harris": {
-  "high": 463,
+ "peyton-woodring": {
+  "high": 475,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 572,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "micah-ford": {
-  "high": 443,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 590,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "ashton-craig": {
-  "high": 487,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 544,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "tyree-adams": {
-  "high": 445,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 595,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "trace-thaden": {
-  "high": 367,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 686,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "thomas-castellanos": {
-  "high": 472,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 591,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "ashton-stamps": {
-  "high": 441,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 575,
+  "low": 615,
   "lowOn": [
    "StickToTheModel"
   ]
  },
  "ben-taylor-whitfield": {
-  "high": 462,
+  "high": 523,
   "highOn": [
    "StickToTheModel"
   ],
-  "low": 595,
+  "low": 597,
   "lowOn": [
    "Drafttek"
   ]
  },
- "noah-josey": {
-  "high": 509,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 540,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "lucas-carneiro": {
-  "high": 478,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 641,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "jeremiah-cooper": {
+ "antonio-chadha": {
   "high": 476,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 524,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "raion-strader": {
-  "high": 511,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 560,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "walker-eget": {
-  "high": 433,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 593,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "zach-rowell": {
-  "high": 475,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 573,
+  "low": 616,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "connor-robertson": {
-  "high": 513,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 567,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "gabe-burkle": {
-  "high": 478,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 574,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "tymere-jackson": {
-  "high": 525,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 561,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "judge-collier": {
-  "high": 462,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 597,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "jordan-cooke": {
-  "high": 464,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 596,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "caleb-bacon": {
-  "high": 519,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 572,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "dylan-wade": {
+ "ethan-moczulski": {
   "high": 482,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 581,
+  "low": 620,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "louis-brown-iv": {
-  "high": 479,
+ "will-hryszko": {
+  "high": 483,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 587,
+  "low": 622,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "jaquez-white": {
-  "high": 542,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 555,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "ty-pennington": {
-  "high": 481,
+ "stone-harrington": {
+  "high": 485,
   "highOn": [
    "Mock Draft Hero"
   ],
-  "low": 554,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "jason-onye": {
-  "high": 499,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 604,
+  "low": 625,
   "lowOn": [
    "StickToTheModel"
   ]
  },
- "ethan-wesloski": {
-  "high": 527,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 592,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "brady-small": {
+ "gabe-panikowski": {
   "high": 487,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 587,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "tate-sandell": {
-  "high": 484,
   "highOn": [
    "Mock Draft Hero"
   ],
@@ -5496,8 +5615,48 @@
    "StickToTheModel"
   ]
  },
- "tyler-ebel": {
-  "high": 497,
+ "antonio-watts": {
+  "high": 557,
+  "highOn": [
+   "StickToTheModel"
+  ],
+  "low": 581,
+  "lowOn": [
+   "Drafttek"
+  ]
+ },
+ "brady-braun": {
+  "high": 492,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 635,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "mac-chiumento": {
+  "high": 496,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 640,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "pat-mcquaide": {
+  "high": 499,
+  "highOn": [
+   "Mock Draft Hero"
+  ],
+  "low": 641,
+  "lowOn": [
+   "StickToTheModel"
+  ]
+ },
+ "joshua-sales-jr": {
+  "high": 517,
   "highOn": [
    "Drafttek"
   ],
@@ -5506,112 +5665,12 @@
    "StickToTheModel"
   ]
  },
- "peyton-woodring": {
-  "high": 488,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 636,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "simeon-harris": {
-  "high": 556,
+ "max-pelham": {
+  "high": 550,
   "highOn": [
    "Drafttek"
   ],
-  "low": 588,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "antonio-watts": {
-  "high": 565,
-  "highOn": [
-   "StickToTheModel"
-  ],
-  "low": 580,
-  "lowOn": [
-   "Drafttek"
-  ]
- },
- "antonio-chadha": {
-  "high": 490,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 637,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "ethan-moczulski": {
-  "high": 493,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 643,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "tellek-lockette": {
-  "high": 459,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 693,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "will-hryszko": {
-  "high": 495,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 645,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "stone-harrington": {
-  "high": 497,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 646,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "gabe-panikowski": {
-  "high": 499,
-  "highOn": [
-   "Mock Draft Hero"
-  ],
-  "low": 648,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "joshua-sales-jr": {
-  "high": 520,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 672,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "samuel-gbatu-jr": {
-  "high": 573,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 695,
+  "low": 674,
   "lowOn": [
    "StickToTheModel"
   ]

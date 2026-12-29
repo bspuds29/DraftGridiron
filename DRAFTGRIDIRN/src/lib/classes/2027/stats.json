@@ -334,27 +334,27 @@
    },
    "2026": {
     "team": "Illinois",
-    "carries": 144,
-    "rush_yds": 769,
-    "rush_tds": 2,
+    "carries": 149,
+    "rush_yds": 793,
+    "rush_tds": 3,
     "rush_avg": 5.3,
     "long": 77,
-    "receptions": 15,
-    "rec_yds": 96,
+    "receptions": 16,
+    "rec_yds": 105,
     "rec_tds": 1
    }
   },
   "career": {
    "seasons": 5,
-   "carries": 335,
-   "rush_yds": 1830,
-   "rush_tds": 10,
+   "carries": 340,
+   "rush_yds": 1854,
+   "rush_tds": 11,
    "long": 77,
-   "receptions": 35,
-   "rec_yds": 206,
+   "receptions": 36,
+   "rec_yds": 215,
    "rec_tds": 1,
-   "rush_avg": 5.463,
-   "rec_avg": 5.886
+   "rush_avg": 5.453,
+   "rec_avg": 5.972
   },
   "mostRecentYear": 2026
  },
@@ -1186,22 +1186,22 @@
    },
    "2026": {
     "team": "Pittsburgh",
-    "fgm": 15,
-    "fga": 16,
-    "fg_pct": 0.938,
+    "fgm": 16,
+    "fga": 18,
+    "fg_pct": 0.889,
     "long": 58,
-    "xpm": 37,
-    "xpa": 37
+    "xpm": 39,
+    "xpa": 39
    }
   },
   "career": {
    "seasons": 3,
-   "fgm": 42,
-   "fga": 51,
+   "fgm": 43,
+   "fga": 53,
    "long": 58,
-   "xpm": 104,
-   "xpa": 106,
-   "fg_pct": 0.824
+   "xpm": 106,
+   "xpa": 108,
+   "fg_pct": 0.811
   },
   "mostRecentYear": 2026
  },
@@ -1663,6 +1663,77 @@
   },
   "mostRecentYear": 2026
  },
+ "asani-redwood": {
+  "statsByYear": {
+   "2022": {
+    "team": "West Virginia",
+    "tackles": 4,
+    "solo": 2,
+    "tfl": 0.5,
+    "sacks": 0,
+    "pbu": 0,
+    "td": 0,
+    "qb_hurries": 1,
+    "ints": 0
+   },
+   "2023": {
+    "team": "West Virginia",
+    "tackles": 3,
+    "solo": 1,
+    "tfl": 1.5,
+    "sacks": 1.5,
+    "pbu": 0,
+    "td": 0,
+    "qb_hurries": 0,
+    "ints": 0
+   },
+   "2024": {
+    "team": "West Virginia",
+    "tackles": 17,
+    "solo": 8,
+    "tfl": 2.5,
+    "sacks": 1,
+    "pbu": 1,
+    "td": 0,
+    "qb_hurries": 3,
+    "ints": 0
+   },
+   "2025": {
+    "team": "West Virginia",
+    "tackles": 23,
+    "solo": 11,
+    "tfl": 1,
+    "sacks": 0,
+    "pbu": 2,
+    "td": 0,
+    "qb_hurries": 2,
+    "ints": 0
+   },
+   "2026": {
+    "team": "USF",
+    "tackles": 24,
+    "solo": 9,
+    "tfl": 4.5,
+    "sacks": 3.5,
+    "pbu": 0,
+    "td": 1,
+    "qb_hurries": 4,
+    "ints": 0
+   }
+  },
+  "career": {
+   "seasons": 5,
+   "tackles": 71,
+   "solo": 31,
+   "tfl": 10,
+   "sacks": 6,
+   "pbu": 3,
+   "td": 1,
+   "qb_hurries": 10,
+   "ints": 0
+  },
+  "mostRecentYear": 2026
+ },
  "ashlynd-barker": {
   "statsByYear": {
    "2023": {
@@ -1769,66 +1840,6 @@
    "td": 1,
    "qb_hurries": 0,
    "ints": 5
-  },
-  "mostRecentYear": 2026
- },
- "ashton-stamps": {
-  "statsByYear": {
-   "2023": {
-    "team": "LSU",
-    "tackles": 24,
-    "solo": 17,
-    "tfl": 0,
-    "sacks": 0,
-    "pbu": 2,
-    "td": 0,
-    "qb_hurries": 0,
-    "ints": 0
-   },
-   "2024": {
-    "team": "LSU",
-    "tackles": 50,
-    "solo": 30,
-    "tfl": 0,
-    "sacks": 0,
-    "pbu": 11,
-    "td": 0,
-    "qb_hurries": 2,
-    "ints": 0
-   },
-   "2025": {
-    "team": "LSU",
-    "tackles": 1,
-    "solo": 0,
-    "tfl": 0,
-    "sacks": 0,
-    "pbu": 2,
-    "td": 0,
-    "qb_hurries": 0,
-    "ints": 0
-   },
-   "2026": {
-    "team": "Arizona State",
-    "tackles": 42,
-    "solo": 32,
-    "tfl": 1.5,
-    "sacks": 0,
-    "pbu": 10,
-    "td": 0,
-    "qb_hurries": 1,
-    "ints": 1
-   }
-  },
-  "career": {
-   "seasons": 4,
-   "tackles": 117,
-   "solo": 79,
-   "tfl": 1.5,
-   "sacks": 0,
-   "pbu": 25,
-   "td": 0,
-   "qb_hurries": 3,
-   "ints": 1
   },
   "mostRecentYear": 2026
  },
@@ -2435,55 +2446,6 @@
   },
   "mostRecentYear": 2026
  },
- "boo-carter": {
-  "statsByYear": {
-   "2024": {
-    "team": "Tennessee",
-    "tackles": 38,
-    "solo": 28,
-    "tfl": 3,
-    "sacks": 1,
-    "pbu": 0,
-    "td": 0,
-    "qb_hurries": 3,
-    "ints": 1
-   },
-   "2025": {
-    "team": "Tennessee",
-    "tackles": 26,
-    "solo": 17,
-    "tfl": 4.5,
-    "sacks": 1,
-    "pbu": 3,
-    "td": 0,
-    "qb_hurries": 2,
-    "ints": 0
-   },
-   "2026": {
-    "team": "Colorado",
-    "tackles": 45,
-    "solo": 34,
-    "tfl": 6,
-    "sacks": 0,
-    "pbu": 7,
-    "td": 0,
-    "qb_hurries": 2,
-    "ints": 1
-   }
-  },
-  "career": {
-   "seasons": 3,
-   "tackles": 109,
-   "solo": 79,
-   "tfl": 13.5,
-   "sacks": 2,
-   "pbu": 10,
-   "td": 0,
-   "qb_hurries": 7,
-   "ints": 2
-  },
-  "mostRecentYear": 2026
- },
  "boubacar-traore": {
   "statsByYear": {
    "2023": {
@@ -2618,8 +2580,8 @@
    },
    "2026": {
     "team": "Northwestern",
-    "tackles": 53,
-    "solo": 27,
+    "tackles": 63,
+    "solo": 34,
     "tfl": 4,
     "sacks": 0.5,
     "pbu": 6,
@@ -2630,14 +2592,46 @@
   },
   "career": {
    "seasons": 4,
-   "tackles": 149,
-   "solo": 85,
+   "tackles": 159,
+   "solo": 92,
    "tfl": 7.5,
    "sacks": 0.5,
    "pbu": 10,
    "td": 1,
    "qb_hurries": 2,
    "ints": 5
+  },
+  "mostRecentYear": 2026
+ },
+ "brady-braun": {
+  "statsByYear": {
+   "2025": {
+    "team": "Gardner-Webb",
+    "punts": 30,
+    "yds": 1443,
+    "avg": 48.1,
+    "long": 61,
+    "inside_20": 8,
+    "touchbacks": 0
+   },
+   "2026": {
+    "team": "UTEP",
+    "punts": 60,
+    "yds": 2607,
+    "avg": 43.5,
+    "long": 71,
+    "inside_20": 15,
+    "touchbacks": 5
+   }
+  },
+  "career": {
+   "seasons": 2,
+   "punts": 90,
+   "yds": 4050,
+   "long": 71,
+   "inside_20": 23,
+   "touchbacks": 5,
+   "avg": 45
   },
   "mostRecentYear": 2026
  },
@@ -3564,20 +3558,20 @@
    },
    "2026": {
     "team": "Pittsburgh",
-    "receptions": 36,
-    "rec_yds": 340,
+    "receptions": 41,
+    "rec_yds": 390,
     "rec_tds": 1,
-    "rec_avg": 9.4,
+    "rec_avg": 9.5,
     "long": 38
    }
   },
   "career": {
    "seasons": 4,
-   "receptions": 67,
-   "rec_yds": 666,
+   "receptions": 72,
+   "rec_yds": 716,
    "rec_tds": 4,
    "long": 38,
-   "rec_avg": 9.94
+   "rec_avg": 9.944
   },
   "mostRecentYear": 2026
  },
@@ -3798,25 +3792,25 @@
    },
    "2026": {
     "team": "Arizona",
-    "tackles": 47,
+    "tackles": 49,
     "solo": 16,
     "tfl": 7,
     "sacks": 5.5,
     "pbu": 2,
     "td": 0,
-    "qb_hurries": 3,
+    "qb_hurries": 4,
     "ints": 0
    }
   },
   "career": {
    "seasons": 4,
-   "tackles": 107,
+   "tackles": 109,
    "solo": 49,
    "tfl": 19,
    "sacks": 11.5,
    "pbu": 3,
    "td": 0,
-   "qb_hurries": 13,
+   "qb_hurries": 14,
    "ints": 0
   },
   "mostRecentYear": 2026
@@ -5162,22 +5156,22 @@
    },
    "2026": {
     "team": "Virginia",
-    "punts": 51,
-    "yds": 2589,
-    "avg": 50.8,
+    "punts": 53,
+    "yds": 2689,
+    "avg": 50.7,
     "long": 73,
-    "inside_20": 23,
+    "inside_20": 25,
     "touchbacks": 5
    }
   },
   "career": {
    "seasons": 5,
-   "punts": 256,
-   "yds": 11775,
+   "punts": 258,
+   "yds": 11875,
    "long": 73,
-   "inside_20": 73,
+   "inside_20": 75,
    "touchbacks": 24,
-   "avg": 45.996
+   "avg": 46.027
   },
   "mostRecentYear": 2026
  },
@@ -5389,6 +5383,66 @@
    "sacks": 12,
    "pbu": 5,
    "td": 0,
+   "qb_hurries": 14,
+   "ints": 0
+  },
+  "mostRecentYear": 2026
+ },
+ "darris-smith": {
+  "statsByYear": {
+   "2022": {
+    "team": "Georgia",
+    "tackles": 2,
+    "solo": 1,
+    "tfl": 0,
+    "sacks": 0,
+    "pbu": 0,
+    "td": 0,
+    "qb_hurries": 0,
+    "ints": 0
+   },
+   "2023": {
+    "team": "Georgia",
+    "tackles": 5,
+    "solo": 5,
+    "tfl": 1,
+    "sacks": 0,
+    "pbu": 1,
+    "td": 0,
+    "qb_hurries": 0,
+    "ints": 0
+   },
+   "2025": {
+    "team": "Missouri",
+    "tackles": 15,
+    "solo": 10,
+    "tfl": 6,
+    "sacks": 5,
+    "pbu": 2,
+    "td": 0,
+    "qb_hurries": 11,
+    "ints": 0
+   },
+   "2026": {
+    "team": "Missouri",
+    "tackles": 8,
+    "solo": 3,
+    "tfl": 3,
+    "sacks": 1,
+    "pbu": 2,
+    "td": 1,
+    "qb_hurries": 3,
+    "ints": 0
+   }
+  },
+  "career": {
+   "seasons": 4,
+   "tackles": 30,
+   "solo": 19,
+   "tfl": 10,
+   "sacks": 6,
+   "pbu": 5,
+   "td": 1,
    "qb_hurries": 14,
    "ints": 0
   },
@@ -5787,6 +5841,55 @@
   },
   "mostRecentYear": 2026
  },
+ "demello-jones": {
+  "statsByYear": {
+   "2024": {
+    "team": "Georgia",
+    "tackles": 1,
+    "solo": 1,
+    "tfl": 0,
+    "sacks": 0,
+    "pbu": 0,
+    "td": 0,
+    "qb_hurries": 0,
+    "ints": 0
+   },
+   "2025": {
+    "team": "Georgia",
+    "tackles": 24,
+    "solo": 19,
+    "tfl": 0.5,
+    "sacks": 0,
+    "pbu": 5,
+    "td": 0,
+    "qb_hurries": 0,
+    "ints": 0
+   },
+   "2026": {
+    "team": "Georgia",
+    "tackles": 33,
+    "solo": 25,
+    "tfl": 1.5,
+    "sacks": 0,
+    "pbu": 8,
+    "td": 0,
+    "qb_hurries": 1,
+    "ints": 2
+   }
+  },
+  "career": {
+   "seasons": 3,
+   "tackles": 58,
+   "solo": 45,
+   "tfl": 2,
+   "sacks": 0,
+   "pbu": 13,
+   "td": 0,
+   "qb_hurries": 1,
+   "ints": 2
+  },
+  "mostRecentYear": 2026
+ },
  "derek-mcdonald": {
   "statsByYear": {
    "2022": {
@@ -5835,10 +5938,10 @@
    },
    "2026": {
     "team": "North Carolina",
-    "tackles": 112,
-    "solo": 45,
-    "tfl": 2.5,
-    "sacks": 0,
+    "tackles": 124,
+    "solo": 50,
+    "tfl": 4,
+    "sacks": 1,
     "pbu": 3,
     "td": 0,
     "qb_hurries": 3,
@@ -5847,10 +5950,10 @@
   },
   "career": {
    "seasons": 5,
-   "tackles": 270,
-   "solo": 129,
-   "tfl": 9,
-   "sacks": 3.5,
+   "tackles": 282,
+   "solo": 134,
+   "tfl": 10.5,
+   "sacks": 4.5,
    "pbu": 6,
    "td": 0,
    "qb_hurries": 12,
@@ -6704,55 +6807,6 @@
   },
   "mostRecentYear": 2026
  },
- "donovan-jones": {
-  "statsByYear": {
-   "2024": {
-    "team": "Nebraska",
-    "tackles": 5,
-    "solo": 3,
-    "tfl": 1,
-    "sacks": 0,
-    "pbu": 0,
-    "td": 0,
-    "qb_hurries": 0,
-    "ints": 0
-   },
-   "2025": {
-    "team": "Nebraska",
-    "tackles": 59,
-    "solo": 40,
-    "tfl": 1.5,
-    "sacks": 0,
-    "pbu": 5,
-    "td": 0,
-    "qb_hurries": 0,
-    "ints": 1
-   },
-   "2026": {
-    "team": "Nebraska",
-    "tackles": 47,
-    "solo": 30,
-    "tfl": 10,
-    "sacks": 2,
-    "pbu": 5,
-    "td": 0,
-    "qb_hurries": 2,
-    "ints": 1
-   }
-  },
-  "career": {
-   "seasons": 3,
-   "tackles": 111,
-   "solo": 73,
-   "tfl": 12.5,
-   "sacks": 2,
-   "pbu": 10,
-   "td": 0,
-   "qb_hurries": 2,
-   "ints": 2
-  },
-  "mostRecentYear": 2026
- },
  "dq-smith": {
   "statsByYear": {
    "2022": {
@@ -6801,8 +6855,8 @@
    },
    "2026": {
     "team": "Virginia Tech",
-    "tackles": 36,
-    "solo": 20,
+    "tackles": 39,
+    "solo": 22,
     "tfl": 1,
     "sacks": 0,
     "pbu": 0,
@@ -6813,8 +6867,8 @@
   },
   "career": {
    "seasons": 5,
-   "tackles": 259,
-   "solo": 159,
+   "tackles": 262,
+   "solo": 161,
    "tfl": 5.5,
    "sacks": 1.5,
    "pbu": 12,
@@ -7062,9 +7116,9 @@
    },
    "2026": {
     "team": "Duke",
-    "tackles": 49,
-    "solo": 23,
-    "tfl": 0.5,
+    "tackles": 55,
+    "solo": 27,
+    "tfl": 1.5,
     "sacks": 0,
     "pbu": 4,
     "td": 0,
@@ -7074,9 +7128,9 @@
   },
   "career": {
    "seasons": 3,
-   "tackles": 83,
-   "solo": 49,
-   "tfl": 1.5,
+   "tackles": 89,
+   "solo": 53,
+   "tfl": 2.5,
    "sacks": 0,
    "pbu": 8,
    "td": 1,
@@ -7391,6 +7445,66 @@
   },
   "mostRecentYear": 2026
  },
+ "ej-lightsey": {
+  "statsByYear": {
+   "2022": {
+    "team": "Georgia",
+    "tackles": 4,
+    "solo": 2,
+    "tfl": 0,
+    "sacks": 0,
+    "pbu": 0,
+    "td": 0,
+    "qb_hurries": 0,
+    "ints": 0
+   },
+   "2024": {
+    "team": "Georgia Tech",
+    "tackles": 23,
+    "solo": 10,
+    "tfl": 1,
+    "sacks": 0,
+    "pbu": 0,
+    "td": 1,
+    "qb_hurries": 1,
+    "ints": 1
+   },
+   "2025": {
+    "team": "Georgia Tech",
+    "tackles": 76,
+    "solo": 39,
+    "tfl": 1,
+    "sacks": 0,
+    "pbu": 1,
+    "td": 0,
+    "qb_hurries": 1,
+    "ints": 0
+   },
+   "2026": {
+    "team": "Georgia Tech",
+    "tackles": 51,
+    "solo": 27,
+    "tfl": 3,
+    "sacks": 0,
+    "pbu": 1,
+    "td": 0,
+    "qb_hurries": 1,
+    "ints": 0
+   }
+  },
+  "career": {
+   "seasons": 4,
+   "tackles": 154,
+   "solo": 78,
+   "tfl": 5,
+   "sacks": 0,
+   "pbu": 2,
+   "td": 1,
+   "qb_hurries": 3,
+   "ints": 1
+  },
+  "mostRecentYear": 2026
+ },
  "elhadj-fall": {
   "statsByYear": {
    "2022": {
@@ -7439,8 +7553,8 @@
    },
    "2026": {
     "team": "Virginia Tech",
-    "tackles": 26,
-    "solo": 8,
+    "tackles": 29,
+    "solo": 10,
     "tfl": 4,
     "sacks": 0,
     "pbu": 2,
@@ -7451,8 +7565,8 @@
   },
   "career": {
    "seasons": 5,
-   "tackles": 99,
-   "solo": 42,
+   "tackles": 102,
+   "solo": 44,
    "tfl": 17,
    "sacks": 9,
    "pbu": 4,
@@ -8105,6 +8219,43 @@
   },
   "mostRecentYear": 2026
  },
+ "eric-olsen": {
+  "statsByYear": {
+   "2024": {
+    "team": "Utah Tech",
+    "receptions": 17,
+    "rec_yds": 255,
+    "rec_tds": 1,
+    "rec_avg": 15,
+    "long": 53
+   },
+   "2025": {
+    "team": "Utah Tech",
+    "receptions": 51,
+    "rec_yds": 566,
+    "rec_tds": 2,
+    "rec_avg": 11.1,
+    "long": 49
+   },
+   "2026": {
+    "team": "Oregon State",
+    "receptions": 53,
+    "rec_yds": 616,
+    "rec_tds": 5,
+    "rec_avg": 11.6,
+    "long": 40
+   }
+  },
+  "career": {
+   "seasons": 3,
+   "receptions": 121,
+   "rec_yds": 1437,
+   "rec_tds": 8,
+   "long": 53,
+   "rec_avg": 11.876
+  },
+  "mostRecentYear": 2026
+ },
  "eric-singleton-jr": {
   "statsByYear": {
    "2023": {
@@ -8176,8 +8327,8 @@
     "fga": 18,
     "fg_pct": 0.833,
     "long": 54,
-    "xpm": 35,
-    "xpa": 35
+    "xpm": 40,
+    "xpa": 40
    }
   },
   "career": {
@@ -8185,8 +8336,8 @@
    "fgm": 16,
    "fga": 20,
    "long": 59,
-   "xpm": 36,
-   "xpa": 36,
+   "xpm": 41,
+   "xpa": 41,
    "fg_pct": 0.8
   },
   "mostRecentYear": 2026
@@ -9153,6 +9304,43 @@
   },
   "mostRecentYear": 2026
  },
+ "henry-boyer": {
+  "statsByYear": {
+   "2023": {
+    "team": "Illinois",
+    "receptions": 3,
+    "rec_yds": 20,
+    "rec_tds": 0,
+    "rec_avg": 6.7,
+    "long": 9
+   },
+   "2025": {
+    "team": "Kentucky",
+    "receptions": 5,
+    "rec_yds": 62,
+    "rec_tds": 0,
+    "rec_avg": 12.4,
+    "long": 19
+   },
+   "2026": {
+    "team": "Kentucky",
+    "receptions": 10,
+    "rec_yds": 129,
+    "rec_tds": 3,
+    "rec_avg": 12.9,
+    "long": 32
+   }
+  },
+  "career": {
+   "seasons": 3,
+   "receptions": 18,
+   "rec_yds": 211,
+   "rec_tds": 3,
+   "long": 32,
+   "rec_avg": 11.722
+  },
+  "mostRecentYear": 2026
+ },
  "hero-kanu": {
   "statsByYear": {
    "2023": {
@@ -9300,25 +9488,25 @@
    },
    "2026": {
     "team": "UCF",
-    "tackles": 36,
-    "solo": 15,
-    "tfl": 4,
-    "sacks": 1.5,
+    "tackles": 39,
+    "solo": 16,
+    "tfl": 5,
+    "sacks": 2.5,
     "pbu": 1,
     "td": 0,
-    "qb_hurries": 4,
+    "qb_hurries": 5,
     "ints": 0
    }
   },
   "career": {
    "seasons": 3,
-   "tackles": 67,
-   "solo": 29,
-   "tfl": 7,
-   "sacks": 2.5,
+   "tackles": 70,
+   "solo": 30,
+   "tfl": 8,
+   "sacks": 3.5,
    "pbu": 3,
    "td": 0,
-   "qb_hurries": 5,
+   "qb_hurries": 6,
    "ints": 0
   },
   "mostRecentYear": 2026
@@ -9467,51 +9655,6 @@
    "td": 0,
    "qb_hurries": 2,
    "ints": 0
-  },
-  "mostRecentYear": 2026
- },
- "ian-strong": {
-  "statsByYear": {
-   "2023": {
-    "team": "Rutgers",
-    "receptions": 16,
-    "rec_yds": 230,
-    "rec_tds": 2,
-    "rec_avg": 14.4,
-    "long": 29
-   },
-   "2024": {
-    "team": "Rutgers",
-    "receptions": 42,
-    "rec_yds": 668,
-    "rec_tds": 5,
-    "rec_avg": 15.9,
-    "long": 65
-   },
-   "2025": {
-    "team": "Rutgers",
-    "receptions": 52,
-    "rec_yds": 762,
-    "rec_tds": 5,
-    "rec_avg": 14.7,
-    "long": 45
-   },
-   "2026": {
-    "team": "California",
-    "receptions": 42,
-    "rec_yds": 532,
-    "rec_tds": 2,
-    "rec_avg": 12.7,
-    "long": 49
-   }
-  },
-  "career": {
-   "seasons": 4,
-   "receptions": 152,
-   "rec_yds": 2192,
-   "rec_tds": 14,
-   "long": 65,
-   "rec_avg": 14.421
   },
   "mostRecentYear": 2026
  },
@@ -10173,30 +10316,30 @@
    },
    "2026": {
     "team": "UNLV",
-    "completions": 179,
-    "attempts": 305,
-    "yards": 2375,
-    "tds": 20,
+    "completions": 197,
+    "attempts": 333,
+    "yards": 2667,
+    "tds": 24,
     "ints": 7,
-    "pct": 0.587,
-    "ypa": 7.8,
-    "rush_att": 173,
-    "rush_yds": 775,
+    "pct": 0.592,
+    "ypa": 8,
+    "rush_att": 189,
+    "rush_yds": 894,
     "rush_tds": 9
    }
   },
   "career": {
    "seasons": 4,
-   "completions": 513,
-   "attempts": 835,
-   "yards": 5668,
-   "tds": 42,
+   "completions": 531,
+   "attempts": 863,
+   "yards": 5960,
+   "tds": 46,
    "ints": 15,
-   "rush_att": 466,
-   "rush_yds": 1646,
+   "rush_att": 482,
+   "rush_yds": 1765,
    "rush_tds": 21,
-   "pct": 0.614,
-   "ypa": 6.788
+   "pct": 0.615,
+   "ypa": 6.906
   },
   "mostRecentYear": 2026
  },
@@ -10719,6 +10862,56 @@
   },
   "mostRecentYear": 2026
  },
+ "jakobi-jackson": {
+  "statsByYear": {
+   "2024": {
+    "team": "Florida",
+    "carries": 93,
+    "rush_yds": 500,
+    "rush_tds": 7,
+    "rush_avg": 5.4,
+    "long": 20,
+    "receptions": 7,
+    "rec_yds": 76,
+    "rec_tds": 0
+   },
+   "2025": {
+    "team": "Florida",
+    "carries": 27,
+    "rush_yds": 98,
+    "rush_tds": 0,
+    "rush_avg": 3.6,
+    "long": 27,
+    "receptions": 4,
+    "rec_yds": 27,
+    "rec_tds": 0
+   },
+   "2026": {
+    "team": "Ohio State",
+    "carries": 59,
+    "rush_yds": 354,
+    "rush_tds": 6,
+    "rush_avg": 6,
+    "long": 49,
+    "receptions": 2,
+    "rec_yds": 8,
+    "rec_tds": 0
+   }
+  },
+  "career": {
+   "seasons": 3,
+   "carries": 179,
+   "rush_yds": 952,
+   "rush_tds": 13,
+   "long": 49,
+   "receptions": 13,
+   "rec_yds": 111,
+   "rec_tds": 0,
+   "rush_avg": 5.318,
+   "rec_avg": 8.538
+  },
+  "mostRecentYear": 2026
+ },
  "jaleel-johnson": {
   "statsByYear": {
    "2023": {
@@ -10939,66 +11132,6 @@
   },
   "mostRecentYear": 2026
  },
- "jalen-thompson": {
-  "statsByYear": {
-   "2023": {
-    "team": "Michigan State",
-    "tackles": 19,
-    "solo": 4,
-    "tfl": 4.5,
-    "sacks": 2,
-    "pbu": 2,
-    "td": 0,
-    "qb_hurries": 1,
-    "ints": 0
-   },
-   "2024": {
-    "team": "Michigan State",
-    "tackles": 17,
-    "solo": 7,
-    "tfl": 2,
-    "sacks": 0,
-    "pbu": 0,
-    "td": 0,
-    "qb_hurries": 3,
-    "ints": 0
-   },
-   "2025": {
-    "team": "Michigan State",
-    "tackles": 29,
-    "solo": 15,
-    "tfl": 5.5,
-    "sacks": 2.5,
-    "pbu": 1,
-    "td": 0,
-    "qb_hurries": 8,
-    "ints": 0
-   },
-   "2026": {
-    "team": "Arizona State",
-    "tackles": 38,
-    "solo": 20,
-    "tfl": 10.5,
-    "sacks": 8,
-    "pbu": 3,
-    "td": 0,
-    "qb_hurries": 6,
-    "ints": 0
-   }
-  },
-  "career": {
-   "seasons": 4,
-   "tackles": 103,
-   "solo": 46,
-   "tfl": 22.5,
-   "sacks": 12.5,
-   "pbu": 6,
-   "td": 0,
-   "qb_hurries": 18,
-   "ints": 0
-  },
-  "mostRecentYear": 2026
- },
  "jamal-roberts": {
   "statsByYear": {
    "2023": {
@@ -11114,6 +11247,55 @@
    "td": 1,
    "qb_hurries": 0,
    "ints": 7
+  },
+  "mostRecentYear": 2026
+ },
+ "jamaree-gibson": {
+  "statsByYear": {
+   "2024": {
+    "team": "Maine",
+    "tackles": 4,
+    "solo": 3,
+    "tfl": 0,
+    "sacks": 0,
+    "pbu": 0,
+    "td": 0,
+    "qb_hurries": 0,
+    "ints": 1
+   },
+   "2025": {
+    "team": "Maine",
+    "tackles": 9,
+    "solo": 8,
+    "tfl": 0,
+    "sacks": 0,
+    "pbu": 1,
+    "td": 0,
+    "qb_hurries": 0,
+    "ints": 0
+   },
+   "2026": {
+    "team": "Maine",
+    "tackles": 39,
+    "solo": 26,
+    "tfl": 1,
+    "sacks": 0,
+    "pbu": 4,
+    "td": 0,
+    "qb_hurries": 0,
+    "ints": 1
+   }
+  },
+  "career": {
+   "seasons": 3,
+   "tackles": 52,
+   "solo": 37,
+   "tfl": 1,
+   "sacks": 0,
+   "pbu": 5,
+   "td": 0,
+   "qb_hurries": 0,
+   "ints": 2
   },
   "mostRecentYear": 2026
  },
@@ -11399,7 +11581,7 @@
    },
    "2026": {
     "team": "Virginia Tech",
-    "tackles": 45,
+    "tackles": 46,
     "solo": 31,
     "tfl": 2,
     "sacks": 1,
@@ -11411,7 +11593,7 @@
   },
   "career": {
    "seasons": 2,
-   "tackles": 112,
+   "tackles": 113,
    "solo": 84,
    "tfl": 5.5,
    "sacks": 2,
@@ -11701,8 +11883,8 @@
    },
    "2026": {
     "team": "Minnesota",
-    "receptions": 62,
-    "rec_yds": 593,
+    "receptions": 64,
+    "rec_yds": 616,
     "rec_tds": 3,
     "rec_avg": 9.6,
     "long": 55
@@ -11710,11 +11892,11 @@
   },
   "career": {
    "seasons": 4,
-   "receptions": 177,
-   "rec_yds": 2196,
+   "receptions": 179,
+   "rec_yds": 2219,
    "rec_tds": 17,
    "long": 72,
-   "rec_avg": 12.407
+   "rec_avg": 12.397
   },
   "mostRecentYear": 2026
  },
@@ -11826,26 +12008,26 @@
    },
    "2026": {
     "team": "UCF",
-    "tackles": 31,
-    "solo": 21,
-    "tfl": 2,
-    "sacks": 0,
+    "tackles": 35,
+    "solo": 22,
+    "tfl": 3,
+    "sacks": 1,
     "pbu": 4,
     "td": 0,
     "qb_hurries": 0,
-    "ints": 1
+    "ints": 2
    }
   },
   "career": {
    "seasons": 4,
-   "tackles": 120,
-   "solo": 83,
-   "tfl": 3,
-   "sacks": 0,
+   "tackles": 124,
+   "solo": 84,
+   "tfl": 4,
+   "sacks": 1,
    "pbu": 19,
    "td": 2,
    "qb_hurries": 0,
-   "ints": 5
+   "ints": 6
   },
   "mostRecentYear": 2026
  },
@@ -12114,9 +12296,9 @@
    },
    "2026": {
     "team": "Arizona",
-    "tackles": 30,
-    "solo": 20,
-    "tfl": 2,
+    "tackles": 34,
+    "solo": 22,
+    "tfl": 2.5,
     "sacks": 0.5,
     "pbu": 5,
     "td": 0,
@@ -12126,9 +12308,9 @@
   },
   "career": {
    "seasons": 5,
-   "tackles": 94,
-   "solo": 67,
-   "tfl": 7,
+   "tackles": 98,
+   "solo": 69,
+   "tfl": 7.5,
    "sacks": 2.5,
    "pbu": 19,
    "td": 1,
@@ -12355,43 +12537,6 @@
    "rec_tds": 10,
    "long": 56,
    "rec_avg": 10.356
-  },
-  "mostRecentYear": 2026
- },
- "jeremiah-mcclellan": {
-  "statsByYear": {
-   "2024": {
-    "team": "Oregon",
-    "receptions": 3,
-    "rec_yds": 24,
-    "rec_tds": 0,
-    "rec_avg": 8,
-    "long": 12
-   },
-   "2025": {
-    "team": "Oregon",
-    "receptions": 38,
-    "rec_yds": 557,
-    "rec_tds": 3,
-    "rec_avg": 14.7,
-    "long": 51
-   },
-   "2026": {
-    "team": "Oregon",
-    "receptions": 16,
-    "rec_yds": 344,
-    "rec_tds": 2,
-    "rec_avg": 21.5,
-    "long": 60
-   }
-  },
-  "career": {
-   "seasons": 3,
-   "receptions": 57,
-   "rec_yds": 925,
-   "rec_tds": 5,
-   "long": 60,
-   "rec_avg": 16.228
   },
   "mostRecentYear": 2026
  },
@@ -12636,116 +12781,6 @@
    "td": 0,
    "qb_hurries": 5,
    "ints": 0
-  },
-  "mostRecentYear": 2026
- },
- "jk-johnson": {
-  "statsByYear": {
-   "2022": {
-    "team": "Ohio State",
-    "tackles": 1,
-    "solo": 1,
-    "tfl": 0,
-    "sacks": 0,
-    "pbu": 0,
-    "td": 0,
-    "qb_hurries": 0,
-    "ints": 0
-   },
-   "2024": {
-    "team": "LSU",
-    "tackles": 3,
-    "solo": 2,
-    "tfl": 0,
-    "sacks": 0,
-    "pbu": 0,
-    "td": 0,
-    "qb_hurries": 0,
-    "ints": 0
-   },
-   "2025": {
-    "team": "Oklahoma State",
-    "tackles": 16,
-    "solo": 11,
-    "tfl": 0,
-    "sacks": 0,
-    "pbu": 2,
-    "td": 0,
-    "qb_hurries": 0,
-    "ints": 0
-   },
-   "2026": {
-    "team": "Florida Atlantic",
-    "tackles": 28,
-    "solo": 15,
-    "tfl": 0,
-    "sacks": 0,
-    "pbu": 2,
-    "td": 0,
-    "qb_hurries": 0,
-    "ints": 1
-   }
-  },
-  "career": {
-   "seasons": 4,
-   "tackles": 48,
-   "solo": 29,
-   "tfl": 0,
-   "sacks": 0,
-   "pbu": 4,
-   "td": 0,
-   "qb_hurries": 0,
-   "ints": 1
-  },
-  "mostRecentYear": 2026
- },
- "jkoby-williams": {
-  "statsByYear": {
-   "2024": {
-    "team": "Texas Tech",
-    "carries": 41,
-    "rush_yds": 236,
-    "rush_tds": 2,
-    "rush_avg": 5.8,
-    "long": 54,
-    "receptions": 10,
-    "rec_yds": 100,
-    "rec_tds": 1
-   },
-   "2025": {
-    "team": "Texas Tech",
-    "carries": 154,
-    "rush_yds": 866,
-    "rush_tds": 6,
-    "rush_avg": 5.6,
-    "long": 50,
-    "receptions": 35,
-    "rec_yds": 388,
-    "rec_tds": 2
-   },
-   "2026": {
-    "team": "Texas Tech",
-    "carries": 182,
-    "rush_yds": 1273,
-    "rush_tds": 9,
-    "rush_avg": 7,
-    "long": 75,
-    "receptions": 39,
-    "rec_yds": 345,
-    "rec_tds": 2
-   }
-  },
-  "career": {
-   "seasons": 3,
-   "carries": 377,
-   "rush_yds": 2375,
-   "rush_tds": 17,
-   "long": 75,
-   "receptions": 84,
-   "rec_yds": 833,
-   "rec_tds": 5,
-   "rush_avg": 6.3,
-   "rec_avg": 9.917
   },
   "mostRecentYear": 2026
  },
@@ -13734,6 +13769,75 @@
   },
   "mostRecentYear": 2026
  },
+ "joseph-himon-ii": {
+  "statsByYear": {
+   "2022": {
+    "team": "Northwestern",
+    "carries": 4,
+    "rush_yds": 31,
+    "rush_tds": 0,
+    "rush_avg": 7.8,
+    "long": 14
+   },
+   "2023": {
+    "team": "Northwestern",
+    "carries": 35,
+    "rush_yds": 136,
+    "rush_tds": 0,
+    "rush_avg": 3.9,
+    "long": 32,
+    "receptions": 18,
+    "rec_yds": 219,
+    "rec_tds": 1
+   },
+   "2024": {
+    "team": "Northwestern",
+    "carries": 52,
+    "rush_yds": 257,
+    "rush_tds": 2,
+    "rush_avg": 4.9,
+    "long": 51,
+    "receptions": 15,
+    "rec_yds": 96,
+    "rec_tds": 1
+   },
+   "2025": {
+    "team": "Northwestern",
+    "carries": 99,
+    "rush_yds": 486,
+    "rush_tds": 1,
+    "rush_avg": 4.9,
+    "long": 37,
+    "receptions": 21,
+    "rec_yds": 118,
+    "rec_tds": 0
+   },
+   "2026": {
+    "team": "Northwestern",
+    "carries": 69,
+    "rush_yds": 436,
+    "rush_tds": 3,
+    "rush_avg": 6.3,
+    "long": 80,
+    "receptions": 14,
+    "rec_yds": 125,
+    "rec_tds": 4
+   }
+  },
+  "career": {
+   "seasons": 5,
+   "carries": 259,
+   "rush_yds": 1346,
+   "rush_tds": 6,
+   "long": 80,
+   "receptions": 68,
+   "rec_yds": 558,
+   "rec_tds": 6,
+   "rush_avg": 5.197,
+   "rec_avg": 8.206
+  },
+  "mostRecentYear": 2026
+ },
  "josh-hoover": {
   "statsByYear": {
    "2022": {
@@ -13856,66 +13960,6 @@
    "rec_tds": 15,
    "long": 60,
    "rec_avg": 13.121
-  },
-  "mostRecentYear": 2026
- },
- "judge-collier": {
-  "statsByYear": {
-   "2023": {
-    "team": "South Carolina",
-    "tackles": 10,
-    "solo": 9,
-    "tfl": 0,
-    "sacks": 0,
-    "pbu": 0,
-    "td": 0,
-    "qb_hurries": 0,
-    "ints": 0
-   },
-   "2024": {
-    "team": "South Carolina",
-    "tackles": 28,
-    "solo": 23,
-    "tfl": 3,
-    "sacks": 0,
-    "pbu": 8,
-    "td": 0,
-    "qb_hurries": 0,
-    "ints": 0
-   },
-   "2025": {
-    "team": "South Carolina",
-    "tackles": 28,
-    "solo": 25,
-    "tfl": 1,
-    "sacks": 0,
-    "pbu": 1,
-    "td": 0,
-    "qb_hurries": 0,
-    "ints": 0
-   },
-   "2026": {
-    "team": "South Carolina",
-    "tackles": 30,
-    "solo": 21,
-    "tfl": 0,
-    "sacks": 0,
-    "pbu": 4,
-    "td": 0,
-    "qb_hurries": 0,
-    "ints": 0
-   }
-  },
-  "career": {
-   "seasons": 4,
-   "tackles": 96,
-   "solo": 78,
-   "tfl": 4,
-   "sacks": 0,
-   "pbu": 13,
-   "td": 0,
-   "qb_hurries": 0,
-   "ints": 0
   },
   "mostRecentYear": 2026
  },
@@ -14233,6 +14277,56 @@
   },
   "mostRecentYear": 2026
  },
+ "kam-davis": {
+  "statsByYear": {
+   "2024": {
+    "team": "Florida State",
+    "carries": 52,
+    "rush_yds": 173,
+    "rush_tds": 0,
+    "rush_avg": 3.3,
+    "long": 16,
+    "receptions": 2,
+    "rec_yds": 21,
+    "rec_tds": 0
+   },
+   "2025": {
+    "team": "Florida State",
+    "carries": 8,
+    "rush_yds": 51,
+    "rush_tds": 1,
+    "rush_avg": 6.4,
+    "long": 24,
+    "receptions": 3,
+    "rec_yds": 46,
+    "rec_tds": 0
+   },
+   "2026": {
+    "team": "Liberty",
+    "carries": 158,
+    "rush_yds": 1014,
+    "rush_tds": 14,
+    "rush_avg": 6.4,
+    "long": 56,
+    "receptions": 3,
+    "rec_yds": 9,
+    "rec_tds": 1
+   }
+  },
+  "career": {
+   "seasons": 3,
+   "carries": 218,
+   "rush_yds": 1238,
+   "rush_tds": 15,
+   "long": 56,
+   "receptions": 8,
+   "rec_yds": 76,
+   "rec_tds": 1,
+   "rush_avg": 5.679,
+   "rec_avg": 9.5
+  },
+  "mostRecentYear": 2026
+ },
  "kam-franklin": {
   "statsByYear": {
    "2024": {
@@ -14319,10 +14413,10 @@
    },
    "2026": {
     "team": "Virginia",
-    "tackles": 63,
-    "solo": 28,
-    "tfl": 8,
-    "sacks": 3,
+    "tackles": 73,
+    "solo": 32,
+    "tfl": 8.5,
+    "sacks": 3.5,
     "pbu": 3,
     "td": 1,
     "qb_hurries": 7,
@@ -14331,10 +14425,10 @@
   },
   "career": {
    "seasons": 4,
-   "tackles": 262,
-   "solo": 131,
-   "tfl": 22.5,
-   "sacks": 11,
+   "tackles": 272,
+   "solo": 135,
+   "tfl": 23,
+   "sacks": 11.5,
    "pbu": 6,
    "td": 4,
    "qb_hurries": 15,
@@ -15707,66 +15801,6 @@
   },
   "mostRecentYear": 2026
  },
- "koron-hayward": {
-  "statsByYear": {
-   "2023": {
-    "team": "Western Kentucky",
-    "tackles": 7,
-    "solo": 4,
-    "tfl": 0,
-    "sacks": 0,
-    "pbu": 0,
-    "td": 0,
-    "qb_hurries": 0,
-    "ints": 0
-   },
-   "2024": {
-    "team": "Western Kentucky",
-    "tackles": 2,
-    "solo": 1,
-    "tfl": 0,
-    "sacks": 0,
-    "pbu": 0,
-    "td": 0,
-    "qb_hurries": 0,
-    "ints": 0
-   },
-   "2025": {
-    "team": "Western Kentucky",
-    "tackles": 19,
-    "solo": 12,
-    "tfl": 3.5,
-    "sacks": 2.5,
-    "pbu": 1,
-    "td": 1,
-    "qb_hurries": 2,
-    "ints": 1
-   },
-   "2026": {
-    "team": "TCU",
-    "tackles": 24,
-    "solo": 19,
-    "tfl": 10.5,
-    "sacks": 8,
-    "pbu": 2,
-    "td": 0,
-    "qb_hurries": 3,
-    "ints": 0
-   }
-  },
-  "career": {
-   "seasons": 4,
-   "tackles": 52,
-   "solo": 36,
-   "tfl": 14,
-   "sacks": 10.5,
-   "pbu": 3,
-   "td": 1,
-   "qb_hurries": 5,
-   "ints": 1
-  },
-  "mostRecentYear": 2026
- },
  "kp-price": {
   "statsByYear": {
    "2023": {
@@ -16368,6 +16402,69 @@
   },
   "mostRecentYear": 2026
  },
+ "lucky-sutton": {
+  "statsByYear": {
+   "2022": {
+    "team": "San Diego State",
+    "carries": 2,
+    "rush_yds": 8,
+    "rush_tds": 0,
+    "rush_avg": 4,
+    "long": 4
+   },
+   "2023": {
+    "team": "San Diego State",
+    "carries": 30,
+    "rush_yds": 157,
+    "rush_tds": 2,
+    "rush_avg": 5.2,
+    "long": 62
+   },
+   "2024": {
+    "team": "San Diego State",
+    "carries": 5,
+    "rush_yds": 35,
+    "rush_tds": 0,
+    "rush_avg": 7,
+    "long": 17
+   },
+   "2025": {
+    "team": "San Diego State",
+    "carries": 253,
+    "rush_yds": 1292,
+    "rush_tds": 10,
+    "rush_avg": 5.1,
+    "long": 50,
+    "receptions": 5,
+    "rec_yds": 3,
+    "rec_tds": 0
+   },
+   "2026": {
+    "team": "San Diego State",
+    "carries": 179,
+    "rush_yds": 859,
+    "rush_tds": 10,
+    "rush_avg": 4.8,
+    "long": 78,
+    "receptions": 5,
+    "rec_yds": 12,
+    "rec_tds": 0
+   }
+  },
+  "career": {
+   "seasons": 5,
+   "carries": 469,
+   "rush_yds": 2351,
+   "rush_tds": 22,
+   "long": 78,
+   "receptions": 10,
+   "rec_yds": 15,
+   "rec_tds": 0,
+   "rush_avg": 5.013,
+   "rec_avg": 1.5
+  },
+  "mostRecentYear": 2026
+ },
  "luke-drzewiecki": {
   "statsByYear": {
    "2022": {
@@ -16408,9 +16505,9 @@
    },
    "2026": {
     "team": "Minnesota",
-    "fgm": 20,
-    "fga": 24,
-    "fg_pct": 0.833,
+    "fgm": 21,
+    "fga": 25,
+    "fg_pct": 0.84,
     "long": 60,
     "xpm": 20,
     "xpa": 20
@@ -16418,12 +16515,12 @@
   },
   "career": {
    "seasons": 5,
-   "fgm": 71,
-   "fga": 89,
+   "fgm": 72,
+   "fga": 90,
    "long": 60,
    "xpm": 140,
    "xpa": 142,
-   "fg_pct": 0.798
+   "fg_pct": 0.8
   },
   "mostRecentYear": 2026
  },
@@ -16484,20 +16581,20 @@
    },
    "2026": {
     "team": "Virginia Tech",
-    "receptions": 75,
-    "rec_yds": 718,
+    "receptions": 76,
+    "rec_yds": 735,
     "rec_tds": 7,
-    "rec_avg": 9.6,
+    "rec_avg": 9.7,
     "long": 29
    }
   },
   "career": {
    "seasons": 3,
-   "receptions": 110,
-   "rec_yds": 1086,
+   "receptions": 111,
+   "rec_yds": 1103,
    "rec_tds": 8,
    "long": 29,
-   "rec_avg": 9.873
+   "rec_avg": 9.937
   },
   "mostRecentYear": 2026
  },
@@ -16558,6 +16655,38 @@
    "td": 2,
    "qb_hurries": 0,
    "ints": 7
+  },
+  "mostRecentYear": 2026
+ },
+ "mac-chiumento": {
+  "statsByYear": {
+   "2025": {
+    "team": "Florida State",
+    "punts": 26,
+    "yds": 1149,
+    "avg": 44.2,
+    "long": 56,
+    "inside_20": 13,
+    "touchbacks": 1
+   },
+   "2026": {
+    "team": "Texas",
+    "punts": 55,
+    "yds": 2347,
+    "avg": 42.7,
+    "long": 57,
+    "inside_20": 15,
+    "touchbacks": 3
+   }
+  },
+  "career": {
+   "seasons": 2,
+   "punts": 81,
+   "yds": 3496,
+   "long": 57,
+   "inside_20": 28,
+   "touchbacks": 4,
+   "avg": 43.16
   },
   "mostRecentYear": 2026
  },
@@ -17501,7 +17630,7 @@
    },
    "2026": {
     "team": "Virginia",
-    "tackles": 36,
+    "tackles": 39,
     "solo": 15,
     "tfl": 11.5,
     "sacks": 7,
@@ -17513,7 +17642,7 @@
   },
   "career": {
    "seasons": 4,
-   "tackles": 79,
+   "tackles": 82,
    "solo": 41,
    "tfl": 22,
    "sacks": 12,
@@ -17622,6 +17751,47 @@
   },
   "mostRecentYear": 2026
  },
+ "max-pelham": {
+  "statsByYear": {
+   "2024": {
+    "team": "South Dakota State",
+    "punts": 1,
+    "yds": 44,
+    "avg": 44,
+    "long": 44,
+    "inside_20": 1,
+    "touchbacks": 0
+   },
+   "2025": {
+    "team": "South Dakota State",
+    "punts": 41,
+    "yds": 1927,
+    "avg": 47,
+    "long": 68,
+    "inside_20": 14,
+    "touchbacks": 8
+   },
+   "2026": {
+    "team": "South Dakota State",
+    "punts": 45,
+    "yds": 2124,
+    "avg": 47.2,
+    "long": 83,
+    "inside_20": 17,
+    "touchbacks": 7
+   }
+  },
+  "career": {
+   "seasons": 3,
+   "punts": 87,
+   "yds": 4095,
+   "long": 83,
+   "inside_20": 32,
+   "touchbacks": 15,
+   "avg": 47.069
+  },
+  "mostRecentYear": 2026
+ },
  "melkart-abou-jaoude": {
   "statsByYear": {
    "2023": {
@@ -17668,56 +17838,6 @@
    "td": 0,
    "qb_hurries": 14,
    "ints": 0
-  },
-  "mostRecentYear": 2026
- },
- "micah-ford": {
-  "statsByYear": {
-   "2024": {
-    "team": "Stanford",
-    "carries": 76,
-    "rush_yds": 309,
-    "rush_tds": 0,
-    "rush_avg": 4.1,
-    "long": 26,
-    "receptions": 15,
-    "rec_yds": 84,
-    "rec_tds": 0
-   },
-   "2025": {
-    "team": "Stanford",
-    "carries": 145,
-    "rush_yds": 643,
-    "rush_tds": 4,
-    "rush_avg": 4.4,
-    "long": 75,
-    "receptions": 11,
-    "rec_yds": 119,
-    "rec_tds": 0
-   },
-   "2026": {
-    "team": "Stanford",
-    "carries": 249,
-    "rush_yds": 1231,
-    "rush_tds": 16,
-    "rush_avg": 4.9,
-    "long": 81,
-    "receptions": 35,
-    "rec_yds": 310,
-    "rec_tds": 2
-   }
-  },
-  "career": {
-   "seasons": 3,
-   "carries": 470,
-   "rush_yds": 2183,
-   "rush_tds": 20,
-   "long": 81,
-   "receptions": 61,
-   "rec_yds": 513,
-   "rec_tds": 2,
-   "rush_avg": 4.645,
-   "rec_avg": 8.41
   },
   "mostRecentYear": 2026
  },
@@ -18397,8 +18517,8 @@
    },
    "2026": {
     "team": "Pittsburgh",
-    "tackles": 34,
-    "solo": 16,
+    "tackles": 37,
+    "solo": 18,
     "tfl": 12.5,
     "sacks": 4.5,
     "pbu": 1,
@@ -18409,8 +18529,8 @@
   },
   "career": {
    "seasons": 5,
-   "tackles": 82,
-   "solo": 33,
+   "tackles": 85,
+   "solo": 35,
    "tfl": 22,
    "sacks": 7,
    "pbu": 4,
@@ -18552,30 +18672,30 @@
    },
    "2026": {
     "team": "Arizona",
-    "completions": 292,
-    "attempts": 409,
-    "yards": 3688,
-    "tds": 29,
+    "completions": 320,
+    "attempts": 443,
+    "yards": 3985,
+    "tds": 30,
     "ints": 6,
-    "pct": 0.714,
+    "pct": 0.722,
     "ypa": 9,
-    "rush_att": 105,
-    "rush_yds": 190,
+    "rush_att": 120,
+    "rush_yds": 200,
     "rush_tds": 6
    }
   },
   "career": {
    "seasons": 5,
-   "completions": 1077,
-   "attempts": 1620,
-   "yards": 12871,
-   "tds": 102,
+   "completions": 1105,
+   "attempts": 1654,
+   "yards": 13168,
+   "tds": 103,
    "ints": 30,
-   "rush_att": 324,
-   "rush_yds": 396,
+   "rush_att": 339,
+   "rush_yds": 406,
    "rush_tds": 10,
-   "pct": 0.665,
-   "ypa": 7.945
+   "pct": 0.668,
+   "ypa": 7.961
   },
   "mostRecentYear": 2026
  },
@@ -18828,6 +18948,76 @@
    "inside_20": 55,
    "touchbacks": 17,
    "avg": 47.099
+  },
+  "mostRecentYear": 2026
+ },
+ "pat-mcquaide": {
+  "statsByYear": {
+   "2023": {
+    "team": "Nicholls",
+    "completions": 180,
+    "attempts": 317,
+    "yards": 2196,
+    "tds": 13,
+    "ints": 12,
+    "pct": 0.568,
+    "ypa": 6.9,
+    "rush_att": 48,
+    "rush_yds": -40,
+    "rush_tds": 2
+   },
+   "2024": {
+    "team": "Nicholls",
+    "completions": 215,
+    "attempts": 367,
+    "yards": 2219,
+    "tds": 14,
+    "ints": 9,
+    "pct": 0.586,
+    "ypa": 6,
+    "rush_att": 63,
+    "rush_yds": -28,
+    "rush_tds": 2
+   },
+   "2025": {
+    "team": "Villanova",
+    "completions": 236,
+    "attempts": 400,
+    "yards": 3092,
+    "tds": 24,
+    "ints": 4,
+    "pct": 0.59,
+    "ypa": 7.7,
+    "rush_att": 50,
+    "rush_yds": 3,
+    "rush_tds": 3
+   },
+   "2026": {
+    "team": "Villanova",
+    "completions": 220,
+    "attempts": 344,
+    "yards": 2941,
+    "tds": 18,
+    "ints": 10,
+    "pct": 0.64,
+    "ypa": 8.5,
+    "rush_att": 56,
+    "rush_yds": 78,
+    "rush_tds": 2
+   }
+  },
+  "career": {
+   "seasons": 4,
+   "completions": 851,
+   "attempts": 1428,
+   "yards": 10448,
+   "tds": 69,
+   "ints": 35,
+   "rush_att": 217,
+   "rush_yds": 13,
+   "rush_tds": 9,
+   "pct": 0.596,
+   "ypa": 7.317
   },
   "mostRecentYear": 2026
  },
@@ -20955,6 +21145,66 @@
   },
   "mostRecentYear": 2026
  },
+ "samuel-omosigho": {
+  "statsByYear": {
+   "2023": {
+    "team": "Oklahoma",
+    "tackles": 7,
+    "solo": 3,
+    "tfl": 0.5,
+    "sacks": 0,
+    "pbu": 0,
+    "td": 0,
+    "qb_hurries": 0,
+    "ints": 0
+   },
+   "2024": {
+    "team": "Oklahoma",
+    "tackles": 40,
+    "solo": 19,
+    "tfl": 5,
+    "sacks": 0,
+    "pbu": 1,
+    "td": 0,
+    "qb_hurries": 2,
+    "ints": 0
+   },
+   "2025": {
+    "team": "Oklahoma",
+    "tackles": 50,
+    "solo": 28,
+    "tfl": 4.5,
+    "sacks": 2,
+    "pbu": 3,
+    "td": 0,
+    "qb_hurries": 0,
+    "ints": 0
+   },
+   "2026": {
+    "team": "UCLA",
+    "tackles": 96,
+    "solo": 59,
+    "tfl": 12,
+    "sacks": 6,
+    "pbu": 4,
+    "td": 1,
+    "qb_hurries": 6,
+    "ints": 0
+   }
+  },
+  "career": {
+   "seasons": 4,
+   "tackles": 193,
+   "solo": 109,
+   "tfl": 22,
+   "sacks": 8,
+   "pbu": 8,
+   "td": 1,
+   "qb_hurries": 8,
+   "ints": 0
+  },
+  "mostRecentYear": 2026
+ },
  "santana-banner": {
   "statsByYear": {
    "2024": {
@@ -22066,6 +22316,89 @@
   },
   "mostRecentYear": 2026
  },
+ "tayven-jackson": {
+  "statsByYear": {
+   "2022": {
+    "team": "Tennessee",
+    "completions": 3,
+    "attempts": 4,
+    "yards": 37,
+    "tds": 0,
+    "ints": 0,
+    "pct": 0.75,
+    "ypa": 9.3,
+    "rush_att": 4,
+    "rush_yds": 10,
+    "rush_tds": 1
+   },
+   "2023": {
+    "team": "Indiana",
+    "completions": 78,
+    "attempts": 128,
+    "yards": 914,
+    "tds": 2,
+    "ints": 5,
+    "pct": 0.609,
+    "ypa": 7.1,
+    "rush_att": 28,
+    "rush_yds": -21,
+    "rush_tds": 1
+   },
+   "2024": {
+    "team": "Indiana",
+    "completions": 23,
+    "attempts": 37,
+    "yards": 349,
+    "tds": 4,
+    "ints": 1,
+    "pct": 0.622,
+    "ypa": 9.4,
+    "rush_att": 15,
+    "rush_yds": 73,
+    "rush_tds": 3
+   },
+   "2025": {
+    "team": "UCF",
+    "completions": 200,
+    "attempts": 315,
+    "yards": 2151,
+    "tds": 10,
+    "ints": 8,
+    "pct": 0.635,
+    "ypa": 6.8,
+    "rush_att": 54,
+    "rush_yds": 85,
+    "rush_tds": 3
+   },
+   "2026": {
+    "team": "North Texas",
+    "completions": 246,
+    "attempts": 359,
+    "yards": 3327,
+    "tds": 25,
+    "ints": 9,
+    "pct": 0.685,
+    "ypa": 9.3,
+    "rush_att": 40,
+    "rush_yds": 89,
+    "rush_tds": 4
+   }
+  },
+  "career": {
+   "seasons": 5,
+   "completions": 550,
+   "attempts": 843,
+   "yards": 6778,
+   "tds": 41,
+   "ints": 23,
+   "rush_att": 141,
+   "rush_yds": 236,
+   "rush_tds": 12,
+   "pct": 0.652,
+   "ypa": 8.04
+  },
+  "mostRecentYear": 2026
+ },
  "teitum-tuioti": {
   "statsByYear": {
    "2023": {
@@ -22554,66 +22887,6 @@
    "rec_tds": 10,
    "long": 75,
    "rec_avg": 13.793
-  },
-  "mostRecentYear": 2026
- },
- "tj-searcy": {
-  "statsByYear": {
-   "2023": {
-    "team": "Florida",
-    "tackles": 26,
-    "solo": 9,
-    "tfl": 3.5,
-    "sacks": 0.5,
-    "pbu": 0,
-    "td": 0,
-    "qb_hurries": 2,
-    "ints": 0
-   },
-   "2024": {
-    "team": "Florida",
-    "tackles": 34,
-    "solo": 20,
-    "tfl": 4,
-    "sacks": 3,
-    "pbu": 0,
-    "td": 0,
-    "qb_hurries": 1,
-    "ints": 0
-   },
-   "2025": {
-    "team": "Texas A&M",
-    "tackles": 31,
-    "solo": 13,
-    "tfl": 6.5,
-    "sacks": 1.5,
-    "pbu": 2,
-    "td": 0,
-    "qb_hurries": 2,
-    "ints": 0
-   },
-   "2026": {
-    "team": "Texas A&M",
-    "tackles": 37,
-    "solo": 11,
-    "tfl": 4,
-    "sacks": 2,
-    "pbu": 3,
-    "td": 0,
-    "qb_hurries": 6,
-    "ints": 0
-   }
-  },
-  "career": {
-   "seasons": 4,
-   "tackles": 128,
-   "solo": 53,
-   "tfl": 18,
-   "sacks": 7,
-   "pbu": 5,
-   "td": 0,
-   "qb_hurries": 11,
-   "ints": 0
   },
   "mostRecentYear": 2026
  },
@@ -23887,89 +24160,6 @@
   },
   "mostRecentYear": 2026
  },
- "walker-eget": {
-  "statsByYear": {
-   "2021": {
-    "team": "San José State",
-    "completions": 1,
-    "attempts": 8,
-    "yards": 8,
-    "tds": 0,
-    "ints": 0,
-    "pct": 0.125,
-    "ypa": 1,
-    "rush_att": 1,
-    "rush_yds": -15,
-    "rush_tds": 0
-   },
-   "2022": {
-    "team": "San José State",
-    "completions": 0,
-    "attempts": 1,
-    "yards": 0,
-    "tds": 0,
-    "ints": 0,
-    "pct": 0,
-    "ypa": 0,
-    "rush_att": 1,
-    "rush_yds": 1,
-    "rush_tds": 0
-   },
-   "2024": {
-    "team": "San José State",
-    "completions": 188,
-    "attempts": 328,
-    "yards": 2504,
-    "tds": 13,
-    "ints": 10,
-    "pct": 0.573,
-    "ypa": 7.6,
-    "rush_att": 29,
-    "rush_yds": 99,
-    "rush_tds": 0
-   },
-   "2025": {
-    "team": "San José State",
-    "completions": 232,
-    "attempts": 393,
-    "yards": 3058,
-    "tds": 17,
-    "ints": 9,
-    "pct": 0.59,
-    "ypa": 7.8,
-    "rush_att": 33,
-    "rush_yds": 96,
-    "rush_tds": 0
-   },
-   "2026": {
-    "team": "Duke",
-    "completions": 203,
-    "attempts": 337,
-    "yards": 2243,
-    "tds": 11,
-    "ints": 5,
-    "pct": 0.602,
-    "ypa": 6.7,
-    "rush_att": 12,
-    "rush_yds": -37,
-    "rush_tds": 0
-   }
-  },
-  "career": {
-   "seasons": 5,
-   "completions": 624,
-   "attempts": 1067,
-   "yards": 7813,
-   "tds": 41,
-   "ints": 24,
-   "rush_att": 76,
-   "rush_yds": 144,
-   "rush_tds": 0,
-   "pct": 0.585,
-   "ypa": 7.322
-  },
-  "mostRecentYear": 2026
- },
  "walker-lyons": {
   "statsByYear": {
    "2024": {
@@ -24657,6 +24847,55 @@
   },
   "mostRecentYear": 2026
  },
+ "xavier-lucas": {
+  "statsByYear": {
+   "2024": {
+    "team": "Wisconsin",
+    "tackles": 18,
+    "solo": 11,
+    "tfl": 1,
+    "sacks": 0.5,
+    "pbu": 2,
+    "td": 0,
+    "qb_hurries": 0,
+    "ints": 1
+   },
+   "2025": {
+    "team": "Miami (FL)",
+    "tackles": 45,
+    "solo": 30,
+    "tfl": 2,
+    "sacks": 1,
+    "pbu": 8,
+    "td": 0,
+    "qb_hurries": 1,
+    "ints": 1
+   },
+   "2026": {
+    "team": "Miami (FL)",
+    "tackles": 19,
+    "solo": 13,
+    "tfl": 1.5,
+    "sacks": 1,
+    "pbu": 7,
+    "td": 0,
+    "qb_hurries": 0,
+    "ints": 1
+   }
+  },
+  "career": {
+   "seasons": 3,
+   "tackles": 82,
+   "solo": 54,
+   "tfl": 4.5,
+   "sacks": 2.5,
+   "pbu": 17,
+   "td": 0,
+   "qb_hurries": 1,
+   "ints": 3
+  },
+  "mostRecentYear": 2026
+ },
  "xavier-scott": {
   "statsByYear": {
    "2022": {
@@ -24823,55 +25062,6 @@
    "td": 3,
    "qb_hurries": 0,
    "ints": 6
-  },
-  "mostRecentYear": 2026
- },
- "zach-lutmer": {
-  "statsByYear": {
-   "2024": {
-    "team": "Iowa",
-    "tackles": 14,
-    "solo": 11,
-    "tfl": 0,
-    "sacks": 0,
-    "pbu": 0,
-    "td": 0,
-    "qb_hurries": 0,
-    "ints": 1
-   },
-   "2025": {
-    "team": "Iowa",
-    "tackles": 71,
-    "solo": 44,
-    "tfl": 5.5,
-    "sacks": 1,
-    "pbu": 7,
-    "td": 1,
-    "qb_hurries": 0,
-    "ints": 3
-   },
-   "2026": {
-    "team": "Iowa",
-    "tackles": 86,
-    "solo": 47,
-    "tfl": 1.5,
-    "sacks": 0,
-    "pbu": 5,
-    "td": 0,
-    "qb_hurries": 0,
-    "ints": 1
-   }
-  },
-  "career": {
-   "seasons": 3,
-   "tackles": 171,
-   "solo": 102,
-   "tfl": 7,
-   "sacks": 1,
-   "pbu": 12,
-   "td": 1,
-   "qb_hurries": 0,
-   "ints": 5
   },
   "mostRecentYear": 2026
  },
