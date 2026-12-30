@@ -259,7 +259,7 @@ function cleanSchool(raw) {
 // One player under two names, keyed and valued the way nameKey() writes them.
 const NAME_ALIASES = {
   "romanas frederique": "oj frederique", "timothy hinspeter": "timmy hinspeter",
-  "brauntae johnson": "tae johnson", "derrick barksdale": "dj barksdale",
+  "brauntae johnson": "tae johnson", "derrick barksdale": "dj barksdale", "samuel omosigho": "sammy omosigho",
 };
 export function nameKey(raw) {
   const key = raw.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")

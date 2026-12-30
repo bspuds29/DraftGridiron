@@ -32,7 +32,8 @@ const TEAM_COUNT = Object.keys(TEAMS).length;
 export function readSlots(text) {
   if (!text.includes(`${YEAR} NFL Draft Order`)) throw new Error(`the page is not the ${YEAR} order`);
   const slots = [];
-  for (const [, pick, holder, original] of text.matchAll(/\| (\d+) \| [^|]+ \| (\w+) \| (?:via (\w+) \| )?Needs /g)) {
+  // "| 8 | ▲ 3 | New York Jets | NYJ | from the Cowboys |": pick, move since last week, holder, short name, first owner.
+  for (const [, pick, holder, original] of text.matchAll(/\| (\d+) \| (?:-|[▲▼] \d+) \| [^|]+ (\w+) \| \w+ \| (?:from the (\w+) \| )?/g)) {
     slots[pick - 1] ??= TEAMS[original ?? holder];
   }
   const rounds = Array.from({ length: ROUNDS }, (_, i) => slots.slice(i * TEAM_COUNT, (i + 1) * TEAM_COUNT));
