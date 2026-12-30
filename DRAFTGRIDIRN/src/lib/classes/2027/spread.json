@@ -678,6 +678,16 @@
    "StickToTheModel"
   ]
  },
+ "sammy-omosigho": {
+  "high": 31,
+  "highOn": [
+   "Pro Football Network"
+  ],
+  "low": 150,
+  "lowOn": [
+   "The Big Board"
+  ]
+ },
  "kenyatta-jackson-jr": {
   "high": 50,
   "highOn": [
@@ -928,16 +938,6 @@
    "Mock Draft Hero"
   ]
  },
- "sammy-omosigho": {
-  "high": 31,
-  "highOn": [
-   "Pro Football Network"
-  ],
-  "low": 150,
-  "lowOn": [
-   "The Big Board"
-  ]
- },
  "ben-roberts": {
   "high": 46,
   "highOn": [
@@ -1015,16 +1015,6 @@
    "Mock Draft Hero"
   ],
   "low": 93,
-  "lowOn": [
-   "StickToTheModel"
-  ]
- },
- "samuel-omosigho": {
-  "high": 71,
-  "highOn": [
-   "Drafttek"
-  ],
-  "low": 75,
   "lowOn": [
    "StickToTheModel"
   ]

@@ -316,7 +316,7 @@
   }
  },
  "ashton-hampton": {
-  "opponents": 0.98,
+  "opponents": 2.01,
   "recruit": {
    "rating": 0.8817,
    "stars": 3,
@@ -526,8 +526,8 @@
   "opponents": 4.36
  },
  "bryant-wesco-jr": {
-  "efficiency": 0.135,
-  "opponents": 0.98,
+  "efficiency": 0.157,
+  "opponents": 2.01,
   "recruit": {
    "rating": 0.9782,
    "stars": 4,
@@ -1171,7 +1171,7 @@
  },
  "drew-mestemaker": {
   "efficiency": 0.32,
-  "opponents": 2.09
+  "opponents": 2.13
  },
  "duce-robinson": {
   "efficiency": 0.419,
@@ -1204,7 +1204,7 @@
   }
  },
  "dylan-stewart": {
-  "opponents": 4.93,
+  "opponents": 4.18,
   "recruit": {
    "rating": 0.9939,
    "stars": 5,
@@ -1338,7 +1338,7 @@
   }
  },
  "elliot-washington-ii": {
-  "opponents": 0.98,
+  "opponents": 2.01,
   "recruit": {
    "rating": 0.9314,
    "stars": 4,
@@ -1370,7 +1370,7 @@
   }
  },
  "emmanuel-kojo-poku": {
-  "opponents": 4.93
+  "opponents": 4.18
  },
  "emmanuel-oyebadejo": {
   "opponents": 7.88
@@ -1417,7 +1417,7 @@
   }
  },
  "ethan-wesloski": {
-  "opponents": 2.09,
+  "opponents": 2.13,
   "recruit": {
    "rating": 0.7933,
    "stars": 2,
@@ -1486,7 +1486,7 @@
   }
  },
  "fred-johnson": {
-  "opponents": 4.93,
+  "opponents": 4.18,
   "recruit": {
    "rating": 0.9158,
    "stars": 4,
@@ -1748,7 +1748,7 @@
   }
  },
  "jacarrius-peak": {
-  "opponents": 4.93,
+  "opponents": 4.18,
   "recruit": {
    "rating": 0.8841,
    "stars": 3,
@@ -1802,7 +1802,7 @@
   }
  },
  "jahiem-lawson": {
-  "opponents": 0.98,
+  "opponents": 2.01,
   "recruit": {
    "rating": 0.8456,
    "stars": 3,
@@ -1855,7 +1855,7 @@
   "opponents": 7.01
  },
  "jaleel-johnson": {
-  "opponents": 2.09,
+  "opponents": 2.13,
   "recruit": {
    "rating": 0.8556,
    "stars": 3,
@@ -2302,8 +2302,8 @@
   }
  },
  "justin-bowick": {
-  "efficiency": 0.85,
-  "opponents": 2.09
+  "efficiency": 0.841,
+  "opponents": 2.13
  },
  "justin-evans": {
   "opponents": 2.6,
@@ -2314,7 +2314,7 @@
   }
  },
  "justin-okoronkwo": {
-  "opponents": 4.93,
+  "opponents": 4.18,
   "recruit": {
    "rating": 0.8878,
    "stars": 3,
@@ -2398,7 +2398,7 @@
   "opponents": 6.94
  },
  "kelby-collins": {
-  "opponents": 4.93,
+  "opponents": 4.18,
   "recruit": {
    "rating": 0.9812,
    "stars": 4,
@@ -3005,7 +3005,7 @@
  },
  "nyck-harbor": {
   "efficiency": 0.456,
-  "opponents": 4.93,
+  "opponents": 4.18,
   "recruit": {
    "rating": 0.9901,
    "stars": 5,
@@ -3080,7 +3080,7 @@
   "opponents": 8.97
  },
  "peyton-williams": {
-  "opponents": 4.93,
+  "opponents": 4.18,
   "recruit": {
    "rating": 0.8833,
    "stars": 3,
@@ -3353,7 +3353,7 @@
   }
  },
  "sammy-brown": {
-  "opponents": 0.98,
+  "opponents": 2.01,
   "recruit": {
    "rating": 0.9929,
    "stars": 5,
@@ -3378,14 +3378,6 @@
  },
  "samuel-gbatu-jr": {
   "efficiency": 0.612
- },
- "samuel-omosigho": {
-  "opponents": 2.82,
-  "recruit": {
-   "rating": 0.9671,
-   "stars": 4,
-   "year": 2023
-  }
  },
  "santana-banner": {
   "opponents": 5.08,
@@ -3652,8 +3644,8 @@
   "opponents": 6.66
  },
  "tj-moore": {
-  "efficiency": 0.191,
-  "opponents": 0.98,
+  "efficiency": 0.184,
+  "opponents": 2.01,
   "recruit": {
    "rating": 0.9887,
    "stars": 5,
@@ -3672,7 +3664,7 @@
   "opponents": 4.28
  },
  "tomiwa-durojaiye": {
-  "opponents": 4.93,
+  "opponents": 4.18,
   "recruit": {
    "rating": 0.8607,
    "stars": 3,
@@ -3850,7 +3842,7 @@
   }
  },
  "vicari-swain": {
-  "opponents": 4.93,
+  "opponents": 4.18,
   "recruit": {
    "rating": 0.9284,
    "stars": 4,
@@ -3908,7 +3900,7 @@
   }
  },
  "will-heldt": {
-  "opponents": 0.98,
+  "opponents": 2.01,
   "recruit": {
    "rating": 0.8753,
    "stars": 3,
@@ -3939,8 +3931,8 @@
   }
  },
  "wyatt-young": {
-  "efficiency": 0.543,
-  "opponents": 2.09,
+  "efficiency": 0.511,
+  "opponents": 2.13,
   "recruit": {
    "rating": 0.8428,
    "stars": 3,

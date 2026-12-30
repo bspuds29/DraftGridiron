@@ -3001,20 +3001,20 @@
    },
    "2026": {
     "team": "Clemson",
-    "receptions": 52,
-    "rec_yds": 573,
+    "receptions": 58,
+    "rec_yds": 672,
     "rec_tds": 1,
-    "rec_avg": 11,
+    "rec_avg": 11.6,
     "long": 55
    }
   },
   "career": {
    "seasons": 3,
-   "receptions": 124,
-   "rec_yds": 1818,
+   "receptions": 130,
+   "rec_yds": 1917,
    "rec_tds": 12,
    "long": 76,
-   "rec_avg": 14.661
+   "rec_avg": 14.746
   },
   "mostRecentYear": 2026
  },
@@ -7963,11 +7963,11 @@
    },
    "2026": {
     "team": "Clemson",
-    "tackles": 35,
-    "solo": 22,
+    "tackles": 37,
+    "solo": 24,
     "tfl": 1.5,
     "sacks": 0,
-    "pbu": 9,
+    "pbu": 10,
     "td": 0,
     "qb_hurries": 1,
     "ints": 5
@@ -7975,11 +7975,11 @@
   },
   "career": {
    "seasons": 4,
-   "tackles": 87,
-   "solo": 58,
+   "tackles": 89,
+   "solo": 60,
    "tfl": 3,
    "sacks": 0,
-   "pbu": 18,
+   "pbu": 19,
    "td": 0,
    "qb_hurries": 1,
    "ints": 7
@@ -8428,26 +8428,26 @@
    },
    "2026": {
     "team": "Oklahoma State",
-    "tackles": 108,
-    "solo": 46,
+    "tackles": 116,
+    "solo": 51,
     "tfl": 8,
     "sacks": 5.5,
     "pbu": 3,
     "td": 0,
-    "qb_hurries": 7,
-    "ints": 0
+    "qb_hurries": 8,
+    "ints": 1
    }
   },
   "career": {
    "seasons": 4,
-   "tackles": 337,
-   "solo": 156,
+   "tackles": 345,
+   "solo": 161,
    "tfl": 28.5,
    "sacks": 11.5,
    "pbu": 4,
    "td": 1,
-   "qb_hurries": 17,
-   "ints": 1
+   "qb_hurries": 18,
+   "ints": 2
   },
   "mostRecentYear": 2026
  },
@@ -10676,11 +10676,11 @@
    },
    "2026": {
     "team": "Clemson",
-    "tackles": 29,
-    "solo": 14,
-    "tfl": 7,
-    "sacks": 3.5,
-    "pbu": 3,
+    "tackles": 37,
+    "solo": 18,
+    "tfl": 9.5,
+    "sacks": 6,
+    "pbu": 4,
     "td": 1,
     "qb_hurries": 8,
     "ints": 0
@@ -10688,11 +10688,11 @@
   },
   "career": {
    "seasons": 4,
-   "tackles": 71,
-   "solo": 33,
-   "tfl": 18,
-   "sacks": 8.5,
-   "pbu": 8,
+   "tackles": 79,
+   "solo": 37,
+   "tfl": 20.5,
+   "sacks": 11,
+   "pbu": 9,
    "td": 1,
    "qb_hurries": 16,
    "ints": 0
@@ -10949,25 +10949,25 @@
    },
    "2026": {
     "team": "Oklahoma State",
-    "tackles": 21,
-    "solo": 8,
-    "tfl": 4,
-    "sacks": 2,
+    "tackles": 26,
+    "solo": 11,
+    "tfl": 4.5,
+    "sacks": 2.5,
     "pbu": 1,
     "td": 0,
-    "qb_hurries": 3,
+    "qb_hurries": 5,
     "ints": 0
    }
   },
   "career": {
    "seasons": 4,
-   "tackles": 70,
-   "solo": 30,
-   "tfl": 10,
-   "sacks": 5,
+   "tackles": 75,
+   "solo": 33,
+   "tfl": 10.5,
+   "sacks": 5.5,
    "pbu": 1,
    "td": 0,
-   "qb_hurries": 11,
+   "qb_hurries": 13,
    "ints": 0
   },
   "mostRecentYear": 2026
@@ -14102,20 +14102,20 @@
    },
    "2026": {
     "team": "Oklahoma State",
-    "receptions": 59,
-    "rec_yds": 1002,
+    "receptions": 61,
+    "rec_yds": 1019,
     "rec_tds": 10,
-    "rec_avg": 17,
+    "rec_avg": 16.7,
     "long": 52
    }
   },
   "career": {
    "seasons": 5,
-   "receptions": 141,
-   "rec_yds": 2316,
+   "receptions": 143,
+   "rec_yds": 2333,
    "rec_tds": 25,
    "long": 63,
-   "rec_avg": 16.426
+   "rec_avg": 16.315
   },
   "mostRecentYear": 2026
  },
@@ -14145,9 +14145,9 @@
    },
    "2026": {
     "team": "South Carolina",
-    "tackles": 93,
-    "solo": 50,
-    "tfl": 5.5,
+    "tackles": 103,
+    "solo": 57,
+    "tfl": 6,
     "sacks": 2.5,
     "pbu": 0,
     "td": 0,
@@ -14157,9 +14157,9 @@
   },
   "career": {
    "seasons": 3,
-   "tackles": 170,
-   "solo": 94,
-   "tfl": 10,
+   "tackles": 180,
+   "solo": 101,
+   "tfl": 10.5,
    "sacks": 2.5,
    "pbu": 1,
    "td": 0,
@@ -14806,10 +14806,10 @@
    },
    "2026": {
     "team": "South Carolina",
-    "tackles": 27,
-    "solo": 12,
-    "tfl": 3,
-    "sacks": 1,
+    "tackles": 30,
+    "solo": 13,
+    "tfl": 4,
+    "sacks": 2,
     "pbu": 1,
     "td": 0,
     "qb_hurries": 1,
@@ -14818,10 +14818,10 @@
   },
   "career": {
    "seasons": 4,
-   "tackles": 68,
-   "solo": 22,
-   "tfl": 8.5,
-   "sacks": 5.5,
+   "tackles": 71,
+   "solo": 23,
+   "tfl": 9.5,
+   "sacks": 6.5,
    "pbu": 2,
    "td": 0,
    "qb_hurries": 4,
@@ -19249,9 +19249,9 @@
    },
    "2026": {
     "team": "South Carolina",
-    "tackles": 79,
-    "solo": 46,
-    "tfl": 3,
+    "tackles": 87,
+    "solo": 52,
+    "tfl": 3.5,
     "sacks": 0,
     "pbu": 3,
     "td": 0,
@@ -19261,9 +19261,9 @@
   },
   "career": {
    "seasons": 4,
-   "tackles": 151,
-   "solo": 94,
-   "tfl": 4.5,
+   "tackles": 159,
+   "solo": 100,
+   "tfl": 5,
    "sacks": 1,
    "pbu": 8,
    "td": 0,
@@ -21017,25 +21017,25 @@
    },
    "2026": {
     "team": "Clemson",
-    "tackles": 88,
-    "solo": 36,
-    "tfl": 4.5,
-    "sacks": 2,
-    "pbu": 2,
+    "tackles": 94,
+    "solo": 38,
+    "tfl": 5.5,
+    "sacks": 3,
+    "pbu": 3,
     "td": 0,
-    "qb_hurries": 5,
+    "qb_hurries": 6,
     "ints": 0
    }
   },
   "career": {
    "seasons": 3,
-   "tackles": 261,
-   "solo": 127,
-   "tfl": 30.5,
-   "sacks": 12.5,
-   "pbu": 9,
+   "tackles": 267,
+   "solo": 129,
+   "tfl": 31.5,
+   "sacks": 13.5,
+   "pbu": 10,
    "td": 0,
-   "qb_hurries": 13,
+   "qb_hurries": 14,
    "ints": 1
   },
   "mostRecentYear": 2026
@@ -21142,66 +21142,6 @@
    "rec_tds": 28,
    "long": 90,
    "rec_avg": 15.244
-  },
-  "mostRecentYear": 2026
- },
- "samuel-omosigho": {
-  "statsByYear": {
-   "2023": {
-    "team": "Oklahoma",
-    "tackles": 7,
-    "solo": 3,
-    "tfl": 0.5,
-    "sacks": 0,
-    "pbu": 0,
-    "td": 0,
-    "qb_hurries": 0,
-    "ints": 0
-   },
-   "2024": {
-    "team": "Oklahoma",
-    "tackles": 40,
-    "solo": 19,
-    "tfl": 5,
-    "sacks": 0,
-    "pbu": 1,
-    "td": 0,
-    "qb_hurries": 2,
-    "ints": 0
-   },
-   "2025": {
-    "team": "Oklahoma",
-    "tackles": 50,
-    "solo": 28,
-    "tfl": 4.5,
-    "sacks": 2,
-    "pbu": 3,
-    "td": 0,
-    "qb_hurries": 0,
-    "ints": 0
-   },
-   "2026": {
-    "team": "UCLA",
-    "tackles": 96,
-    "solo": 59,
-    "tfl": 12,
-    "sacks": 6,
-    "pbu": 4,
-    "td": 1,
-    "qb_hurries": 6,
-    "ints": 0
-   }
-  },
-  "career": {
-   "seasons": 4,
-   "tackles": 193,
-   "solo": 109,
-   "tfl": 22,
-   "sacks": 8,
-   "pbu": 8,
-   "td": 1,
-   "qb_hurries": 8,
-   "ints": 0
   },
   "mostRecentYear": 2026
  },
@@ -22873,20 +22813,20 @@
    },
    "2026": {
     "team": "Clemson",
-    "receptions": 43,
-    "rec_yds": 443,
+    "receptions": 44,
+    "rec_yds": 457,
     "rec_tds": 1,
-    "rec_avg": 10.3,
+    "rec_avg": 10.4,
     "long": 45
    }
   },
   "career": {
    "seasons": 3,
-   "receptions": 140,
-   "rec_yds": 1931,
+   "receptions": 141,
+   "rec_yds": 1945,
    "rec_tds": 10,
    "long": 75,
-   "rec_avg": 13.793
+   "rec_avg": 13.794
   },
   "mostRecentYear": 2026
  },
@@ -23036,9 +22976,9 @@
    },
    "2026": {
     "team": "South Carolina",
-    "tackles": 39,
-    "solo": 21,
-    "tfl": 7,
+    "tackles": 43,
+    "solo": 25,
+    "tfl": 9,
     "sacks": 4,
     "pbu": 0,
     "td": 0,
@@ -23048,9 +22988,9 @@
   },
   "career": {
    "seasons": 4,
-   "tackles": 81,
-   "solo": 43,
-   "tfl": 18.5,
+   "tackles": 85,
+   "solo": 47,
+   "tfl": 20.5,
    "sacks": 10.5,
    "pbu": 1,
    "td": 0,
@@ -24781,20 +24721,20 @@
    },
    "2026": {
     "team": "Oklahoma State",
-    "receptions": 63,
-    "rec_yds": 964,
-    "rec_tds": 9,
-    "rec_avg": 15.3,
+    "receptions": 67,
+    "rec_yds": 1002,
+    "rec_tds": 10,
+    "rec_avg": 15,
     "long": 54
    }
   },
   "career": {
    "seasons": 3,
-   "receptions": 151,
-   "rec_yds": 2523,
-   "rec_tds": 21,
+   "receptions": 155,
+   "rec_yds": 2561,
+   "rec_tds": 22,
    "long": 84,
-   "rec_avg": 16.709
+   "rec_avg": 16.523
   },
   "mostRecentYear": 2026
  },

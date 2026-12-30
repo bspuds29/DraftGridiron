@@ -2,42 +2,6 @@
  "over": false,
  "games": [
   {
-   "id": 401874424,
-   "start": "2026-12-29T19:00:00.000Z",
-   "name": "JLab Birmingham Bowl",
-   "tv": [
-    "ESPN"
-   ],
-   "teams": [
-    {
-     "school": "East Carolina",
-     "id": 151
-    },
-    {
-     "school": "South Carolina",
-     "id": 2579
-    }
-   ]
-  },
-  {
-   "id": 401874425,
-   "start": "2026-12-29T22:30:00.000Z",
-   "name": "Pop-Tarts Bowl",
-   "tv": [
-    "ESPN"
-   ],
-   "teams": [
-    {
-     "school": "Oklahoma State",
-     "id": 197
-    },
-    {
-     "school": "Clemson",
-     "id": 228
-    }
-   ]
-  },
-  {
    "id": 401874426,
    "start": "2026-12-30T02:00:00.000Z",
    "name": "Valero Alamo Bowl",
